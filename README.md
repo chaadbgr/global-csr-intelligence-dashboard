@@ -52,6 +52,35 @@ Either a top-level array of records or an object with a `records` array is suppo
 }
 ```
 
+
+## Global Disbursement Observatory
+
+The dashboard includes a separate **Global Disbursements** tab. It does not calculate a single worldwide CSR total because the public country datasets found use different definitions and reporting years.
+
+### Included reference series
+
+- **India:** ₹144,159.05 crore of development-related CSR expenditure over FY 2019–20 to FY 2023–24, based on MCA21 annual company filings disclosed in a parliamentary answer. The MCA Corporate Data Management portal separately exposes company/state/district/sector CSR reporting through FY 2024–25.
+- **United States:** US$43.67 billion estimated corporate charitable giving in 2025, as reported by Giving USA / Indiana University. This is broader corporate charitable giving, not a statutory CSR measure directly comparable with India.
+- **OECD development philanthropy:** US$68.2 billion in domestic and cross-border development philanthropy during 2020–2023, across a dataset/report covering 506 philanthropic organisations. This is not all corporate CSR worldwide.
+- **Russia:** no nationally comprehensive, comparable public corporate CSR disbursement aggregate was verified for this release. The dashboard shows a reporting gap, not zero.
+- **Historical global context:** the WEF's approximate US$71 billion 2022 corporate-philanthropy estimate covers selected markets and includes non-cash/in-kind contributions. It is not a cash-only global CSR disbursement total.
+
+### Interpretation rules
+
+- Never add the India, US and OECD indicators together: they represent different populations, definitions, periods and currencies.
+- Do not treat commitments, announced budgets, awards or open calls as disbursements.
+- A missing country figure means **not publicly comparable / not disclosed**, not zero.
+- Amounts are shown in their original reported currency; no implied exchange-rate conversion is applied.
+- The disbursement reference file `disbursements.json` is manually curated from the linked public statistical sources. It is not refreshed by the hourly news/RSS workflow. Update it when the underlying official statistical releases change.
+
+### Key source links
+
+- MCA official CSR data: https://mcacdm.nic.in/csr-data
+- Government of India / PIB five-year CSR expenditure series: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226018&lang=3&reg=3
+- Giving USA / Indiana University 2025 corporate giving estimate: https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720
+- OECD Private Philanthropy for Development (Third Edition): https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf
+- World Economic Forum corporate philanthropy benchmark: https://www3.weforum.org/docs/WEF_The_Role_of_Corporate_Philanthropy_in_Accelerating_Climate_and_Nature_Transitions_2024.pdf
+
 ## Cost
 
 Static files are hosted by GitHub Pages. No paid API keys or AI tokens are used. GitHub account, public repository and applicable GitHub Pages usage limits are required.
