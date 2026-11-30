@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>Global CSR Intelligence | Command Center</title>
+<title>Global CSR Intelligence | Ashrujit Basu</title>
 <style>
 :root{--bg:#050b14;--panel:#0b1726;--panel2:#0e2033;--line:#18334c;--cyan:#5ce1e6;--blue:#58a6ff;--text:#e7f1fa;--muted:#8ba4ba;--green:#6ce0ad;--amber:#f5c66a;--red:#ff8181}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#12304a 0,transparent 42%),linear-gradient(145deg,#050b14,#07111e 55%,#081522);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial;min-height:100vh}
 header{padding:22px 28px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#07111ddd;position:sticky;top:0;z-index:4;backdrop-filter:blur(16px)}
-.brand{display:flex;gap:14px;align-items:center}.mark{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 20px #5ce1e633;font-size:19px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2.6px;text-transform:uppercase}.brand h1{font-size:20px;margin:1px 0 0;letter-spacing:.7px}.headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.live{font-size:11px;color:var(--green);letter-spacing:1px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
+.brand{display:flex;gap:14px;align-items:center}.mark{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 20px #5ce1e633;font-size:19px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2.6px;text-transform:uppercase}.brand h1{font-size:20px;margin:1px 0 0;letter-spacing:.7px}.brandline{font-size:10px;color:#9db8cc;letter-spacing:.7px;margin-top:3px}.brandline strong{color:var(--cyan);font-weight:650}.headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.live{font-size:11px;color:var(--green);letter-spacing:1px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
 button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #24445f;border-radius:8px;padding:9px 12px;font:inherit}button,.btn{cursor:pointer}button:hover,.btn:hover{border-color:var(--cyan);color:var(--cyan)}main{padding:24px 28px 46px;max-width:1600px;margin:auto}.notice{border:1px solid #725c2e;background:#2a2212;color:#f5d894;border-radius:9px;padding:10px 14px;margin-bottom:18px;font-size:12px}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.sectionhead h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a7c2d8;margin:0}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
 .grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{background:linear-gradient(150deg,#0d1b2b,#091523);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 12px 30px #0002;min-width:0}.statlabel{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.statval{font-size:31px;font-weight:700;letter-spacing:-1px;margin:8px 0 3px}.cyan{color:var(--cyan)}.green{color:var(--green)}.amber{color:var(--amber)}.blue{color:var(--blue)}
@@ -18,9 +18,9 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1></div></div><div class="headright"><span class="live">SYSTEM READY</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
+<header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">HOURLY RSS WATCH</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
-<div class="notice">DATA MODE: LOCAL / MANUAL IMPORT · This dashboard does not call paid APIs or use AI tokens. Records marked DEMO are illustrative only and must not be treated as verified opportunities.</div>
+<div class="notice">AUTOMATED DISCOVERY: Public CSR and philanthropy RSS feeds are checked hourly. New feed matches are unverified leads until confirmed on a primary source. No paid APIs or AI tokens are used. Manual CSV/JSON import is also available.</div>
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Imported records</div></div>
@@ -30,7 +30,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option>Verified</option><option>Demo</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option>Unverified leads</option><option>Starter snapshot</option><option>Demo</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -41,7 +41,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="panel"><div class="sectionhead" style="margin-top:0"><h2>05 / Geographic operations</h2></div><div class="mapbox"><span>GLOBAL COVERAGE GRID<br><small>Geographies appear here as records are imported.</small></span></div><div id="geo" class="tiny" style="margin-top:12px">No geographic data</div></div>
 <div class="panel"><div class="sectionhead" style="margin-top:0"><h2>06 / Verification protocol</h2></div><p class="muted">Every item should retain its original publication date, funder, implementer, amount, geography, programme purpose, funding stage, primary-source URL and verification confidence.</p><div class="barrow"><span>Primary source</span><div class="bar"><i style="width:100%"></i></div><b>1st</b></div><div class="barrow"><span>Independent corroboration</span><div class="bar"><i style="width:75%"></i></div><b>2nd</b></div><div class="barrow"><span>Unverified / demo</span><div class="bar"><i style="width:20%;background:var(--amber)"></i></div><b>Flag</b></div><div class="notice" style="margin:12px 0 0">Commitments, approvals, signed agreements and actual disbursements must remain separate. Never infer payment from an announcement.</div></div>
 </div>
-<div class="footer"><span>GLOBAL CSR INTELLIGENCE DASHBOARD · STATIC EDITION</span><span>Free GitHub Pages · No paid API · No AI-token dependency</span></div>
+<div class="footer"><span><strong style="color:var(--cyan)">ASH RUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · CREATOR OF THIS INTELLIGENCE DASHBOARD</span><span>Hourly public RSS discovery · Free GitHub Pages · No paid API or AI tokens</span></div>
 </main>
 <script>
 let records=[];
@@ -50,6 +50,7 @@ function norm(x){return String(x??"").trim()}
 function field(r,...keys){for(const k of keys)if(r[k]!==undefined&&r[k]!==null)return r[k];return ""}
 function esc(s){return norm(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function isDemo(r){return String(field(r,"record_type","type","confidence")).toLowerCase().includes("demo")||r.demo===true}
+function isUnverified(r){return String(field(r,"record_type","type")).toLowerCase().includes("unverified")}
 function stage(r){return norm(field(r,"stage","funding_stage","status"))||"Unclear"}
 function country(r){return norm(field(r,"country","geography","project_geography"))}
 function date(r){return norm(field(r,"publication_date","published","date","announcement_date"))}
@@ -58,17 +59,17 @@ function render(){
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
   const india=/india/i.test(country(r));
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:!india))&&(!st||stage(r)===st)&&(!k||(k==="Demo"?isDemo(r):!isDemo(r)));
+  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:!india))&&(!st||stage(r)===st)&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true));
  });
  $("total").textContent=records.length;
  $("india").textContent=records.filter(r=>/india/i.test(country(r))).length;
  $("open").textContent=records.filter(r=>/open|rfp|call for/i.test(stage(r))).length;
- const now=Date.now(),hr=records.filter(r=>{let d=Date.parse(date(r));return d&&now-d<3600000&&now>=d}).length;
+ const now=Date.now(),hr=records.filter(r=>{let d=Date.parse(field(r,"published_at_utc","publication_date","published","date"));return d&&now-d<3600000&&now>=d}).length;
  $("hour").textContent=records.length?hr:"—";
- $("updated").textContent="Updated: "+(records.length?new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"awaiting data");
+ $("updated").textContent=records.length?"Last automated scan: "+(window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not yet run")+(window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok"):"awaiting data";
  $("rows").innerHTML=filtered.length?filtered.map(r=>{
   const src=field(r,"source_url","url","link"),name=field(r,"funder","company","foundation")||"Not disclosed",recipient=field(r,"recipient","implementer","ngo")||"Not disclosed";
-  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+(isDemo(r)?'<span class="tag demo">DEMO</span>':'<span class="tag verified">IMPORTED</span>')+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(country(r)||"Geography not disclosed")+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stage(r))?"open":/disburs/i.test(stage(r))?"verified":"pending")+'">'+esc(stage(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
+  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+(isDemo(r)?'<span class="tag demo">DEMO</span>':isUnverified(r)?'<span class="tag pending">NEW RSS LEAD · VERIFY</span>':'<span class="tag verified">STARTER SNAPSHOT · RECHECK</span>')+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(country(r)||"Geography not disclosed")+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stage(r))?"open":/disburs/i.test(stage(r))?"verified":"pending")+'">'+esc(stage(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
  }).join(""):'<tr><td colspan="6" class="empty">No matching records</td></tr>';
  const stages={};records.forEach(r=>{let s=stage(r);stages[s]=(stages[s]||0)+1});
  const max=Math.max(1,...Object.values(stages));
@@ -88,6 +89,6 @@ $("file").addEventListener("change",async e=>{
  }catch(err){alert("Could not import file: "+err.message)}e.target.value="";
 });
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}tick();setInterval(tick,1000);render();
-fetch("./data.json").then(r=>{if(!r.ok)throw new Error("No starter data");return r.json()}).then(payload=>{if(Array.isArray(payload.records)){records=payload.records;render();$("updated").textContent="Snapshot loaded: "+(payload.updated_at||"date not supplied")+" · recheck source links before action";}}).catch(()=>{});
+fetch("./data.json").then(r=>{if(!r.ok)throw new Error("No starter data");return r.json()}).then(payload=>{if(Array.isArray(payload.records)){records=payload.records;window.lastRunAt=payload.last_run_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;render();}}).catch(()=>{});
 </script>
 </body></html>
