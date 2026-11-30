@@ -145,7 +145,7 @@ function eligibleRfp(r,p){
  const geo=[r.country,r.geography,r.purpose,r.programme].join(" ").toLowerCase();
  // For an Indian NGO, an international grant is relevant only when the notice
  // explicitly includes India, South Asia, or a genuinely global / worldwide scope.
- if(intl&&!/\\bindia\\b|south asia|worldwide|global|all countries|any country|multiple countries/.test(geo))return false;
+ if(intl&&!/india|south asia|worldwide|global|all countries|any country|multiple countries/.test(geo))return false;
  const places=[...p.states,...p.districts].map(x=>x.toLowerCase()).filter(Boolean);
  if(isIndiaOpportunity(r)&&places.length&&!/india|rural india/i.test(geo)&&!places.some(x=>geo.includes(x)))return false;
  if(p.projectBudget&&amountRupees(r.amount)>0&&amountRupees(r.amount)>p.projectBudget*1.6)return false;
