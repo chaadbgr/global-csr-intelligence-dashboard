@@ -103,7 +103,8 @@ def is_actionable_funding_item(title: str, description: str) -> bool:
     money = re.search(r"(\$|₹|€|£)\s?\d|\b(?:INR|USD|EUR|GBP|Rs\.?)\s?\d|\b\d[\d,]*(?:\.\d+)?\s?(?:lakh|lakhs|crore|crores|million|billion|thousand)\b", text)
     named_target = re.search(r"\b(to|for|towards)\b.{0,100}\b(ngo|nonprofit|charit|project|programme|program|community|organization|organisation|school|hospital|beneficiar|farmers|women|children|initiative)\b", text)
     partnership = re.search(r"\b(partners? with|partnership with|agreement signed|mou signed)\b", text)
-    return bool(call or (event and (money or named_target or partnership)))
+    grant_award_amount = re.search(r"\b(grants?|awards?)\b.{0,60}(\$|₹|€|£)\s?\d", text)
+    return bool(call or grant_award_amount or (event and (money or named_target or partnership)))
 
 
 def infer_stage(text: str) -> str:
