@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Discover public CSR/philanthropy news leads from public Google News RSS feeds.
+
+No AI services, API keys, paid feeds, or third-party Python packages are used.
+RSS results are leads only: a human must verify every item against a primary source.
+"""
+from __future__ import annotations
+
+import calendar
+import hashlib
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_FILE = ROOT / "data.json"
+IST = ZoneInfo("Asia/Kolkata")
+USER_AGENT = "GlobalCSRIntelligenceDashboard/1.0 (public RSS reader)"
+MAX_AGE_DAYS = 30
+MAX_RECORDS = 600
+FEEDS = [
+    ("India", "India CSR funding NGO grant", "en-IN", "IN"),
+    ("India", '"corporate social responsibility" India NGO funding', "en-IN", "IN"),
+    ("India", "India CSR RFP NGO call for proposals", "en-IN", "IN"),
+    ("India", "India corporate foundation grant NGO", "en-IN", "IN"),
+    ("Global", '"corporate foundation" grants nonprofit funding', "en-US", "US"),
+    ("Global", '"corporate philanthropy" grants NGO funding', "en-US", "US"),
+    ("Global", '"call for proposals" corporate foundation NGO', "en-GB", "GB"),
+]
+
+def now_ist() -> datetime:
+    return datetime.now(timezone.utc).astimezone(IST)
+
+def clean_text(value: str) -> str:
+    value = html.unescape(value or "")
+    value = re.sub(r"<[^>]*>", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+def child_text(node: ET.Element, name: str) -> str:
+    for child in list(node):
+        if local_name(child.tag) == name:
+            return clean_text("".join(child.itertext()))
+    return ""
+
+def parse_pubdate(value: str) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = parsedate_to_datetime(value)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+def infer_stage(text: str) -> str:
+    t = text.lower()
+    if re.search(r"\b(call for proposals|call for application|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|grants? programme open)\b", t):
+        return "Open RFP"
+    if re.search(r"\b(disbursed|funds transferred to|grant payment released|funds released to beneficiaries|donation paid to)\b", t):
+        return "Disbursed"
+    if re.search(r"\b(agreement signed|signed an? (grant )?agreement|mou signed|memorandum of understanding signed)\b", t):
+        return "Agreement signed"
+    if re.search(r"\b(approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding)\b", t):
+        return "Approved / sanctioned"
+    if re.search(r"\b(committed|commitment of|pledged|pledges|will invest|commits? .* to)\b", t):
+        return "Committed"
+    return "Unclear"
+
+def infer_theme(text: str) -> str:
+    t = text.lower()
+    themes = []
+    checks = [
+        ("Education / skills", r"education|school|scholarship|learning|skill|vocational|training"),
+        ("Health / nutrition", r"health|hospital|medical|nutrition|maternal|child health|diagnostic"),
+        ("Climate / environment", r"climate|environment|conservation|water|waste|renewable|forest|biodiversity"),
+        ("Livelihoods / agriculture", r"livelihood|agricultur|farmer|fpo|rural enterprise|employment"),
+        ("Women / gender", r"women|girl child|gender|female|self.help group|shg"),
+        ("Youth", r"youth|young people|adolescent"),
+        ("Humanitarian / disaster relief", r"disaster|flood|cyclone|drought|relief|humanitarian"),
+        ("Digital inclusion / technology", r"digital|technology|ai |artificial intelligence|connectivity"),
+    ]
+    for label, pattern in checks:
+        if re.search(pattern, t):
+            themes.append(label)
+    return "; ".join(themes) if themes else "Not classified from headline"
+
+def stable_key(record: dict) -> str:
+    url = (record.get("source_url") or "").strip()
+    if url:
+        return hashlib.sha256(url.encode("utf-8")).hexdigest()
+    raw = "|".join([
+        (record.get("programme") or "").lower(),
+        (record.get("source_publication") or "").lower(),
+        (record.get("publication_date") or "")[:10],
+    ])
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+def make_feed_url(query: str, hl: str, gl: str) -> str:
+    params = urllib.parse.urlencode({
+        "q": query, "hl": hl, "gl": gl, "ceid": f"{gl}:{hl.split('-')[0]}"
+    })
+    return "https://news.google.com/rss/search?" + params
+
+def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], str | None]:
+    url = make_feed_url(query, hl, gl)
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            payload = response.read(5_000_000)
+        root = ET.fromstring(payload)
+        items = [n for n in root.iter() if local_name(n.tag) == "item"]
+        found = []
+        for item in items:
+            title = child_text(item, "title")
+            link = child_text(item, "link")
+            pub = child_text(item, "pubDate")
+            description = child_text(item, "description")
+            publisher = "Not disclosed"
+            for child in list(item):
+                if local_name(child.tag) == "source":
+                    publisher = clean_text("".join(child.itertext())) or publisher
+                    break
+            published = parse_pubdate(pub)
+            if not title or not link or not published:
+                continue
+            if published < datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS):
+                continue
+            fulltext = f"{title} {description}"
+            india_signal = bool(re.search(r"\b(india|indian|bharat|rural india)\b", fulltext, re.I))
+            found.append({
+                "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
+                "published_at_utc": published.isoformat(timespec="seconds"),
+                "funder": "Not disclosed",
+                "recipient": "Not disclosed",
+                "programme": title,
+                "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
+                "country": "India" if india_signal else ("Not disclosed" if region == "India" else "Not disclosed"),
+                "geography": "Not disclosed",
+                "theme": infer_theme(fulltext),
+                "amount": "Not disclosed",
+                "stage": infer_stage(fulltext),
+                "source_publication": publisher,
+                "source_url": link,
+                "confidence": "Low — RSS discovery; primary-source verification pending",
+                "record_type": "Unverified lead",
+                "feed_region": region,
+                "feed_query": query,
+                "discovery_method": "Google News public RSS",
+            })
+        return found, None
+    except Exception as exc:
+        return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
+
+def main() -> int:
+    try:
+        payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        if isinstance(payload, list):
+            data = {"records": payload}
+        elif isinstance(payload, dict):
+            data = payload
+        else:
+            raise ValueError("data.json must contain an object or array")
+    except FileNotFoundError:
+        data = {"records": []}
+
+    records = data.get("records", [])
+    if not isinstance(records, list):
+        raise ValueError("data.json 'records' must be an array")
+
+    existing = {stable_key(r) for r in records if isinstance(r, dict)}
+    discovered: list[dict] = []
+    feed_errors: list[str] = []
+    successful_feeds = 0
+    feed_counts = []
+
+    for region, query, hl, gl in FEEDS:
+        items, error = fetch_feed(region, query, hl, gl)
+        if error:
+            feed_errors.append(error)
+        else:
+            successful_feeds += 1
+        added = 0
+        for item in items:
+            key = stable_key(item)
+            if key in existing:
+                continue
+            existing.add(key)
+            discovered.append(item)
+            added += 1
+        feed_counts.append({"region": region, "query": query, "items_seen": len(items), "new_items": added})
+        time.sleep(0.2)
+
+    # Keep the newest discoveries while preserving the hand-curated starter snapshot.
+    all_records = records + discovered
+    all_records.sort(key=lambda r: r.get("publication_date", ""), reverse=True)
+    data["records"] = all_records[:MAX_RECORDS]
+    now = now_ist()
+    data["updated_at"] = now.isoformat(timespec="seconds")
+    data["last_run_at"] = now.isoformat(timespec="seconds")
+    data["automation"] = {
+        "method": "Public Google News RSS search feeds",
+        "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
+        "feeds_configured": len(FEEDS),
+        "feeds_succeeded": successful_feeds,
+        "feed_errors": feed_errors,
+        "feed_counts": feed_counts,
+        "new_leads_added": len(discovered),
+        "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
+        "paid_apis": False,
+        "ai_tokens_used": False,
+    }
+    data["data_note"] = (
+        "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. "
+        "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
+        "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
+        "Private or unpublished transfers are not visible in public RSS feeds."
+    )
+    DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "run_at": now.isoformat(timespec="seconds"),
+        "feeds_configured": len(FEEDS),
+        "feeds_succeeded": successful_feeds,
+        "new_leads_added": len(discovered),
+        "feed_errors": feed_errors,
+    }, ensure_ascii=False, indent=2))
+    # Treat partial feed outages as a successful run; the workflow logs them in data.json.
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
