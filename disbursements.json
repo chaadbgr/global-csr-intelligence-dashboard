@@ -509,5 +509,597 @@
         }
       ]
     }
+  },
+  "refresh_monitor": {
+    "frequency": "Hourly source checks via GitHub Actions (best-effort schedule; may be delayed by GitHub)",
+    "last_checked_at_utc": "2026-11-30T13:33:27+00:00",
+    "last_checked_at_local": "2026-11-30T19:03:27+05:30",
+    "sources_total": 20,
+    "sources_reachable": 18,
+    "sources_changed_review_required": 0,
+    "sources_unavailable": 2,
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46429553165",
+    "run_id": "46429553165",
+    "policy": "Each public country/thematic source is checked hourly for HTTP availability and publisher change signals. Source checks do not guarantee that a publisher releases new figures hourly. Arbitrary PDFs/HTML are not auto-interpreted into financial values. If a source changes, the last verified figure is preserved and the source is flagged for human review.",
+    "sources": [
+      {
+        "url": "https://admical.org/contenu/barometre-du-mecenat-dentreprise-2024",
+        "labels": [
+          "France"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2023"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:91225353716282bbbe227f24996c02d495cd6c859631afd9dd23387a0bc5b0c3",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html; charset=utf-8",
+        "content_length": "",
+        "sample_sha256": "91225353716282bbbe227f24996c02d495cd6c859631afd9dd23387a0bc5b0c3",
+        "fingerprint": "sample-sha256:91225353716282bbbe227f24996c02d495cd6c859631afd9dd23387a0bc5b0c3",
+        "state": "reachable"
+      },
+      {
+        "url": "https://ernop.eu/knowledge-portal/countries/italy-geu/",
+        "labels": [
+          "Italy"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2020 estimate"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:8721df360bd95ec18209325828cb7779b4002bbf37ba50a6ce9a3ee37ee2581e",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "",
+        "sample_sha256": "8721df360bd95ec18209325828cb7779b4002bbf37ba50a6ce9a3ee37ee2581e",
+        "fingerprint": "sample-sha256:8721df360bd95ec18209325828cb7779b4002bbf37ba50a6ce9a3ee37ee2581e",
+        "state": "reachable"
+      },
+      {
+        "url": "https://ernop.eu/knowledge-portal/countries/netherlands-geu/",
+        "labels": [
+          "Netherlands"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2022"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:f84932ea70d5ac6e5397b7a43f44c8c3d8bbe886587bca8f24ad0426a427a1cc",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "",
+        "sample_sha256": "f84932ea70d5ac6e5397b7a43f44c8c3d8bbe886587bca8f24ad0426a427a1cc",
+        "fingerprint": "sample-sha256:f84932ea70d5ac6e5397b7a43f44c8c3d8bbe886587bca8f24ad0426a427a1cc",
+        "state": "reachable"
+      },
+      {
+        "url": "https://gife.org.br/censo-gife-2024-2025-investimento-social-empresarial/",
+        "labels": [
+          "Brazil"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2024"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:44723b57faf4b6587805df602ab2155e0d47a8b6b49dcd9a2c35178502d60250",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "",
+        "sample_sha256": "44723b57faf4b6587805df602ab2155e0d47a8b6b49dcd9a2c35178502d60250",
+        "fingerprint": "sample-sha256:44723b57faf4b6587805df602ab2155e0d47a8b6b49dcd9a2c35178502d60250",
+        "state": "reachable"
+      },
+      {
+        "url": "https://mcacdm.nic.in/csr-data",
+        "labels": [
+          "MCA CSR data portal"
+        ],
+        "kinds": [
+          "official data portal"
+        ],
+        "periods": [],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:c153bd8db7b8d0daa4c60a56a65ad5f60a11a2e6bb5262a70730b312bcc27b84",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "226072",
+        "sample_sha256": "c153bd8db7b8d0daa4c60a56a65ad5f60a11a2e6bb5262a70730b312bcc27b84",
+        "fingerprint": "sample-sha256:c153bd8db7b8d0daa4c60a56a65ad5f60a11a2e6bb5262a70730b312bcc27b84",
+        "state": "reachable"
+      },
+      {
+        "url": "https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720",
+        "labels": [
+          "United States"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2025"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "etag:\"08a8b3ddf6e5398202a3df196bc4f479\"",
+        "etag": "\"08a8b3ddf6e5398202a3df196bc4f479\"",
+        "last_modified": "Mon, 30 Nov 2026 12:32:24 GMT",
+        "content_type": "text/html; charset=utf-8",
+        "content_length": "",
+        "sample_sha256": "e9900bc53ae2864557fa0ad8de952b1b10ab17ddf23a68ac4b85feb19a4eb98b",
+        "fingerprint": "etag:\"08a8b3ddf6e5398202a3df196bc4f479\"",
+        "state": "reachable"
+      },
+      {
+        "url": "https://sansad.in/getFile/annex/271/AS17_dnwJ73.pdf?source=pqars",
+        "labels": [
+          "India statutory CSR expenditure by development sector"
+        ],
+        "kinds": [
+          "thematic dataset"
+        ],
+        "periods": [
+          "FY 2024–25"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:0ca1b1ff5cf4d78fbbdc0b76c120c553c8a740313a6586dae300ab125257cf27",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "application/pdf",
+        "content_length": "262144",
+        "sample_sha256": "0ca1b1ff5cf4d78fbbdc0b76c120c553c8a740313a6586dae300ab125257cf27",
+        "fingerprint": "sample-sha256:0ca1b1ff5cf4d78fbbdc0b76c120c553c8a740313a6586dae300ab125257cf27",
+        "state": "reachable"
+      },
+      {
+        "url": "https://sansad.in/getFile/annex/271/AU1806_CtxdCE.pdf?source=pqars",
+        "labels": [
+          "India"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "FY 2024–25"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:723e3edf6794921c8154ba3b792bdb05fe3d91436cca13d4e7db67541e30a4f2",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "application/pdf",
+        "content_length": "212077",
+        "sample_sha256": "723e3edf6794921c8154ba3b792bdb05fe3d91436cca13d4e7db67541e30a4f2",
+        "fingerprint": "sample-sha256:723e3edf6794921c8154ba3b792bdb05fe3d91436cca13d4e7db67541e30a4f2",
+        "state": "reachable"
+      },
+      {
+        "url": "https://trialogueknowledgehub.co.za/handbook-2025-state-of-csi-in-south-africa/",
+        "labels": [
+          "South Africa"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2025 (2024/25 financial year across company reporting cycles)"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "last-modified:Mon, 30 Nov 2026 10:37:56 GMT|length:unknown",
+        "etag": "",
+        "last_modified": "Mon, 30 Nov 2026 10:37:56 GMT",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "",
+        "sample_sha256": "2be3b9fa16cc2da90ef0473606a7b57bd751b91f7e11083f4cab53ddf4f3e710",
+        "fingerprint": "last-modified:Mon, 30 Nov 2026 10:37:56 GMT|length:unknown",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf",
+        "labels": [
+          "Bangladesh"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "FY 2024–25"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "etag:\"11c22b4-6523bc18c2800\"",
+        "etag": "\"11c22b4-6523bc18c2800\"",
+        "last_modified": "Wed, 20 May 2026 08:41:04 GMT",
+        "content_type": "application/pdf",
+        "content_length": "262144",
+        "sample_sha256": "3cb708bb281805d7525790850b708fa26dd8e12adfc64342b7a75dfafedb523f",
+        "fingerprint": "etag:\"11c22b4-6523bc18c2800\"",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.cafonline.org/docs/default-source/corporate-giving-reports-ftse-reports/caf_corporate_giving_report_2025.pdf",
+        "labels": [
+          "United Kingdom"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2024"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:f8dd45abd6d91621c3134ad906cfdd2e9848cd9cf24b1f155df13aa16de5cd3e",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "application/pdf",
+        "content_length": "262144",
+        "sample_sha256": "f8dd45abd6d91621c3134ad906cfdd2e9848cd9cf24b1f155df13aa16de5cd3e",
+        "fingerprint": "sample-sha256:f8dd45abd6d91621c3134ad906cfdd2e9848cd9cf24b1f155df13aa16de5cd3e",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/income-statistics-gst-hst-statistics/t2-corporate-statistics/corporate-statistical-tables-2018-2023-tax-years.html",
+        "labels": [
+          "Canada"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "Tax year 2023"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "last-modified:Mon, 30 Nov 2026 13:33:30 GMT|length:unknown",
+        "etag": "",
+        "last_modified": "Mon, 30 Nov 2026 13:33:30 GMT",
+        "content_type": "text/html;charset=utf-8",
+        "content_length": "",
+        "sample_sha256": "65a7424d99919eb3ba7f338bea49705ac4950f5a4a93282370cd580495e131ae",
+        "fingerprint": "last-modified:Mon, 30 Nov 2026 13:33:30 GMT|length:unknown",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.dzi.de/wp-content/uploads/2025/12/DZI-Spenden-Almanach-2025_0.pdf",
+        "labels": [
+          "Germany"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2024 estimate"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 404,
+        "error": "HTTP 404: Not Found",
+        "last_success_at": null,
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": null,
+        "acknowledged_fingerprint": null,
+        "etag": "",
+        "last_modified": "",
+        "content_type": "",
+        "content_length": "",
+        "sample_sha256": "",
+        "fingerprint": "",
+        "state": "unavailable"
+      },
+      {
+        "url": "https://www.fki.or.kr/kor/news/statement_detail.do?bbs_id=00036810&category=ST",
+        "labels": [
+          "South Korea"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2024"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 200,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:fd3613db1128ef2dedd32c02b69d0eebd538883f072e89c563d34cdf64584240",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html;charset=utf-8",
+        "content_length": "",
+        "sample_sha256": "fd3613db1128ef2dedd32c02b69d0eebd538883f072e89c563d34cdf64584240",
+        "fingerprint": "sample-sha256:fd3613db1128ef2dedd32c02b69d0eebd538883f072e89c563d34cdf64584240",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf",
+        "labels": [
+          "OECD-tracked development philanthropy"
+        ],
+        "kinds": [
+          "global benchmark"
+        ],
+        "periods": [
+          "2020–2023 cumulative"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "etag:\"0x8DF31042FF62642\"",
+        "etag": "\"0x8DF31042FF62642\"",
+        "last_modified": "Fri, 23 Oct 2026 12:50:16 GMT",
+        "content_type": "application/pdf",
+        "content_length": "262144",
+        "sample_sha256": "780a5eca432396860042ebc9e4fdcfae3615a54f31f600448c47d7d8398d4427",
+        "fingerprint": "etag:\"0x8DF31042FF62642\"",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.oecd.org/en/publications/private-philanthropy-for-development-third-edition_98e676c0-en/full-report/trends-in-private-philanthropy-for-sustainable-development_90c80705.html",
+        "labels": [
+          "Global private philanthropy for development by sector"
+        ],
+        "kinds": [
+          "thematic dataset"
+        ],
+        "periods": [
+          "2020–2023 cumulative"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 403,
+        "error": "HTTP 403: Forbidden",
+        "last_success_at": null,
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": null,
+        "acknowledged_fingerprint": null,
+        "etag": "",
+        "last_modified": "",
+        "content_type": "",
+        "content_length": "",
+        "sample_sha256": "",
+        "fingerprint": "",
+        "state": "unavailable"
+      },
+      {
+        "url": "https://www.oicci.org/app/media/2025/04/CSR-report-2024.pdf",
+        "labels": [
+          "Pakistan"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "FY 2023–24"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "last-modified:Mon, 14 Apr 2025 08:42:34 GMT|length:262144",
+        "etag": "",
+        "last_modified": "Mon, 14 Apr 2025 08:42:34 GMT",
+        "content_type": "application/pdf",
+        "content_length": "262144",
+        "sample_sha256": "25d23adbf70a9625aef846b705946166b9ea1738b1a00ba979e36d33396d60a7",
+        "fingerprint": "last-modified:Mon, 14 Apr 2025 08:42:34 GMT|length:262144",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.philanthropy.org.au/news-and-stories/corporate-giving-grows-to-1-5-billion-givinglarge-report/",
+        "labels": [
+          "Australia"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "FY 2024"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "sample-sha256:6ba7d33124414d1b37b19e30a4c8a1250a5d39fa2649fa5811381873874bc825",
+        "etag": "",
+        "last_modified": "",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "79896",
+        "sample_sha256": "6ba7d33124414d1b37b19e30a4c8a1250a5d39fa2649fa5811381873874bc825",
+        "fingerprint": "sample-sha256:6ba7d33124414d1b37b19e30a4c8a1250a5d39fa2649fa5811381873874bc825",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www.sppm.tsinghua.edu.cn/info/1059/9090.htm",
+        "labels": [
+          "China"
+        ],
+        "kinds": [
+          "country"
+        ],
+        "periods": [
+          "2024"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "last-modified:Wed, 11 Nov 2026 12:27:11 GMT|length:44131",
+        "etag": "",
+        "last_modified": "Wed, 11 Nov 2026 12:27:11 GMT",
+        "content_type": "text/html",
+        "content_length": "44131",
+        "sample_sha256": "0155869d612a6656259ff7567eb9bd0bf1801c9b7348cb8af26b0c860770a934",
+        "fingerprint": "last-modified:Wed, 11 Nov 2026 12:27:11 GMT|length:44131",
+        "state": "reachable"
+      },
+      {
+        "url": "https://www3.weforum.org/docs/WEF_The_Role_of_Corporate_Philanthropy_in_Accelerating_Climate_and_Nature_Transitions_2024.pdf",
+        "labels": [
+          "Selected-market corporate philanthropy benchmark"
+        ],
+        "kinds": [
+          "global benchmark"
+        ],
+        "periods": [
+          "2022 estimate"
+        ],
+        "checked_at_utc": "2026-11-30T13:33:27+00:00",
+        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "check_count": 1,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "review_required": false,
+        "change_first_seen_at": null,
+        "acknowledged_at": "2026-11-30T13:33:27+00:00",
+        "acknowledged_fingerprint": "etag:\"ac3f27cd05f38e395ecf761b4bbdd05e\"",
+        "etag": "\"ac3f27cd05f38e395ecf761b4bbdd05e\"",
+        "last_modified": "Wed, 25 Sep 2024 09:22:29 GMT",
+        "content_type": "application/pdf",
+        "content_length": "262144",
+        "sample_sha256": "d2b840799e2986c659457049705c4da7de645adcd58e1e8a4def2c49ecc54801",
+        "fingerprint": "etag:\"ac3f27cd05f38e395ecf761b4bbdd05e\"",
+        "state": "reachable"
+      }
+    ]
   }
 }
