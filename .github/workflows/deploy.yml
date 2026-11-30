@@ -6,7 +6,9 @@ on:
     paths:
       - "index.html"
       - "data.json"
+      - "disbursements.json"
       - "README.md"
+      - ".github/workflows/deploy.yml"
       - "assets/**"
   workflow_dispatch:
 
