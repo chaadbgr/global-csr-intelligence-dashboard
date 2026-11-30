@@ -63,6 +63,45 @@ FEEDS = [
     ("Global", 'site:linkedin.com/posts (CSR OR NGO OR grants) ("call for proposals" OR RFP OR funding)', "en-GB", "GB"),
     ("Global", 'site:facebook.com (CSR OR NGO OR grants) ("call for proposals" OR RFP OR funding)', "en-US", "US"),
     ("Global", 'NGO "call for proposals" funding foundation humanitarian climate health 2026', "en-GB", "GB"),
+    ("India", 'site:bharatpetroleum.in (CSR OR "corporate social responsibility") (NGO OR RFP OR proposal OR EOI)', "en-IN", "IN"),
+    ("India", 'site:ntpc.co.in CSR (NGO OR RFP OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:powergrid.in CSR (NGO OR RFP OR proposal OR EOI)', "en-IN", "IN"),
+    ("India", 'site:coalindia.in CSR (NGO OR RFP OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:sbi.co.in CSR (foundation OR NGO OR proposal OR RFP)', "en-IN", "IN"),
+    ("India", 'site:hdfcbank.com CSR (NGO OR proposal OR grant OR "call for")', "en-IN", "IN"),
+    ("India", 'site:icicifoundation.org (grant OR NGO OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:reliancefoundation.org (grant OR NGO OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:wiprofoundation.org (grant OR NGO OR "call for proposals" OR apply)', "en-IN", "IN"),
+    ("India", 'site:techmahindrafoundation.org (NGO OR grant OR proposal OR RFP)', "en-IN", "IN"),
+    ("India", 'site:edelgive.org (grant OR NGO OR "call for proposals" OR funding)', "en-IN", "IN"),
+    ("India", 'site:piramalfoundation.org (NGO OR partner OR grant OR proposal)', "en-IN", "IN"),
+    ("India", 'site:tatatrusts.org (grant OR NGO OR "call for proposals" OR apply)', "en-IN", "IN"),
+    ("India", 'site:jsw.in (CSR OR foundation) (NGO OR RFP OR proposal OR partner)', "en-IN", "IN"),
+    ("India", 'site:vedantalimited.com CSR (NGO OR proposal OR partner OR RFP)', "en-IN", "IN"),
+    ("India", 'site:adityabirla.com CSR (NGO OR proposal OR foundation OR grant)', "en-IN", "IN"),
+    ("India", 'site:mahindra.com CSR (NGO OR foundation OR RFP OR proposal)', "en-IN", "IN"),
+    ("India", 'site:axisbankfoundation.org (grant OR NGO OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:marico.com CSR (NGO OR grant OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:ltimindtree.com CSR (NGO OR RFP OR implementation partner OR proposal)', "en-IN", "IN"),
+    ("Global", 'site:fordfoundation.org (grant OR "open call" OR "call for proposals" OR application)', "en-GB", "GB"),
+    ("Global", 'site:google.org (grant OR "open call" OR "call for proposals" OR application)', "en-GB", "GB"),
+    ("Global", 'site:cisco.com (foundation grant OR nonprofit grant OR "call for proposals")', "en-GB", "GB"),
+    ("Global", 'site:walmart.org grants (nonprofit OR community OR application)', "en-US", "US"),
+    ("Global", 'site:rockefellerfoundation.org (grant OR "call for proposals" OR funding opportunity)', "en-GB", "GB"),
+    ("Global", 'site:packard.org (grant OR "call for proposals" OR application)', "en-GB", "GB"),
+    ("Global", 'site:macfound.org (grant OR "call for proposals" OR application)', "en-GB", "GB"),
+    ("Global", 'site:legofoundation.com (grant OR "call for proposals" OR open call)', "en-GB", "GB"),
+    ("Global", 'site:ikeafoundation.org (grant OR "call for proposals" OR open call)', "en-GB", "GB"),
+    ("Global", 'site:globalfundforchildren.org (grant OR open call OR "call for proposals")', "en-GB", "GB"),
+    ("Global", 'site:globalinnovation.fund (open call OR grant OR application)', "en-GB", "GB"),
+    ("Global", 'site:greenclimate.fund (call for proposals OR funding proposal OR readiness)', "en-GB", "GB"),
+    ("Global", 'site:adaptation-fund.org (call for proposals OR grant OR project funding)', "en-GB", "GB"),
+    ("Global", 'site:ifad.org (call for proposals OR NGO partner OR grant)', "en-GB", "GB"),
+    ("Global", 'site:unicef.org (call for proposals OR implementing partner OR EOI) NGO', "en-GB", "GB"),
+    ("Global", 'site:unwomen.org (call for proposals OR NGO partner OR grant)', "en-GB", "GB"),
+    ("Global", 'site:unops.org (call for proposals OR implementing partner OR NGO)', "en-GB", "GB"),
+    ("Global", 'site:who.int (call for proposals OR grant OR research funding NGO)', "en-GB", "GB"),
+    ("Global", 'site:worldbank.org (grant OR "call for proposals" OR NGO partner)', "en-GB", "GB"),
 ]
 
 # Official Grants.gov search2 API. Queries focus on grant themes relevant to
@@ -292,13 +331,13 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
         open_day = datetime.strptime(open_date, "%Y-%m-%d").date() if open_date else None
         max_reasonable_close = today + timedelta(days=730)
         if open_day and open_day > today:
-            stage_label = "Forecasted / not yet open"
+            stage_label = "Forecasted grant · not yet open"
         elif not close_date:
-            stage_label = "Potential RFP · deadline unverified"
+            stage_label = "Potential grant · deadline unverified"
         elif close_day > max_reasonable_close:
             stage_label = "Open-ended · verify official deadline"
         else:
-            stage_label = "Open RFP"
+            stage_label = "Open grant notice"
 
         agency = clean_text(str(hit.get("agency") or hit.get("agencyName") or hit.get("agencyCode") or "US federal agency"))
         opportunity_id = str(hit.get("opportunityId") or hit.get("id") or "").strip()
@@ -525,7 +564,7 @@ def main() -> int:
     feed_counts = []
 
     feed_jobs = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for feed in FEEDS:
             feed_jobs.append((feed, pool.submit(fetch_feed, *feed), "news"))
         for keyword in GRANTS_API_QUERIES:
