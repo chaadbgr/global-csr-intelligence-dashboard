@@ -121,6 +121,16 @@ def infer_stage(text: str) -> str:
         return "Committed"
     return "Unclear"
 
+def extract_amount(text: str) -> str:
+    """Extract only a currency amount explicitly printed in the source text."""
+    match = re.search(
+        r"(US\$|USD|INR|Rs\.?|₹|EUR|€|GBP|£|\$)\s?[\d,]+(?:\.\d+)?(?:\s?(?:lakh|lakhs|crore|crores|million|billion|thousand))?",
+        text,
+        re.I,
+    )
+    return match.group(0).strip() if match else "Not disclosed"
+
+
 def infer_theme(text: str) -> str:
     t = text.lower()
     themes = []
@@ -213,7 +223,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                 "country": "India" if (region == "India" or india_signal) else "Not disclosed",
                 "geography": "Not disclosed",
                 "theme": infer_theme(fulltext),
-                "amount": "Not disclosed",
+                "amount": extract_amount(fulltext),
                 "stage": infer_stage(fulltext),
                 "source_publication": publisher,
                 "source_url": link,
