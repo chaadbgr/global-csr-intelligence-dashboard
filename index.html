@@ -355,8 +355,8 @@ function recordTag(r){
  if(isDemo(r))return '<span class="tag demo">DEMO</span>';
  if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
  if(noticeClass(r)==="Grant Notice")return '<span class="tag pending">GRANT NOTICE · U.S. FEDERAL · CHECK ELIGIBILITY</span>';
- if(noticeClass(r)==="Public Notice")return '<span class="tag pending">PUBLIC NOTICE · VERIFY PRIMARY SOURCE</span>';
  if(marketRank(r)===1)return '<span class="tag pending">INDIA-FOCUSED SEARCH · GEOGRAPHY TO VERIFY</span>';
+ if(noticeClass(r)==="Public Notice")return '<span class="tag pending">PUBLIC NOTICE · VERIFY PRIMARY SOURCE</span>';
  const method=sourceMethod(r).toLowerCase();
 
  if(method.includes("social search index"))return '<span class="tag pending">SOCIAL SEARCH LEAD · VERIFY SOURCE</span>';
