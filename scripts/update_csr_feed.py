@@ -269,6 +269,26 @@ def stable_key(record: dict) -> str:
     ])
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
+def historical_peak_hourly_new_leads(records: list[dict]) -> int:
+    """Return the largest number of retained first-seen leads in any UTC clock hour."""
+    counts: dict[str, int] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        raw = record.get("first_seen_at_utc") or record.get("discovered_at_utc") or record.get("first_seen_at_ist")
+        if not raw:
+            continue
+        try:
+            stamp = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+            hour_key = stamp.astimezone(timezone.utc).strftime("%Y-%m-%dT%H")
+            counts[hour_key] = counts.get(hour_key, 0) + 1
+        except (TypeError, ValueError, OverflowError):
+            continue
+    return max(counts.values(), default=0)
+
+
 def make_feed_url(query: str, hl: str, gl: str) -> str:
     params = urllib.parse.urlencode({
         "q": query, "hl": hl, "gl": gl, "ceid": f"{gl}:{hl.split('-')[0]}"
@@ -379,6 +399,10 @@ def main() -> int:
     records = data.get("records", [])
     if not isinstance(records, list):
         raise ValueError("data.json 'records' must be an array")
+    previous_automation = data.get("automation", {}) if isinstance(data.get("automation"), dict) else {}
+    previous_peak_hourly_new_leads = max(
+        0, int(previous_automation.get("peak_hourly_new_leads", 0) or 0)
+    )
 
     # Permanently exclude U.S. federal grant registry listings from this dashboard.
     before_federal_prune = len(records)
@@ -472,6 +496,11 @@ def main() -> int:
     run_id = os.getenv("GITHUB_RUN_ID", "")
     repo = os.getenv("GITHUB_REPOSITORY", "chaadbgr/global-csr-intelligence-dashboard")
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else ""
+    peak_hourly_new_leads = max(
+        previous_peak_hourly_new_leads,
+        historical_peak_hourly_new_leads(all_records[:MAX_RECORDS]),
+        len(discovered),
+    )
     data["automation"] = {
         "method": "Public news / social search index",
         "run_id": run_id,
@@ -484,6 +513,7 @@ def main() -> int:
         "feed_counts": feed_counts,
         "new_leads_added": len(discovered),
         "last_scan_new_leads_added": len(discovered),
+        "peak_hourly_new_leads": peak_hourly_new_leads,
         "first_seen_tracking_enabled": True,
         "removed_legacy_us_federal_grant_records": removed_federal_grant_records,
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,

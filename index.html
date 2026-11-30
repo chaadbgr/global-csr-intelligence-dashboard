@@ -378,18 +378,26 @@ function render(){
  const note=$("openNote");
  if(note)note.textContent="India: "+indiaOpen+" · Rest of world: "+restOpen;
  const now=Date.now(),hr=records.filter(r=>{const d=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc"));return d&&now-d>=0&&now-d<3600000}).length;
- $("hour").textContent=hr;
- const hourNote=$("hourNote");
  const latestAutomation=window.fundingFeedFreshness&&window.fundingFeedFreshness.automation;
  const latestCounts=latestAutomation&&Array.isArray(latestAutomation.feed_counts)?latestAutomation.feed_counts:null;
  const latestMatches=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.items_seen)||0),0):null;
  const latestNew=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.new_items)||0),0):null;
+ const peakBuckets={};
+ records.forEach(r=>{
+  const stamp=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc","first_seen_at_ist"));
+  if(stamp){const key=new Date(stamp).toISOString().slice(0,13);peakBuckets[key]=(peakBuckets[key]||0)+1;}
+ });
+ const retainedPeak=Object.values(peakBuckets).reduce((max,value)=>Math.max(max,value),0);
+ const peak=Math.max(0,Number(latestAutomation&&latestAutomation.peak_hourly_new_leads)||0,retainedPeak);
+ $("hour").textContent=hr||peak;
+ const hourNote=$("hourNote");
  if(hourNote){
-  if(hr)hourNote.textContent="Newly first detected in the last 60 minutes · not original publication time";
+  if(hr)hourNote.textContent="New unique leads detected in the current 60-minute window";
+  else if(peak)hourNote.textContent="No new leads in the current 60-minute window · previous highest hourly count: "+peak;
   else if(latestAutomation){
    const success=Number(latestAutomation.feeds_succeeded)||0,configured=Number(latestAutomation.feeds_configured)||0;
-   hourNote.textContent="Latest scan: "+success+"/"+configured+" queries successful"+(latestMatches!==null?" · "+latestMatches+" search matches reviewed":"")+(latestNew!==null?" · "+latestNew+" new unique leads":"")+"; repeat matches are not counted.";
-  }else hourNote.textContent="No unique records first detected in the last 60 minutes; repeated/previously known items are not counted.";
+   hourNote.textContent="No new leads this hour · latest scan: "+success+"/"+configured+" queries successful"+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"")+(latestNew!==null?" · "+latestNew+" new leads":"");
+  }else hourNote.textContent="No new leads detected yet; the previous peak will appear when available.";
  }
  const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
  const feedLabel=window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok":"";
