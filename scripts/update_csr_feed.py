@@ -228,10 +228,14 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
     url = "https://api.grants.gov/v1/api/search2"
     body = {
         "keyword": keyword,
-        "fundingInstrument": "G",
-        "status": "posted",
-        "maxResults": 100,
+        "fundingInstruments": "G",
+        "oppStatuses": "posted",
+        "rows": 100,
         "startRecordNum": 0,
+        "eligibilities": "",
+        "agencies": "",
+        "fundingCategories": "",
+        "aln": "",
     }
     encoded = json.dumps(body).encode("utf-8")
     request = urllib.request.Request(
@@ -257,7 +261,7 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
 
     if not isinstance(payload, (dict, list)):
         return [], f"Grants.gov API · {keyword}: unexpected response type"
-    error_code = payload.get("errorCode") if isinstance(payload, dict) else None
+    error_code = (payload.get("errorcode") if "errorcode" in payload else payload.get("errorCode")) if isinstance(payload, dict) else None
     if error_code not in (None, 0, "0", "SUCCESS"):
         message = payload.get("msg") or payload.get("message") or payload.get("errorMessage") or "API returned a non-zero error"
         return [], f"Grants.gov API · {keyword}: {error_code} · {str(message)[:180]}"
@@ -271,9 +275,9 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
             continue
         status = clean_text(str(hit.get("status") or hit.get("oppStatus") or hit.get("opportunityStatus") or "")).lower()
         document_type = clean_text(str(hit.get("documentType") or hit.get("docType") or "Grants Notice"))
-        # Ignore non-grant notices even if a search result unexpectedly includes them.
-        if "grant" not in document_type.lower() and document_type:
-            continue
+        # fundingInstruments=G is the authoritative grant-only filter. Grants.gov
+        # uses "synopsis" as docType for ordinary opportunity listings, so do not
+        # require the word "grant" in docType.
         close_date = parse_grants_date(str(hit.get("closeDate") or hit.get("close_date") or ""))
         open_date = parse_grants_date(str(hit.get("openDate") or hit.get("open_date") or ""))
         if status and status not in ("posted", "open", "active"):
@@ -293,7 +297,7 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
             link = "https://www.grants.gov/search-results-detail/" + urllib.parse.quote(opportunity_id)
         if not link:
             continue
-        listing_text = " ".join(str(hit.get(k) or "") for k in ("title", "agency", "agencyCode", "description", "cfdaNumbers"))
+        listing_text = " ".join(str(hit.get(k) or "") for k in ("title", "agency", "agencyName", "agencyCode", "description", "cfdaNumbers", "alnist"))
         date_value = open_date or now_ist().date().isoformat()
         published = datetime.strptime(date_value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
         found.append({
@@ -319,7 +323,8 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
             "opportunity_number": opportunity_number,
             "opportunity_id": opportunity_id,
             "agency_code": clean_text(str(hit.get("agencyCode") or "")),
-            "assistance_listing_numbers": hit.get("cfdaNumbers") or hit.get("assistanceListings") or [],
+            "assistance_listing_numbers": hit.get("cfdaNumbers") or hit.get("assistanceListings") or hit.get("alnist") or [],
+            "document_type": document_type,
         })
     return found, None
 
