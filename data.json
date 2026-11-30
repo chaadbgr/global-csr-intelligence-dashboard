@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T17:00:00+05:30",
-  "data_note": "Snapshot imported from the conversation's CSR intelligence report. Reconfirm current availability and eligibility on the primary source before applying. These are opportunity announcements, not grants awarded to the listed user's NGO.",
+  "updated_at": "2026-11-30T18:06:13+05:30",
+  "data_note": "Manually curated starting records plus hourly public RSS discovery leads. RSS leads are unverified until checked against primary sources. Procurement EOIs are not cash grants. Reconfirm current status and eligibility before applying.",
   "records": [
     {
       "publication_date": "2026-11-27",
@@ -69,6 +69,23 @@
       "source_url": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
       "confidence": "Official source link; reconfirm eligibility and current status",
       "record_type": "Snapshot — recheck"
+    },
+    {
+      "publication_date": "2026-11-26",
+      "funder": "TCG Foundation (CSR Trust of The Chatterjee Group)",
+      "recipient": "Government hospitals in West Bengal and wider eastern India (hospital recipients to be identified); EOI respondents are diagnostic-system manufacturers/suppliers",
+      "programme": "TCGF/HEALTH/EOI/2026-27/001 — Point-of-Care Genetic & Molecular Diagnostic Testing Systems",
+      "purpose": "Vendor procurement EOI to identify suppliers of point-of-care genetic and molecular diagnostic systems, consumables, installation, training and support for donation to government hospitals. This is a supplier opportunity, not an NGO cash grant.",
+      "country": "India",
+      "geography": "Initial focus: West Bengal and wider eastern India",
+      "theme": "Healthcare; diagnostics; public hospital capacity",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "deadline": "2026-12-04 17:00 IST",
+      "source_publication": "TCG Foundation official EOI PDF",
+      "source_url": "https://www.tcgcrest.org/wp-content/uploads/2026/11/TCG_Foundation_Open_Call_EOI-2.pdf",
+      "confidence": "High — primary foundation document; verify amendments before submission",
+      "record_type": "Manually curated opportunity — procurement EOI"
     }
   ]
 }
