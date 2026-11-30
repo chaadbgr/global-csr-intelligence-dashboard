@@ -1,7 +1,34 @@
 {
-  "updated_at": "2026-11-30T22:11:27+05:30",
+  "updated_at": "2026-11-30T22:40:30+05:30",
   "data_note": "Automated discovery runs hourly through publicly indexed news and social search sources focused on India and international corporate CSR and philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
+    {
+      "publication_date": "2026-11-30T22:30:37+05:30",
+      "published_at_utc": "2026-11-30T17:00:37+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Ensuring Women’s Health, Wellness and Safety in the Textile Sector in Tamil Nadu and Delhi NCR - UN Women Asia and the Pacific",
+      "purpose": "Call for Proposals: Ensuring Women’s Health, Wellness and Safety in the Textile Sector in Tamil Nadu and Delhi NCR UN Women Asia and the Pacific",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "theme": "Health / nutrition; Women / gender",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "UN Women Asia and the Pacific",
+      "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOU19ZSjRESkFpZWZwUGlXSXJYb2JYaV9LLXdrVVVRa0NGcF9LWXlhRUtMRm8xZFd6dzJ6aUdHQ0pjeGZ3UDhwVVdXS2RGeVNpNVVjUmRmSlJSV1dFRDF1LU1GMjZFeGYzTEpjTFNXQmdtR0l3QnNqMU1SVGhlQXFXVjVianlaY3lKamljanJwM0F3RVQzTkk4b2hxcGNEbkVZSVlpMndZNVJDMVkxcEw4blJIbTEyVS1KdEVkUC1QUkFOQmNVaDZaR0JoemRFdnBoa0hTdDBBTkRrMnlqbjYzRjNrSW4yaHY5Ync2dEpXbnRaaGtYbnhEM0xyc25jNFo2T1F6MmJycXBLRENjVHo4REZ3?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
+    },
     {
       "publication_date": "2026-11-30T17:30:04+05:30",
       "published_at_utc": "2026-11-30T12:00:04+00:00",
@@ -82,6 +109,33 @@
       "last_seen_at_ist": "2026-11-30T21:32:32+05:30"
     },
     {
+      "publication_date": "2026-11-28T17:01:56+05:30",
+      "published_at_utc": "2026-11-28T11:31:56+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Ensuring Women’s Health, Wellness and Safety in the Cotton Sector in Gujarat - UN Women Asia and the Pacific",
+      "purpose": "Call for Proposals: Ensuring Women’s Health, Wellness and Safety in the Cotton Sector in Gujarat UN Women Asia and the Pacific",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "theme": "Health / nutrition; Women / gender",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "UN Women Asia and the Pacific",
+      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNVVdSSjVRbjRQOE1mdlRPWWNjYnlnUG5ucnYyc1pvMG1LQmFXQW55RFRBby1rcjEtdDZXMHpJUTVqSWpmNDViY1B2MU5wOEVTd2haSF9UdmNqTTU0ZXEzR1FPdlFJaTJISkRpQy1xa0xzS0k1anpDdHlBN0cxWkJHSWtnaVJyZTBmNXNsSzU2VTVmVFVsR1ViaU83UU9EODI3VHlHTng3LXBUN3RqSGxWcUJYdVBfbUhJdnV0czNVNVFrX1h1VzRyWUtISWZqSmlBbDdEbF9lMlRTaUZEd3BiVVNEa2pkcW1wRW5RQnNoVDJWeURZOTMtNXJn?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
+    },
+    {
       "publication_date": "2026-11-28T01:47:53+05:30",
       "published_at_utc": "2026-11-27T20:17:53+00:00",
       "funder": "Not disclosed",
@@ -100,8 +154,8 @@
       "feed_region": "India",
       "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-27T20:32:28+05:30",
@@ -122,8 +176,8 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-27T16:59:49+05:30",
@@ -164,8 +218,8 @@
       "feed_region": "Global",
       "feed_query": "international NGO grant \"call for proposals\" deadline",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:02:32+00:00",
-      "last_seen_at_ist": "2026-11-30T21:32:32+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-27T12:50:11+05:30",
@@ -186,8 +240,8 @@
       "feed_region": "India",
       "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-27",
@@ -363,8 +417,35 @@
       "feed_region": "Global",
       "feed_query": "\"corporate foundation\" grants nonprofit funding",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
+    },
+    {
+      "publication_date": "2026-11-23T23:43:24+05:30",
+      "published_at_utc": "2026-11-23T18:13:24+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Gujarat – Empowering Women in STEM (WeSTEM) 2.0 for ITI Women in Gujarat - UN Women Asia and the Pacific",
+      "purpose": "Call for Proposals: Gujarat – Empowering Women in STEM (WeSTEM) 2.0 for ITI Women in Gujarat UN Women Asia and the Pacific",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "theme": "Women / gender",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "UN Women Asia and the Pacific",
+      "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQZHZ5SFFpUi03MFJyaThpeTJzRktGUUctMFpOXzh0TnZzZzA4TE1CQ2dCemdDZGZBUkdkbjBDMTFZSzd6ZjBXM01HZ3p1ZHlpX01jbVRvN3VwRHRyQmlKdnNDWDlKV0lZWlFXOFVBZXhpdTdfS1cwTTJxZ1FWQ1M0ZGxHRXNrZ21BMnFPeTdDZlFDRy12c0hRV0lUYWU1Q2xGelIwUU5qaUFSaDR4azhZUWU4VzJVcTRmWW1FeE5hY2t2c1hIOE11bnNOcU9qenJVMVRKU1RySlhLajFVN3UzQXFWbjV1eTFzY3dzSXVDdzA?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-22T09:33:07+05:30",
@@ -429,8 +510,8 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-19T14:32:28+05:30",
@@ -577,8 +658,8 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-17T02:26:25+05:30",
@@ -725,8 +806,8 @@
       "feed_region": "Global",
       "feed_query": "site:rockefellerfoundation.org (grant OR \"call for proposals\" OR funding opportunity)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-08T13:30:00+05:30",
@@ -833,8 +914,8 @@
       "feed_region": "Global",
       "feed_query": "site:ifad.org (call for proposals OR NGO partner OR grant)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-02T19:10:48+05:30",
@@ -855,8 +936,8 @@
       "feed_region": "Global",
       "feed_query": "site:unops.org (call for proposals OR implementing partner OR NGO)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-02T16:53:52+05:30",
@@ -877,8 +958,8 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-01T12:30:00+05:30",
@@ -899,8 +980,8 @@
       "feed_region": "Global",
       "feed_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T15:33:00+00:00",
-      "last_seen_at_ist": "2026-11-30T21:03:00+05:30"
+      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
+      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
     },
     {
       "publication_date": "2026-11-01T12:30:00+05:30",
@@ -928,11 +1009,11 @@
       "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
     }
   ],
-  "last_run_at": "2026-11-30T22:11:27+05:30",
+  "last_run_at": "2026-11-30T22:40:30+05:30",
   "automation": {
     "method": "Public news / social search index",
-    "run_id": "46463828041",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46463828041",
+    "run_id": "46470256602",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46470256602",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 69,
     "news_search_feeds_configured": 69,
@@ -1055,7 +1136,7 @@
         "region": "Global",
         "query": "\"corporate foundation\" grants nonprofit funding",
         "source_type": "Public Notice",
-        "items_seen": 3,
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
@@ -1079,7 +1160,7 @@
         "region": "Global",
         "query": "international NGO grant \"call for proposals\" deadline",
         "source_type": "Public Notice",
-        "items_seen": 0,
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
@@ -1463,8 +1544,8 @@
         "region": "Global",
         "query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
         "source_type": "Public Notice",
-        "items_seen": 1,
-        "new_items": 0,
+        "items_seen": 4,
+        "new_items": 3,
         "error": null
       },
       {
@@ -1492,8 +1573,9 @@
         "error": null
       }
     ],
-    "new_leads_added": 0,
-    "last_scan_new_leads_added": 0,
+    "new_leads_added": 3,
+    "last_scan_new_leads_added": 3,
+    "peak_hourly_new_leads": 3,
     "first_seen_tracking_enabled": true,
     "removed_legacy_us_federal_grant_records": 0,
     "irrelevant_legacy_leads_pruned": 0,
