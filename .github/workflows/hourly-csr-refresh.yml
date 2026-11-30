@@ -14,15 +14,20 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: hourly-csr-intelligence-refresh
+  group: pages
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out dashboard
         uses: actions/checkout@v6
@@ -44,3 +49,15 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+      - name: Publish refreshed dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
