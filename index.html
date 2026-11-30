@@ -167,7 +167,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official grant registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="noticeClass"><option value="">All notice classes</option><option value="Grant Notice">Grant Notices</option><option value="Public Notice">Public Notices</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public Notice search index</option><option value="Grants.gov">Grant Notice · official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="noticeClass"><option value="">All notice classes</option><option value="Public Notice">Public Notices</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public Notice search index</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -289,13 +289,7 @@ function isDemo(r){return String(field(r,"record_type","type","confidence")).toL
 function isRss(r){return String(field(r,"record_type","type")).toLowerCase().includes("rss lead")}
 function isUnverified(r){return /unverified|official registry lead/i.test(String(field(r,"record_type","type")))}
 function sourceMethod(r){return norm(field(r,"discovery_method","source_type"))}
-function noticeClass(r){
- const explicit=norm(field(r,"notice_class","source_class")).toLowerCase();
- const method=sourceMethod(r).toLowerCase();
- const url=norm(field(r,"source_url","url","link")).toLowerCase();
- if(explicit.includes("grant notice")||method.includes("grants.gov")||url.includes("grants.gov"))return "Grant Notice";
- return "Public Notice";
-}
+function noticeClass(r){return "Public Notice"}
 function deadlineIso(r){
  const raw=norm(field(r,"deadline","closing_date","close_date"));
  const iso=raw.match(/(20[0-9]{2}-[0-9]{2}-[0-9]{2})/);
@@ -341,19 +335,17 @@ function stageForDisplay(r){
  const max=new Date(today+"T00:00:00Z");max.setUTCFullYear(max.getUTCFullYear()+2);
  const maxDate=max.toISOString().slice(0,10);
  const opened=norm(field(r,"open_date","openDate"));
- const federal=sourceMethod(r).toLowerCase().includes("grants.gov");
  if(isSupplierProcurement(r))return "Supplier procurement · not NGO grant";
- if(/open|rfp|call for/i.test(stage(r))&&!d)return federal?"Potential grant · deadline unverified":"Potential RFP · deadline unverified";
- if(/open|rfp|call for/i.test(stage(r))&&opened&&opened>today)return federal?"Forecasted grant · not yet open":"Forecasted / not yet open";
+ if(/open|rfp|call for/i.test(stage(r))&&!d)return "Potential RFP · deadline unverified";
+ if(/open|rfp|call for/i.test(stage(r))&&opened&&opened>today)return "Forecasted / not yet open";
  if(/open|rfp|call for/i.test(stage(r))&&d&&d<today)return "Expired · deadline passed";
- if(/open|rfp|call for/i.test(stage(r))&&d&&d>maxDate)return federal?"Open-ended grant · verify deadline":"Open-ended · verify official deadline";
+ if(/open|rfp|call for/i.test(stage(r))&&d&&d>maxDate)return "Open-ended · verify official deadline";
  return stage(r);
 }
 
 function recordTag(r){
  if(isDemo(r))return '<span class="tag demo">DEMO</span>';
  if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
- if(noticeClass(r)==="Grant Notice")return '<span class="tag pending">GRANT NOTICE · U.S. FEDERAL · CHECK ELIGIBILITY</span>';
  if(marketRank(r)===1)return '<span class="tag pending">INDIA-FOCUSED SEARCH · GEOGRAPHY TO VERIFY</span>';
  if(noticeClass(r)==="Public Notice")return '<span class="tag pending">PUBLIC NOTICE · VERIFY PRIMARY SOURCE</span>';
  const method=sourceMethod(r).toLowerCase();
@@ -371,7 +363,7 @@ function render(){
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
   const market=marketRank(r),india=market<=1,rest=market===2,unknown=market===3;
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Official registry leads"?sourceMethod(r).includes("Grants.gov"):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!nc||noticeClass(r)===nc)&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
+  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!nc||noticeClass(r)===nc)&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
  });
  $("total").textContent=records.length;
  const indiaConfirmed=records.filter(r=>marketRank(r)===0&&!isSupplierProcurement(r)).length;
@@ -440,7 +432,7 @@ function renderFreshnessPanels(){
   const restricted=sources.filter(x=>x.state==="access_restricted");
   const reachable=sources.filter(x=>["reachable","reachable_unchanged","source_changed_review_required","reachable_change_detection_limited","redirected"].includes(x.state));
   const feedTime=feeds?(feeds.last_run_at||feeds.updated_at||"Not recorded"):"Waiting for funding-feed metadata";
-  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" successful · "+(feeds.automation.news_search_feeds_configured??0)+" Public Notice searches + "+(feeds.automation.official_registry_queries_configured??0)+" Grant Notice API searches":"Funding discovery status unavailable";
+  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" public searches successful":"Funding discovery status unavailable";
   const run=monitor.run_url?'<a class="refresh-run" href="'+esc(monitor.run_url)+'" target="_blank" rel="noopener">Open latest automation run ↗</a>':"";
   const rows=[...sources].sort((a,b)=>{
    const rank=x=>x.review_required?0:x.state==="unavailable"?1:2;
