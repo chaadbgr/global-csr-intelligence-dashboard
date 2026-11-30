@@ -289,6 +289,17 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
         elif status not in ("posted", "open", "active"):
             continue
 
+        open_day = datetime.strptime(open_date, "%Y-%m-%d").date() if open_date else None
+        max_reasonable_close = today + timedelta(days=730)
+        if open_day and open_day > today:
+            stage_label = "Forecasted / not yet open"
+        elif not close_date:
+            stage_label = "Potential RFP · deadline unverified"
+        elif close_day > max_reasonable_close:
+            stage_label = "Open-ended · verify official deadline"
+        else:
+            stage_label = "Open RFP"
+
         agency = clean_text(str(hit.get("agency") or hit.get("agencyName") or hit.get("agencyCode") or "US federal agency"))
         opportunity_id = str(hit.get("opportunityId") or hit.get("id") or "").strip()
         opportunity_number = str(hit.get("opportunityNumber") or hit.get("opportunityNumberCode") or "").strip()
@@ -311,8 +322,11 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
             "geography": "United States federal programme; confirm whether non-US / India-based applicants are eligible",
             "theme": infer_theme(listing_text),
             "amount": extract_amount(listing_text),
-            "stage": "Open RFP" if close_date else "Potential RFP · deadline unverified",
+            "stage": stage_label,
             "deadline": close_date or "Check official Grants.gov notice",
+            "open_date": open_date or "",
+            "close_date": close_date or "",
+            "application_status": status or "Not supplied",
             "source_publication": "Grants.gov · official federal grant registry",
             "source_url": link,
             "confidence": "Official Grants.gov API result; applicant eligibility, full deadline and current notice status must be confirmed on the official listing",
