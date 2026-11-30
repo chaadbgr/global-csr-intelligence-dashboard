@@ -92,7 +92,11 @@ function isOpenDated(r){
 }
 function isIndiaOpportunity(r){
  const hay=[r.country,r.geography,r.programme,r.purpose].join(" ").toLowerCase();
- return /\bindia\b|maharashtra|west bengal|karnataka|tamil nadu|gujarat|nagaland|assam|odisha|bihar|jharkhand|uttar pradesh|madhya pradesh|rajasthan|kerala|telangana|andhra pradesh|manipur|meghalaya|tripura|mizoram|arunachal|sikkim|chhattisgarh|haryana|punjab|uttarakhand|himachal|delhi|goa/.test(hay);
+ return /\bindia\b|maharashtra|west bengal|karnataka|tamil nadu|gujarat|nagaland|assam|odisha|bihar|jharkhand|uttar pradesh|madhya pradesh|rajasthan|kerala|telangana|andhra pradesh|manipur|meghalaya|tripura|mizoram|arunachal|sikkim|chhattisgarh|haryana|punjab|uttarakhand|himachal|delhi|goa|worldwide|global|south asia|all countries|any country/.test(hay);
+}
+function isInternationalFunder(r){
+ const hay=[r.funder,r.programme,r.source_publication].join(" ").toLowerCase();
+ return ["united nations","un women","unicef","undp","who","ifad","unops","world bank","european commission","eu4health","sanofi","global fund for children","ford foundation","rockefeller foundation","wellcome","google.org","cisco","walmart foundation","ikea foundation","packard foundation","macarthur foundation"].some(term=>hay.includes(term));
 }
 function amountRupees(text){
  const s=clean(text).toLowerCase().replace(/,/g,"");
