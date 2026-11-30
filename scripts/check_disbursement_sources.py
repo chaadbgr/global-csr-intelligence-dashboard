@@ -233,7 +233,7 @@ def main() -> int:
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else ""
 
     payload["refresh_monitor"] = {
-        "frequency": "Hourly source checks via GitHub Actions (best-effort schedule; may be delayed by GitHub)",
+        "frequency": "Hourly source checks (best-effort schedule; may be delayed by the scheduler)",
         "last_checked_at_utc": now_utc.isoformat(timespec="seconds"),
         "last_checked_at_local": now_local.isoformat(timespec="seconds"),
         "sources_total": len(results),
