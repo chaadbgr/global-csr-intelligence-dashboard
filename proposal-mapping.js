@@ -139,6 +139,7 @@ function channelFit(c,p){
  return {score:Math.min(100,Math.round(score+geo+status+compliance+capacity)),themes,geo,reasons};
 }
 function eligibleRfp(r,p){
+ if(p.registeredIndia!=="yes")return false;
  const intl=isInternationalFunder(r);
  if(p.fundingType==="national"&&intl)return false;
  if(p.fundingType==="international"&&!intl)return false;
@@ -159,6 +160,11 @@ function eligibleRfp(r,p){
 }
 function matchChannels(p){
  return channelData.filter(c=>{
+  if(p.registeredIndia!=="yes")return false;
+  // The MCA CSR eXchange and ONGC portal describe CSR registration as an entry requirement.
+  if(c.id==="national-csr-exchange"&&p.csr1!=="yes")return false;
+  if(c.id==="ongc-csr"&&p.csr1!=="yes")return false;
+  if(c.id==="ongc-csr"&&p.legalForm!=="section8"&&(p.section12a!=="yes"||p.section80g!=="yes"))return false;
   const intl=c.geography==="International";
   if(intl&&!includeFCRA(p))return false;
   if(p.fundingType==="national"&&intl)return false;
