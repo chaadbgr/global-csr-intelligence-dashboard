@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "disbursements.json"
+CHANNELS_FILE = ROOT / "proposal_channels.json"
 IST = ZoneInfo("Asia/Kolkata")
 USER_AGENT = "GlobalCSRIntelligenceDashboard/2.0 (+https://github.com/chaadbgr/global-csr-intelligence-dashboard)"
 SAMPLE_BYTES = 262144
@@ -57,7 +58,7 @@ def fingerprint(etag: str, last_modified: str, content_length: str, sample_hash:
     return "sample-sha256:" + sample_hash, "sample_hash"
 
 
-def source_registry(payload: dict) -> list[dict]:
+def source_registry(payload: dict, proposal_payload: dict | None = None) -> list[dict]:
     sources: dict[str, dict] = {}
 
     def add(url: str | None, label: str, kind: str, period: str = "") -> None:
@@ -78,6 +79,13 @@ def source_registry(payload: dict) -> list[dict]:
     for name, thematic in payload.get("thematic_data", {}).items():
         add(thematic.get("source_url"), thematic.get("title", name), "thematic dataset", thematic.get("period", ""))
         add(thematic.get("portal_url"), "MCA CSR data portal", "official data portal", "")
+
+    # Monitor official proposal-channel pages for availability and publisher change signals.
+    # This does not determine whether a grant window is open or whether a proposal will be funded.
+    for channel in (proposal_payload or {}).get("channels", []):
+        label = channel.get("name", "Proposal channel")
+        add(channel.get("primary_url"), label, "proposal channel", "")
+        add(channel.get("secondary_url"), label + " — supporting page", "proposal channel", "")
     return [sources[url] for url in sorted(sources)]
 
 
@@ -206,7 +214,10 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
 
 def main() -> int:
     payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    sources = source_registry(payload)
+    proposal_payload = {}
+    if CHANNELS_FILE.exists():
+        proposal_payload = json.loads(CHANNELS_FILE.read_text(encoding="utf-8"))
+    sources = source_registry(payload, proposal_payload)
     old_monitor = payload.get("refresh_monitor", {})
     old_sources = previous_by_url(old_monitor)
     now_utc, now_local = now_pair()
