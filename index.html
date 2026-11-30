@@ -158,7 +158,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <main>
 <nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button></nav>
 <section id="fundingTab" class="tab-panel">
-<div class="notice">AUTOMATED DISCOVERY: Public CSR and philanthropy funding signals are monitored hourly across official grant registries and publicly indexed news/social announcements. U.S. federal grant notices are shown as a separate source class; applicant eligibility varies. New search matches are preliminary leads until confirmed against a primary source. You can also import your own data.</div>
+<div class="notice">AUTOMATED DISCOVERY: India-focused and international CSR / NGO funding signals are monitored hourly through publicly indexed news and social announcements. New search matches are preliminary leads until confirmed against the original funder or programme source. You can also import your own data.</div>
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Imported records</div></div>
@@ -168,7 +168,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Grants.gov">Official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -349,7 +349,7 @@ function recordTag(r){
  if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
  if(marketRank(r)===1)return '<span class="tag pending">INDIA-FOCUSED SEARCH · GEOGRAPHY TO VERIFY</span>';
  const method=sourceMethod(r).toLowerCase();
- if(method.includes("grants.gov"))return '<span class="tag pending">U.S. FEDERAL GRANT · CHECK ELIGIBILITY</span>';
+
  if(method.includes("social search index"))return '<span class="tag pending">SOCIAL SEARCH LEAD · VERIFY SOURCE</span>';
  if(method.includes("google news"))return '<span class="tag pending">PUBLIC SEARCH LEAD · VERIFY SOURCE</span>';
  if(isUnverified(r))return '<span class="tag pending">UNVERIFIED LEAD · CHECK PRIMARY SOURCE</span>';
@@ -363,7 +363,7 @@ function render(){
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
   const market=marketRank(r),india=market<=1,rest=market===2,unknown=market===3;
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Official registry leads"?sourceMethod(r).includes("Grants.gov"):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
+  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
  });
  $("total").textContent=records.length;
  const indiaConfirmed=records.filter(r=>marketRank(r)===0&&!isSupplierProcurement(r)).length;
@@ -375,9 +375,8 @@ function render(){
  $("open").textContent=currentOpen.length;
  const indiaOpen=currentOpen.filter(r=>marketRank(r)<=1).length;
  const restOpen=currentOpen.filter(r=>marketRank(r)===2).length;
- const federalOpen=currentOpen.filter(r=>sourceMethod(r).toLowerCase().includes("grants.gov")).length;
  const note=$("openNote");
- if(note)note.textContent="India: "+indiaOpen+" · Rest of world: "+restOpen+" (U.S. federal grants: "+federalOpen+")";
+ if(note)note.textContent="India: "+indiaOpen+" · Rest of world: "+restOpen;
  const now=Date.now(),hr=records.filter(r=>{const d=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc"));return d&&now-d>=0&&now-d<3600000}).length;
  $("hour").textContent=hr;
  const hourNote=$("hourNote");
@@ -433,7 +432,7 @@ function renderFreshnessPanels(){
   const restricted=sources.filter(x=>x.state==="access_restricted");
   const reachable=sources.filter(x=>["reachable","reachable_unchanged","source_changed_review_required","reachable_change_detection_limited","redirected"].includes(x.state));
   const feedTime=feeds?(feeds.last_run_at||feeds.updated_at||"Not recorded"):"Waiting for funding-feed metadata";
-  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" successful · "+(feeds.automation.news_search_feeds_configured??0)+" public indexed searches + "+(feeds.automation.official_registry_queries_configured??0)+" Grants.gov API searches":"Funding discovery status unavailable";
+  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" successful · "+(feeds.automation.news_search_feeds_configured??feeds.automation.feeds_configured??0)+" public news / social searches":"Funding discovery status unavailable";
   const run=monitor.run_url?'<a class="refresh-run" href="'+esc(monitor.run_url)+'" target="_blank" rel="noopener">Open latest automation run ↗</a>':"";
   const rows=[...sources].sort((a,b)=>{
    const rank=x=>x.review_required?0:x.state==="unavailable"?1:2;
