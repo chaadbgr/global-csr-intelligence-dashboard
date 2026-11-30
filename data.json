@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T18:09:05+05:30",
+  "updated_at": "2026-11-30T18:09:21+05:30",
   "data_note": "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds.",
   "records": [
     {
@@ -708,7 +708,7 @@
       "discovery_method": "Google News public RSS"
     }
   ],
-  "last_run_at": "2026-11-30T18:09:05+05:30",
+  "last_run_at": "2026-11-30T18:09:21+05:30",
   "automation": {
     "method": "Public Google News RSS search feeds",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
@@ -720,7 +720,7 @@
         "region": "India",
         "query": "India CSR funding NGO grant",
         "items_seen": 14,
-        "new_items": 3
+        "new_items": 0
       },
       {
         "region": "India",
@@ -732,7 +732,7 @@
         "region": "India",
         "query": "India CSR RFP NGO call for proposals",
         "items_seen": 11,
-        "new_items": 3
+        "new_items": 0
       },
       {
         "region": "India",
@@ -759,7 +759,7 @@
         "new_items": 0
       }
     ],
-    "new_leads_added": 6,
+    "new_leads_added": 0,
     "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
     "paid_apis": false,
     "ai_tokens_used": false
