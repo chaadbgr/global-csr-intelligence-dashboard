@@ -50,6 +50,6 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
-      - name: Deploy
+      - name: Publish dashboard
         id: deployment
         uses: actions/deploy-pages@v4
