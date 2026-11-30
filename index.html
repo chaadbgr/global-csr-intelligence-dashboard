@@ -380,7 +380,17 @@ function render(){
  const now=Date.now(),hr=records.filter(r=>{const d=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc"));return d&&now-d>=0&&now-d<3600000}).length;
  $("hour").textContent=hr;
  const hourNote=$("hourNote");
- if(hourNote)hourNote.textContent=hr? "Newly first detected in the last 60 minutes · not original publication time" : "No unique records first detected in the last 60 minutes; repeated/previously known items are not counted.";
+ const latestAutomation=window.fundingFeedFreshness&&window.fundingFeedFreshness.automation;
+ const latestCounts=latestAutomation&&Array.isArray(latestAutomation.feed_counts)?latestAutomation.feed_counts:null;
+ const latestMatches=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.items_seen)||0),0):null;
+ const latestNew=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.new_items)||0),0):null;
+ if(hourNote){
+  if(hr)hourNote.textContent="Newly first detected in the last 60 minutes · not original publication time";
+  else if(latestAutomation){
+   const success=Number(latestAutomation.feeds_succeeded)||0,configured=Number(latestAutomation.feeds_configured)||0;
+   hourNote.textContent="Latest scan: "+success+"/"+configured+" queries successful"+(latestMatches!==null?" · "+latestMatches+" search matches reviewed":"")+(latestNew!==null?" · "+latestNew+" new unique leads":"")+"; repeat matches are not counted.";
+  }else hourNote.textContent="No unique records first detected in the last 60 minutes; repeated/previously known items are not counted.";
+ }
  const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
  const feedLabel=window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok":"";
  $("updated").textContent=records.length?"Last automated scan: "+scanLabel+feedLabel:"No funding records loaded";
