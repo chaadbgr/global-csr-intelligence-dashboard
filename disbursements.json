@@ -37,7 +37,9 @@
           "period": "FY 2023–24",
           "amount": 34908.75
         }
-      ]
+      ],
+      "related_source_name": "MCA Corporate Data Management Portal — FY 2024–25 dashboard and current state/district/company filters",
+      "related_source_url": "https://mcacdm.nic.in/csr-data"
     },
     {
       "id": "usa_givingusa",
