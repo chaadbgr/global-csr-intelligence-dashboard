@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T18:09:21+05:30",
+  "updated_at": "2026-11-30T18:09:44+05:30",
   "data_note": "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds.",
   "records": [
     {
@@ -708,7 +708,7 @@
       "discovery_method": "Google News public RSS"
     }
   ],
-  "last_run_at": "2026-11-30T18:09:21+05:30",
+  "last_run_at": "2026-11-30T18:09:44+05:30",
   "automation": {
     "method": "Public Google News RSS search feeds",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
@@ -719,25 +719,25 @@
       {
         "region": "India",
         "query": "India CSR funding NGO grant",
-        "items_seen": 14,
-        "new_items": 0
-      },
-      {
-        "region": "India",
-        "query": "\"corporate social responsibility\" India NGO funding",
         "items_seen": 2,
         "new_items": 0
       },
       {
         "region": "India",
+        "query": "\"corporate social responsibility\" India NGO funding",
+        "items_seen": 1,
+        "new_items": 0
+      },
+      {
+        "region": "India",
         "query": "India CSR RFP NGO call for proposals",
-        "items_seen": 11,
+        "items_seen": 0,
         "new_items": 0
       },
       {
         "region": "India",
         "query": "India corporate foundation grant NGO",
-        "items_seen": 10,
+        "items_seen": 3,
         "new_items": 0
       },
       {
@@ -755,7 +755,7 @@
       {
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
-        "items_seen": 2,
+        "items_seen": 1,
         "new_items": 0
       }
     ],
