@@ -92,7 +92,7 @@ def stable_key(record):
     raw = url or title
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
-def fetch_feed(query, hl, gl, ceid):
+def fetch_feed(region, query, hl, gl, ceid):
     url = source_url_for_query(query, hl, gl, ceid)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
     with urllib.request.urlopen(req, timeout=25) as response:
@@ -119,7 +119,7 @@ def fetch_feed(query, hl, gl, ceid):
             "recipient": "Not identified in RSS feed — verify primary source",
             "programme": title,
             "purpose": description or "Summary not supplied in RSS feed; open the source for details.",
-            "country": "India" if source_region == "India" else "Not disclosed — global feed",
+            "country": "India" if region == "India" else "Not disclosed — global feed",
             "geography": "Not disclosed in RSS feed",
             "theme": "Not classified — verify source",
             "amount": "Not disclosed in RSS feed",
@@ -144,10 +144,8 @@ def main():
     discovered = []
     failures = []
     for region, query, hl, gl, ceid in FEEDS:
-        global source_region
-        source_region = region
         try:
-            for rec in fetch_feed(query, hl, gl, ceid):
+            for rec in fetch_feed(region, query, hl, gl, ceid):
                 key = stable_key(rec)
                 if key not in known:
                     known.add(key)
@@ -179,11 +177,11 @@ def main():
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as f:
-            f.write("## CSR RSS discovery\\n\\n")
-            f.write(f"- New leads: **{len(discovered)}** (India **{india}**, rest of world **{world}**)\\n")
-            f.write("- RSS leads are unverified; confirm against primary funder/recipient/government sources.\\n")
+            f.write("## CSR RSS discovery\n\n")
+            f.write(f"- New leads: **{len(discovered)}** (India **{india}**, rest of world **{world}**)\n")
+            f.write("- RSS leads are unverified; confirm against primary funder/recipient/government sources.\n")
             if failures:
-                f.write("- Feed failures:\\n" + "\\n".join(f"  - {x}" for x in failures) + "\\n")
+                f.write("- Feed failures:\n" + "\n".join(f"  - {x}" for x in failures) + "\n")
     return 0
 
 if __name__ == "__main__":
