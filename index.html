@@ -48,6 +48,35 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 @media(max-width:900px){.indicator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.observatory-grid{grid-template-columns:1fr}.dashboard-tabs{padding:12px 17px 0}}
 @media(max-width:480px){.indicator-grid{grid-template-columns:1fr}.indicator-card .value{font-size:23px}.tab-button{flex:1;padding:9px 8px;font-size:11px}}
 
+
+.market-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.market-kpi{background:linear-gradient(145deg,#10243a,#091523);border:1px solid #203e58;border-radius:10px;padding:13px}
+.market-kpi .k-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.market-kpi .k-value{font-size:24px;color:var(--cyan);font-weight:750;margin-top:4px}
+.market-kpi .k-note{font-size:10px;color:#8ba4ba;margin-top:3px}
+.featured-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.featured-market{background:#0b1a2a;border:1px solid #26465f;border-radius:10px;padding:13px;min-width:0}
+.featured-market .country{color:var(--cyan);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.featured-market .figure{font-size:22px;font-weight:750;margin:6px 0}
+.featured-market .period{font-size:10px;color:#a7bed0}
+.featured-market .scope{font-size:10px;color:var(--muted);margin-top:7px}
+.market-filters{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.1fr;gap:9px;margin-bottom:12px}
+.coverage-chip{display:inline-block;border:1px solid #315d90;color:#a9d5ff;border-radius:5px;padding:3px 6px;font-size:9px;letter-spacing:.4px;white-space:normal}
+.coverage-chip.gap{border-color:#725c2e;color:#f2d18c}
+.coverage-chip.initiative{border-color:#805b33;color:#f3c28a}
+.market-table{width:100%;min-width:960px;border-collapse:collapse}
+.market-table th,.market-table td{padding:10px;border-bottom:1px solid #183047;text-align:left;vertical-align:top}
+.market-table th{font-size:10px;color:#8caec5;text-transform:uppercase;letter-spacing:.8px;position:sticky;top:0;background:#0b1726}
+.market-table td{font-size:11px}
+.market-table .amount{font-size:13px;font-weight:700;color:#dbeefa;white-space:nowrap}
+.market-table .small{font-size:10px;color:var(--muted);margin-top:3px}
+.market-table a{color:var(--cyan)}
+.global-benchmark-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.benchmark-card{padding:14px;border:1px solid #24445f;border-radius:10px;background:#0b1a2a}
+.benchmark-card .figure{font-size:23px;font-weight:750;margin:7px 0}
+@media(max-width:900px){.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.featured-market-grid{grid-template-columns:1fr}.market-kpis{gap:8px}.market-kpi .k-value{font-size:21px}.market-filters{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -78,48 +107,57 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </div>
 
 </section>
+
 <section id="disbursementTab" class="tab-panel" hidden>
-  <div class="sectionhead"><h2>07 / Global CSR disbursement observatory</h2><span class="tiny" id="disbAsOf">Source dataset date</span></div>
-  <div class="observatory-intro"><strong>Important: this is a multi-source observatory, not a single audited world total.</strong><br>Country rules, definitions and reporting years differ. The figures below are shown in separate series. They must not be added together. Missing national data means “not publicly comparable”, not zero.</div>
-  <div id="disbStatus" class="tiny" style="margin:0 0 12px">Loading source-backed country indicators…</div>
-  <div class="indicator-grid" id="disbCards"><div class="panel">Loading indicators…</div></div>
-  <div class="sectionhead"><h2>08 / Reported spend trends</h2><span class="tiny">Each chart keeps its source currency and definition</span></div>
-  <div class="observatory-grid">
-    <div class="panel">
-      <div class="sectionhead" style="margin:0"><h2>India · Development CSR expenditure</h2><span class="tiny">₹ crore</span></div>
-      <div id="indiaDisbTrend" class="mini-bars"><div class="empty">Loading India annual filings…</div></div>
-      <div class="tiny" style="margin-top:12px">FY 2019–20 to FY 2023–24 · MCA21 annual company filings, as reported to Parliament. This series is development-related CSR expenditure, not a complete global philanthropy measure.</div>
-      <div style="margin-top:10px"><a class="source-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226018&lang=3&reg=3" target="_blank" rel="noopener">Official Indian government source ↗</a></div>
-    </div>
-    <div class="panel">
-      <div class="sectionhead" style="margin:0"><h2>USA · Corporate charitable giving</h2><span class="tiny">USD billion</span></div>
-      <div id="usaDisbTrend" class="mini-bars"><div class="empty">Loading USA giving estimates…</div></div>
-      <div class="tiny" style="margin-top:12px">Giving USA / Indiana University estimates. Corporate charitable giving is broader than statutory CSR and is not directly equivalent to India's MCA measure.</div>
-      <div style="margin-top:10px"><a class="source-link" href="https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720?trk=article-ssr-frontend-pulse_little-text-block" target="_blank" rel="noopener">Giving USA / Indiana University ↗</a></div>
-    </div>
-  </div>
-  <div class="sectionhead"><h2>09 / Country and dataset coverage</h2><span class="tiny">Select a country or dataset below</span></div>
+  <div class="sectionhead"><h2>07 / Global CSR &amp; Corporate Giving Country Matrix</h2><span class="tiny" id="disbAsOf">Source dataset date</span></div>
+  <div class="observatory-intro"><strong>Global priority-market coverage — not a false “world total”.</strong><br>Forty priority countries/markets across Asia-Pacific, Europe, North America, Latin America, the Middle East and Africa are listed below. Some publish national figures; others only provide a company sample or no comparable national aggregate. A missing figure is never treated as zero.</div>
+  <div id="disbStatus" class="tiny" style="margin:0 0 10px">Loading global country data…</div>
+  <div class="market-kpis" id="disbSummary"><div class="market-kpi">Loading market coverage…</div></div>
+  <div class="sectionhead"><h2>08 / Major reported national and sample indicators</h2><span class="tiny">Original currency · period · source basis shown</span></div>
+  <div class="featured-market-grid" id="disbCards"><div class="panel">Loading country indicators…</div></div>
+  <div class="sectionhead"><h2>09 / Full country matrix</h2><span class="tiny">Search · region filter · data coverage filter</span></div>
   <div class="panel">
-    <div class="filters" style="margin-bottom:10px"><input id="disbSearch" placeholder="Filter country or dataset…"><select id="disbType"><option value="">All dataset types</option><option value="national_statutory_csr">Statutory CSR</option><option value="national_corporate_giving_estimate">Corporate giving estimate</option><option value="international_development_philanthropy_sample">Development philanthropy</option><option value="historical_selected_market_benchmark">Historical benchmark</option><option value="data_gap">Data gaps</option></select></div>
-    <div class="tablewrap"><table class="metric-table"><thead><tr><th>Country / dataset</th><th>Reported amount</th><th>Period</th><th>Measure and coverage</th><th>Source / confidence</th></tr></thead><tbody id="disbRows"><tr><td colspan="5" class="empty">Loading source data…</td></tr></tbody></table></div>
+    <div class="market-filters">
+      <input id="disbSearch" placeholder="Search country, theme, measure or source…">
+      <select id="disbRegion"><option value="">All regions</option></select>
+      <select id="disbType">
+        <option value="">All coverage types</option>
+        <option value="national">National figure / estimate</option>
+        <option value="sample">Sample / proxy</option>
+        <option value="initiative">Initiative value only</option>
+        <option value="partial">Partial donor context only</option>
+        <option value="gap">No national aggregate</option>
+      </select>
+      <select id="disbSort">
+        <option value="az">Country A–Z</option>
+        <option value="available">Figures first</option>
+        <option value="gaps">Data gaps first</option>
+      </select>
+    </div>
+    <div class="tablewrap"><table class="market-table"><thead><tr><th>Country / region</th><th>Latest reported value</th><th>Period</th><th>Measure and coverage</th><th>Data status</th><th>Source</th></tr></thead><tbody id="disbRows"><tr><td colspan="6" class="empty">Loading market matrix…</td></tr></tbody></table></div>
+    <div class="tiny" id="disbRowsCount" style="margin-top:9px"></div>
   </div>
+  <div class="sectionhead"><h2>10 / Selected spending trends</h2><span class="tiny">Only displayed where a year series is available</span></div>
   <div class="observatory-grid">
     <div class="panel">
-      <div class="sectionhead" style="margin:0"><h2>Russia · Reporting gap</h2><span class="pill">No comparable total</span></div>
-      <div class="value amber" style="font-size:22px;margin:12px 0">Not publicly comparable</div>
-      <p class="muted">This dashboard has not identified a reliable, nationally comprehensive public aggregate of Russian corporate CSR disbursements using definitions comparable with the India MCA or USA Giving USA series. It is not reported as zero.</p>
+      <div class="sectionhead" style="margin:0"><h2>India · Statutory CSR expenditure</h2><span class="tiny">₹ crore</span></div>
+      <div id="indiaDisbTrend" class="mini-bars"><div class="empty">Loading MCA21 series…</div></div>
+      <div class="tiny" style="margin-top:12px">FY 2020–21 to FY 2024–25 · Company filings in MCA21, disclosed by the Ministry of Corporate Affairs to Rajya Sabha. Includes statutory CSR expenditure only.</div>
+      <div style="margin-top:10px"><a class="source-link" href="https://sansad.in/getFile/annex/271/AU1806_CtxdCE.pdf?source=pqars" target="_blank" rel="noopener">Official parliamentary disclosure ↗</a> · <a class="source-link" href="https://mcacdm.nic.in/csr-data" target="_blank" rel="noopener">MCA CSR portal ↗</a></div>
     </div>
     <div class="panel">
-      <div class="sectionhead" style="margin:0"><h2>OECD · Development philanthropy</h2><span class="tiny">2020–2023</span></div>
-      <div class="value cyan" style="font-size:25px;margin:12px 0">US$68.2 billion</div>
-      <p class="muted">OECD's tracked development-philanthropy flows across 506 philanthropic organisations include domestic and cross-border flows. The dataset focuses on philanthropy for development, not all corporate CSR worldwide.</p>
-      <a class="source-link" href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf" target="_blank" rel="noopener">OECD report (2026) ↗</a>
+      <div class="sectionhead" style="margin:0"><h2>United States · Corporate giving</h2><span class="tiny">USD billion</span></div>
+      <div id="usaDisbTrend" class="mini-bars"><div class="empty">Loading Giving USA series…</div></div>
+      <div class="tiny" style="margin-top:12px">Giving USA / Indiana University estimate of corporate charitable giving; definition differs from statutory CSR.</div>
+      <div style="margin-top:10px"><a class="source-link" href="https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720" target="_blank" rel="noopener">Giving USA / Indiana University ↗</a></div>
     </div>
   </div>
-  <div class="sectionhead"><h2>10 / Methodology and limitations</h2></div>
+  <div class="sectionhead"><h2>11 / Global context datasets</h2><span class="tiny">Not country totals · do not add to country figures</span></div>
+  <div class="global-benchmark-grid" id="globalBenchmarks"><div class="panel">Loading global context…</div></div>
+  <div class="sectionhead"><h2>12 / Methodology and limitations</h2></div>
   <div class="panel">
     <ul class="method-list" id="disbMethod"><li>Loading methodology…</li></ul>
-    <div class="notice" style="margin:14px 0 0">Do not interpret the OECD development-philanthropy figure, the US charitable-giving estimate and India's statutory CSR expenditure as equivalent measures. This dashboard intentionally does not calculate a combined “world CSR disbursement” by adding them.</div>
+    <div class="observatory-intro" style="margin:14px 0 0"><strong>No invented global sum:</strong> country totals use different definitions, currencies, reporting years and coverage. The dashboard therefore does not add India statutory CSR, US corporate giving, European business donations or sample-based CSI figures into one headline number.</div>
   </div>
 </section>
 <div class="footer"><span><strong style="color:var(--cyan)">ASHRUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · CREATOR OF THIS INTELLIGENCE DASHBOARD</span><span>Hourly public RSS discovery · Free GitHub Pages · No paid API or AI tokens · Dashboard v1.1</span></div>
@@ -178,33 +216,78 @@ $("updated").textContent="Loading latest funding data · showing saved RFP snaps
 const dataUrl=new URL("data.json",window.location.href);
 fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error("The latest data file is empty or invalid");records=payload.records;window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;render();}).catch(err=>{$("updated").textContent="Showing saved RFP snapshot · latest feed unavailable ("+err.message+")";});
 
+
 function renderDisbursementObservatory(data){
- const indicators=Array.isArray(data.indicators)?data.indicators:[];
- $("disbAsOf").textContent="Source snapshot · "+(data.as_of||"date not supplied");
- $("disbStatus").textContent=indicators.length+" source-backed indicators · separate definitions · no combined global total";
- $("disbCards").innerHTML=indicators.map(item=>{
-  const gap=item.kind==="data_gap";
-  const status=item.confidence||"Source status not supplied";
-  return '<article class="indicator-card '+(gap?"gap":"")+'"><div class="entity">'+esc(item.entity)+'</div><div class="tiny">'+esc(item.label)+'</div><div class="value">'+esc(item.display_value||"Not disclosed")+'</div><div class="period">'+esc(item.period||"Period not supplied")+'</div><div class="basis">'+esc(item.basis||"Coverage not supplied")+'</div><span class="status">'+esc(status)+'</span>'+(item.source_url?'<div class="tiny" style="margin-top:8px"><a class="source-link" href="'+esc(item.source_url)+'" target="_blank" rel="noopener">Primary source ↗</a></div>':'')+(item.related_source_url?'<div class="tiny" style="margin-top:4px"><a class="source-link" href="'+esc(item.related_source_url)+'" target="_blank" rel="noopener">Data portal ↗</a></div>':'')+'</article>';
- }).join("")||'<div class="empty">No country indicators found.</div>';
- const india=indicators.find(x=>x.id==="india_mca");
- const usa=indicators.find(x=>x.id==="usa_givingusa");
- function bars(rows,unit){
-  if(!Array.isArray(rows)||!rows.length)return '<div class="empty">No annual trend available</div>';
+ const countries=Array.isArray(data.countries)?data.countries:[];
+ const summary=$("disbSummary");
+ const national=countries.filter(x=>x.status==="national_reported"||x.status==="national_estimate").length;
+ const sample=countries.filter(x=>x.status==="sample_or_proxy").length;
+ const noNational=countries.filter(x=>x.status==="gap"||x.status==="partial_context").length;
+ $("disbAsOf").textContent="Research snapshot · "+(data.as_of||"date not supplied");
+ $("disbStatus").textContent="Tracking "+countries.length+" priority countries/markets across six regions. "+countries.filter(x=>x.value!==null).length+" have a numeric reference value; this is not a complete global spending census.";
+ summary.innerHTML=[
+  ["Priority markets",countries.length,"Across six world regions"],
+  ["National figures / estimates",national,"Country-level series or estimates"],
+  ["Samples / proxies",sample,"Company cohorts, surveys or tax proxies"],
+  ["No full national total",noNational,"Not publicly comparable; not zero"]
+ ].map(x=>'<div class="market-kpi"><div class="k-label">'+esc(x[0])+'</div><div class="k-value">'+x[1]+'</div><div class="k-note">'+esc(x[2])+'</div></div>').join("");
+ const featured=countries.filter(x=>x.featured);
+ $("disbCards").innerHTML=featured.map(item=>'<article class="featured-market"><div class="country">'+esc(item.country)+'</div><div class="figure">'+esc(item.display_value||"Not disclosed")+'</div><div class="period">'+esc(item.period||"Period not supplied")+' · '+esc(item.region)+'</div><div class="scope">'+esc(item.metric||"Corporate giving metric")+'</div><div class="scope">'+esc(item.coverage||"Coverage not supplied")+'</div>'+(item.source_url?'<div class="scope"><a href="'+esc(item.source_url)+'" target="_blank" rel="noopener">View source ↗</a></div>':'')+'</article>').join("")||'<div class="empty">No featured country indicators.</div>';
+ const regionSelect=$("disbRegion");
+ const regions=[...new Set(countries.map(x=>x.region).filter(Boolean))].sort();
+ regionSelect.innerHTML='<option value="">All regions</option>'+regions.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+ const typeFor=x=>{
+  if(x.status==="national_reported"||x.status==="national_estimate")return "national";
+  if(x.status==="sample_or_proxy")return "sample";
+  if(x.status==="initiative_value")return "initiative";
+  if(x.status==="partial_context")return "partial";
+  return "gap";
+ };
+ const labelFor=x=>({
+  national_reported:"National reported data",
+  national_estimate:"National estimate",
+  sample_or_proxy:"Sample / proxy",
+  initiative_value:"Initiative value — not confirmed disbursed",
+  partial_context:"Partial donor context only",
+  gap:"No national aggregate"
+ }[x.status]||"Status unclear");
+ function renderRows(){
+  const query=$("disbSearch").value.trim().toLowerCase();
+  const region=$("disbRegion").value;
+  const type=$("disbType").value;
+  const sort=$("disbSort").value;
+  let rows=countries.filter(x=>{
+   const text=[x.country,x.region,x.metric,x.coverage,x.activity_note,x.source_name,x.period,x.stage].join(" ").toLowerCase();
+   return (!query||text.includes(query))&&(!region||x.region===region)&&(!type||typeFor(x)===type);
+  });
+  rows.sort((a,b)=>{
+   if(sort==="available"||sort==="gaps"){
+    const av=a.value!==null?1:0,bv=b.value!==null?1:0;
+    if(av!==bv)return sort==="available"?bv-av:av-bv;
+   }
+   return a.country.localeCompare(b.country);
+  });
+  $("disbRowsCount").textContent="Showing "+rows.length+" of "+countries.length+" priority markets. Amounts are not ranked across different currencies or definitions.";
+  $("disbRows").innerHTML=rows.length?rows.map(x=>{
+   const gap=x.status==="gap"||x.status==="partial_context";
+   const initiative=x.status==="initiative_value";
+   const source=x.source_url?'<a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name||"Open source")+' ↗</a>':'<span class="small">No comparable national source verified</span>';
+   return '<tr><td><b>'+esc(x.country)+'</b><div class="small">'+esc(x.region)+'</div></td><td><div class="amount">'+esc(x.display_value||"Not disclosed")+'</div><div class="small">'+esc(x.metric||"Country measure")+'</div></td><td>'+esc(x.period||"Not disclosed")+'</td><td>'+esc(x.coverage||"Coverage not disclosed")+'<div class="small">'+esc(x.stage||"Stage not supplied")+'</div></td><td><span class="coverage-chip '+(gap?"gap":initiative?"initiative":"")+'">'+esc(labelFor(x))+'</span><div class="small">'+esc(x.confidence||"Not rated")+'</div></td><td>'+source+'</td></tr>';
+  }).join(""):'<tr><td colspan="6" class="empty">No countries match these filters.</td></tr>';
+ }
+ ["disbSearch","disbRegion","disbType","disbSort"].forEach(id=>$(id).addEventListener(id==="disbSearch"?"input":"change",renderRows));
+ renderRows();
+ function bars(rows){
+  if(!Array.isArray(rows)||!rows.length)return '<div class="empty">No annual series available</div>';
   const max=Math.max(1,...rows.map(x=>Number(x.amount)||0));
   return '<div class="mini-bars">'+rows.map(x=>'<div class="mini-bar-row"><span>'+esc(x.period)+'</span><div class="mini-bar"><span style="width:'+((Number(x.amount)||0)/max*100)+'%"></span></div><b>'+esc(Number(x.amount).toLocaleString("en-IN",{maximumFractionDigits:2}))+'</b></div>').join("")+'</div>';
  }
- $("indiaDisbTrend").innerHTML=india?bars(india.annual,india.unit):'<div class="empty">India annual series unavailable</div>';
- $("usaDisbTrend").innerHTML=usa?bars(usa.annual,usa.unit):'<div class="empty">USA annual series unavailable</div>';
- function tableRows(){
-  const q=$("disbSearch").value.toLowerCase(),type=$("disbType").value;
-  const filtered=indicators.filter(x=>(!q||(x.entity+" "+x.label+" "+x.period+" "+x.basis).toLowerCase().includes(q))&&(!type||x.kind===type));
-  $("disbRows").innerHTML=filtered.length?filtered.map(x=>'<tr><td><b>'+esc(x.entity)+'</b><div class="tiny">'+esc(x.label)+'</div></td><td><b>'+esc(x.display_value||"Not disclosed")+'</b></td><td>'+esc(x.period||"Not disclosed")+'</td><td>'+esc(x.basis||"Not disclosed")+'</td><td>'+(x.source_url?'<a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name||"View source")+' ↗</a>':'<span class="tiny">No aggregate source identified</span>')+'<div class="tiny">'+esc(x.confidence||"Not rated")+'</div></td></tr>').join(""):'<tr><td colspan="5" class="empty">No matching country or dataset.</td></tr>';
- }
- tableRows();
- $("disbSearch").oninput=tableRows;
- $("disbType").onchange=tableRows;
- $("disbMethod").innerHTML=(data.country_policy||[]).map(x=>'<li>'+esc(x)+'</li>').join("")||'<li>See the individual source notes.</li>';
+ const india=countries.find(x=>x.country==="India");
+ const usa=countries.find(x=>x.country==="United States");
+ $("indiaDisbTrend").innerHTML=india?bars(india.series):'<div class="empty">India annual data unavailable</div>';
+ $("usaDisbTrend").innerHTML=usa?bars(usa.series):'<div class="empty">USA annual data unavailable</div>';
+ $("globalBenchmarks").innerHTML=(data.global_benchmarks||[]).map(x=>'<article class="benchmark-card"><div class="tiny">'+esc(x.label)+'</div><div class="figure">'+esc(x.display_value)+'</div><div class="tiny">'+esc(x.period)+'</div><p class="muted">'+esc(x.scope)+'</p><a class="source-link" href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name)+' ↗</a></article>').join("")||'<div class="empty">No global context datasets loaded.</div>';
+ $("disbMethod").innerHTML=(data.methodology_rules||[]).map(x=>'<li>'+esc(x)+'</li>').join("")||'<li>See individual source notes.</li>';
 }
 document.querySelectorAll(".tab-button").forEach(button=>button.addEventListener("click",()=>{
  const target=button.getAttribute("data-tab-target");
