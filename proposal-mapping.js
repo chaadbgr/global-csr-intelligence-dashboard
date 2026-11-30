@@ -297,7 +297,7 @@ function renderRkRungtaReview(){
  return '<div class="pm-gap"><b>Case assessment:</b> The trust has 12AB documentation through AY 2026-27 and a trust deed with broad charitable objects. The current 80G order, CSR-1, NGO Darpan, newer audits and delivery evidence are not established by this upload. No currently open, dated RFP in the loaded feed passes all mandatory project, geography and capacity gates for this Trust. The routes below are domestic and do not require FCRA as a foreign-contribution route.</div>'+
  '<h4 class="pm-subhead">01 · Domestic grant / CSR routes available to approach now</h4><div class="pm-result-grid">'+routeHtml+'</div>'+
  '<h4 class="pm-subhead">02 · Conditional schemes / partner leads — prerequisites or verification missing</h4><div class="pm-result-grid">'+conditionalHtml+'</div>'+
- '<h4 class="pm-subhead">03 · Current open RFPs screened out for this NGO</h4><div class="pm-result-grid">'+excludedHtml+'</div>'+
+ '<h4 class="pm-subhead">03 · Live calls and funding routes screened out by eligibility gates</h4><div class="pm-result-grid">'+excludedHtml+'</div>'+
  '<p class="pm-legal-note">No FCRA-based foreign grants are included. “Route available” means the official registration / due-diligence / enquiry page can be approached; it does not mean money is currently reserved for this NGO. Amounts and dates shown on excluded RFPs are programme ceilings/budgets, not funds available to this Trust.</p>';
 }
 
