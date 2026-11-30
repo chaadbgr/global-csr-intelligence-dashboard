@@ -3,21 +3,21 @@
   "data_note": "Automated public RSS discovery runs hourly. RSS results are unverified leads. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds.",
   "records": [
     {
-      "publication_date": "2026-11-10",
+      "publication_date": "2026-11-30",
       "funder": "Sanofi Foundation",
       "recipient": "Eligible local NGO / youth-led organisation not yet selected",
       "programme": "Climate Action & Youth Resilience Call",
-      "purpose": "Community-led, youth-led approaches to protect child and youth health from climate risks; strengthen local health systems, WASH, early warning and climate-sensitive disease resilience. At least 80% of budget must go to local activities; applicant must be based in an eligible country.",
+      "purpose": "Climate-related child and youth health risks, community health, WASH and climate adaptation",
       "country": "Rest of world",
-      "geography": "Chad, Ethiopia, Kenya, Malawi, Senegal, Uganda and Zimbabwe (India is not eligible)",
+      "geography": "Chad; Ethiopia; Kenya; Malawi; Senegal; Uganda; Zimbabwe",
       "theme": "Climate resilience; youth; community health",
-      "amount": "€50,000–€100,000 per project per year (12–24 months)",
+      "amount": "€50,000–€100,000 per project per year",
       "stage": "Open RFP",
       "deadline": "2026-12-11 23:00 CET",
       "source_publication": "Sanofi Foundation official call",
       "source_url": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
-      "confidence": "High — official Sanofi Foundation call PDF",
-      "record_type": "Official open call — geography restricted"
+      "confidence": "Official source link; reconfirm eligibility and current status",
+      "record_type": "Snapshot — recheck"
     },
     {
       "publication_date": "2026-11-27T20:32:28+05:30",
@@ -91,6 +91,46 @@
       "record_type": "Snapshot — recheck"
     },
     {
+      "publication_date": "2026-11-26T21:25:04+05:30",
+      "published_at_utc": "2026-11-26T15:55:04+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "8 Corporate Foundations That Give Cash Grants to Nonprofits Across Borders - fundsforNGOs",
+      "purpose": "8 Corporate Foundations That Give Cash Grants to Nonprofits Across Borders fundsforNGOs",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPd3RsalY2dU1vY0RpbXhMLWxob3dGNk0tYVhvQWZQcmR6Uy0tVFloLUVWX1VwdHdfeGtxN1M0amdzRGZpMXNrZHBzS1BpMkIxdDIyVW93N1RNSUllZy1yMEtVNUpNLVo0Z1JpV1dPcVhhb0h1dEtYaXZ1YkdrN254aXBxLU8xU29HVWdkMVQ3T0JYM3VPZEk0RU96MzNHd2lBZFpSVFU1NE5IQVlLajdzOW9RQXFMQUFqTG1MTHh0dlRHdkprNzV3eURPQ0FUYURLdHV5RWtEUS1SQdIB3wFBVV95cUxNTmZZT083MXg0RWRvLUE3YTdSWllMM0kzLUZzemhibnVDbDBYUTE2QzB6eE51cFdabXduMUpSMzZaSzN1eXFIWGJwX19CU0tadW1POGJTSGFkTUpsZGFFemg5NVVXbVNCdkdBQ0JyZWNIajhpRVVpTE1YX2Z2ZzFodjc4UEJYRWZUNWpDX1UxQkp4WmJ5bnB0Ml9tNUhIZHZWNW1FNXJnb0NqdGJlbzJKZks1eG5NOV9lei1tWkoyUzJBdUlsYnAzQ3F3cUdWcGdxNDJkY3pUNGF2ZWt3UzBr?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India corporate foundation grant NGO",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-26T03:46:29+05:30",
+      "published_at_utc": "2026-11-25T22:16:29+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "7 International Foundations That Accept Grant Enquiries Directly From African NGOs - fundsforNGOs",
+      "purpose": "7 International Foundations That Accept Grant Enquiries Directly From African NGOs fundsforNGOs",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQOC1EN1dHWGNhcFBGVmc2cEVSM0t5UTRRT19aa0FzM1FBTTRya2tRb0lNbzl4dzVaYkxVeEFaR2FOU2NWZnc3YWQwRGhUWVdIXzB6OHh0QVV6dlpnQUk5WlpWWXp0OWJfODV1RE5rUjdiSnZLTVh6QUl1VFNUV3FFZ0s2dVZORGVRLW1SdTFiTUNVWU5yNzdDZ1ZSZ1ZYb2JJMUs3YjNiU1p4dWg5NVZLSUNHNjVVQ0JpdmxKZXBjZ095UUtkcmlNTks5d0dHeXFNTzN1ZXowZmQxeDdCYmJ1MUs1em3SAeoBQVVfeXFMUElKRTcxZ3kzby1TU194TGFOWFoybGZFbGxMU3JybjVYTF93bkZpc3cwT3VrbnJVeDJjQjBTeG5HMXgyMFlBeU5EQWh2SEpDcHY1NVdvNWhuZ2xkZW15WTA0SXVIUVJMQi1KWGYxTzJ2dE1WNy11ZHV6R2hzWlVpS0FxSFo3MWJiVTQwak96eFN4Ykhrc00tUVRXdF9GaDhJOXEzQk4yTmwyTTlYVVlSSVk1TTRKUUdHd3piR3U1MndBLUpNbmV3MXlGcjVPQlNFYk82bXh0VjIybnRDX2pLcFZpLWZRUDdwaU13?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India corporate foundation grant NGO",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-26",
       "funder": "TCG Foundation (CSR Trust of The Chatterjee Group)",
       "recipient": "Government hospitals in West Bengal and wider eastern India (hospital recipients to be identified); EOI respondents are diagnostic-system manufacturers/suppliers",
@@ -128,23 +168,23 @@
       "discovery_method": "Google News public RSS"
     },
     {
-      "publication_date": "2026-11-24T22:03:29+05:30",
-      "published_at_utc": "2026-11-24T16:33:29+00:00",
+      "publication_date": "2026-11-25T16:31:48+05:30",
+      "published_at_utc": "2026-11-25T11:01:48+00:00",
       "funder": "Not disclosed",
       "recipient": "Not disclosed",
-      "programme": "Dunkin' Joy Awards $35,000 in Augusta Grants - Wisevoter",
-      "purpose": "Dunkin' Joy Awards $35,000 in Augusta Grants Wisevoter",
-      "country": "Not disclosed",
+      "programme": "ICMR Follow-on ANVESHAN Extramural Grant Program (India) - fundsforNGOs",
+      "purpose": "ICMR Follow-on ANVESHAN Extramural Grant Program (India) fundsforNGOs",
+      "country": "India",
       "geography": "Not disclosed",
       "theme": "Not classified from headline",
       "amount": "Not disclosed",
       "stage": "Unclear",
-      "source_publication": "Wisevoter",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOM3AwcVMtWDNfNF92OGdmTDRPbDF0cHZmbnc0XzZCRDB5STNlNWVfQmdhRFNpdFR3c3g3WnNRQzhZZXBhMG9QRmtiUDVOLUd1a1dTOVdpUzJyclkySTR4RmVSV0Y0WXRLVlc3enAxOEN5c3NzSzJJdUhqbVVRd0lESEpiWmVob2xfaDhJeXN3?oc=5",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMVI2RjNMbWZuWEM4UGNlbndmTDFxZ1I3VjVkS3YxYXpJQ2VlaHR5ajd6NmJ5bmNQakZXRE9vVXFITE9XMnNSRU41TDdNNGExa3NOQXIyZ0RlamZ3OHFKSzNjaEtRd2xMVllLUGZWNHNkVXQxb1lmOU1jVklNVjBZUHFpZk9ZajFoVjNzdU1oZkdBOW41WXNhbzNwUGxyUdIBowFBVV95cUxPZnlIQ1lJaEl0cVVuRGdBZ09yUDc5aVc2bXl2VVlqUFFkSl9BTGcxckYtY0VVc2FWRTVTZVdseHMzQlZuWk0tTGt1TThlN1pBSnVVOUZqVEZQMUI4bDV2MS05NlB0dTQyTGRkajlnSjBUTUxESnZKeUUwaXZVR0R3NTdOZl9FZXE3OGV5V0tQVzd2UmU2XzA4TVgtWWgzbUlqWExz?oc=5",
       "confidence": "Low — RSS discovery; primary-source verification pending",
       "record_type": "Unverified lead",
-      "feed_region": "Global",
-      "feed_query": "\"corporate foundation\" grants nonprofit funding",
+      "feed_region": "India",
+      "feed_query": "India corporate foundation grant NGO",
       "discovery_method": "Google News public RSS"
     },
     {
@@ -205,26 +245,6 @@
       "record_type": "Unverified lead",
       "feed_region": "Global",
       "feed_query": "\"corporate foundation\" grants nonprofit funding",
-      "discovery_method": "Google News public RSS"
-    },
-    {
-      "publication_date": "2026-11-20T17:14:34+05:30",
-      "published_at_utc": "2026-11-20T11:44:34+00:00",
-      "funder": "Not disclosed",
-      "recipient": "Not disclosed",
-      "programme": "MCA Proposes Major Overhaul of CSR Framework: Expanded Schedule VII, Stricter NGO Registration Norms, New CSR Fund Restrictions and Voluntary Impact Assessment - A2Z Taxcorp LLP",
-      "purpose": "MCA Proposes Major Overhaul of CSR Framework: Expanded Schedule VII, Stricter NGO Registration Norms, New CSR Fund Restrictions and Voluntary Impact Assessment A2Z Taxcorp LLP",
-      "country": "Not disclosed",
-      "geography": "Not disclosed",
-      "theme": "Not classified from headline",
-      "amount": "Not disclosed",
-      "stage": "Unclear",
-      "source_publication": "A2Z Taxcorp LLP",
-      "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNdmVHVkxTWDd3cTRkWGlRYlNNVktGYWNHNDc1YmpOVUtfbXZPTktWWDB5LXR3MmpMekFjUmJxaFdZajhyX0lsbmkwTmE0c0JLN2VHM2J4b1ZpYndhS3dJWkV3OWY0WVNac0tFQTZud2FvU3FXbWlMMHpyNlRRQjdJdmdWNTlfbVhfaUM1RWVKNlBsTHpvMVV3LU5aN1BPWUxETE1lZDFzV2NBbW0xQ0g1R0EyU1RWN1BwQ3B6d01lWDBoeDNyRXdBUG5naVRIWDlXaDJiQ3hwSXVnejJMRlZiWXlBbzRvM0tOcGprd3QtbXVaT1lMN3lFNkNEdThlbHlWOGljX2g1ekNIV19v?oc=5",
-      "confidence": "Low — RSS discovery; primary-source verification pending",
-      "record_type": "Unverified lead",
-      "feed_region": "India",
-      "feed_query": "\"corporate social responsibility\" India NGO funding",
       "discovery_method": "Google News public RSS"
     },
     {
@@ -323,5 +343,6 @@
     "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
     "paid_apis": false,
     "ai_tokens_used": false
-  }
+  },
+  "data_repair_note": "Deduplicated the record union from overlapping initial runs and removed generic donor-advice headlines. Automated RSS leads remain unverified until checked on primary sources."
 }
