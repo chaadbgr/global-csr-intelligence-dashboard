@@ -512,14 +512,16 @@
   },
   "refresh_monitor": {
     "frequency": "Hourly source checks via GitHub Actions (best-effort schedule; may be delayed by GitHub)",
-    "last_checked_at_utc": "2026-11-30T13:33:27+00:00",
-    "last_checked_at_local": "2026-11-30T19:03:27+05:30",
-    "sources_total": 20,
-    "sources_reachable": 18,
-    "sources_changed_review_required": 0,
-    "sources_unavailable": 2,
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46429553165",
-    "run_id": "46429553165",
+    "last_checked_at_utc": "2026-11-30T13:35:19+00:00",
+    "last_checked_at_local": "2026-11-30T19:05:19+05:30",
+    "sources_total": 19,
+    "sources_reachable": 19,
+    "sources_changed_review_required": 5,
+    "sources_access_restricted": 0,
+    "sources_temporarily_unavailable": 0,
+    "sources_unavailable": 0,
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46429835880",
+    "run_id": "46429835880",
     "policy": "Each public country/thematic source is checked hourly for HTTP availability and publisher change signals. Source checks do not guarantee that a publisher releases new figures hourly. Arbitrary PDFs/HTML are not auto-interpreted into financial values. If a source changes, the last verified figure is preserved and the source is flagged for human review.",
     "sources": [
       {
@@ -533,23 +535,23 @@
         "periods": [
           "2023"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
-        "review_required": false,
-        "change_first_seen_at": null,
+        "last_success_at": "2026-11-30T13:35:19+00:00",
+        "review_required": true,
+        "change_first_seen_at": "2026-11-30T13:35:19+00:00",
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
         "acknowledged_fingerprint": "sample-sha256:91225353716282bbbe227f24996c02d495cd6c859631afd9dd23387a0bc5b0c3",
         "etag": "",
         "last_modified": "",
         "content_type": "text/html; charset=utf-8",
         "content_length": "",
-        "sample_sha256": "91225353716282bbbe227f24996c02d495cd6c859631afd9dd23387a0bc5b0c3",
-        "fingerprint": "sample-sha256:91225353716282bbbe227f24996c02d495cd6c859631afd9dd23387a0bc5b0c3",
-        "state": "reachable"
+        "sample_sha256": "437df45cb8d90958ed0a1bd17b928b7f3f8d2600238c4b747ccd015af8aaa13a",
+        "fingerprint": "sample-sha256:437df45cb8d90958ed0a1bd17b928b7f3f8d2600238c4b747ccd015af8aaa13a",
+        "state": "source_changed_review_required"
       },
       {
         "url": "https://ernop.eu/knowledge-portal/countries/italy-geu/",
@@ -562,12 +564,12 @@
         "periods": [
           "2020 estimate"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -591,12 +593,12 @@
         "periods": [
           "2022"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -620,23 +622,23 @@
         "periods": [
           "2024"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
-        "review_required": false,
-        "change_first_seen_at": null,
+        "last_success_at": "2026-11-30T13:35:19+00:00",
+        "review_required": true,
+        "change_first_seen_at": "2026-11-30T13:35:19+00:00",
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
         "acknowledged_fingerprint": "sample-sha256:44723b57faf4b6587805df602ab2155e0d47a8b6b49dcd9a2c35178502d60250",
         "etag": "",
         "last_modified": "",
         "content_type": "text/html; charset=UTF-8",
         "content_length": "",
-        "sample_sha256": "44723b57faf4b6587805df602ab2155e0d47a8b6b49dcd9a2c35178502d60250",
-        "fingerprint": "sample-sha256:44723b57faf4b6587805df602ab2155e0d47a8b6b49dcd9a2c35178502d60250",
-        "state": "reachable"
+        "sample_sha256": "af8db1c1a9d0c3a1cb53a58af9c1db1a9345c76723d09ad87690cd8f85d22947",
+        "fingerprint": "sample-sha256:af8db1c1a9d0c3a1cb53a58af9c1db1a9345c76723d09ad87690cd8f85d22947",
+        "state": "source_changed_review_required"
       },
       {
         "url": "https://mcacdm.nic.in/csr-data",
@@ -647,23 +649,23 @@
           "official data portal"
         ],
         "periods": [],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
-        "review_required": false,
-        "change_first_seen_at": null,
+        "last_success_at": "2026-11-30T13:35:19+00:00",
+        "review_required": true,
+        "change_first_seen_at": "2026-11-30T13:35:19+00:00",
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
         "acknowledged_fingerprint": "sample-sha256:c153bd8db7b8d0daa4c60a56a65ad5f60a11a2e6bb5262a70730b312bcc27b84",
         "etag": "",
         "last_modified": "",
         "content_type": "text/html; charset=UTF-8",
         "content_length": "226072",
-        "sample_sha256": "c153bd8db7b8d0daa4c60a56a65ad5f60a11a2e6bb5262a70730b312bcc27b84",
-        "fingerprint": "sample-sha256:c153bd8db7b8d0daa4c60a56a65ad5f60a11a2e6bb5262a70730b312bcc27b84",
-        "state": "reachable"
+        "sample_sha256": "fadf56cfbcedd2818f64987fe58457a43eaee90e082cd974f66503f767f91a31",
+        "fingerprint": "sample-sha256:fadf56cfbcedd2818f64987fe58457a43eaee90e082cd974f66503f767f91a31",
+        "state": "source_changed_review_required"
       },
       {
         "url": "https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720",
@@ -676,12 +678,12 @@
         "periods": [
           "2025"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 200,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -692,7 +694,7 @@
         "content_length": "",
         "sample_sha256": "e9900bc53ae2864557fa0ad8de952b1b10ab17ddf23a68ac4b85feb19a4eb98b",
         "fingerprint": "etag:\"08a8b3ddf6e5398202a3df196bc4f479\"",
-        "state": "reachable"
+        "state": "reachable_unchanged"
       },
       {
         "url": "https://sansad.in/getFile/annex/271/AS17_dnwJ73.pdf?source=pqars",
@@ -705,12 +707,12 @@
         "periods": [
           "FY 2024–25"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 206,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -734,12 +736,12 @@
         "periods": [
           "FY 2024–25"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 206,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -763,12 +765,12 @@
         "periods": [
           "2025 (2024/25 financial year across company reporting cycles)"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 200,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -779,7 +781,7 @@
         "content_length": "",
         "sample_sha256": "2be3b9fa16cc2da90ef0473606a7b57bd751b91f7e11083f4cab53ddf4f3e710",
         "fingerprint": "last-modified:Mon, 30 Nov 2026 10:37:56 GMT|length:unknown",
-        "state": "reachable"
+        "state": "reachable_unchanged"
       },
       {
         "url": "https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf",
@@ -792,12 +794,12 @@
         "periods": [
           "FY 2024–25"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 206,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -808,7 +810,7 @@
         "content_length": "262144",
         "sample_sha256": "3cb708bb281805d7525790850b708fa26dd8e12adfc64342b7a75dfafedb523f",
         "fingerprint": "etag:\"11c22b4-6523bc18c2800\"",
-        "state": "reachable"
+        "state": "reachable_unchanged"
       },
       {
         "url": "https://www.cafonline.org/docs/default-source/corporate-giving-reports-ftse-reports/caf_corporate_giving_report_2025.pdf",
@@ -821,12 +823,12 @@
         "periods": [
           "2024"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 206,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -850,26 +852,26 @@
         "periods": [
           "Tax year 2023"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
-        "review_required": false,
-        "change_first_seen_at": null,
+        "last_success_at": "2026-11-30T13:35:19+00:00",
+        "review_required": true,
+        "change_first_seen_at": "2026-11-30T13:35:19+00:00",
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
         "acknowledged_fingerprint": "last-modified:Mon, 30 Nov 2026 13:33:30 GMT|length:unknown",
         "etag": "",
-        "last_modified": "Mon, 30 Nov 2026 13:33:30 GMT",
+        "last_modified": "Mon, 30 Nov 2026 13:35:24 GMT",
         "content_type": "text/html;charset=utf-8",
         "content_length": "",
-        "sample_sha256": "65a7424d99919eb3ba7f338bea49705ac4950f5a4a93282370cd580495e131ae",
-        "fingerprint": "last-modified:Mon, 30 Nov 2026 13:33:30 GMT|length:unknown",
-        "state": "reachable"
+        "sample_sha256": "070ea416ce1f368c1f523c82e7b58f0a7611ac477f3e203cd37d053c354e09cd",
+        "fingerprint": "last-modified:Mon, 30 Nov 2026 13:35:24 GMT|length:unknown",
+        "state": "source_changed_review_required"
       },
       {
-        "url": "https://www.dzi.de/wp-content/uploads/2025/12/DZI-Spenden-Almanach-2025_0.pdf",
+        "url": "https://www.dzi.de/spendenberatung/spendenauskunfte-und-information/spenden-almanach/",
         "labels": [
           "Germany"
         ],
@@ -879,23 +881,23 @@
         "periods": [
           "2024 estimate"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
         "check_count": 1,
-        "status_code": 404,
-        "error": "HTTP 404: Not Found",
-        "last_success_at": null,
+        "status_code": 206,
+        "error": null,
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
-        "acknowledged_at": null,
-        "acknowledged_fingerprint": null,
+        "acknowledged_at": "2026-11-30T13:35:19+00:00",
+        "acknowledged_fingerprint": "last-modified:Tue, 24 Nov 2026 10:59:16 GMT|length:103001",
         "etag": "",
-        "last_modified": "",
-        "content_type": "",
-        "content_length": "",
-        "sample_sha256": "",
-        "fingerprint": "",
-        "state": "unavailable"
+        "last_modified": "Tue, 24 Nov 2026 10:59:16 GMT",
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": "103001",
+        "sample_sha256": "2e36ca4443f2e3fd9ed90fdeb6ed90608bc3a32990cc1a0f3bee303e51464904",
+        "fingerprint": "last-modified:Tue, 24 Nov 2026 10:59:16 GMT|length:103001",
+        "state": "reachable"
       },
       {
         "url": "https://www.fki.or.kr/kor/news/statement_detail.do?bbs_id=00036810&category=ST",
@@ -908,41 +910,43 @@
         "periods": [
           "2024"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 200,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
-        "review_required": false,
-        "change_first_seen_at": null,
+        "last_success_at": "2026-11-30T13:35:19+00:00",
+        "review_required": true,
+        "change_first_seen_at": "2026-11-30T13:35:19+00:00",
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
         "acknowledged_fingerprint": "sample-sha256:fd3613db1128ef2dedd32c02b69d0eebd538883f072e89c563d34cdf64584240",
         "etag": "",
         "last_modified": "",
         "content_type": "text/html;charset=utf-8",
         "content_length": "",
-        "sample_sha256": "fd3613db1128ef2dedd32c02b69d0eebd538883f072e89c563d34cdf64584240",
-        "fingerprint": "sample-sha256:fd3613db1128ef2dedd32c02b69d0eebd538883f072e89c563d34cdf64584240",
-        "state": "reachable"
+        "sample_sha256": "4b25921e2d37c9c9098cd301da3cde202ec8e09115821c4e50a3e5468d9ca5b6",
+        "fingerprint": "sample-sha256:4b25921e2d37c9c9098cd301da3cde202ec8e09115821c4e50a3e5468d9ca5b6",
+        "state": "source_changed_review_required"
       },
       {
         "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf",
         "labels": [
-          "OECD-tracked development philanthropy"
+          "OECD-tracked development philanthropy",
+          "Global private philanthropy for development by sector"
         ],
         "kinds": [
-          "global benchmark"
+          "global benchmark",
+          "thematic dataset"
         ],
         "periods": [
           "2020–2023 cumulative"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 206,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -953,36 +957,7 @@
         "content_length": "262144",
         "sample_sha256": "780a5eca432396860042ebc9e4fdcfae3615a54f31f600448c47d7d8398d4427",
         "fingerprint": "etag:\"0x8DF31042FF62642\"",
-        "state": "reachable"
-      },
-      {
-        "url": "https://www.oecd.org/en/publications/private-philanthropy-for-development-third-edition_98e676c0-en/full-report/trends-in-private-philanthropy-for-sustainable-development_90c80705.html",
-        "labels": [
-          "Global private philanthropy for development by sector"
-        ],
-        "kinds": [
-          "thematic dataset"
-        ],
-        "periods": [
-          "2020–2023 cumulative"
-        ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 403,
-        "error": "HTTP 403: Forbidden",
-        "last_success_at": null,
-        "review_required": false,
-        "change_first_seen_at": null,
-        "acknowledged_at": null,
-        "acknowledged_fingerprint": null,
-        "etag": "",
-        "last_modified": "",
-        "content_type": "",
-        "content_length": "",
-        "sample_sha256": "",
-        "fingerprint": "",
-        "state": "unavailable"
+        "state": "reachable_unchanged"
       },
       {
         "url": "https://www.oicci.org/app/media/2025/04/CSR-report-2024.pdf",
@@ -995,12 +970,12 @@
         "periods": [
           "FY 2023–24"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 206,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -1011,7 +986,7 @@
         "content_length": "262144",
         "sample_sha256": "25d23adbf70a9625aef846b705946166b9ea1738b1a00ba979e36d33396d60a7",
         "fingerprint": "last-modified:Mon, 14 Apr 2025 08:42:34 GMT|length:262144",
-        "state": "reachable"
+        "state": "reachable_unchanged"
       },
       {
         "url": "https://www.philanthropy.org.au/news-and-stories/corporate-giving-grows-to-1-5-billion-givinglarge-report/",
@@ -1024,12 +999,12 @@
         "periods": [
           "FY 2024"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
         "status_code": 206,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -1053,12 +1028,12 @@
         "periods": [
           "2024"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 206,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -1069,7 +1044,7 @@
         "content_length": "44131",
         "sample_sha256": "0155869d612a6656259ff7567eb9bd0bf1801c9b7348cb8af26b0c860770a934",
         "fingerprint": "last-modified:Wed, 11 Nov 2026 12:27:11 GMT|length:44131",
-        "state": "reachable"
+        "state": "reachable_unchanged"
       },
       {
         "url": "https://www3.weforum.org/docs/WEF_The_Role_of_Corporate_Philanthropy_in_Accelerating_Climate_and_Nature_Transitions_2024.pdf",
@@ -1082,12 +1057,12 @@
         "periods": [
           "2022 estimate"
         ],
-        "checked_at_utc": "2026-11-30T13:33:27+00:00",
-        "checked_at_local": "2026-11-30T19:03:27+05:30",
-        "check_count": 1,
-        "status_code": 206,
+        "checked_at_utc": "2026-11-30T13:35:19+00:00",
+        "checked_at_local": "2026-11-30T19:05:19+05:30",
+        "check_count": 2,
+        "status_code": 304,
         "error": null,
-        "last_success_at": "2026-11-30T13:33:27+00:00",
+        "last_success_at": "2026-11-30T13:35:19+00:00",
         "review_required": false,
         "change_first_seen_at": null,
         "acknowledged_at": "2026-11-30T13:33:27+00:00",
@@ -1098,7 +1073,7 @@
         "content_length": "262144",
         "sample_sha256": "d2b840799e2986c659457049705c4da7de645adcd58e1e8a4def2c49ecc54801",
         "fingerprint": "etag:\"ac3f27cd05f38e395ecf761b4bbdd05e\"",
-        "state": "reachable"
+        "state": "reachable_unchanged"
       }
     ]
   }
