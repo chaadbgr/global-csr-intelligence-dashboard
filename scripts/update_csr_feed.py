@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -91,6 +92,17 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
     )
     return any(term in text for term in signals)
 
+def is_actionable_funding_item(title: str, description: str) -> bool:
+    """Reject generic NGO advice/donor directories; keep concrete funding events and calls."""
+    headline = clean_text(title).lower()
+    text = f"{headline} {clean_text(description).lower()}"
+    if re.match(r"^(which|who|how|where|why|can|what|before|7 steps|8 ways)\\b", headline):
+        return False
+    call = re.search(r"\\b(call for proposals|call for applications|applications? (are )?open|invites? proposals|request for proposals|\\brfp\\b|\\beoi\\b|open call|seeking (an? )?(ngo|partner|implementing partner))\\b", text)
+    action = re.search(r"\\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|released funds|funds released|grant announced|funding announced|selected for funding|agreement signed|partners? with)\\b", text)
+    funding_context = re.search(r"\\b(csr|corporate|company|foundation|philanthrop(y|ic)|grant|funding|fund|nonprofit|ngo|social impact|community project)\\b", text)
+    return bool(call or (action and funding_context))
+
 def infer_stage(text: str) -> str:
     t = text.lower()
     if re.search(r"\b(call for proposals|call for application|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|grants? programme open)\b", t):
@@ -143,9 +155,26 @@ def make_feed_url(query: str, hl: str, gl: str) -> str:
 def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], str | None]:
     url = make_feed_url(query, hl, gl)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
+    payload = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                payload = response.read(5_000_000)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 or 500 <= exc.code < 600:
+                if attempt < 2:
+                    time.sleep(4 * (attempt + 1))
+                    continue
+            return [], f"{region} | {query}: HTTP {exc.code}: {exc.reason}"
+        except Exception as exc:
+            if attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
     try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            payload = response.read(5_000_000)
+        if payload is None:
+            return [], f"{region} | {query}: feed unavailable after retries"
         root = ET.fromstring(payload)
         items = [n for n in root.iter() if local_name(n.tag) == "item"]
         found = []
@@ -161,6 +190,8 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                     break
             published = parse_pubdate(pub)
             if not title or not link or not published:
+                continue
+            if not is_actionable_funding_item(title, description):
                 continue
             if published < datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS):
                 continue
@@ -219,6 +250,10 @@ def main() -> int:
         )
     ]
 
+    # Prune generic donor-advice articles captured by earlier broad searches; preserve the hand-curated snapshot.
+    before_prune = len(records)
+    records = [r for r in records if not (isinstance(r, dict) and "unverified" in str(r.get("record_type", "")).lower() and not is_actionable_funding_item(str(r.get("programme", "")), str(r.get("purpose", ""))))]
+    removed_irrelevant_leads = before_prune - len(records)
     existing = {stable_key(r) for r in records if isinstance(r, dict)}
     discovered: list[dict] = []
     feed_errors: list[str] = []
@@ -257,6 +292,7 @@ def main() -> int:
         "feed_errors": feed_errors,
         "feed_counts": feed_counts,
         "new_leads_added": len(discovered),
+        "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
         "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
         "paid_apis": False,
         "ai_tokens_used": False,
