@@ -29,6 +29,7 @@ function todayIST(){return new Date().toLocaleDateString("sv-SE",{timeZone:"Asia
 function addChoices(id,items,name){const host=$(id);if(!host)return;host.innerHTML=items.map((x,i)=>'<label class="pm-choice"><input type="checkbox" name="'+name+'" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("");}
 function statusLabel(c){
  const s=c.intake_status;
+ if(/closed/i.test(clean(c.status_label)))return ["Currently closed · monitor next cycle","watch"];
  if(s==="ongoing")return ["Portal / registration route","live"];
  if(s==="partner")return ["Partner profile / concept note","live"];
  if(s==="periodic")return ["Periodic call — verify current round","watch"];
