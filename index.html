@@ -391,7 +391,7 @@ function renderFreshnessPanels(){
   const restricted=sources.filter(x=>x.state==="access_restricted");
   const reachable=sources.filter(x=>["reachable","reachable_unchanged","source_changed_review_required","reachable_change_detection_limited","redirected"].includes(x.state));
   const feedTime=feeds?(feeds.last_run_at||feeds.updated_at||"Not recorded"):"Waiting for funding-feed metadata";
-  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" funding discovery feeds checked":"Funding discovery status unavailable";
+  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" successful · "+(feeds.automation.news_search_feeds_configured??0)+" public indexed searches + "+(feeds.automation.official_registry_queries_configured??0)+" Grants.gov API searches":"Funding discovery status unavailable";
   const run=monitor.run_url?'<a class="refresh-run" href="'+esc(monitor.run_url)+'" target="_blank" rel="noopener">Open latest automation run ↗</a>':"";
   const rows=[...sources].sort((a,b)=>{
    const rank=x=>x.review_required?0:x.state==="unavailable"?1:2;
