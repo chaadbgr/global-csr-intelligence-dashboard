@@ -68,7 +68,9 @@ function render(){
  $("open").textContent=records.filter(r=>/open|rfp|call for/i.test(stage(r))).length;
  const now=Date.now(),hr=records.filter(r=>{let d=Date.parse(field(r,"published_at_utc","publication_date","published","date"));return d&&now-d<3600000&&now>=d}).length;
  $("hour").textContent=records.length?hr:"—";
- $("updated").textContent=records.length?"Last automated scan: "+(window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not yet run")+(window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok"):"awaiting data";
+ const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
+ const feedLabel=window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok":"";
+ $("updated").textContent=records.length?"Last automated scan: "+scanLabel+feedLabel:"No funding records loaded";
  $("rows").innerHTML=filtered.length?filtered.map(r=>{
   const src=field(r,"source_url","url","link"),name=field(r,"funder","company","foundation")||"Not disclosed",recipient=field(r,"recipient","implementer","ngo")||"Not disclosed";
   return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+(isDemo(r)?'<span class="tag demo">DEMO</span>':isUnverified(r)?'<span class="tag pending">NEW RSS LEAD · VERIFY</span>':'<span class="tag verified">STARTER SNAPSHOT · RECHECK</span>')+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(country(r)||"Geography not disclosed")+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stage(r))?"open":/disburs/i.test(stage(r))?"verified":"pending")+'">'+esc(stage(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
