@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T18:08:03+05:30",
+  "updated_at": "2026-11-30T18:09:05+05:30",
   "data_note": "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds.",
   "records": [
     {
@@ -77,6 +77,26 @@
       "record_type": "Unverified lead",
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-27T17:17:56+05:30",
+      "published_at_utc": "2026-11-27T11:47:56+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Can an NGO and a Farmer Producer Organisation Jointly Seek a Grant for Shared Crop Storage? - fundsforNGOs",
+      "purpose": "Can an NGO and a Farmer Producer Organisation Jointly Seek a Grant for Shared Crop Storage? fundsforNGOs",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Livelihoods / agriculture",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQNFQzNmpHZnFuekUtY2pzOG1jSUNrSHhiUzlpaW5OampJXzM1SGxqanZpMVhwNDF1XzJBX0JyaXNNdlhwZVFnM2xlcWxobC1RYmhVMW1VWTVhWTRlcUo0WHBqOVVlOURCbGdkamFKaVVHY04tdHoxT0xKcTF4MHN0cHZzS1Z4VGdBTEZnaFNVcTZjVm04N2daWWNCOW9jZDFsVUxVcXZwVXlTaVR3NjFnODBHNjN4d1dTekgtSXduWkhHWEduT0lTSEk1eTVpRDhQblJRbU5lVkV3NS0yWk9GTFdhQVNYR3EyUWE2Q1p1TdIB9AFBVV95cUxNcENZSDdFemRGaFVsR2cxX29XbDQxUGdlNHNQM3VVWG15THhhQnVTRVdnS2JQLUt2ajcydnJ6RS1sRmpTU3BudVZZbFZWNHBoOU1VLVFSU015WjdITHY4MXdiV2FEN3NZLUxhbVNUV2h0cjN3T09VMkpWUTE0VVJ0R05XajV3ZTZrNFJtbjdZRjJlRm5HZmZfcHdsUF9ZclhzZy1oeUY4SVd4cHVnOFB3N3kwcjJfX0tJdTdQcm5DcVI4S21PUjg4eWRDZjIyTS1pT0ZaNUZ0WEthYzVyQ0lfVXpRNWduVXpYQVZyWUpKREpwQ3M1?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India CSR funding NGO grant",
       "discovery_method": "Google News public RSS"
     },
     {
@@ -271,6 +291,26 @@
       "discovery_method": "Google News public RSS"
     },
     {
+      "publication_date": "2026-11-26T04:36:49+05:30",
+      "published_at_utc": "2026-11-25T23:06:49+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "How Can NGOs Fund Packaging and Market Access for Women’s Self-Help Groups Ready to Sell Beyond Their Village? - fundsforNGOs",
+      "purpose": "How Can NGOs Fund Packaging and Market Access for Women’s Self-Help Groups Ready to Sell Beyond Their Village? fundsforNGOs",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Women / gender",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxONUJGeTBfWUhDcFE3VHBWWW1wenQtb1V0T1dsQ1FvOHNEZnVMSUl4Uy0zTWF3VnFMUldrM3VFMWdiZUlGN1pYNXNrb1ZadkFkSDBkRVZJUkxsaTBwTkhtYk9McVZpR1VFM3RKN3BwU1dmZnQzQUM2RWg3b2l5czlpNVVFdFpzR3RKcU1TQmVFdUs2QVA4a2ZYODI2bHhYQ0tzOFcxUUlQVENSakJwX21wM2pYM3RJYl9ScVVDQURKZW5kSnRNRWVLUlNfdHBxeGoydmVoRUpSMEdDektvNkhiZXI0eHQ3NndWSW9xNENfSy1CczBsdjhUb2wzeWlueDFuQlJ3OW5PWdIBjAJBVV95cUxQSWFNc2ptazNWdDJLZnJQdFQwUXMxcmNKbzVKQk5RaDNkQUk2Tmd4WnhTa1lnN1QzOHZiVEpvbmUyelFBN1RoaUZCbjU4c0xuVExlSHZzS2l1cmE1RndLTU05Yk5wMHYtSjd5QXhvUU9pRjludjcySndYVnJCLS1oLURWd1U2WjFfTGpmcndhVW1VLU5sLWwtbHEySWxhYm9XTVAxMHRjQl9faEdZWFBDZlJEMmE4a0JYN1k4UTZ2U3NHVjFpZ2drOWdVR2tlR1Z5QXBKbk5HVmpFOUF0d3ZoV1pFZTZXeV9vWFNCSTRjQTlnV1VXWFpBZHJ3OXRPeHMxM1ZpRDAzaFJjWG9M?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India CSR funding NGO grant",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-26T03:46:29+05:30",
       "published_at_utc": "2026-11-25T22:16:29+00:00",
       "funder": "Not disclosed",
@@ -311,6 +351,46 @@
       "discovery_method": "Google News public RSS"
     },
     {
+      "publication_date": "2026-11-26T01:35:12+05:30",
+      "published_at_utc": "2026-11-25T20:05:12+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Who Funds Reading Materials in Adivasi Children’s Home Languages? - fundsforNGOs - Grants and Resources for Sustainability",
+      "purpose": "Who Funds Reading Materials in Adivasi Children’s Home Languages? fundsforNGOs - Grants and Resources for Sustainability",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
+      "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbV9TY1NjaWk4bWlZN1RhaDA0UFFSUklrcS0tUGF6VHpyMTNPell6a1BnQWNyN0o5cll1NjdnaEtoUERLS1RNVWo0NzQ4RzF2bF9kZTZOcldOMGZOSFRDcVJIU0txT1gzZDJleGNwcUstWkRwOE43UjVNYW5yQ3V2aC03eE1hdzlNMkRmMVdLNFZDY21qRG5PS093SzFvMUMzNnRnaVQtUHAwQ0xfZFZsaHhCMDlOdDNweGhuWC1MNXlsYnBPczlBVUdiVdIB0AFBVV95cUxON3RJaEUwZXdFbkhwR1NxN01fWmtGZzU5bVA1R2hTbDRYWkVWRF82UzBDQnhBWG0zLWJaSVQ1Ym9maXhGMl9SbDNzejhkMldkS0pBT1J5dE5KTVRPY2RHcGlrT2ZMTzI2MWVNS0tQM2VGWmt2Sjd4bUphTmpDWkl1bFNyRWRrSGpjQUQwdEt4Y2VOY05BdFNsMTdPZEstOVV5ZE5pZnNSTU43MVh3Ym1ldk4taEpTVy0tdDRTWVQyRTZNcGxQUXVVWXhQSVlMRl8t?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India CSR funding NGO grant",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-26T00:09:59+05:30",
+      "published_at_utc": "2026-11-25T18:39:59+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Where Can Disability-Led NGOs Find Grants to Make Nigerian Schools and Clinics More Accessible? - fundsforNGOs - Grants and Resources for Sustainability",
+      "purpose": "Where Can Disability-Led NGOs Find Grants to Make Nigerian Schools and Clinics More Accessible? fundsforNGOs - Grants and Resources for Sustainability",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Education / skills",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
+      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPNGFBcE5WTkkzSlhGeFpqbHpsNnJmNmpQTXFDTTdUQTJKZ1NtVUdPY05DYlBrWE52RkJUWFJkM2pOMmJrdnRoWnVQRlhPSEJEd2RJTV9jQjE4WHNHRUtERm9qVlFVeHVIbE5RNUtGcWl4Q2tGekZIY3dYM01xT2JBdmtfVXBqT2VMUEVEcUE2dkw5VUZ5RklveGRsRVBIbFBnMnlMUnF5RnpoMHp2Rnh1MzlfMjBqNEtwd1hDNkZtSy1OWDBnTFVRdHdENTBTU1R0UkFtejg1b2VsY3k4aTN6YnZGR0xPUDU3WUtSM0FHc0puLTVa0gH6AUFVX3lxTE5IOWd0NUJvYmRiaVppYUhtekNVdFJXR0FrWkhJRFV3aXkzazVZdXVaZ2lFaW1haEJxakpucTN4NFdKUEVVVFNlTG1xSkQ3RlZzc1VBQ3E3WWFqcHl1MzQxSDYzM185dlF2MzljUXU1UXB4RTlraGFnYlBocUtMX0Z5bmxaTkRQbDd5NHRZV0FuUTdVNFFmaEVJMFNjZmpST1kzcXMwNzh5VjJtNXViNUMybmt0WDU5bEpnQ05fcWVsY3NmWHdhSkhZY2MwSGxLeEUyd2ZaX0UzRUFMcHpGMkxqNWljdWVEQlY2a3JRVTVpM0drOWhNbUdBckE?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India CSR RFP NGO call for proposals",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-26",
       "funder": "TCG Foundation (CSR Trust of The Chatterjee Group)",
       "recipient": "Government hospitals in West Bengal and wider eastern India (hospital recipients to be identified); EOI respondents are diagnostic-system manufacturers/suppliers",
@@ -326,6 +406,26 @@
       "source_url": "https://www.tcgcrest.org/wp-content/uploads/2026/11/TCG_Foundation_Open_Call_EOI-2.pdf",
       "confidence": "High — primary foundation document; verify amendments before submission",
       "record_type": "Manually curated opportunity — procurement EOI"
+    },
+    {
+      "publication_date": "2026-11-25T23:09:59+05:30",
+      "published_at_utc": "2026-11-25T17:39:59+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Which Education Grants Can Help NGOs Bring Out-of-School Girls Back to Class in Northern Nigeria? - fundsforNGOs",
+      "purpose": "Which Education Grants Can Help NGOs Bring Out-of-School Girls Back to Class in Northern Nigeria? fundsforNGOs",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Education / skills",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPczBENWkxN2NYSjFLcGdnRDRwZExGMUtMNEI4RW5vaFI1enBlMEdZOXVlSjlLNlVWVmsyOVZfemVoZVo3cFE1QkZBTnhsMHVDcGxOdmI2dlJfZ1FJWU5mU2wtQm5JTHI1UlV1cjI5ZkhsZGs0d3NEUlNiVWZxTDZDOVFualB4T2RLcGJqN0o3UThaM2s0bVhHRndnMEdUY0NCaktmZkRwVUROd2l5V2dhWG5DTmZjT3dlbHRqUHBnR0hjS2hfZExUX2ozcldGcEhPMno1blJpeUVPVmJwdWJyaTlYT1AzMnlXa3lzbzlOeEJNQ1ZmU3hN0gH8AUFVX3lxTE9WYi1kNjZ4bDBPMDQxZnhLcDVKMnZxTEJxQmxLemhFNDN6SWFHLWRHMnQ0b3NQcm5DaE8wMUFPYTh5cFRHYzlZQ1Q3aUozMUVIdFNYbG1nVHBWUXdFWE0taVcxTmFNdHNMd0dZbXZJYV9lcUN2cWNlOWsxdlZxTy1BT1VUWDdKZ3RWNndKMWlkWUV1ZnVHRnNtR3hETGM0RlJOUnNPT09EbTBYbGdkU3h3NFdmZlp3RVpBYkU5Y3VwemxFZ2hsZlNkZUFVZGNIXzlZbUctVEcwcERsamYtR2h5WFJMQmZMVkx4a0NCTWx5WXo5YV9xeGFkRWE0Qg?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India CSR RFP NGO call for proposals",
+      "discovery_method": "Google News public RSS"
     },
     {
       "publication_date": "2026-11-25T22:38:44+05:30",
@@ -405,6 +505,26 @@
       "record_type": "Unverified lead",
       "feed_region": "India",
       "feed_query": "India corporate foundation grant NGO",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-25T17:39:08+05:30",
+      "published_at_utc": "2026-11-25T12:09:08+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Who Pays for Repairs After a School Borehole Breaks? 5 Donors for Ugandan WASH NGOs to Explore - fundsforNGOs - Grants and Resources for Sustainability",
+      "purpose": "Who Pays for Repairs After a School Borehole Breaks? 5 Donors for Ugandan WASH NGOs to Explore fundsforNGOs - Grants and Resources for Sustainability",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Education / skills",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQekZ1YTVDRUtzejFEZGh5R1VIdXF5d0JobHljYjRyS0JkR0xuaTREWkRhUzJHQU1xQzU3RFRFN0J1WU5RbkYzdWdNTVoyNG9uZGo2LWxKeEd0R2VFWDk0NldsbHdlc09IVHBTeDFHbm91R2J1bHowNmR6eVRqMEktWVZHLV9ITkE0cnF2Nk4xTHZoUUVCdEFydHNLOVdnYVYxMkFLSUFkdWlqU2QtOVRhYktpWGlSRTFDd25VQnJ0ek9PWkpSTjcw0gHMAUFVX3lxTE1lcHVKZlNpQUN3Z3JNTml6bG9ESW1SUVBtUjRDbmFtMGJmaDMzOGFITmotY01heHRLNjZkaEZiUF8weXNDd2RxRWY1NWhFaFpOVmpMUl93ak1YbUZjSHJWLVNvbWw4UE9rTG1oX0QzaHNab09JbzRvTVlrZ3hpUDUwaThYTDRrcG03bzUxdF90NzBaUjlscEJEdG9fVUw0WEdzaE5WMlhqM3p2YjVWdGpmX014NXpORUlPTExOZTVnZ1Rtc1FMYmMybWhyag?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "India CSR RFP NGO call for proposals",
       "discovery_method": "Google News public RSS"
     },
     {
@@ -588,7 +708,7 @@
       "discovery_method": "Google News public RSS"
     }
   ],
-  "last_run_at": "2026-11-30T18:08:03+05:30",
+  "last_run_at": "2026-11-30T18:09:05+05:30",
   "automation": {
     "method": "Public Google News RSS search feeds",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
@@ -599,32 +719,32 @@
       {
         "region": "India",
         "query": "India CSR funding NGO grant",
-        "items_seen": 3,
+        "items_seen": 14,
         "new_items": 3
       },
       {
         "region": "India",
         "query": "\"corporate social responsibility\" India NGO funding",
-        "items_seen": 10,
-        "new_items": 8
+        "items_seen": 2,
+        "new_items": 0
       },
       {
         "region": "India",
         "query": "India CSR RFP NGO call for proposals",
-        "items_seen": 1,
-        "new_items": 0
+        "items_seen": 11,
+        "new_items": 3
       },
       {
         "region": "India",
         "query": "India corporate foundation grant NGO",
         "items_seen": 10,
-        "new_items": 7
+        "new_items": 0
       },
       {
         "region": "Global",
         "query": "\"corporate foundation\" grants nonprofit funding",
-        "items_seen": 5,
-        "new_items": 3
+        "items_seen": 2,
+        "new_items": 0
       },
       {
         "region": "Global",
@@ -635,11 +755,11 @@
       {
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
-        "items_seen": 7,
-        "new_items": 4
+        "items_seen": 2,
+        "new_items": 0
       }
     ],
-    "new_leads_added": 25,
+    "new_leads_added": 6,
     "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
     "paid_apis": false,
     "ai_tokens_used": false
