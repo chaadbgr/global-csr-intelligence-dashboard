@@ -297,7 +297,7 @@ function renderFreshnessPanels(){
   const changed=sources.filter(x=>x.review_required);
   const unavailable=sources.filter(x=>x.state==="unavailable"||x.state==="temporarily_unavailable");
   const restricted=sources.filter(x=>x.state==="access_restricted");
-  const reachable=sources.filter(x=>["reachable","reachable_unchanged","source_changed_review_required"].includes(x.state));
+  const reachable=sources.filter(x=>["reachable","reachable_unchanged","source_changed_review_required","reachable_change_detection_limited"].includes(x.state));
   const feedTime=feeds?(feeds.last_run_at||feeds.updated_at||"Not recorded"):"Waiting for funding-feed metadata";
   const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" public RSS feeds successful":"RSS scan status unavailable";
   const run=monitor.run_url?'<a class="refresh-run" href="'+esc(monitor.run_url)+'" target="_blank" rel="noopener">Open latest automation run ↗</a>':"";
@@ -307,7 +307,7 @@ function renderFreshnessPanels(){
   });
   const table=rows.length?'<div class="tablewrap"><table class="refresh-table"><thead><tr><th>Publisher / dataset</th><th>Check result</th><th>Last checked (IST)</th><th>Publisher Last-Modified</th><th>Reported data period</th></tr></thead><tbody>'+rows.map(x=>{
    const review=!!x.review_required,offline=x.state==="unavailable"||x.state==="temporarily_unavailable",restricted=x.state==="access_restricted";
-   const label=review?"Source changed · review required":restricted?"Access restricted to automation":x.state==="temporarily_unavailable"?"Temporary server error":offline?"Source unavailable":x.state==="reachable_unchanged"?"Reachable · unchanged":"Reachable";
+   const label=review?"Source changed · review required":restricted?"Access restricted to automation":x.state==="temporarily_unavailable"?"Temporary server error":offline?"Source unavailable":x.state==="reachable_change_detection_limited"?"Reachable · change detection limited":x.state==="reachable_unchanged"?"Reachable · unchanged":"Reachable";
    const cls=review?"review":offline?"offline":restricted?"restricted":"";
    return '<tr><td><b>'+esc((x.labels||[]).join(" · ")||"Public source")+'</b><div class="tiny">'+esc((x.kinds||[]).join(", "))+'</div></td><td><span class="source-state '+cls+'">'+label+'</span>'+(x.error?'<div class="tiny">'+esc(x.error)+'</div>':'')+'</td><td>'+esc(x.checked_at_local||"Not checked")+'</td><td>'+esc(x.last_modified||"Not supplied by publisher")+'</td><td>'+esc((x.periods||[]).join(" · ")||"Not stated")+'</td></tr>';
   }).join("")+'</tbody></table></div>':'<div class="tiny">No public statistical sources found in the data registry.</div>';
