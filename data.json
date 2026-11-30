@@ -263,9 +263,7 @@
     ],
     "new_leads_added": 0,
     "irrelevant_legacy_leads_pruned": 0,
-    "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
-    "paid_apis": false,
-    "ai_tokens_used": false
+    "verification_policy": "All automated RSS items are unverified leads until checked against a primary source."
   },
   "data_repair_note": "Merged unique records across initial hourly refresh runs; generic grant-directory and donor-advice headlines were removed. All RSS-derived entries remain unverified pending primary-source review."
 }
