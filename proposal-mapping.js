@@ -230,6 +230,7 @@ function gapNotes(p){
  if(p.fcraStatus==="prior"&&p.priorPermissionActive!=="yes")notes.push("Prior permission is not confirmed as active for the specific donor, amount and project.");
  if(p.presetId==="rk-rungta"){
   notes.push("80G: the uploaded Form 10AC is a provisional approval only through AY 2024-25; a current approval order was not included. Confirm the present 80G status before submitting CSR or donor due-diligence forms.");
+  notes.push("12AB: the supplied approval order covers AY 2022-23 to AY 2026-27. Plan to check renewal / fresh registration for AY 2027-28 before the present approval period ends.");
   notes.push("CSR-1 / CRN: no certificate was found in the supplied document pack. This blocks portals that expressly require a CSR Registration Number.");
   notes.push("NGO Darpan: no Unique ID proof was supplied. This is a prerequisite for schemes such as DDRS and must be obtained/verified before proceeding.");
   notes.push("Recent accounts: the pack contains audited statements for FY 2022-23 and FY 2023-24, but not a current three-year audited pack through FY 2024-25.");
@@ -252,6 +253,7 @@ function cardRfp(x){
 
 function loadRkRungtaProfile(options={}){
  activePresetId="rk-rungta";
+ const themeNote=$("pmRkThemeEvidenceNote");if(themeNote)themeNote.hidden=false;
  fillProfile(RK_RUNGTA_PROFILE);
  const p={...RK_RUNGTA_PROFILE,presetId:"rk-rungta"};
  const status=$("pmRkProfileStatus");
