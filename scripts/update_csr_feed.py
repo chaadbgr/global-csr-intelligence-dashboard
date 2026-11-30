@@ -323,6 +323,151 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
         })
     return found, None
 
+def infer_stage(text: str) -> str:
+    t = text.lower()
+    if re.search(r"\b(call for proposals|call for application|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|grants? programme open)\b", t):
+        return "Open RFP"
+    if re.search(r"\b(disbursed|funds transferred to|grant payment released|funds released to beneficiaries|donation paid to)\b", t):
+        return "Disbursed"
+    if re.search(r"\b(agreement signed|signed an? (grant )?agreement|mou signed|memorandum of understanding signed)\b", t):
+        return "Agreement signed"
+    if re.search(r"\b(approves?|approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding)\b", t) or re.search(r"\b(awards?|awarded|grants?)\b.{0,60}(\$|grant|nonprofit|ngo|fund)", t):
+        return "Approved / sanctioned"
+    if re.search(r"\b(committed|commitment of|pledged|pledges|will invest|commits? .* to)\b", t):
+        return "Committed"
+    return "Unclear"
+
+def extract_amount(text: str) -> str:
+    """Extract only a currency amount explicitly printed in the source text."""
+    match = re.search(
+        r"(US\$|USD|INR|Rs\.?|₹|EUR|€|GBP|£|\$)\s?[\d,]+(?:\.\d+)?(?:\s?(?:lakh|lakhs|crore|crores|million|billion|thousand))?",
+        text,
+        re.I,
+    )
+    return match.group(0).strip() if match else "Not disclosed"
+
+
+def infer_theme(text: str) -> str:
+    t = text.lower()
+    themes = []
+    checks = [
+        ("Education / skills", r"education|school|scholarship|learning|skill|vocational|training"),
+        ("Health / nutrition", r"health|hospital|medical|nutrition|maternal|child health|diagnostic"),
+        ("Climate / environment", r"climate|environment|conservation|water|waste|renewable|forest|biodiversity"),
+        ("Livelihoods / agriculture", r"livelihood|agricultur|farmer|fpo|rural enterprise|employment"),
+        ("Women / gender", r"women|girl child|gender|female|self.help group|shg"),
+        ("Youth", r"youth|young people|adolescent"),
+        ("Humanitarian / disaster relief", r"disaster|flood|cyclone|drought|relief|humanitarian"),
+        ("Digital inclusion / technology", r"digital|technology|ai |artificial intelligence|connectivity"),
+    ]
+    for label, pattern in checks:
+        if re.search(pattern, t):
+            themes.append(label)
+    return "; ".join(themes) if themes else "Not classified from headline"
+
+def stable_key(record: dict) -> str:
+    url = (record.get("source_url") or "").strip()
+    if url:
+        return hashlib.sha256(url.encode("utf-8")).hexdigest()
+    raw = "|".join([
+        (record.get("programme") or "").lower(),
+        (record.get("source_publication") or "").lower(),
+        (record.get("publication_date") or "")[:10],
+    ])
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+def make_feed_url(query: str, hl: str, gl: str) -> str:
+    params = urllib.parse.urlencode({
+        "q": query, "hl": hl, "gl": gl, "ceid": f"{gl}:{hl.split('-')[0]}"
+    })
+    return "https://news.google.com/rss/search?" + params
+
+def resolve_publisher_url(url: str) -> str:
+    if "news.google.com/rss/articles/" not in (url or ""):
+        return url
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
+        with urllib.request.urlopen(request, timeout=12) as response:
+            final_url = response.geturl()
+        if final_url and urllib.parse.urlsplit(final_url).hostname not in ("news.google.com", "news.googleusercontent.com"):
+            return final_url
+    except Exception:
+        pass
+    return url
+
+
+def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], str | None]:
+    url = make_feed_url(query, hl, gl)
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
+    payload = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                payload = response.read(5_000_000)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 or 500 <= exc.code < 600:
+                if attempt < 2:
+                    time.sleep(4 * (attempt + 1))
+                    continue
+            return [], f"{region} | {query}: HTTP {exc.code}: {exc.reason}"
+        except Exception as exc:
+            if attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
+    try:
+        if payload is None:
+            return [], f"{region} | {query}: feed unavailable after retries"
+        root = ET.fromstring(payload)
+        items = [n for n in root.iter() if local_name(n.tag) == "item"]
+        found = []
+        for item in items:
+            title = child_text(item, "title")
+            link = child_text(item, "link")
+            pub = child_text(item, "pubDate")
+            description = child_text(item, "description")
+            publisher = "Not disclosed"
+            for child in list(item):
+                if local_name(child.tag) == "source":
+                    publisher = clean_text("".join(child.itertext())) or publisher
+                    break
+            published = parse_pubdate(pub)
+            if not title or not link or not published:
+                continue
+            if not is_actionable_funding_item(title, description, query):
+                continue
+            if published < datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS):
+                continue
+            fulltext = f"{title} {description}"
+            if not looks_like_funding_announcement(title, description):
+                continue
+            india_signal = bool(re.search(r"\b(india|indian|bharat|rural india)\b", fulltext, re.I))
+            found.append({
+                "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
+                "published_at_utc": published.isoformat(timespec="seconds"),
+                "funder": "Not disclosed",
+                "recipient": "Not disclosed",
+                "programme": title,
+                "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
+                "country": "India" if india_signal else "Not disclosed",
+                "geography": "Not disclosed",
+                "theme": infer_theme(fulltext),
+                "amount": extract_amount(fulltext),
+                "stage": infer_stage(fulltext),
+                "source_publication": publisher,
+                "source_url": link,
+                "confidence": "Low — RSS discovery; primary-source verification pending",
+                "record_type": "Unverified lead",
+                "feed_region": region,
+                "feed_query": query,
+                "discovery_method": "Google News public RSS — social search index" if ("site:linkedin.com" in query.lower() or "site:facebook.com" in query.lower()) else "Google News public RSS",
+            })
+        return found, None
+    except Exception as exc:
+        return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
+
+
 def main() -> int:
     try:
         payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
