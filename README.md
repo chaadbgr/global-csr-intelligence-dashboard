@@ -55,7 +55,7 @@ Either a top-level array of records or an object with a `records` array is suppo
 
 ## Global Disbursement Observatory
 
-The dashboard includes a separate **Global Disbursements** tab with a searchable and filterable matrix of **40 priority countries / markets** across Asia-Pacific, Europe, North America, Latin America, the Middle East and Africa.
+The dashboard includes a separate **Global Disbursements** tab with a searchable and filterable matrix of **42 priority countries / markets** across Asia-Pacific, Europe, North America, Latin America, the Middle East and Africa.
 
 ### Quantified country indicators currently included
 
@@ -67,6 +67,8 @@ The dashboard includes a separate **Global Disbursements** tab with a searchable
 - **United Kingdom:** £4.26 billion estimated business charitable giving in 2024 (CAF).
 - **South Africa:** R13.1 billion estimated corporate social investment expenditure in 2025 (Trialogue).
 - **Australia:** A$1.5 billion contributions by the top 50 corporate givers in FY 2024 (GivingLarge).
+- **Bangladesh:** BDT 464.33 crore CSR expenditure in FY 2024–25 by banks and finance companies combined, based on Bangladesh Bank reporting. This is limited to regulated financial institutions, not all corporate CSR.
+- **Pakistan:** approximately PKR 14 billion CSR contributions by OICCI member companies in FY 2023–24. This is a member-company cohort, not a national total.
 - **Brazil:** R$4.3 billion in private social investment mobilised by companies and business organisations in the 2024 GIFE Census cohort.
 - **Netherlands:** €1.751 billion estimated corporate giving in 2022.
 - **Canada:** C$4.184 billion in corporate charitable donations and gifts reported in tax year 2023; includes tax-deduction/carry-forward effects and is not a pure cash-disbursement measure.
@@ -99,6 +101,8 @@ The rest of the 40-market roster remains visible with **Not publicly comparable 
 - Trialogue South Africa: https://trialogueknowledgehub.co.za/handbook-2025-state-of-csi-in-south-africa/
 - Philanthropy Australia / GivingLarge: https://www.philanthropy.org.au/news-and-stories/corporate-giving-grows-to-1-5-billion-givinglarge-report/
 - GIFE Brazil Census: https://gife.org.br/censo-gife-2024-2025-investimento-social-empresarial/
+- Bangladesh Bank Annual Report 2024–25: https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf
+- OICCI Pakistan CSR Report 2023–24: https://www.oicci.org/app/media/2025/04/CSR-report-2024.pdf
 - Canada Revenue Agency: https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/income-statistics-gst-hst-statistics/t2-corporate-statistics/corporate-statistical-tables-2018-2023-tax-years.html
 - ERNOP Netherlands: https://ernop.eu/knowledge-portal/countries/netherlands-geu/
 - DZI Germany: https://www.dzi.de/wp-content/uploads/2025/12/DZI-Spenden-Almanach-2025_0.pdf
