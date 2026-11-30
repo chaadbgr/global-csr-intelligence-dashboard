@@ -557,8 +557,10 @@ def main() -> int:
     before_prune = len(records)
     records = [r for r in records if not (isinstance(r, dict) and "unverified" in str(r.get("record_type", "")).lower() and not is_actionable_funding_item(str(r.get("programme", "")), str(r.get("purpose", ""))))]
     removed_irrelevant_leads = before_prune - len(records)
-    existing = {stable_key(r) for r in records if isinstance(r, dict)}
+    existing_records_by_key = {stable_key(r): r for r in records if isinstance(r, dict)}
+    existing = set(existing_records_by_key)
     discovered: list[dict] = []
+    refreshed_existing = 0
     feed_errors: list[str] = []
     successful_feeds = 0
     feed_counts = []
@@ -584,6 +586,16 @@ def main() -> int:
             for item in items:
                 key = stable_key(item)
                 if key in existing:
+                    prior = existing_records_by_key.get(key)
+                    # Refresh official Grants.gov metadata (especially dates/status)
+                    # instead of leaving the first cached API snapshot untouched.
+                    if (
+                        prior is not None
+                        and item.get("discovery_method") == "Official Grants.gov REST API"
+                        and prior.get("discovery_method") == "Official Grants.gov REST API"
+                    ):
+                        prior.update(item)
+                        refreshed_existing += 1
                     continue
                 existing.add(key)
                 discovered.append(item)
@@ -623,6 +635,7 @@ def main() -> int:
         "feed_counts": feed_counts,
         "new_leads_added": len(discovered),
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
+        "existing_official_registry_records_refreshed": refreshed_existing,
         "verification_policy": "News/social-index items are unverified leads; official Grants.gov entries require applicant-eligibility and current-deadline checks.",
     }
     data["data_note"] = (
