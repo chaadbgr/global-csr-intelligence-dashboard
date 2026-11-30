@@ -36,12 +36,25 @@ def now_pair() -> tuple[datetime, datetime]:
     return utc, utc.astimezone(IST)
 
 
-def fingerprint(etag: str, last_modified: str, content_length: str, sample_hash: str) -> str:
+def fingerprint(etag: str, last_modified: str, content_length: str, sample_hash: str, content_type: str, now_utc: datetime) -> tuple[str, str]:
     if etag:
-        return "etag:" + etag
+        return "etag:" + etag, "etag"
+    is_html = "html" in (content_type or "").lower()
     if last_modified:
-        return "last-modified:" + last_modified + "|length:" + (content_length or "unknown")
-    return "sample-sha256:" + sample_hash
+        try:
+            modified = parsedate_to_datetime(last_modified)
+            if modified.tzinfo is None:
+                modified = modified.replace(tzinfo=timezone.utc)
+            # Some CMS/CDN hosts stamp the current response time into Last-Modified.
+            if not (is_html and (now_utc - modified.astimezone(timezone.utc)).total_seconds() < 3600):
+                return "last-modified:" + last_modified + "|length:" + (content_length or "unknown"), "last_modified"
+        except (TypeError, ValueError, OverflowError):
+            pass
+    if is_html:
+        # Many live CMS pages contain rotating tokens, counters or cache fragments.
+        # Without a stable validator, check uptime but do not treat cosmetic HTML changes as data changes.
+        return "html-no-stable-validator", "availability_only"
+    return "sample-sha256:" + sample_hash, "sample_hash"
 
 
 def source_registry(payload: dict) -> list[dict]:
@@ -149,7 +162,7 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
     content_type = response_headers.get("Content-Type", "")
     content_length = response_headers.get("Content-Length", "")
     sample_hash = hashlib.sha256(sample).hexdigest()
-    current_fingerprint = fingerprint(etag, last_modified, content_length, sample_hash)
+    current_fingerprint, change_detection = fingerprint(etag, last_modified, content_length, sample_hash, content_type, now_utc)
     acknowledged = previous.get("acknowledged_fingerprint")
 
     result.update({
@@ -162,7 +175,16 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
         "content_length": content_length,
         "sample_sha256": sample_hash,
         "fingerprint": current_fingerprint,
+        "change_detection": change_detection,
     })
+
+    if change_detection == "availability_only":
+        result["state"] = "reachable_change_detection_limited"
+        result["review_required"] = False
+        result["change_first_seen_at"] = None
+        result["acknowledged_fingerprint"] = current_fingerprint
+        result["acknowledged_at"] = now_utc.isoformat(timespec="seconds")
+        return result
 
     if not acknowledged:
         # Establish a baseline on the first successful check; do not call it a data update.
@@ -201,7 +223,7 @@ def main() -> int:
 
     # Stable output order makes diffs and review easier.
     results.sort(key=lambda x: x["url"])
-    reachable = sum(1 for item in results if item["state"] in ("reachable", "reachable_unchanged", "source_changed_review_required"))
+    reachable = sum(1 for item in results if item["state"] in ("reachable", "reachable_unchanged", "source_changed_review_required", "reachable_change_detection_limited"))
     changed = sum(1 for item in results if item["review_required"])
     restricted = sum(1 for item in results if item["state"] == "access_restricted")
     temporary = sum(1 for item in results if item["state"] == "temporarily_unavailable")
