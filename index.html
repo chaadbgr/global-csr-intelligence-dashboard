@@ -101,6 +101,24 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 @media(max-width:900px){.theme-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.theme-row{grid-template-columns:minmax(100px,1fr) minmax(55px,1.3fr) auto;gap:6px}.theme-value{font-size:10px}.theme-label{font-size:10px}}
 
+
+.refresh-panel{border:1px solid #24445f;background:linear-gradient(145deg,#0d1e30,#091523);border-radius:11px;padding:15px;margin:12px 0 18px}
+.refresh-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.refresh-kpi{padding:10px;background:#10243a;border:1px solid #203d56;border-radius:8px}
+.refresh-kpi .label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.refresh-kpi .value{font-size:19px;font-weight:750;color:var(--cyan);margin-top:3px}
+.refresh-kpi.warn .value{color:var(--amber)}
+.refresh-kpi.bad .value{color:var(--red)}
+.refresh-caption{font-size:10px;color:var(--muted);margin-top:10px;line-height:1.5}
+.refresh-table{width:100%;min-width:680px;border-collapse:collapse;margin-top:12px}
+.refresh-table th,.refresh-table td{padding:8px 9px;border-bottom:1px solid #183047;text-align:left;font-size:10px;vertical-align:top}
+.refresh-table th{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#8caec5}
+.source-state{font-size:9px;border:1px solid #315d90;border-radius:5px;padding:3px 6px;color:#acd7f9;display:inline-block}
+.source-state.review{border-color:#805d29;color:#f2d18c}
+.source-state.offline{border-color:#7e3c46;color:#ff9ca5}
+.refresh-run{color:var(--cyan)}
+@media(max-width:760px){.refresh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -135,6 +153,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <section id="disbursementTab" class="tab-panel" hidden>
   <div class="sectionhead"><h2>07 / Global CSR &amp; Corporate Giving Country Matrix</h2><span class="tiny" id="disbAsOf">Source dataset date</span></div>
   <div class="observatory-intro"><strong>Global priority-market coverage — not a false “world total”.</strong><br>Only countries with a verified numeric source-backed indicator are listed. Countries with no verified figure have been taken off the grid.</div>
+<div class="sectionhead"><h2>Automatic refresh &amp; source health</h2><span class="tiny">Hourly monitoring · publisher update frequency varies</span></div><div id="refreshInfoDisb" class="refresh-panel">Waiting for the first hourly source-check run…</div>
   <div id="disbStatus" class="tiny" style="margin:0 0 10px">Loading global country data…</div>
   <div class="market-kpis" id="disbSummary"><div class="market-kpi">Loading market coverage…</div></div>
   <div class="sectionhead"><h2>08 / Major reported national and sample indicators</h2><span class="tiny">Original currency · period · source basis shown</span></div>
@@ -183,6 +202,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <section id="thematicTab" class="tab-panel" hidden>
  <div class="sectionhead"><h2>13 / CSR &amp; Thematic Funding Observatory</h2><span class="tiny" id="themeAsOf">Source-backed thematic analysis</span></div>
  <div class="observatory-intro"><strong>Which causes attract the most funding?</strong><br>This view separates India's statutory CSR spending from global private philanthropy for development. The two datasets use different definitions and are never combined.</div>
+<div class="sectionhead"><h2>Dataset refresh status</h2><span class="tiny">Source change detection</span></div><div id="refreshInfoTheme" class="refresh-panel">Waiting for source-check data…</div>
  <div class="theme-grid">
   <article class="theme-panel">
    <h3>India · Actual statutory CSR expenditure by theme</h3>
@@ -264,8 +284,37 @@ $("file").addEventListener("change",async e=>{
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}tick();setInterval(tick,1000);render();
 $("updated").textContent="Loading latest funding data · showing saved RFP snapshot";
 const dataUrl=new URL("data.json",window.location.href);
-fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error("The latest data file is empty or invalid");records=payload.records;window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;render();}).catch(err=>{$("updated").textContent="Showing saved RFP snapshot · latest feed unavailable ("+err.message+")";});
+fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error("The latest data file is empty or invalid");records=payload.records;window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved RFP snapshot · latest feed unavailable ("+err.message+")";});
 
+
+
+function renderFreshnessPanels(){
+ const monitor=window.disbursementRefreshMonitor||null;
+ const feeds=window.fundingFeedFreshness||null;
+ function panelMarkup(){
+  if(!monitor)return '<div class="tiny">The hourly source-check job has not published its first check yet.</div>';
+  const sources=Array.isArray(monitor.sources)?monitor.sources:[];
+  const changed=sources.filter(x=>x.review_required);
+  const unavailable=sources.filter(x=>x.state==="unavailable");
+  const reachable=sources.length-unavailable.length;
+  const feedTime=feeds?(feeds.last_run_at||feeds.updated_at||"Not recorded"):"Waiting for funding-feed metadata";
+  const feedStats=feeds&&feeds.automation?feeds.automation.feeds_succeeded+"/"+feeds.automation.feeds_configured+" public RSS feeds successful":"RSS scan status unavailable";
+  const run=monitor.run_url?'<a class="refresh-run" href="'+esc(monitor.run_url)+'" target="_blank" rel="noopener">Open latest automation run ↗</a>':"";
+  const rows=[...sources].sort((a,b)=>{
+   const rank=x=>x.review_required?0:x.state==="unavailable"?1:2;
+   return rank(a)-rank(b)||String(a.labels?.[0]||"").localeCompare(String(b.labels?.[0]||""));
+  });
+  const table=rows.length?'<div class="tablewrap"><table class="refresh-table"><thead><tr><th>Publisher / dataset</th><th>Check result</th><th>Last checked (IST)</th><th>Publisher Last-Modified</th><th>Reported data period</th></tr></thead><tbody>'+rows.map(x=>{
+   const review=!!x.review_required,offline=x.state==="unavailable";
+   const label=review?"Source changed · review required":offline?"Source unavailable":x.state==="reachable_unchanged"?"Reachable · unchanged":"Reachable";
+   const cls=review?"review":offline?"offline":"";
+   return '<tr><td><b>'+esc((x.labels||[]).join(" · ")||"Public source")+'</b><div class="tiny">'+esc((x.kinds||[]).join(", "))+'</div></td><td><span class="source-state '+cls+'">'+label+'</span>'+(x.error?'<div class="tiny">'+esc(x.error)+'</div>':'')+'</td><td>'+esc(x.checked_at_local||"Not checked")+'</td><td>'+esc(x.last_modified||"Not supplied by publisher")+'</td><td>'+esc((x.periods||[]).join(" · ")||"Not stated")+'</td></tr>';
+  }).join("")+'</tbody></table></div>':'<div class="tiny">No public statistical sources found in the data registry.</div>';
+  return '<div class="refresh-kpis"><div class="refresh-kpi"><div class="label">Statistical sources checked</div><div class="value">'+(monitor.sources_total??sources.length)+'</div></div><div class="refresh-kpi"><div class="label">Reachable</div><div class="value">'+(monitor.sources_reachable??reachable)+'</div></div><div class="refresh-kpi '+(changed.length?"warn":"")+'"><div class="label">Change needs review</div><div class="value">'+changed.length+'</div></div><div class="refresh-kpi '+(unavailable.length?"bad":"")+'"><div class="label">Unavailable</div><div class="value">'+unavailable.length+'</div></div></div><div class="refresh-caption"><b>Last source scan (IST):</b> '+esc(monitor.last_checked_at_local||"Not recorded")+' · <b>Funding RSS scan:</b> '+esc(feedTime)+' · '+esc(feedStats)+'<br>'+esc(monitor.policy||"Hourly checks detect source availability and publisher-side change signals; they do not mean new figures are published every hour.")+'<br>'+run+'</div>'+table;
+ }
+ const html=panelMarkup();
+ ["refreshInfoDisb","refreshInfoTheme"].forEach(id=>{const target=$(id);if(target)target.innerHTML=html;});
+}
 
 function renderDisbursementObservatory(data){
  const countries=(Array.isArray(data.countries)?data.countries:[]).filter(x=>x.value!==null&&x.status!=="partial_context"&&x.status!=="initiative_value");
@@ -331,6 +380,8 @@ function renderDisbursementObservatory(data){
  $("globalBenchmarks").innerHTML=(data.global_benchmarks||[]).map(x=>'<article class="benchmark-card"><div class="tiny">'+esc(x.label)+'</div><div class="figure">'+esc(x.display_value)+'</div><div class="tiny">'+esc(x.period)+'</div><p class="muted">'+esc(x.scope)+'</p><a class="source-link" href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name)+' ↗</a></article>').join("")||'<div class="empty">No global context datasets loaded.</div>';
  $("disbMethod").innerHTML=(data.methodology_rules||[]).map(x=>'<li>'+esc(x)+'</li>').join("")||'<li>See individual source notes.</li>';
 
+ window.disbursementRefreshMonitor=data.refresh_monitor||null;
+ renderFreshnessPanels();
  const themes=data.thematic_data||{};
  function renderThemeChart(containerId,rows,unit,total){
   const container=$(containerId);
