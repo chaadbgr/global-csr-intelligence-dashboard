@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:40:26+05:30",
+  "updated_at": "2026-11-30T20:41:41+05:30",
   "data_note": "Automated discovery runs hourly across the official Grants.gov REST API and public news/social search indexes. Search-index results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
     {
@@ -954,6 +954,26 @@
       "document_type": "synopsis"
     },
     {
+      "publication_date": "2026-11-09T13:30:00+05:30",
+      "published_at_utc": "2026-11-09T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Climate and Health Funders Coalition Awards $225 Million in First Year To Accelerate Solutions That Will Improve Health and Save Lives - The Rockefeller Foundation",
+      "purpose": "Climate and Health Funders Coalition Awards $225 Million in First Year To Accelerate Solutions That Will Improve Health and Save Lives The Rockefeller Foundation",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Health / nutrition; Climate / environment",
+      "amount": "$225 Million",
+      "stage": "Approved / sanctioned",
+      "source_publication": "The Rockefeller Foundation",
+      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPN29xMTAtNE5icWwtaENPaDczVmpvcl9SY1Q1ZlhqeHVDdldkcmJaZjJKSHQzSTlKYkFYaGVnbEp4cGhJY0VPOUcyX0tXUS16cnlkNkJNdUpBXzJhMEJjT215MnVLMVAxUEdNLTYzOHdUeVA0UnVtVGZpVElHcFNZaXZkUjBVZmd6VWhKc1UwUHhBcnFyN2ptbGMtaWhDOHFsbnZseFZvc0VLbnZ1Z0tJVXN5QTdmUzFKbDYyay11NmdlWlYybXhSRENQWEpNZXNZ?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:rockefellerfoundation.org (grant OR \"call for proposals\" OR funding opportunity)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-08T13:30:00+05:30",
       "published_at_utc": "2026-11-08T08:00:00+00:00",
       "funder": "Not disclosed",
@@ -1060,6 +1080,26 @@
       "discovery_method": "Google News public RSS"
     },
     {
+      "publication_date": "2026-11-03T13:30:00+05:30",
+      "published_at_utc": "2026-11-03T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Supporting Farmers' Organizations to Deliver Rapid Crisis Response and Strengthen Rural Resilience - IFAD",
+      "purpose": "Call for Proposals: Supporting Farmers' Organizations to Deliver Rapid Crisis Response and Strengthen Rural Resilience IFAD",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Livelihoods / agriculture",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "IFAD",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOX0RaVmc4azB1S0p3eURvMmpyS1JkN0R1WmREVllXWlM1bG8xMlNaUXJFOXhxSWNqRFN6SzdTSy1yZDJsVmFkTUl4Y3pMZy11UlZWcjUwUG1GLVpzLTMwTWdfcVZRY1lmVDFoci1TVmVjdkpXeHNzd0pLVV82dHM0SkRiMl8taElxVkxra0VmZU9SSGw0bzNzSkhGZlp2d3g4dmZ4aEN1aXpfSFNmWEZBX3hDcVF2NmVYeExxUTZ1TW4wXzlHUENid1Q4UFpITXgwQ2JvVm5HNDctdw?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:ifad.org (call for proposals OR NGO partner OR grant)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-03T05:30:00+05:30",
       "published_at_utc": "2026-11-03T00:00:00+00:00",
       "funder": "National Institutes of Health",
@@ -1112,6 +1152,26 @@
       "document_type": "synopsis"
     },
     {
+      "publication_date": "2026-11-02T19:10:48+05:30",
+      "published_at_utc": "2026-11-02T13:40:48+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Second Call for Proposals: Supporting Civil Society Participation in Policy-Making and Dialogue in Central Asia - UNOPS",
+      "purpose": "Second Call for Proposals: Supporting Civil Society Participation in Policy-Making and Dialogue in Central Asia UNOPS",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "UNOPS",
+      "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOMS0wbWwxWGxTdVZrLVRsNjF1bG1udUo3ZkxiU042VUZlOEszWUY5SjJEbXd5TEdvaHhmVm5CektWQXNEZ0ZoUS1Wbll2NlJPSGVqaGY2YjEzLTFKU0M1ZDk1SHdRcE1HSUZ4enhXU2lTa1JGM3ViOFQtcFl5MGJVeU1LcGtKVFczbzFhMnlSaVJLZ3hFTDBRenZUem5IcDF4S1puWTZVNXBRajNDdTVzem5MaGVPOTRFU0xnM1lHUnpuOGRyTU5GQ2M5QVJHNWFGSmY3TGt0eEdtemN5Ui1ZZm0zRkF1Sks4bjlzZHZB?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:unops.org (call for proposals OR implementing partner OR NGO)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-02T16:53:52+05:30",
       "published_at_utc": "2026-11-02T11:23:52+00:00",
       "funder": "Not disclosed",
@@ -1156,6 +1216,26 @@
       "agency_code": "DOI-USGS1",
       "assistance_listing_numbers": [],
       "document_type": "synopsis"
+    },
+    {
+      "publication_date": "2026-11-01T12:30:00+05:30",
+      "published_at_utc": "2026-11-01T07:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Community-Led Advocacy and Digital Spaces for the Safety of Women and Girls in West Africa - UN Women Africa",
+      "purpose": "Call for Proposals: Community-Led Advocacy and Digital Spaces for the Safety of Women and Girls in West Africa UN Women Africa",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Women / gender; Digital inclusion / technology",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "UN Women Africa",
+      "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOeDBQSzA4NWF3bU5FTk84Z2tmVWxxNmlBOXRQOUdkZGI5Rlc5bkFUSjdwbHpLYzY4SEZUXzR4OUtJVThhb2xubHF5ODFtSUJ6VTdPZnpVZ1NkRjJrbmxKUHJ2Ql9GYWFVb3ZkVTRZQjZNeDlGa1NaT2FQQUFNX2xvcXNwR01LVkRWNWpRQUMyQ1RGSlFCbkxNLUZPb2Q5WWtCaUdSNVNwLXZvdTJXR2M0TXZILXNEbG9jOEtjc3dtUWFsd251bDE0Y0FDdC1aUnVpb0tVNU55MEszQVdSb19XSjNSSDNjUi1VOVROX0pFRmZBX1l3Q0dySmx4Q2E1VFVidlp3QQ?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
+      "discovery_method": "Google News public RSS"
     },
     {
       "publication_date": "2026-10-29T05:30:00+05:30",
@@ -10596,16 +10676,16 @@
       "document_type": "synopsis"
     }
   ],
-  "last_run_at": "2026-11-30T20:40:26+05:30",
+  "last_run_at": "2026-11-30T20:41:41+05:30",
   "automation": {
     "method": "Official Grants.gov REST API + public news/social search index",
-    "run_id": "46447184637",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46447184637",
+    "run_id": "46447410122",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46447410122",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
-    "feeds_configured": 38,
-    "news_search_feeds_configured": 30,
+    "feeds_configured": 77,
+    "news_search_feeds_configured": 69,
     "official_registry_queries_configured": 8,
-    "feeds_succeeded": 38,
+    "feeds_succeeded": 77,
     "feed_errors": [],
     "feed_counts": [
       {
@@ -10740,7 +10820,7 @@
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
         "source_type": "Public news / social search index",
-        "items_seen": 4,
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
@@ -10772,7 +10852,7 @@
         "region": "Global",
         "query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
         "source_type": "Public news / social search index",
-        "items_seen": 11,
+        "items_seen": 0,
         "new_items": 0,
         "error": null
       },
@@ -10849,6 +10929,318 @@
         "error": null
       },
       {
+        "region": "India",
+        "query": "site:bharatpetroleum.in (CSR OR \"corporate social responsibility\") (NGO OR RFP OR proposal OR EOI)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:ntpc.co.in CSR (NGO OR RFP OR proposal OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:powergrid.in CSR (NGO OR RFP OR proposal OR EOI)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:coalindia.in CSR (NGO OR RFP OR proposal OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:sbi.co.in CSR (foundation OR NGO OR proposal OR RFP)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:hdfcbank.com CSR (NGO OR proposal OR grant OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:icicifoundation.org (grant OR NGO OR proposal OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:reliancefoundation.org (grant OR NGO OR proposal OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:wiprofoundation.org (grant OR NGO OR \"call for proposals\" OR apply)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:techmahindrafoundation.org (NGO OR grant OR proposal OR RFP)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:edelgive.org (grant OR NGO OR \"call for proposals\" OR funding)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:piramalfoundation.org (NGO OR partner OR grant OR proposal)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:tatatrusts.org (grant OR NGO OR \"call for proposals\" OR apply)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:jsw.in (CSR OR foundation) (NGO OR RFP OR proposal OR partner)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:vedantalimited.com CSR (NGO OR proposal OR partner OR RFP)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:adityabirla.com CSR (NGO OR proposal OR foundation OR grant)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:mahindra.com CSR (NGO OR foundation OR RFP OR proposal)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:axisbankfoundation.org (grant OR NGO OR proposal OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:marico.com CSR (NGO OR grant OR proposal OR \"call for\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:ltimindtree.com CSR (NGO OR RFP OR implementation partner OR proposal)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:fordfoundation.org (grant OR \"open call\" OR \"call for proposals\" OR application)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:google.org (grant OR \"open call\" OR \"call for proposals\" OR application)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:cisco.com (foundation grant OR nonprofit grant OR \"call for proposals\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:walmart.org grants (nonprofit OR community OR application)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:rockefellerfoundation.org (grant OR \"call for proposals\" OR funding opportunity)",
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:packard.org (grant OR \"call for proposals\" OR application)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:macfound.org (grant OR \"call for proposals\" OR application)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:legofoundation.com (grant OR \"call for proposals\" OR open call)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:ikeafoundation.org (grant OR \"call for proposals\" OR open call)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:globalfundforchildren.org (grant OR open call OR \"call for proposals\")",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:globalinnovation.fund (open call OR grant OR application)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:greenclimate.fund (call for proposals OR funding proposal OR readiness)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:adaptation-fund.org (call for proposals OR grant OR project funding)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:ifad.org (call for proposals OR NGO partner OR grant)",
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:unicef.org (call for proposals OR implementing partner OR EOI) NGO",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:unops.org (call for proposals OR implementing partner OR NGO)",
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:who.int (call for proposals OR grant OR research funding NGO)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:worldbank.org (grant OR \"call for proposals\" OR NGO partner)",
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
         "region": "United States",
         "query": "community development",
         "source_type": "Official Grants.gov REST API",
@@ -10913,7 +11305,7 @@
         "error": null
       }
     ],
-    "new_leads_added": 0,
+    "new_leads_added": 4,
     "irrelevant_legacy_leads_pruned": 0,
     "verification_policy": "News/social-index items are unverified leads; official Grants.gov entries require applicant-eligibility and current-deadline checks."
   },
