@@ -96,11 +96,11 @@ def is_actionable_funding_item(title: str, description: str) -> bool:
     """Reject generic NGO advice/donor directories; keep concrete funding events and calls."""
     headline = clean_text(title).lower()
     text = f"{headline} {clean_text(description).lower()}"
-    if re.match(r"^(which|who|how|where|why|can|what|before|7 steps|8 ways)\\b", headline):
+    if re.match(r"^(which|who|how|where|why|can|what|before|7 steps|8 ways)\b", headline):
         return False
-    call = re.search(r"\\b(call for proposals|call for applications|applications? (are )?open|invites? proposals|request for proposals|\\brfp\\b|\\beoi\\b|open call|seeking (an? )?(ngo|partner|implementing partner))\\b", text)
-    action = re.search(r"\\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|released funds|funds released|grant announced|funding announced|selected for funding|agreement signed|partners? with)\\b", text)
-    funding_context = re.search(r"\\b(csr|corporate|company|foundation|philanthrop(y|ic)|grant|funding|fund|nonprofit|ngo|social impact|community project)\\b", text)
+    call = re.search(r"\b(call for proposals|call for applications|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|open call|seeking (an? )?(ngo|partner|implementing partner))\b", text)
+    action = re.search(r"\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|grants?|announces?|launches?|released funds|funds released|grant announced|funding announced|selected for funding|agreement signed|partners? with)\b", text)
+    funding_context = re.search(r"\b(csr|corporate|company|foundation|philanthrop(y|ic)|grant|funding|fund|nonprofit|ngo|social impact|community project)\b", text)
     return bool(call or (action and funding_context))
 
 def infer_stage(text: str) -> str:
@@ -111,7 +111,7 @@ def infer_stage(text: str) -> str:
         return "Disbursed"
     if re.search(r"\b(agreement signed|signed an? (grant )?agreement|mou signed|memorandum of understanding signed)\b", t):
         return "Agreement signed"
-    if re.search(r"\b(approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding)\b", t):
+    if re.search(r"\b(approves?|approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding)\b", t) or re.search(r"\b(awards?|awarded|grants?)\b.{0,60}(\$|grant|nonprofit|ngo|fund)", t):
         return "Approved / sanctioned"
     if re.search(r"\b(committed|commitment of|pledged|pledges|will invest|commits? .* to)\b", t):
         return "Committed"
