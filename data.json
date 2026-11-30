@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-11-30T18:11:28+05:30",
-  "data_note": "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds.",
+  "updated_at": "2026-11-30T18:12:00+05:30",
+  "data_note": "Automated public RSS discovery runs hourly. RSS results are unverified leads. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds.",
   "records": [
     {
-      "publication_date": "2026-11-30",
+      "publication_date": "2026-11-10",
       "funder": "Sanofi Foundation",
       "recipient": "Eligible local NGO / youth-led organisation not yet selected",
       "programme": "Climate Action & Youth Resilience Call",
-      "purpose": "Climate-related child and youth health risks, community health, WASH and climate adaptation",
+      "purpose": "Community-led, youth-led approaches to protect child and youth health from climate risks; strengthen local health systems, WASH, early warning and climate-sensitive disease resilience. At least 80% of budget must go to local activities; applicant must be based in an eligible country.",
       "country": "Rest of world",
-      "geography": "Chad; Ethiopia; Kenya; Malawi; Senegal; Uganda; Zimbabwe",
+      "geography": "Chad, Ethiopia, Kenya, Malawi, Senegal, Uganda and Zimbabwe (India is not eligible)",
       "theme": "Climate resilience; youth; community health",
-      "amount": "€50,000–€100,000 per project per year",
+      "amount": "€50,000–€100,000 per project per year (12–24 months)",
       "stage": "Open RFP",
       "deadline": "2026-12-11 23:00 CET",
       "source_publication": "Sanofi Foundation official call",
       "source_url": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
-      "confidence": "Official source link; reconfirm eligibility and current status",
-      "record_type": "Snapshot — recheck"
+      "confidence": "High — official Sanofi Foundation call PDF",
+      "record_type": "Official open call — geography restricted"
     },
     {
       "publication_date": "2026-11-27T20:32:28+05:30",
