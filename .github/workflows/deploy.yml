@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "data.json"
       - "disbursements.json"
+      - "proposal_channels.json"
       - "README.md"
       - ".github/workflows/deploy.yml"
       - "assets/**"
