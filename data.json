@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T19:06:34+05:30",
+  "updated_at": "2026-11-30T19:08:55+05:30",
   "data_note": "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
     {
@@ -208,11 +208,11 @@
       "discovery_method": "Google News public RSS"
     }
   ],
-  "last_run_at": "2026-11-30T19:06:34+05:30",
+  "last_run_at": "2026-11-30T19:08:55+05:30",
   "automation": {
     "method": "Public Google News RSS search feeds",
-    "run_id": "46430075997",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46430075997",
+    "run_id": "46430477521",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46430477521",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 7,
     "feeds_succeeded": 7,
