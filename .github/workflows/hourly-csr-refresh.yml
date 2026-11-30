@@ -38,7 +38,7 @@ jobs:
       - name: Sync latest repository state before collecting
         run: git pull --rebase origin main
 
-      - name: Discover Grant Notices and Public Notices
+      - name: Discover public CSR and philanthropy notices
         run: python3 scripts/update_csr_feed.py
 
       - name: Check country, thematic and proposal-channel source freshness
