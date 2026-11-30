@@ -1,7 +1,7 @@
 {
   "as_of": "2026-11-30",
   "title": "Global CSR & Corporate Giving Country Matrix",
-  "scope_note": "Priority global markets across six regions where corporate CSR, corporate philanthropy or social investment activity is material. The matrix currently tracks 40 priority countries/markets; it is not a rank order and not a census of every country on Earth. Markets with no verified national aggregate remain listed as data gaps.",
+  "scope_note": "Priority global markets across six regions where corporate CSR, corporate philanthropy or social investment activity is material. The matrix currently tracks 42 priority countries/markets; it is not a rank order and not a census of every country on Earth. Markets with no verified national aggregate remain listed as data gaps.",
   "methodology": "No single authoritative worldwide dataset reports all corporate CSR cash disbursements on a consistent basis. National measures vary: statutory CSR expenditure, corporate charitable donations, estimated company giving, corporate social investment, tax-reported gifts, and sampled-company surveys. Every figure is shown in its original currency with year, coverage and definition. Figures are not converted or summed into a misleading world total. Saudi Arabia's programme value is explicitly not confirmed as disbursed.",
   "countries": [
     {
@@ -36,6 +36,22 @@
       "source_name": "No comparable national aggregate verified",
       "source_url": null,
       "activity_note": "Priority European market; national giving definitions and coverage require further source validation."
+    },
+    {
+      "country": "Bangladesh",
+      "region": "Asia-Pacific",
+      "status": "sample_or_proxy",
+      "value": 464.33,
+      "unit": "BDT crore",
+      "display_value": "৳464.33 crore",
+      "period": "FY 2024–25",
+      "metric": "CSR expenditure reported by banks and finance companies",
+      "coverage": "Bangladesh Bank reports BDT 4,573.4 million by banks and BDT 69.90 million by finance companies in FY25 (combined BDT 4,643.3 million = BDT 464.33 crore). This covers regulated banks and finance companies only, not all Bangladeshi corporate CSR.",
+      "stage": "Reported sector CSR expenditure — financial institutions only",
+      "confidence": "High — Bangladesh Bank annual report; limited sector coverage",
+      "source_name": "Bangladesh Bank — Annual Report 2024–2025, Chapter 7 / Tables 7.04 and 7.05",
+      "source_url": "https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf",
+      "activity_note": "Banks spent BDT 4,573.4m and finance companies BDT 69.90m. Not a whole-economy corporate CSR total."
     },
     {
       "country": "Belgium",
@@ -432,6 +448,22 @@
       "activity_note": "Priority European market."
     },
     {
+      "country": "Pakistan",
+      "region": "Asia-Pacific",
+      "status": "sample_or_proxy",
+      "value": 14,
+      "unit": "PKR billion",
+      "display_value": "≈ PKR 14 billion",
+      "period": "FY 2023–24",
+      "metric": "CSR contributions by OICCI member companies",
+      "coverage": "OICCI's CSR report for FY 2023–24 reports member companies' aggregate social contributions at around PKR 14bn and over 45 million beneficiaries. OICCI members are a defined corporate cohort; this is not the national corporate sector total.",
+      "stage": "Reported CSR contributions by member-company cohort",
+      "confidence": "Medium-high — OICCI member report; not national coverage",
+      "source_name": "Overseas Investors Chamber of Commerce and Industry — CSR Report 2023–24",
+      "source_url": "https://www.oicci.org/app/media/2025/04/CSR-report-2024.pdf",
+      "activity_note": "PCP Corporate Philanthropy Survey release also publicised PKR 25.44bn, but contemporaneous reporting differs on whether the reference year is 2023 or 2024; this matrix does not use that disputed-period value as a national metric."
+    },
+    {
       "country": "Philippines",
       "region": "Asia-Pacific",
       "status": "gap",
@@ -695,7 +727,7 @@
     }
   ],
   "methodology_rules": [
-    "This roster covers 37 priority markets across six regions; it is not a rank order and does not mean every market has a verified national total.",
+    "The roster covers 42 priority markets across six regions; it is not a rank order and not a census of every sovereign state.",
     "Reported statutory CSR expenditure, corporate donations, business giving, corporate social investment, tax-deducted gifts and company-sample surveys are different measures.",
     "Do not add amounts in different currencies, years or definitions. The matrix does not calculate a single worldwide CSR disbursement total.",
     "Country entries marked 'Not publicly comparable' are data gaps, not zero spending.",
