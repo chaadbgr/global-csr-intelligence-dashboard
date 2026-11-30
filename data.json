@@ -300,12 +300,13 @@
       "geography": "Initial focus: West Bengal and wider eastern India",
       "theme": "Healthcare; diagnostics; public hospital capacity",
       "amount": "Not disclosed",
-      "stage": "Open RFP",
+      "stage": "Supplier procurement · not NGO grant",
       "deadline": "2026-12-04 17:00 IST",
       "source_publication": "TCG Foundation official EOI PDF",
       "source_url": "https://www.tcgcrest.org/wp-content/uploads/2026/11/TCG_Foundation_Open_Call_EOI-2.pdf",
-      "confidence": "High — primary foundation document; verify amendments before submission",
-      "record_type": "Manually curated opportunity — procurement EOI"
+      "confidence": "Official EOI, but this is a procurement/supply opportunity rather than a CSR project-funding call for NGOs.",
+      "record_type": "Procurement notice — separate from NGO project funding",
+      "feed_query": "Separate procurement notice; excluded from NGO funding opportunity count"
     },
     {
       "publication_date": "2026-11-25T05:30:00+05:30",
