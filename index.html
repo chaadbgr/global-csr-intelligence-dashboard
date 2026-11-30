@@ -77,12 +77,36 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 @media(max-width:900px){.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-filters{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.featured-market-grid{grid-template-columns:1fr}.market-kpis{gap:8px}.market-kpi .k-value{font-size:21px}.market-filters{grid-template-columns:1fr}}
 
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.theme-panel{background:linear-gradient(150deg,#0d1e30,#091523);border:1px solid #24445f;border-radius:12px;padding:16px;min-width:0}
+.theme-panel h3{font-size:14px;margin:0;color:#dcecf7}
+.theme-meta{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+.theme-bars{display:grid;gap:11px;margin-top:16px}
+.theme-row{display:grid;grid-template-columns:minmax(130px,1.1fr) minmax(80px,2fr) auto;gap:10px;align-items:center}
+.theme-label{font-size:11px;color:#c5d7e5;line-height:1.25}
+.theme-track{height:11px;border-radius:10px;background:#1a3045;overflow:hidden}
+.theme-fill{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#2883be,#5ce1e6)}
+.theme-value{font-size:11px;font-weight:700;color:#e5f5ff;white-space:nowrap;text-align:right}
+.theme-rank{font-size:9px;color:var(--muted);margin-top:3px}
+.theme-table{width:100%;min-width:580px;border-collapse:collapse}
+.theme-table th,.theme-table td{padding:8px 10px;border-bottom:1px solid #183047;text-align:left;font-size:11px}
+.theme-table th{font-size:10px;color:#8caec5;letter-spacing:.8px;text-transform:uppercase}
+.theme-note{font-size:11px;color:#a8bed0;line-height:1.6;margin-top:12px}
+.theme-source{font-size:11px;margin-top:12px}
+.theme-source a{color:var(--cyan)}
+.theme-stat{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.theme-stat span{font-size:10px;color:#c1d5e5;border:1px solid #24445f;border-radius:7px;padding:6px 9px}
+.theme-stat b{color:var(--cyan)}
+@media(max-width:900px){.theme-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.theme-row{grid-template-columns:minmax(100px,1fr) minmax(55px,1.3fr) auto;gap:6px}.theme-value{font-size:10px}.theme-label{font-size:10px}}
+
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">HOURLY RSS WATCH</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
-<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button></nav>
+<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button></nav>
 <section id="fundingTab" class="tab-panel">
 <div class="notice">AUTOMATED DISCOVERY: Public CSR and philanthropy RSS feeds are checked hourly. New feed matches are unverified leads until confirmed on a primary source. No paid APIs or AI tokens are used. Manual CSV/JSON import is also available.</div>
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
@@ -110,7 +134,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 <section id="disbursementTab" class="tab-panel" hidden>
   <div class="sectionhead"><h2>07 / Global CSR &amp; Corporate Giving Country Matrix</h2><span class="tiny" id="disbAsOf">Source dataset date</span></div>
-  <div class="observatory-intro"><strong>Global priority-market coverage — not a false “world total”.</strong><br>Forty-two priority countries/markets across Asia-Pacific, Europe, North America, Latin America, the Middle East and Africa are listed below. Some publish national figures; others only provide a company sample or no comparable national aggregate. A missing figure is never treated as zero.</div>
+  <div class="observatory-intro"><strong>Global priority-market coverage — not a false “world total”.</strong><br>Only countries with a verified numeric source-backed indicator are listed. Countries with no verified figure have been taken off the grid.</div>
   <div id="disbStatus" class="tiny" style="margin:0 0 10px">Loading global country data…</div>
   <div class="market-kpis" id="disbSummary"><div class="market-kpi">Loading market coverage…</div></div>
   <div class="sectionhead"><h2>08 / Major reported national and sample indicators</h2><span class="tiny">Original currency · period · source basis shown</span></div>
@@ -160,7 +184,38 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
     <div class="observatory-intro" style="margin:14px 0 0"><strong>No invented global sum:</strong> country totals use different definitions, currencies, reporting years and coverage. The dashboard therefore does not add India statutory CSR, US corporate giving, European business donations or sample-based CSI figures into one headline number.</div>
   </div>
 </section>
-<div class="footer"><span><strong style="color:var(--cyan)">ASHRUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · CREATOR OF THIS INTELLIGENCE DASHBOARD</span><span>Hourly public RSS discovery · Free GitHub Pages · No paid API or AI tokens · Dashboard v2.0 · 42-market global matrix</span></div>
+
+<section id="thematicTab" class="tab-panel" hidden>
+ <div class="sectionhead"><h2>13 / CSR &amp; Thematic Funding Observatory</h2><span class="tiny" id="themeAsOf">Source-backed thematic analysis</span></div>
+ <div class="observatory-intro"><strong>Which causes attract the most funding?</strong><br>This view separates India's statutory CSR spending from global private philanthropy for development. The two datasets use different definitions and are never combined.</div>
+ <div class="theme-grid">
+  <article class="theme-panel">
+   <h3>India · Actual statutory CSR expenditure by theme</h3>
+   <div class="theme-meta" id="indiaThemeMeta">FY 2024–25 · INR crore · Government of India, MCA21 filings</div>
+   <div class="theme-stat" id="indiaThemeStats"></div>
+   <div class="theme-bars" id="indiaThemeBars"><div class="empty">Loading Indian sector allocations…</div></div>
+   <div class="theme-note">Top thematic allocations based on official development-sector expenditure. Bar widths show each sector's share of India's reported CSR total for the year; detailed amounts remain in INR crore.</div>
+   <div class="theme-source"><a id="indiaThemeSource" href="https://sansad.in/getFile/annex/271/AS17_dnwJ73.pdf?source=pqars" target="_blank" rel="noopener">Official Government of India sector-wise statement ↗</a> · <a href="https://mcacdm.nic.in/csr-data" target="_blank" rel="noopener">MCA CSR data portal ↗</a></div>
+  </article>
+  <article class="theme-panel">
+   <h3>Global · Private philanthropy for development</h3>
+   <div class="theme-meta" id="globalThemeMeta">2020–2023 · USD billion, constant 2023 prices · OECD</div>
+   <div class="theme-stat" id="globalThemeStats"></div>
+   <div class="theme-bars" id="globalThemeBars"><div class="empty">Loading global sector allocations…</div></div>
+   <div class="theme-note"><strong>Important:</strong> OECD's global dataset covers private philanthropy for development, not corporate CSR alone. It provides an international thematic comparison, but must not be presented as a global corporate-CSR-only ranking.</div>
+   <div class="theme-source"><a id="globalThemeSource" href="https://www.oecd.org/en/publications/private-philanthropy-for-development-third-edition_98e676c0-en/full-report/trends-in-private-philanthropy-for-sustainable-development_90c80705.html" target="_blank" rel="noopener">OECD sector allocation and Figure 2.21 ↗</a></div>
+  </article>
+ </div>
+ <div class="sectionhead"><h2>14 / Full India sector breakdown</h2><span class="tiny">All 29 Schedule VII development sectors · FY 2024–25</span></div>
+ <div class="panel">
+  <div class="filters"><input id="themeSearch" placeholder="Filter sector / thematic area…"><select id="themeSort"><option value="amount">Highest funding first</option><option value="az">Sector A–Z</option><option value="share">Highest share first</option></select></div>
+  <div class="tablewrap"><table class="theme-table"><thead><tr><th>Rank</th><th>Thematic area / development sector</th><th>Expenditure (₹ crore)</th><th>Share of India total</th></tr></thead><tbody id="indiaThemeRows"><tr><td colspan="4" class="empty">Loading sector breakdown…</td></tr></tbody></table></div>
+  <div class="theme-note">The sector values are taken from the annexure to Rajya Sabha Starred Question No. 17, answered 21 July 2026. The source reports data updated up to 31 March 2026. Small differences in summing displayed sector figures may occur because source values are rounded to two decimals.</div>
+ </div>
+ <div class="sectionhead"><h2>15 / What the data says</h2></div>
+ <div class="panel" id="themeInsights"><div class="empty">Loading thematic insights…</div></div>
+</section>
+<div class="footer"><span><strong style="color:var(--cyan)">ASHRUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · CREATOR OF THIS INTELLIGENCE DASHBOARD</span><span>Hourly public RSS discovery · Free GitHub Pages · No paid API or AI tokens · Dashboard v2.1 · verified country data + thematic funding</span></div>
 </main>
 <script>
 const fallbackRecords=[{"publication_date":"2026-11-30","funder":"Sanofi Foundation","recipient":"Eligible local NGO / youth-led organisation not yet selected","programme":"Climate Action & Youth Resilience Call","purpose":"Climate-related child and youth health risks, community health, WASH and climate adaptation","country":"Rest of world","geography":"Chad; Ethiopia; Kenya; Malawi; Senegal; Uganda; Zimbabwe","theme":"Climate resilience; youth; community health","amount":"€50,000–€100,000 per project per year","stage":"Open RFP","deadline":"2026-12-11 23:00 CET","source_publication":"Sanofi Foundation official call","source_url":"https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf","confidence":"Official source link; reconfirm eligibility and current status","record_type":"Snapshot — recheck"},{"publication_date":"2026-11-27T20:32:28+05:30","published_at_utc":"2026-11-27T15:02:28+00:00","funder":"Not disclosed","recipient":"Not disclosed","programme":"Call for Proposals: Foundations for Stability Programme - fundsforNGOs","purpose":"Call for Proposals: Foundations for Stability Programme fundsforNGOs","country":"Not disclosed","geography":"Not disclosed","theme":"Not classified from headline","amount":"Not disclosed","stage":"Open RFP","source_publication":"fundsforNGOs","source_url":"https://news.google.com/rss/articles/CBMingFBVV95cUxQTmM3MExUU0t4S0VuTDQzMDlrZWhVcFJUa3l3SlAyMmhDVU9XZ2xPM2tVQ21IOThKY0E5N25NWFZWNDBpUmdDc3UtcWMwRWF3cDNaUVBmbmhwcGpHTVlGZ1FoUmR6bHlQZnhlcmMzSDhUX1ZUc1kwSkZZZ3c3RVFLcUFHeUpVRW1WV1drbmJyZmN1RnNUVWtRX0hTWkhUZ9IBowFBVV95cUxNNEFrNzA1Um0xSnhkUkxSTnBEOUtYREhOMWJyekx6UlNlM29JaWtSQUVxMktTSUZ6dVpPTk1hY2xub0ljSS0yTTVKeF9ObjFlNVpuMXdwT1NxbG1VQ0o0VzhpeEstOVJKMWw1NU45RFZMTUZ4Sy1jbGl1cjkxYUxTOXpoc0RLV0NDRUhMWWlST2xraTkzMFJBXzFwLThUSkhGaGpv?oc=5","confidence":"Low — third-party RSS discovery; primary-source confirmation pending","record_type":"Unverified lead","feed_region":"Global","feed_query":"\"call for proposals\" corporate foundation NGO","discovery_method":"Google News public RSS"},{"publication_date":"2026-11-27","funder":"YES Foundation","recipient":"Implementation partner not yet selected","programme":"YES Sashakt – Integrated Rural Livelihoods Project","purpose":"Climate-resilient agriculture, tribal livelihoods, integrated farming, SHGs/FPOs and market-linked skilling in Wada and Vikramgad, Palghar, Maharashtra","country":"India","geography":"Palghar district, Maharashtra","theme":"Rural livelihoods; agriculture; climate resilience; tribal development","amount":"₹2 crore (FY 2026–27 allocation)","stage":"Open RFP","deadline":"2026-12-07 10:00 IST","source_publication":"YES Foundation official RFP","source_url":"https://www.yesfoundation.in/pdf/rfp-for-yes-sashakt-palghar.pdf","confidence":"Official source link; reconfirm current status","record_type":"Snapshot — recheck"},{"publication_date":"2026-11-27","funder":"YES Foundation","recipient":"Skill-development centre partner not yet selected","programme":"YES Sashakt Kendra – Integrated Rural Livelihoods Project","purpose":"Vocational training, digital skills, financial literacy, self-employment and placement in Ranebennur, Haveri, Karnataka","country":"India","geography":"Haveri district, Karnataka","theme":"Skills; youth employability; livelihoods","amount":"Up to ₹70 lakh (FY 2026–27)","stage":"Open RFP","deadline":"2026-12-07 10:00 IST","source_publication":"YES Foundation official RFP","source_url":"https://www.yesfoundation.in/pdf/rfp-for-yes-sashakt-kendra-haveri.pdf","confidence":"Official source link; reconfirm current status","record_type":"Snapshot — recheck"},{"publication_date":"2026-11-27","funder":"YES Foundation","recipient":"Eligible incubator or academic institution partner not yet selected","programme":"YES Sashakt – Incubation Partnership","purpose":"Incubation support for rural enterprises, agriculture, artisan and micro-enterprises, digital and financial inclusion","country":"India","geography":"Rural India","theme":"Rural entrepreneurship; livelihoods; agriculture","amount":"₹1.5 crore (FY 2026–27 programme budget)","stage":"Open RFP","deadline":"2026-12-07 10:00 IST","source_publication":"YES Foundation official RFP","source_url":"https://www.yesfoundation.in/pdf/incubation-partnership-rfp.pdf","confidence":"Official source link; reconfirm current status","record_type":"Snapshot — recheck"},{"publication_date":"2026-11-26","funder":"TCG Foundation (CSR Trust of The Chatterjee Group)","recipient":"Government hospitals in West Bengal and wider eastern India (hospital recipients to be identified); EOI respondents are diagnostic-system manufacturers/suppliers","programme":"TCGF/HEALTH/EOI/2026-27/001 — Point-of-Care Genetic & Molecular Diagnostic Testing Systems","purpose":"Vendor procurement EOI to identify suppliers of point-of-care genetic and molecular diagnostic systems, consumables, installation, training and support for donation to government hospitals. This is a supplier opportunity, not an NGO cash grant.","country":"India","geography":"Initial focus: West Bengal and wider eastern India","theme":"Healthcare; diagnostics; public hospital capacity","amount":"Not disclosed","stage":"Open RFP","deadline":"2026-12-04 17:00 IST","source_publication":"TCG Foundation official EOI PDF","source_url":"https://www.tcgcrest.org/wp-content/uploads/2026/11/TCG_Foundation_Open_Call_EOI-2.pdf","confidence":"High — primary foundation document; verify amendments before submission","record_type":"Manually curated opportunity — procurement EOI"},{"publication_date":"2026-11-24T22:03:29+05:30","published_at_utc":"2026-11-24T16:33:29+00:00","funder":"Not disclosed","recipient":"Not disclosed","programme":"Dunkin' Joy Awards $35,000 in Augusta Grants - Wisevoter","purpose":"Dunkin' Joy Awards $35,000 in Augusta Grants Wisevoter","country":"Not disclosed","geography":"Not disclosed","theme":"Not classified from headline","amount":"$35,000","stage":"Approved / sanctioned","source_publication":"Wisevoter","source_url":"https://news.google.com/rss/articles/CBMijgFBVV95cUxOM3AwcVMtWDNfNF92OGdmTDRPbDF0cHZmbnc0XzZCRDB5STNlNWVfQmdhRFNpdFR3c3g3WnNRQzhZZXBhMG9QRmtiUDVOLUd1a1dTOVdpUzJyclkySTR4RmVSV0Y0WXRLVlc3enAxOEN5c3NzSzJJdUhqbVVRd0lESEpiWmVob2xfaDhJeXN3?oc=5","confidence":"Low — third-party RSS discovery; primary-source confirmation pending","record_type":"Unverified lead","feed_region":"Global","feed_query":"\"corporate foundation\" grants nonprofit funding","discovery_method":"Google News public RSS"},{"publication_date":"2026-11-24T21:25:46+05:30","published_at_utc":"2026-11-24T15:55:46+00:00","funder":"Not disclosed","recipient":"Not disclosed","programme":"Andersen foundation approves $25,000 for nonprofits serving Goodyear - yourvalley.net","purpose":"Andersen foundation approves $25,000 for nonprofits serving Goodyear yourvalley.net","country":"Not disclosed","geography":"Not disclosed","theme":"Not classified from headline","amount":"$25,000","stage":"Approved / sanctioned","source_publication":"yourvalley.net","source_url":"https://news.google.com/rss/articles/CBMi0gFBVV95cUxQemFfQnNjOHlFWWFmZ1V5YW8tcXk5SVRmVmZGTVpwR0hFTGRhNFFRM2lkOWU5bGVkUG5FX3hsUloycFh2N2NKWGpiWW8yblRWMlBZOXBzNFBnWVNXRVptbC1BYlp5eTEwVlhPbWRHdTJNdHhfYXRnNFhLTkN3WFZRSGhNeU5qLWVJV3dkMEFvbHVPMGE1a20weFpXa2NNZlYwUFZqY2pueC0tVDhPXzJNZktHZXhpbjA1WVN6clFVa2pQU05mRzZDeGhJMUlqczVkX1E?oc=5","confidence":"Low — third-party RSS discovery; primary-source confirmation pending","record_type":"Unverified lead","feed_region":"Global","feed_query":"\"corporate foundation\" grants nonprofit funding","discovery_method":"Google News public RSS"},{"publication_date":"2026-11-21T17:55:47+05:30","published_at_utc":"2026-11-21T12:25:47+00:00","funder":"Not disclosed","recipient":"Not disclosed","programme":"CLA Foundation Grants $10,000 to Fall River Animal Rescue - Wisevoter","purpose":"CLA Foundation Grants $10,000 to Fall River Animal Rescue Wisevoter","country":"Not disclosed","geography":"Not disclosed","theme":"Not classified from headline","amount":"$10,000","stage":"Approved / sanctioned","source_publication":"Wisevoter","source_url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxNRER6OTlBRlBQUmpjZzBsRlVLWXU0X2RidmZHQ0tzT25Wa2NOWFZZSmRKUUYyWVgxWE4wQ2JFMUljRFVDVjVPMFRDS0t4RTdGdXB1Tm10WjJORy1HUGdKaXg4d283QVJSV1ltV3lJT0taZExBeUtCRWVockUwNU1FS292eHpuU3dSUDhsQ1hDT3NCQ3FFWm1yLTFrSm10UmY3bVNj?oc=5","confidence":"Low — third-party RSS discovery; primary-source confirmation pending","record_type":"Unverified lead","feed_region":"Global","feed_query":"\"corporate foundation\" grants nonprofit funding","discovery_method":"Google News public RSS"},{"publication_date":"2026-11-20T13:30:00+05:30","published_at_utc":"2026-11-20T08:00:00+00:00","funder":"Not disclosed","recipient":"Not disclosed","programme":"Call for Proposals: Supporting Farmers’ Organizations to Deliver Rapid Crisis Response and Strengthen Rural Resilience - fundsforNGOs","purpose":"Call for Proposals: Supporting Farmers’ Organizations to Deliver Rapid Crisis Response and Strengthen Rural Resilience fundsforNGOs","country":"Not disclosed","geography":"Not disclosed","theme":"Livelihoods / agriculture","amount":"Not disclosed","stage":"Open RFP","source_publication":"fundsforNGOs","source_url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxNblRnUHhjbDc1OUZyOFNuN2tmOFdCRGRBdWc4Zk5NdzJuWmdTdXY2VjRCU2g1QTRoMVFpT2RSUW5zWUFLSnNMSEFvbXlwSFpBcGtxVVQ0d3Y3bDJCVjhNWTZBM05IamNYclN6alJjcy1wTURRdGhCdlVkWEVONEU0X0lpRHFoOTJjVkdHOXRWU3N1OWc0bFJWelhNcGlOUWpyNER5eFhTY2xhSFl0Q25LR2w4a9IBuAFBVV95cUxNZE5wblVPczF5MW5Qb05kRFB6eGNKUGJoRUhHMTZBc1B3NlBtTnBPTy1Ielk1VE1JZmt2d3RFVVRmTjdQWmQ0T0ZiZ19OYnBmNUZaQXV1dml4N1BoTlBSNWpEMnh4RXdpejVtNnNHMXFVdXNZc0VKZnJpNklOcTR5dmFHOEZfanhuSlN1WFM0LXFFaWMydmNIZXROcU5DOU1DYTY1cVZoQzAxUXhKd2d2NFVlV1M1bmVH?oc=5","confidence":"Low — third-party RSS discovery; primary-source confirmation pending","record_type":"Unverified lead","feed_region":"Global","feed_query":"\"call for proposals\" corporate foundation NGO","discovery_method":"Google News public RSS"},{"publication_date":"2026-11-17T11:20:57+05:30","published_at_utc":"2026-11-17T05:50:57+00:00","funder":"Not disclosed","recipient":"Not disclosed","programme":"Call for Proposals: Box Impact Fund for Nonprofit Digital Transformation - fundsforNGOs","purpose":"Call for Proposals: Box Impact Fund for Nonprofit Digital Transformation fundsforNGOs","country":"Not disclosed","geography":"Not disclosed","theme":"Digital inclusion / technology","amount":"Not disclosed","stage":"Open RFP","source_publication":"fundsforNGOs","source_url":"https://news.google.com/rss/articles/CBMirAFBVV95cUxONldsenVUdnU2N2V1OWIwTGxpMVpXV2Q3dWo3eENPNEtvbVh6Q3lqWUdCR0JEOGJCX1gyRk9WTVBxbk12UFVmUmpOdjdKd2trRW9lTnI4SnE3Vk92eHlzNHB0ZTZrSEpNcGNNNm1QRXg5R0pvb0FtODNfVzZpbkpORkt4ZVVhRE5zamJZazBJN0hFQzAtRGJvX3VZNDhOZHVVMzZsaDFOamFxU3h10gGyAUFVX3lxTE4zS05QYVNYY2V0X3h0WGx0WUVmQ01lak5HTmZ0clRNaGQ4ZWd6SnVFaE1GZmxPdzRuSkRWUjlDdUdjbkdwR1JwTUdxOUJoNDc5NWlhTC1sYTR0TGlkZTVwRmx6Z2c2R1M1S3BXVTJjTFlyb19zMHpNSk5MRnMxUVQyNFAwcHRid29sM3lRdzdha1hrSWtOZHJLZm9lTUVoLU5NTFY1Z0dzc0YyRGtzM3RRbnc?oc=5","confidence":"Low — third-party RSS discovery; primary-source confirmation pending","record_type":"Unverified lead","feed_region":"Global","feed_query":"\"call for proposals\" corporate foundation NGO","discovery_method":"Google News public RSS"}];
@@ -218,18 +273,18 @@ fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("
 
 
 function renderDisbursementObservatory(data){
- const countries=Array.isArray(data.countries)?data.countries:[];
+ const countries=(Array.isArray(data.countries)?data.countries:[]).filter(x=>x.value!==null&&x.status!=="partial_context"&&x.status!=="initiative_value");
  const summary=$("disbSummary");
  const national=countries.filter(x=>x.status==="national_reported"||x.status==="national_estimate").length;
  const sample=countries.filter(x=>x.status==="sample_or_proxy").length;
- const noNational=countries.filter(x=>x.status==="gap"||x.status==="partial_context").length;
+ const noNational=0;
  $("disbAsOf").textContent="Research snapshot · "+(data.as_of||"date not supplied");
  $("disbStatus").textContent="Tracking "+countries.length+" priority countries/markets across six regions. "+countries.filter(x=>x.value!==null).length+" have a numeric reference value; this is not a complete global spending census.";
  summary.innerHTML=[
-  ["Priority markets",countries.length,"Across six world regions"],
+  ["Countries shown",countries.length,"Verified numeric indicators only"],
   ["National figures / estimates",national,"Country-level series or estimates"],
   ["Samples / proxies",sample,"Company cohorts, surveys or tax proxies"],
-  ["No full national total",noNational,"Not publicly comparable; not zero"]
+  ["Regions covered",new Set(countries.map(x=>x.region)).size,"Only regions with quantified entries"]
  ].map(x=>'<div class="market-kpi"><div class="k-label">'+esc(x[0])+'</div><div class="k-value">'+x[1]+'</div><div class="k-note">'+esc(x[2])+'</div></div>').join("");
  const featured=countries.filter(x=>x.featured);
  $("disbCards").innerHTML=featured.map(item=>'<article class="featured-market"><div class="country">'+esc(item.country)+'</div><div class="figure">'+esc(item.display_value||"Not disclosed")+'</div><div class="period">'+esc(item.period||"Period not supplied")+' · '+esc(item.region)+'</div><div class="scope">'+esc(item.metric||"Corporate giving metric")+'</div><div class="scope">'+esc(item.coverage||"Coverage not supplied")+'</div>'+(item.source_url?'<div class="scope"><a href="'+esc(item.source_url)+'" target="_blank" rel="noopener">View source ↗</a></div>':'')+'</article>').join("")||'<div class="empty">No featured country indicators.</div>';
@@ -239,9 +294,7 @@ function renderDisbursementObservatory(data){
  const typeFor=x=>{
   if(x.status==="national_reported"||x.status==="national_estimate")return "national";
   if(x.status==="sample_or_proxy")return "sample";
-  if(x.status==="initiative_value")return "initiative";
-  if(x.status==="partial_context")return "partial";
-  return "gap";
+  return "sample";
  };
  const labelFor=x=>({
   national_reported:"National reported data",
@@ -267,10 +320,10 @@ function renderDisbursementObservatory(data){
    }
    return a.country.localeCompare(b.country);
   });
-  $("disbRowsCount").textContent="Showing "+rows.length+" of "+countries.length+" priority markets. Amounts are not ranked across different currencies or definitions.";
+  $("disbRowsCount").textContent="Showing "+rows.length+" of "+countries.length+" countries with source-backed numeric data. Amounts are not ranked across different currencies or definitions.";
   $("disbRows").innerHTML=rows.length?rows.map(x=>{
-   const gap=x.status==="gap"||x.status==="partial_context";
-   const initiative=x.status==="initiative_value";
+   const gap=false;
+   const initiative=false;
    const source=x.source_url?'<a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name||"Open source")+' ↗</a>':'<span class="small">No comparable national source verified</span>';
    return '<tr><td><b>'+esc(x.country)+'</b><div class="small">'+esc(x.region)+'</div></td><td><div class="amount">'+esc(x.display_value||"Not disclosed")+'</div><div class="small">'+esc(x.metric||"Country measure")+'</div></td><td>'+esc(x.period||"Not disclosed")+'</td><td>'+esc(x.coverage||"Coverage not disclosed")+'<div class="small">'+esc(x.stage||"Stage not supplied")+'</div></td><td><span class="coverage-chip '+(gap?"gap":initiative?"initiative":"")+'">'+esc(labelFor(x))+'</span><div class="small">'+esc(x.confidence||"Not rated")+'</div></td><td>'+source+'</td></tr>';
   }).join(""):'<tr><td colspan="6" class="empty">No countries match these filters.</td></tr>';
@@ -288,12 +341,54 @@ function renderDisbursementObservatory(data){
  $("usaDisbTrend").innerHTML=usa?bars(usa.series):'<div class="empty">USA annual data unavailable</div>';
  $("globalBenchmarks").innerHTML=(data.global_benchmarks||[]).map(x=>'<article class="benchmark-card"><div class="tiny">'+esc(x.label)+'</div><div class="figure">'+esc(x.display_value)+'</div><div class="tiny">'+esc(x.period)+'</div><p class="muted">'+esc(x.scope)+'</p><a class="source-link" href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name)+' ↗</a></article>').join("")||'<div class="empty">No global context datasets loaded.</div>';
  $("disbMethod").innerHTML=(data.methodology_rules||[]).map(x=>'<li>'+esc(x)+'</li>').join("")||'<li>See individual source notes.</li>';
+
+ const themes=data.thematic_data||{};
+ function renderThemeChart(containerId,rows,unit,total){
+  const container=$(containerId);
+  if(!Array.isArray(rows)||!rows.length){container.innerHTML='<div class="empty">No verified sector allocation data available.</div>';return;}
+  const sorted=[...rows].sort((a,b)=>b.amount-a.amount);
+  const max=Math.max(1,...sorted.map(x=>x.amount));
+  container.innerHTML=sorted.slice(0,12).map((x,i)=>{
+   const w=(x.amount/max)*100;
+   const amount=unit==="INR crore"?"₹"+Number(x.amount).toLocaleString("en-IN",{maximumFractionDigits:2})+" Cr":"$"+Number(x.amount).toFixed(1)+"bn";
+   const pct=x.share_pct!==undefined?Number(x.share_pct).toFixed(1)+"%":(x.amount/total*100).toFixed(1)+"%";
+   return '<div><div class="theme-row"><div class="theme-label">'+esc(x.sector)+'</div><div class="theme-track"><span class="theme-fill" style="width:'+w.toFixed(2)+'%"></span></div><div class="theme-value">'+amount+'</div></div><div class="theme-rank">#'+(i+1)+' · '+pct+' of reported total</div></div>';
+  }).join("");
+ }
+ const indiaTheme=themes.india_csr;
+ if(indiaTheme){
+  $("indiaThemeMeta").textContent=indiaTheme.period+" · ₹ crore · "+indiaTheme.source_name;
+  $("indiaThemeStats").innerHTML='<span>Total statutory CSR <b>₹'+Number(indiaTheme.total).toLocaleString("en-IN")+' Cr</b></span><span>Development sectors <b>'+indiaTheme.sectors.length+'</b></span><span>Top theme <b>'+esc([...indiaTheme.sectors].sort((a,b)=>b.amount-a.amount)[0].sector)+'</b></span>';
+  renderThemeChart("indiaThemeBars",indiaTheme.sectors,indiaTheme.unit,indiaTheme.total);
+  $("indiaThemeSource").href=indiaTheme.source_url;
+  const sortRows=()=>{
+   const q=$("themeSearch").value.trim().toLowerCase(),sort=$("themeSort").value;
+   let rows=indiaTheme.sectors.filter(x=>x.sector.toLowerCase().includes(q));
+   rows.sort(sort==="az"?(a,b)=>a.sector.localeCompare(b.sector):sort==="share"?(a,b)=>b.share_pct-a.share_pct:(a,b)=>b.amount-a.amount);
+   $("indiaThemeRows").innerHTML=rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.sector)+'</td><td><b>'+Number(x.amount).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></td><td>'+Number(x.share_pct).toFixed(2)+'%</td></tr>').join("")||'<tr><td colspan="4" class="empty">No matching thematic area.</td></tr>';
+  };
+  $("themeSearch").addEventListener("input",sortRows);
+  $("themeSort").addEventListener("change",sortRows);
+  sortRows();
+  const top=[...indiaTheme.sectors].sort((a,b)=>b.amount-a.amount).slice(0,3);
+  $("themeInsights").innerHTML='<p class="muted">In India FY 2024–25, <strong>Education</strong> received the largest reported statutory CSR allocation at ₹13,877.34 crore ('+top[0].share_pct.toFixed(2)+'%). <strong>Health Care</strong> ranked second at ₹8,530.60 crore (20.91%), followed by <strong>Environmental Sustainability</strong> at ₹3,396.75 crore (8.33%). Together, these three sectors represent approximately '+top.reduce((a,x)=>a+x.share_pct,0).toFixed(2)+'% of reported Indian CSR expenditure.</p>';
+ }else{$("themeInsights").textContent="India thematic dataset unavailable.";}
+ const globalTheme=themes.global_development_philanthropy;
+ if(globalTheme){
+  $("globalThemeMeta").textContent=globalTheme.period+" · US$ billion, constant 2023 prices · "+globalTheme.source_name;
+  $("globalThemeStats").innerHTML='<span>Tracked philanthropy <b>US$'+Number(globalTheme.total).toFixed(1)+'bn</b></span><span>Top global theme <b>Health</b></span><span>Health share <b>40%</b></span>';
+  renderThemeChart("globalThemeBars",globalTheme.sectors,globalTheme.unit,globalTheme.total);
+  $("globalThemeSource").href=globalTheme.source_url;
+ }else{
+  $("globalThemeBars").innerHTML='<div class="empty">No verified global thematic dataset available.</div>';
+ }
+ $("themeAsOf").textContent="India FY 2024–25 · OECD global data 2020–2023";
+
 }
 document.querySelectorAll(".tab-button").forEach(button=>button.addEventListener("click",()=>{
  const target=button.getAttribute("data-tab-target");
  document.querySelectorAll(".tab-button").forEach(b=>b.classList.toggle("active",b===button));
- document.getElementById("fundingTab").hidden=target!=="fundingTab";
- document.getElementById("disbursementTab").hidden=target!=="disbursementTab";
+ document.querySelectorAll(".tab-panel").forEach(panel=>panel.hidden=panel.id!==target);
 }));
 fetch(new URL("disbursements.json",window.location.href).toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("disbursements.json HTTP "+r.status);return r.json()}).then(renderDisbursementObservatory).catch(err=>{$("disbStatus").textContent="Disbursement data could not be loaded: "+err.message;});
 
