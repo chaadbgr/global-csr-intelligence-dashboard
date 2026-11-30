@@ -142,7 +142,10 @@ function eligibleRfp(r,p){
  if(!intl&&!isIndiaOpportunity(r))return false;
  const hit=themeMatch([r.theme,r.purpose,r.programme].join(" "),p.themes);
  if(!hit.length)return false;
- const geo=[r.country,r.geography,r.purpose].join(" ").toLowerCase();
+ const geo=[r.country,r.geography,r.purpose,r.programme].join(" ").toLowerCase();
+ // For an Indian NGO, an international grant is relevant only when the notice
+ // explicitly includes India, South Asia, or a genuinely global / worldwide scope.
+ if(intl&&!/\\bindia\\b|south asia|worldwide|global|all countries|any country|multiple countries/.test(geo))return false;
  const places=[...p.states,...p.districts].map(x=>x.toLowerCase()).filter(Boolean);
  if(isIndiaOpportunity(r)&&places.length&&!/india|rural india/i.test(geo)&&!places.some(x=>geo.includes(x)))return false;
  if(p.projectBudget&&amountRupees(r.amount)>0&&amountRupees(r.amount)>p.projectBudget*1.6)return false;
@@ -180,7 +183,7 @@ function cardChannel(x){
  if(c.primary_url)links.push('<a href="'+esc(c.primary_url)+'" target="_blank" rel="noopener">Official route ↗</a>');
  if(c.secondary_url)links.push('<a href="'+esc(c.secondary_url)+'" target="_blank" rel="noopener">Eligibility / details ↗</a>');
  const labels=f.reasons.slice(0,4).map(t=>'<span>'+esc(t)+'</span>').join("");
- return '<article class="pm-result-card"><div class="pm-card-top"><div><div class="pm-status '+s[1]+'">'+esc(s[0])+'</div><h4 style="margin-top:7px">'+esc(c.name)+'</h4><p>'+esc(c.organisation)+' · '+esc(c.geography)+'</p></div><span class="pm-score">'+f.score+'% fit</span></div><p>'+esc(c.focus)+'</p><div class="pm-reasons">'+labels+'</div><p><b>Submission route:</b> '+esc(c.route)+'</p><p><b>Eligibility check:</b> '+esc(c.eligibility)+'</p><p><b>Important:</b> '+esc(c.caveat||"Verify current selection status directly with the funder.")+'</p><div class="pm-card-links">'+links.join("")+'</div></article>';
+ return '<article class="pm-result-card"><div class="pm-card-top"><div><div class="pm-status '+s[1]+'">'+esc(s[0])+'</div><h4 style="margin-top:7px">'+esc(c.name)+'</h4><p>'+esc(c.organisation)+' · '+esc(c.geography)+'</p></div><span class="pm-score">'+f.score+' match</span></div><p>'+esc(c.focus)+'</p><div class="pm-reasons">'+labels+'</div><p><b>Submission route:</b> '+esc(c.route)+'</p><p><b>Eligibility check:</b> '+esc(c.eligibility)+'</p><p><b>Important:</b> '+esc(c.caveat||"Verify current selection status directly with the funder.")+'</p><div class="pm-card-links">'+links.join("")+'</div></article>';
 }
 function cardRfp(x){
  const r=x.r,f=x.fit,dd=getDeadline(r);
