@@ -12,6 +12,7 @@ import html
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import urllib.error
@@ -134,6 +135,15 @@ def is_actionable_funding_item(title: str, description: str) -> bool:
         return False
     call = re.search(r"\b(call for proposals|call for applications|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|open call|seeking (an? )?(ngo|partner|implementing partner))\b", text)
     event = re.search(r"\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|released|announced|launches?|signed)\b", text)
+    supplier_procurement = re.search(r"\b(vehicle insurance|insurance services|supply of|procurement of goods|purchase of|vendor registration|construction works|office supplies|hardware supply|software development services|individual consultant|consultancy services|third.party services|facility management|vehicle maintenance)\b", text)
+    implementing_call = re.search(r"\b(call for proposals|call for applications|call for implementing partners|implementing partner|ngo partner|non.?profit|civil society|community organisation|community organization|grant support.call for proposal)\b", text)
+    if supplier_procurement and not implementing_call:
+        return False
+    if "site:linkedin.com" in query.lower() or "site:facebook.com" in query.lower():
+        social_open_call = re.search(r"\b(open call|call for proposals|call for applications|applications? (are )?open|apply now|request for proposal|\brfp\b|deadline|submissions? open|invites? applications)\b", text)
+        social_target = re.search(r"\b(ngo|non.?profit|charity|civil society|community (?:group|organisation|organization)|implementing partner|women.led|youth.led|social enterprise|foundation|registered organisation|registered organization)\b", text)
+        if not (social_open_call and social_target):
+            return False
     money = re.search(r"(\$|₹|€|£)\s?\d|\b(?:INR|USD|EUR|GBP|Rs\.?)\s?\d|\b\d[\d,]*(?:\.\d+)?\s?(?:lakh|lakhs|crore|crores|million|billion|thousand)\b", text)
     named_target = re.search(r"\b(to|for|towards)\b.{0,100}\b(ngo|nonprofit|charit|project|programme|program|community|organization|organisation|school|hospital|beneficiar|farmers|women|children|initiative)\b", text)
     partnership = re.search(r"\b(partners? with|partnership with|agreement signed|mou signed)\b", text)
@@ -177,12 +187,28 @@ def is_future_deadline(deadline: str | None) -> bool:
 
 
 def fetch_native_rss(feed_name: str, url: str) -> tuple[list[dict], str | None]:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = response.read(12_000_000)
-    except Exception as exc:
-        return [], f"{feed_name}: {type(exc).__name__}: {str(exc)[:180]}"
+    parts = urllib.parse.urlsplit(url)
+    candidates = [url]
+    for host in ("www07.grants.gov", "grants.gov"):
+        if parts.hostname != host:
+            candidates.append(urllib.parse.urlunsplit((parts.scheme, host, parts.path, parts.query, parts.fragment)))
+    payload = None
+    last_error = None
+    for candidate in candidates:
+        request = urllib.request.Request(candidate, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
+        try:
+            context = ssl.create_default_context()
+            system_bundle = Path("/etc/ssl/certs/ca-certificates.crt")
+            if system_bundle.exists():
+                context = ssl.create_default_context(cafile=str(system_bundle))
+            with urllib.request.urlopen(request, timeout=30, context=context) as response:
+                payload = response.read(12_000_000)
+            if payload:
+                break
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {str(exc)[:180]}"
+    if not payload:
+        return [], f"{feed_name}: {last_error or 'feed unavailable'}"
     try:
         root = ET.fromstring(payload)
         items = [node for node in root.iter() if local_name(node.tag) in ("item", "entry")]
@@ -233,7 +259,7 @@ def fetch_native_rss(feed_name: str, url: str) -> tuple[list[dict], str | None]:
                 "stage": "Open RFP" if is_future_deadline(deadline) else "Unclear",
                 "deadline": deadline or "Check official notice",
                 "source_publication": "Grants.gov",
-                "source_url": link,
+                "source_url": resolve_publisher_url(link),
                 "confidence": "Official Grants.gov registry feed; confirm applicant eligibility, deadline and current status in the notice",
                 "record_type": "Official registry lead — verification pending",
                 "feed_region": "United States",
@@ -304,6 +330,20 @@ def make_feed_url(query: str, hl: str, gl: str) -> str:
     })
     return "https://news.google.com/rss/search?" + params
 
+def resolve_publisher_url(url: str) -> str:
+    if "news.google.com/rss/articles/" not in (url or ""):
+        return url
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
+        with urllib.request.urlopen(request, timeout=12) as response:
+            final_url = response.geturl()
+        if final_url and urllib.parse.urlsplit(final_url).hostname not in ("news.google.com", "news.googleusercontent.com"):
+            return final_url
+    except Exception:
+        pass
+    return url
+
+
 def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], str | None]:
     url = make_feed_url(query, hl, gl)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
@@ -369,7 +409,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                 "record_type": "Unverified lead",
                 "feed_region": region,
                 "feed_query": query,
-                "discovery_method": "Google News public RSS",
+                "discovery_method": "Google News public RSS — social search index" if ("site:linkedin.com" in query.lower() or "site:facebook.com" in query.lower()) else "Google News public RSS",
             })
         return found, None
     except Exception as exc:
@@ -486,6 +526,8 @@ def main() -> int:
         "feeds_configured": len(FEEDS),
         "feeds_succeeded": successful_feeds,
         "new_leads_added": len(discovered),
+        "google_news_queries": len(FEEDS),
+        "official_registry_feeds": len(NATIVE_RSS_FEEDS),
         "feed_errors": feed_errors,
     }, ensure_ascii=False, indent=2))
     # Treat partial feed outages as a successful run; the workflow logs them in data.json.
