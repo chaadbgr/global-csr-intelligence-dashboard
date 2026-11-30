@@ -213,7 +213,20 @@
       "primary_url": "https://www.reliancefoundation.org/contact-us",
       "primary_label": "Reliance Foundation · Contact Us",
       "secondary_url": "https://www.reliancefoundation.org/what-we-do",
-      "secondary_label": "Foundation programme areas"
+      "secondary_label": "Foundation programme areas",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Women, children & inclusion",
+        "Community & infrastructure",
+        "Tribal, culture & sports"
+      ],
+      "geo_band": "not_published",
+      "geo_summary": "India-focused Foundation programmes; the public enquiry page does not publish one definitive NGO-eligible state or district list. Confirm location with the Foundation before drafting.",
+      "geo_source_url": "https://www.reliancefoundation.org/what-we-do",
+      "selection_type": "enquiry_only",
+      "selection_note": "Use the Foundation's general contact route to ask for the relevant programme or partnership team. No standing open grant application window is published on the linked pages.",
+      "selection_source_url": "https://www.reliancefoundation.org/contact-us"
     },
     {
       "geography": "India",
@@ -238,7 +251,21 @@
       "primary_url": "https://parivartan360.in/",
       "primary_label": "Parivartan360 · NGO Level 1 onboarding",
       "secondary_url": "https://v.hdfc.bank.in/csr/User_Control/ContactUs.html",
-      "secondary_label": "Official CSR contact"
+      "secondary_label": "Official CSR contact",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure",
+        "Digital & financial inclusion"
+      ],
+      "geo_band": "multi_state",
+      "geo_summary": "Parivartan's published partner/project list includes multiple states and pan-India projects; confirm the active programme's current geography and local priorities.",
+      "geo_source_url": "https://v.hdfc.bank.in/csr/our-partners.html",
+      "selection_type": "portal_due_diligence",
+      "selection_note": "Level 1 public NGO due-diligence form → HDFC CSR internal eligibility review → Level 2 private form by email for NGOs that clear the first screen. This is a verified onboarding route, not a grant approval.",
+      "selection_source_url": "https://parivartan360.in/faqs/"
     },
     {
       "geography": "India",
@@ -264,7 +291,20 @@
       "primary_url": "https://www.tcs.com/who-we-are/corporate-social-responsibility",
       "primary_label": "TCS Empowers · CSR programmes",
       "secondary_url": "https://www.tcs.com/content/dam/tcs/pdf/discover-tcs/corporate-sustainability/TCS-Global-Policy-Corporate-Social-Responsibility.pdf",
-      "secondary_label": "TCS Global CSR Policy"
+      "secondary_label": "TCS Global CSR Policy",
+      "theme_tags": [
+        "Education & skills",
+        "Livelihoods & agriculture",
+        "Women, children & inclusion",
+        "Community & infrastructure",
+        "Digital & financial inclusion"
+      ],
+      "geo_band": "not_published",
+      "geo_summary": "India CSR programme; no single public state/district eligibility map for new NGO proposals was confirmed. Ask TCS to confirm the relevant programme geography.",
+      "geo_source_url": "https://www.tcs.com/who-we-are/corporate-social-responsibility",
+      "selection_type": "company_review",
+      "selection_note": "TCS policy states new programme proposals, as and when received, are evaluated for suitability and policy alignment. Contact the CSR team to confirm its current submission format and focus geography.",
+      "selection_source_url": "https://www.tcs.com/content/dam/tcs/pdf/discover-tcs/corporate-sustainability/TCS-Global-Policy-Corporate-Social-Responsibility.pdf"
     },
     {
       "geography": "India",
@@ -289,7 +329,20 @@
       "primary_url": "https://www.icici.bank.in/about-us/corporate-social-responsibility",
       "primary_label": "ICICI Bank · CSR programme",
       "secondary_url": "https://www.icici.bank.in/about-us/annual/2025",
-      "secondary_label": "FY2024-25 annual report and CSR disclosures"
+      "secondary_label": "FY2024-25 annual report and CSR disclosures",
+      "theme_tags": [
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure",
+        "Digital & financial inclusion"
+      ],
+      "geo_band": "not_published",
+      "geo_summary": "CSR projects are shown through the Bank/Foundation, but a current public state-by-state NGO intake map was not verified. Confirm location with ICICI Foundation.",
+      "geo_source_url": "https://www.icici.bank.in/about-us/corporate-social-responsibility",
+      "selection_type": "enquiry_only",
+      "selection_note": "No public open NGO application or rolling RFP process was verified. Request the current implementing-partner selection route through the official CSR page.",
+      "selection_source_url": "https://www.icici.bank.in/about-us/corporate-social-responsibility"
     },
     {
       "geography": "India",
@@ -314,7 +367,22 @@
       "primary_url": "https://www.tatasteel.com/corporate/our-organisation/csr/",
       "primary_label": "Tata Steel · CSR programmes",
       "secondary_url": "https://www.tatasteel.com/media/26586/csr-programmes-fy2026-27.pdf",
-      "secondary_label": "Board-approved CSR programmes · FY2026-27"
+      "secondary_label": "Board-approved CSR programmes · FY2026-27",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure",
+        "Tribal, culture & sports"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "FY2024-25 CSR reporting lists Jharkhand, Odisha, Maharashtra, Uttar Pradesh, Punjab and West Bengal; Tata Steel Foundation describes a deep community footprint in Jharkhand and Odisha. Proposals should fit its relevant operating/community geography.",
+      "geo_source_url": "https://www.tatasteel.com/investors/integrated-report-2024-25/social-relationship-capital.html",
+      "selection_type": "company_review",
+      "selection_note": "Local community consultation, stakeholder feedback and area-level CSR planning feed into programmes. Approach the relevant unit/CSR team; the public page does not show one universal open national NGO application portal.",
+      "selection_source_url": "https://www.tatasteel.com/corporate/our-organisation/csr/"
     },
     {
       "geography": "India",
@@ -339,7 +407,21 @@
       "primary_url": "https://itcportal.com/about-itc/sustainability/corporate-social-responsibility.html",
       "primary_label": "ITC · CSR and NGO implementation model",
       "secondary_url": "https://itcportal.com/contact-us.html",
-      "secondary_label": "ITC · Contact Us"
+      "secondary_label": "ITC · Contact Us",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "ITC's CSR policy says programmes are primarily pursued in the economic vicinity of company operations and in relevant local areas. Identify the nearest ITC operating area and match the project to local need.",
+      "geo_source_url": "https://itcportal.com/about-itc/itc-policies/csr-policy.html",
+      "selection_type": "company_review",
+      "selection_note": "ITC may implement through company personnel, external implementing agencies, ITC trusts and other eligible entities. It does not publish a general rolling NGO grant window on the linked policy page.",
+      "selection_source_url": "https://itcportal.com/about-itc/itc-policies/csr-policy.html"
     },
     {
       "geography": "India",
@@ -364,7 +446,20 @@
       "primary_url": "https://ntpc.co.in/about-us/corporate-functions/corporate-citizenship/corporate-social-responsibility",
       "primary_label": "NTPC · CSR programme and expenditure",
       "secondary_url": "https://ntpc.co.in/sites/default/files/annual-report/complete-reports/Annual%20Report%202024-25_1.pdf",
-      "secondary_label": "NTPC Integrated Annual Report FY2024-25"
+      "secondary_label": "NTPC Integrated Annual Report FY2024-25",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "Projects are planned around NTPC units/regions and neighbouring communities, using inputs from panchayats, district administrations and local stakeholders. Exact districts depend on the relevant station or project.",
+      "geo_source_url": "https://ntpc.co.in/about-us/corporate-functions/corporate-citizenship/corporate-social-responsibility/approach-process",
+      "selection_type": "company_review",
+      "selection_note": "Official process: need assessment and local stakeholder inputs → phased implementation through specialised agencies/EVOICE → internal and external monitoring and evaluation. This is not a public self-service NGO proposal portal.",
+      "selection_source_url": "https://ntpc.co.in/about-us/corporate-functions/corporate-citizenship/corporate-social-responsibility/approach-process"
     },
     {
       "geography": "India",
@@ -389,7 +484,19 @@
       "primary_url": "https://www.hclfoundation.org/",
       "primary_label": "HCL Foundation · official site",
       "secondary_url": "https://www.hclfoundation.org/sites/default/files/2024-01/HCLTech%20Grant/compendium/the_fifth_estate_compendium_vol_v_1.pdf",
-      "secondary_label": "The HCL Grant · selection methodology and applicant criteria"
+      "secondary_label": "The HCL Grant · selection methodology and applicant criteria",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Environment, climate & water",
+        "Community & infrastructure"
+      ],
+      "geo_band": "call_specific",
+      "geo_summary": "The HCL Grant is a periodic India non-profit call; each call/category defines its own eligibility and project scope. Confirm the current round's state/district restrictions before applying.",
+      "geo_source_url": "https://www.hclfoundation.org/",
+      "selection_type": "periodic_rfp",
+      "selection_note": "Competitive, time-bound HCL Grant / project-specific RFP rounds. Apply only to a live call and follow the current technical, financial and eligibility criteria.",
+      "selection_source_url": "https://www.hclfoundation.org/"
     },
     {
       "geography": "India",
@@ -414,7 +521,21 @@
       "primary_url": "https://www.hul.co.in/investor-relations/corporate-social-responsibility/",
       "primary_label": "HUL · Corporate Social Responsibility",
       "secondary_url": "https://www.hul.co.in/contact/",
-      "secondary_label": "HUL · Contact Us"
+      "secondary_label": "HUL · Contact Us",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure"
+      ],
+      "geo_band": "multi_state",
+      "geo_summary": "Hindustan Unilever Foundation's FY2024-25 water-security programme reports a footprint of 15,500 villages across 14 states and 2 Union Territories. This specific water-programme footprint should not be assumed to apply to every HUL CSR theme.",
+      "geo_source_url": "https://www.hul.co.in/files/hindustan-unilever-foundation-annual-report-2024-25.pdf",
+      "selection_type": "enquiry_only",
+      "selection_note": "HUF describes collaboration with civil-society organisations and co-financiers, but no general public NGO application portal was confirmed. Use the official contact route to ask about programme-specific partner selection.",
+      "selection_source_url": "https://www.hul.co.in/contact/"
     },
     {
       "geography": "India",
@@ -439,7 +560,22 @@
       "primary_url": "https://www.kotak.bank.in/en/about-us/corporate-responsibility/csr.html",
       "primary_label": "Kotak Mahindra Bank · CSR projects and partners",
       "secondary_url": "https://www.kotak.bank.in/content/dam/Kotak/about-us/csr-policy/corporate-social-responsibility-policy.pdf",
-      "secondary_label": "Kotak CSR Policy · June 2026"
+      "secondary_label": "Kotak CSR Policy · June 2026",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure",
+        "Digital & financial inclusion",
+        "Tribal, culture & sports"
+      ],
+      "geo_band": "multi_state",
+      "geo_summary": "Kotak's CSR project/partner disclosures show projects across multiple states and some pan-India coverage. Check the latest project list for the specific programme and states before proposing.",
+      "geo_source_url": "https://www.kotak.bank.in/en/investor-relations/sustainability/csr.html",
+      "selection_type": "enquiry_only",
+      "selection_note": "The Bank publishes active projects and implementing organisations, but a public rolling NGO intake form was not confirmed. Use the CSR policy enquiry address to ask about the current partner selection process.",
+      "selection_source_url": "https://www.kotak.bank.in/en/about-us/corporate-responsibility/csr.html"
     },
     {
       "geography": "India",
@@ -464,14 +600,26 @@
       "primary_url": "https://www.bajajfinserv.in/finance-digital-annual-report-fy25/corporate-social-responsibility.html",
       "primary_label": "Bajaj Finance · FY2024-25 CSR report",
       "secondary_url": "https://www.bajajfinserv.in/contact-us",
-      "secondary_label": "Bajaj Finserv · Contact Us"
+      "secondary_label": "Bajaj Finserv · Contact Us",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Women, children & inclusion"
+      ],
+      "geo_band": "not_published",
+      "geo_summary": "India CSR activity is reported, but a current public state/district map for new NGO partners was not verified. Ask the CSR team to confirm priority locations and partner criteria.",
+      "geo_source_url": "https://www.bajajfinserv.in/finance-digital-annual-report-fy25/corporate-social-responsibility.html",
+      "selection_type": "enquiry_only",
+      "selection_note": "The annual report describes work with grassroots organisations and institutions, but no public rolling NGO application form was verified. Use the official contact route to request CSR partnership guidance.",
+      "selection_source_url": "https://www.bajajfinserv.in/contact-us"
     },
     {
       "geography": "India",
       "category": "Listed Indian company · CSR funding target",
       "company_target": true,
-      "intake_status": "ongoing",
-      "status_label": "Grantseeker registration / domain-specific application",
+      "intake_status": "periodic",
+      "status_label": "Applications currently closed · monitor next cycle",
       "financial_source_url": "https://indiacsr.in/nse-listed-companies-csr-spending-2024-25/",
       "mca_data_url": "https://www.mcacdm.nic.in/csr-data",
       "mca_dataset_url": "https://dataful.in/datasets/1614/",
@@ -485,20 +633,32 @@
       "route": "Register through Wipro Foundation’s official grantseeker portal and apply under the relevant domain. Wipro Foundation’s FAQ says applications are reviewed through multiple stages including discussions, field visits and board review. Technical application issues may be sent to the support email; that address is not a substitute for submitting through the portal.",
       "focus": "Education, primary healthcare, ecology, disaster response and cities/public spaces.",
       "contact": "admin.wiprofoundation@wipro.com",
-      "contact_label": "Technical portal support only; applications must be made through Wipro Foundation’s grantseeker route.",
+      "contact_label": "Technical portal support only; official selection page currently says applications are closed.",
       "primary_url": "https://www.wiprofoundation.org/wipro-grants/",
       "primary_label": "Wipro Foundation · Apply for grants",
       "secondary_url": "https://www.wiprofoundation.org/faqs/",
       "secondary_label": "Wipro Foundation · Grant FAQs",
       "tertiary_url": "https://www.wiprofoundation.org/contact-us/",
-      "tertiary_label": "Wipro Foundation · Contact form"
+      "tertiary_label": "Wipro Foundation · Contact form",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Environment, climate & water",
+        "Community & infrastructure"
+      ],
+      "geo_band": "regional_eligibility",
+      "geo_summary": "Wipro's published education selection criteria expect strong local presence near Bengaluru, Mysore, Chennai, Mumbai, Pune, Hyderabad, Vizag, Coimbatore, Kochi, Kolkata, Bhubaneswar or NCR; organisations in Sikkim and the North-Eastern states plus Jammu & Kashmir may also apply. The page currently says applications are closed.",
+      "geo_source_url": "https://www.wiprofoundation.org/our-initiatives/education/access-to-education-selection-criteria/",
+      "selection_type": "portal_due_diligence",
+      "selection_note": "Domain-specific grantseeker selection criteria include 12A/80G, at least three years of education work, subject expertise, experienced staff and on-ground community presence. The official page currently states applications are closed; monitor the next call before submitting.",
+      "selection_source_url": "https://www.wiprofoundation.org/our-initiatives/education/access-to-education-selection-criteria/"
     },
     {
       "geography": "India",
       "category": "Listed Indian company · CSR funding target",
       "company_target": true,
       "intake_status": "periodic",
-      "status_label": "RFP / collaboration route · check current cycle",
+      "status_label": "Periodic RFP / partnership route · current call to verify",
       "financial_source_url": "https://indiacsr.in/nse-listed-companies-csr-spending-2024-25/",
       "mca_data_url": "https://www.mcacdm.nic.in/csr-data",
       "mca_dataset_url": "https://dataful.in/datasets/1614/",
@@ -516,7 +676,22 @@
       "primary_url": "https://www.jindalfoundation.com/collaborate",
       "primary_label": "Jindal Foundation · Collaborate / RFPs",
       "secondary_url": "https://d2lptvt2jijg6f.cloudfront.net/jsplfoundation/custom/1755869282_1755860993_RFP_MissionZeroHunger_FY2025-26_Final_21082025.pdf",
-      "secondary_label": "Example RFP · Mission Zero Hunger FY2025-26"
+      "secondary_label": "Example RFP · Mission Zero Hunger FY2025-26",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure",
+        "Tribal, culture & sports"
+      ],
+      "geo_band": "call_specific",
+      "geo_summary": "The Collaborate page does not define a single nationwide eligible geography. Location and districts are defined by each live RFP or partnership brief; confirm them before preparing the proposal.",
+      "geo_source_url": "https://www.jindalfoundation.com/collaborate",
+      "selection_type": "periodic_rfp",
+      "selection_note": "Jindal Foundation invites aligned proposals and asks for technical and financial submissions, including acknowledgement of the RFP terms. Each call has its own scope, documents and deadline.",
+      "selection_source_url": "https://www.jindalfoundation.com/collaborate"
     },
     {
       "geography": "India",
@@ -541,7 +716,22 @@
       "primary_url": "https://www.vedantalimited.com/nand-ghar-movement/?cid=1",
       "primary_label": "Project Nand Ghar · Partner with us",
       "secondary_url": "https://www.vedantalimited.com/eng/social_impact_csr.php",
-      "secondary_label": "Vedanta · Social impact and CSR"
+      "secondary_label": "Vedanta · Social impact and CSR",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure",
+        "Tribal, culture & sports"
+      ],
+      "geo_band": "call_specific",
+      "geo_summary": "The Nand Ghar route is project-specific; confirm the active district/cluster and local implementation requirements with the Nand Ghar partnership team before proposing.",
+      "geo_source_url": "https://www.vedantalimited.com/nand-ghar-movement/?cid=1",
+      "selection_type": "project_invitation",
+      "selection_note": "Project Nand Ghar explicitly invites NGOs and other organisations to partner. This is a project-specific collaboration route, not an unrestricted grant application to all Vedanta CSR programmes.",
+      "selection_source_url": "https://www.vedantalimited.com/nand-ghar-movement/?cid=1"
     },
     {
       "geography": "India",
@@ -566,7 +756,20 @@
       "primary_url": "https://nirman.cmpdi.co.in/",
       "primary_label": "Coal India · NIRMAN CSR initiative",
       "secondary_url": "https://nirman.cmpdi.co.in/contact",
-      "secondary_label": "NIRMAN · Official helpdesk"
+      "secondary_label": "NIRMAN · Official helpdesk",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "The opportunity fit is linked to Coal India subsidiaries, coalfields and project-affected communities. Confirm the specific subsidiary, district and NIRMAN registration instructions before preparing a DPR.",
+      "geo_source_url": "https://nirman.cmpdi.co.in/",
+      "selection_type": "enquiry_only",
+      "selection_note": "NIRMAN is an official CSR process/initiative portal, but the helpdesk is not a confirmed open grant inbox. Check the current partner registration or proposal notice for the relevant Coal India subsidiary.",
+      "selection_source_url": "https://nirman.cmpdi.co.in/"
     },
     {
       "geography": "India",
@@ -591,7 +794,21 @@
       "primary_url": "https://www.adanifoundation.org/",
       "primary_label": "Adani Foundation · Official site",
       "secondary_url": "https://www.adani.com/-/media/project/adaniv1/downloads/adani-foundation-brochure.pdf",
-      "secondary_label": "Adani Foundation · Contact details and programme overview"
+      "secondary_label": "Adani Foundation · Contact details and programme overview",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure"
+      ],
+      "geo_band": "multi_state",
+      "geo_summary": "Adani Power's FY2024-25 CSR overview describes delivery through Adani Foundation, whose published network covered 6,769 villages in 19 states. Individual projects remain tied to site and community priorities; confirm the exact Adani Power operating location.",
+      "geo_source_url": "https://connect.adani.com/annual_report/2025/power/csr-overview.html",
+      "selection_type": "company_review",
+      "selection_note": "Officially described sequence: stakeholder consultation and participatory need assessment → programme plan and resource allocation → implementation with partners → monitoring and impact assessment under CSR governance. No general self-service NGO grant intake was verified.",
+      "selection_source_url": "https://connect.adani.com/annual_report/2025/power/csr-overview.html"
     },
     {
       "geography": "India",
@@ -618,7 +835,21 @@
       "secondary_url": "https://www.adityabirla.com/en/community/our-partners/",
       "secondary_label": "Aditya Birla Group · NGO and agency partnerships",
       "tertiary_url": "https://www.grasim.com/contact-us",
-      "tertiary_label": "Grasim · Contact Us"
+      "tertiary_label": "Grasim · Contact Us",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure",
+        "Tribal, culture & sports"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "The current public route asks the NGO to identify the relevant Grasim plant/region and local CSR/community-development team. A single all-India state/district intake map was not confirmed.",
+      "geo_source_url": "https://www.grasim.com/sustainability/corporate-social-responsibility",
+      "selection_type": "enquiry_only",
+      "selection_note": "The Group works with external agencies and local NGOs; the public route directs proponents to establish the relevant plant/region and ask about the current partner-selection process. No rolling national NGO application portal was verified.",
+      "selection_source_url": "https://www.adityabirla.com/en/community/our-partners/"
     },
     {
       "geography": "India",
@@ -644,7 +875,20 @@
       "primary_url": "https://lloyds.in/sustainability/social-csr/",
       "primary_label": "Lloyds Metals · CSR programmes",
       "secondary_url": "https://lloyds.in/contact-us/",
-      "secondary_label": "Lloyds Metals · Official contact details"
+      "secondary_label": "Lloyds Metals · Official contact details",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "The company's CSR profile identifies communities around its Chandrapur and Gadchiroli operations in Maharashtra. Keep concepts district-specific and confirm the operating-unit priority.",
+      "geo_source_url": "https://lloyds.in/sustainability/social-csr/",
+      "selection_type": "enquiry_only",
+      "selection_note": "Start with a localised concept note and request the current CSR implementing-partner process from the corporate office; the published email is a general contact, not a confirmed grant inbox.",
+      "selection_source_url": "https://lloyds.in/contact-us/"
     },
     {
       "geography": "India",
@@ -669,7 +913,20 @@
       "primary_url": "https://www.gmdcltd.com/",
       "primary_label": "GMDC · Official website",
       "secondary_url": "https://www.mcacdm.nic.in/csr-data",
-      "secondary_label": "MCA CSR data portal"
+      "secondary_label": "MCA CSR data portal",
+      "theme_tags": [
+        "Education & skills",
+        "Health, nutrition & hygiene",
+        "Livelihoods & agriculture",
+        "Environment, climate & water",
+        "Community & infrastructure"
+      ],
+      "geo_band": "operating_area",
+      "geo_summary": "GMDC's likely fit is linked to mining and project-area communities in Gujarat. Exact district and project area must be confirmed against the current unit/CSR plan.",
+      "geo_source_url": "https://www.gmdcltd.com/",
+      "selection_type": "enquiry_only",
+      "selection_note": "No dedicated public NGO proposal portal was verified. Make a formal enquiry to identify the relevant mining/project unit, geographic boundary and current CSR partner process.",
+      "selection_source_url": "https://www.gmdcltd.com/"
     },
     {
       "geography": "India",
@@ -694,7 +951,16 @@
       "primary_url": "https://www.eicher.in/contact-us",
       "primary_label": "Eicher Motors · Ask a Query",
       "secondary_url": "https://www.eichermotors.com/",
-      "secondary_label": "Eicher Motors · Official site"
+      "secondary_label": "Eicher Motors · Official site",
+      "theme_tags": [
+        "Community & infrastructure"
+      ],
+      "geo_band": "not_published",
+      "geo_summary": "The public CSR/contact route does not specify an eligible state or district for new NGO proposals. Confirm the current project geography and CSR theme before developing a DPR.",
+      "geo_source_url": "https://www.eicher.in/contact-us",
+      "selection_type": "enquiry_only",
+      "selection_note": "The public contact form and general corporate email are not a published grant submission route. Ask for CSR team routing and current partner-selection instructions.",
+      "selection_source_url": "https://www.eicher.in/contact-us"
     },
     {
       "geography": "India",
@@ -719,7 +985,18 @@
       "primary_url": "https://godrejcp.com/public/pdfs/codes_policies/sustainability/CSR-Policy.pdf",
       "primary_label": "Godrej Consumer Products · CSR Policy",
       "secondary_url": "https://international.godrejcp.com/contact-us.php",
-      "secondary_label": "Godrej Consumer Products · Contact Us"
+      "secondary_label": "Godrej Consumer Products · Contact Us",
+      "theme_tags": [
+        "Environment, climate & water",
+        "Women, children & inclusion",
+        "Community & infrastructure"
+      ],
+      "geo_band": "not_published",
+      "geo_summary": "No current public state/district list for external NGO proposals was confirmed. Ask the Good & Green/CSR team to confirm eligible geographies and current programme windows.",
+      "geo_source_url": "https://international.godrejcp.com/contact-us.php",
+      "selection_type": "enquiry_only",
+      "selection_note": "The CSR policy provides for identifying and evaluating eligible implementing partners, but no general open NGO proposal inbox was verified. Contact the company to ask about its current selection cycle.",
+      "selection_source_url": "https://godrejcp.com/public/pdfs/codes_policies/sustainability/CSR-Policy.pdf"
     }
   ],
   "company_target_basis": {
@@ -729,5 +1006,62 @@
     "mca_source_url": "https://www.mcacdm.nic.in/csr-data",
     "mca_companywise_dataset_url": "https://dataful.in/datasets/1614/",
     "caution": "Not every company's company-wise three-year average net profit was reproduced in the referenced company-spend tables. Average net-profit figures are shown only where explicitly published in the source; no missing profit figures have been inferred."
+  },
+  "graphics_legend": {
+    "themes": [
+      "Education & skills",
+      "Health, nutrition & hygiene",
+      "Livelihoods & agriculture",
+      "Environment, climate & water",
+      "Women, children & inclusion",
+      "Community & infrastructure",
+      "Digital & financial inclusion",
+      "Tribal, culture & sports"
+    ],
+    "geo_bands": [
+      {
+        "id": "multi_state",
+        "label": "Multi-state programme footprint"
+      },
+      {
+        "id": "operating_area",
+        "label": "Operating / project-affected areas"
+      },
+      {
+        "id": "regional_eligibility",
+        "label": "Defined city / regional eligibility"
+      },
+      {
+        "id": "call_specific",
+        "label": "Geography set by each call / project"
+      },
+      {
+        "id": "not_published",
+        "label": "Not publicly specified — confirm first"
+      }
+    ],
+    "selection_types": [
+      {
+        "id": "portal_due_diligence",
+        "label": "Portal + NGO due diligence"
+      },
+      {
+        "id": "periodic_rfp",
+        "label": "Competitive RFP / periodic call"
+      },
+      {
+        "id": "project_invitation",
+        "label": "Project-specific NGO partnership"
+      },
+      {
+        "id": "company_review",
+        "label": "Company / site CSR team review"
+      },
+      {
+        "id": "enquiry_only",
+        "label": "Enquiry first — open intake not verified"
+      }
+    ],
+    "method_note": "Counts are based on 21 company target cards and their published focus / route notes. Theme tags overlap; a company may appear in several themes. Geography bands describe the best evidence found, not a guaranteed eligibility map. Selection groups describe the public route found, not an assurance of approval."
   }
 }
