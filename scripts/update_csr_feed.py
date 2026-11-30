@@ -127,7 +127,7 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
     )
     return any(term in text for term in signals)
 
-def is_actionable_funding_item(title: str, description: str) -> bool:
+def is_actionable_funding_item(title: str, description: str, query: str = "") -> bool:
     """Keep concrete funding events and application calls; reject general donor-advice articles."""
     headline = clean_text(title).lower()
     text = f"{headline} {clean_text(description).lower()}"
@@ -383,7 +383,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
             published = parse_pubdate(pub)
             if not title or not link or not published:
                 continue
-            if not is_actionable_funding_item(title, description):
+            if not is_actionable_funding_item(title, description, query):
                 continue
             if published < datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS):
                 continue
