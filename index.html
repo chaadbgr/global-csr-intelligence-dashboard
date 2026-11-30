@@ -262,8 +262,8 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
  <div class="panel" id="themeInsights"><div class="empty">Loading thematic insights…</div></div>
 </section>
 <section id="channelsTab" class="tab-panel" hidden>
- <div class="sectionhead"><h2>16 / Year-Round CSR &amp; Project Proposal Channels</h2><span class="tiny" id="channelsAsOf">Official routes checked 30 Nov 2026</span></div>
- <div class="proposal-intro"><strong>Where can an NGO submit a project proposal beyond time-bound RFPs?</strong><br>This directory separates standing registration / funding-request routes from annual or project-specific calls. “Ongoing” means a portal or partner-profile route is available—not that the funder is approving every project every day. Always check eligibility, location, thematic fit and the current intake instructions before submitting.</div>
+ <div class="sectionhead"><h2>16 / CSR Proposal Routes &amp; Indian Corporate Targets</h2><span class="tiny" id="channelsAsOf">Official routes checked 30 Nov 2026</span></div>
+ <div class="proposal-intro"><strong>Where can an NGO submit a project proposal beyond time-bound RFPs?</strong><br>This directory separates standing registration / funding-request routes from annual calls and Indian corporate CSR targets. Company cards include FY2024-25 reported CSR spend and a verified contact or official route where found. “Ongoing” means a portal or registration route exists—not that a funder is approving every project every day. A past CSR spend is not an available grant balance.</div>
  <div class="channel-summary" id="channelSummary"><div class="channel-kpi"><span>Loading channels</span><b>—</b></div></div>
  <div class="panel">
   <div class="channel-filters">
@@ -626,14 +626,16 @@ function renderProposalChannels(data){
   ongoing:channels.filter(x=>x.intake_status==="ongoing").length,
   partner:channels.filter(x=>x.intake_status==="partner").length,
   periodic:channels.filter(x=>x.intake_status==="periodic").length,
-  watchlist:channels.filter(x=>x.intake_status==="watchlist").length
+  watchlist:channels.filter(x=>x.intake_status==="watchlist").length,
+  companies:channels.filter(x=>x.company_target===true).length
  };
  $("channelsAsOf").textContent="Official routes checked "+(data.as_of||"date not stated");
  $("channelSummary").innerHTML=[
   ["Standing proposal / registration portals",counts.ongoing],
   ["Partner concept-note route",counts.partner],
   ["Periodic call / tender windows",counts.periodic],
-  ["No rolling route verified",counts.watchlist]
+  ["No rolling route verified",counts.watchlist],
+  ["Indian corporate CSR targets",counts.companies]
  ].map(x=>'<div class="channel-kpi"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></div>').join("");
  const q=$("channelSearch"),region=$("channelRegion"),intake=$("channelIntake");
  function render(){
@@ -649,7 +651,13 @@ function renderProposalChannels(data){
    const links=[];
    if(x.primary_url)links.push('<a href="'+esc(x.primary_url)+'" target="_blank" rel="noopener">'+esc(x.primary_label||"Official route")+' ↗</a>');
    if(x.secondary_url)links.push('<a href="'+esc(x.secondary_url)+'" target="_blank" rel="noopener">'+esc(x.secondary_label||"More details")+' ↗</a>');
-   return '<article class="channel-card status-'+cls+'"><div class="channel-head"><div><div class="channel-org">'+esc(x.organisation)+'</div><h3 class="channel-title">'+esc(x.name)+'</h3></div><span class="channel-status '+cls+'">'+esc(x.status_label)+'</span></div><div class="channel-meta"><span class="channel-chip">'+esc(x.geography)+'</span><span class="channel-chip">'+esc(x.category)+'</span></div><div class="channel-field"><strong>How to submit:</strong> '+esc(x.route)+'</div><div class="channel-field"><strong>Eligibility / documents:</strong> '+esc(x.eligibility)+'</div><div class="channel-field"><strong>Best fit:</strong> '+esc(x.focus)+'</div><div class="channel-caveat"><strong>Read before applying:</strong> '+esc(x.caveat)+'</div>'+(x.contact?'<div class="channel-contact"><strong>Official contact:</strong> '+esc(x.contact)+'</div>':'')+'<div class="channel-links">'+links.join("")+'</div></article>';
+   if(x.financial_year&&x.csr_spend_fy2024_25_cr!==undefined){
+    links.push('<a href="'+esc(x.financial_source_url||"https://indiacsr.in/nse-listed-companies-csr-spending-2024-25/")+'" target="_blank" rel="noopener">FY24-25 CSR spend evidence ↗</a>');
+    links.push('<a href="'+esc(x.mca_data_url||"https://www.mcacdm.nic.in/csr-data")+'" target="_blank" rel="noopener">MCA CSR data portal ↗</a>');
+    if(x.mca_dataset_url)links.push('<a href="'+esc(x.mca_dataset_url)+'" target="_blank" rel="noopener">Company-wise MCA source dataset ↗</a>');
+   }
+   const financial=x.csr_spend_fy2024_25_cr!==undefined?'<div class="channel-field"><strong>Reported CSR expenditure FY2024-25:</strong> ₹'+Number(x.csr_spend_fy2024_25_cr).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+' crore'+(x.average_net_profit_3fy_cr!==undefined?' · Average net profit (3 FYs) reported: ₹'+Number(x.average_net_profit_3fy_cr).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':'')+'</div>':'';
+   return '<article class="channel-card status-'+cls+'"><div class="channel-head"><div><div class="channel-org">'+esc(x.organisation)+'</div><h3 class="channel-title">'+esc(x.name)+'</h3></div><span class="channel-status '+cls+'">'+esc(x.status_label)+'</span></div><div class="channel-meta"><span class="channel-chip">'+esc(x.geography)+'</span><span class="channel-chip">'+esc(x.category)+'</span></div>'+financial+'<div class="channel-field"><strong>How to submit:</strong> '+esc(x.route)+'</div><div class="channel-field"><strong>Eligibility / documents:</strong> '+esc(x.eligibility)+'</div><div class="channel-field"><strong>Best fit:</strong> '+esc(x.focus)+'</div><div class="channel-caveat"><strong>Read before applying:</strong> '+esc(x.caveat)+'</div>'+(x.contact?'<div class="channel-contact"><strong>'+esc(x.contact_label||"Official contact")+'</strong> '+esc(x.contact)+'</div>':(x.contact_label?'<div class="channel-contact"><strong>Contact route:</strong> '+esc(x.contact_label)+'</div>':''))+'<div class="channel-links">'+links.join("")+'</div></article>';
   }).join(""):'<div class="empty">No channels match these filters.</div>';
  }
  [q,region,intake].forEach(el=>el.addEventListener(el===q?"input":"change",render));
