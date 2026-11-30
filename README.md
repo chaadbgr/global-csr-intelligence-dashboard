@@ -93,6 +93,20 @@ A separate **Thematic Funding** tab includes two distinct source-backed views:
 
 The dashboard shows top thematic allocations as horizontal bars and the full Indian 29-sector table with amount and share. The two datasets are kept separate because their coverage and definitions differ.
 
+## Year-round CSR and proposal submission channels
+
+The dashboard's **Proposal Channels** section separates:
+- Standing registration / Request-for-Fund routes where organisations can create profiles or submit project requests.
+- UN / multilateral partnership concept-note routes.
+- Time-bound calls, tenders and annual grant windows.
+- Organisations for which no public 365-day proposal intake was verified.
+
+The directory includes official channels for the National CSR eXchange Portal, ONGC CSR, GAIL Sahaj, Azim Premji Foundation, Infosys Foundation and the UN Partner Portal, plus separate monitoring routes for IndianOil, BPCL, UNDP, WHO and UNDEF. Each entry carries eligibility notes and an explicit caveat so a portal is not mistaken for a guaranteed year-round funding window.
+
+The UN Partner Portal says participating agencies may review both solicited and unsolicited CSO concept notes; its current participating-agency list includes WHO. UNDP is handled separately through project-specific procurement / partner calls. WHO's Alliance for Health Policy and Systems Research, by contrast, says it accepts proposals only against published calls and does not review unsolicited proposals.
+
+The directory is checked against official pages and manually maintained. The hourly source monitor now also checks the listed official URLs for reachability and publisher-side change signals. A URL health check does not establish that an organisation is currently accepting proposals; always read the funder's current instructions and deadline before submission.
+
 ### Main sources
 
 - India Ministry of Corporate Affairs / Rajya Sabha Starred Question No. 17 (21 July 2026): https://sansad.in/getFile/annex/271/AS17_dnwJ73.pdf?source=pqars
