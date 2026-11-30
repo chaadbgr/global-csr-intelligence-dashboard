@@ -15,11 +15,46 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 .cols{grid-template-columns:1.5fr 1fr}.split{grid-template-columns:1fr 1fr}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters input{min-width:220px;flex:1}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px}th{text-align:left;color:#8caec5;font-weight:600;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;padding:11px;border-bottom:1px solid var(--line)}td{padding:12px 11px;border-bottom:1px solid #142b40;vertical-align:top}tr:hover td{background:#10243a55}.tag{display:inline-block;padding:3px 7px;border:1px solid #28506b;border-radius:5px;color:#9ed8ea;font-size:10px;white-space:nowrap}.tag.demo{border-color:#8a6a2e;color:#f5d18a}.tag.verified{border-color:#286d55;color:#86e2bb}.tag.open{border-color:#315d90;color:#93c5ff}.tag.pending{border-color:#80652d;color:#f4cb7c}
 .barrow{display:grid;grid-template-columns:110px 1fr 38px;gap:10px;align-items:center;margin:14px 0;font-size:12px}.bar{height:8px;background:#172d43;border-radius:9px;overflow:hidden}.bar i{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,#2684be,var(--cyan));box-shadow:0 0 12px #5ce1e655}.deadline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #183047;padding:12px 0}.deadline:last-child{border:0}.deadtitle{font-weight:600}.pill{font-size:10px;color:var(--amber);border:1px solid #66512c;border-radius:5px;padding:3px 6px;height:max-content}.empty{text-align:center;padding:28px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mapbox{height:190px;border:1px solid #18364d;border-radius:9px;background:radial-gradient(ellipse at 20% 48%,#1a557555,transparent 30%),radial-gradient(ellipse at 66% 33%,#1a557544,transparent 28%),linear-gradient(145deg,#071523,#0b2032);display:flex;align-items:center;justify-content:center;text-align:center;color:#7ca9c3;padding:18px;position:relative;overflow:hidden}.mapbox:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#4cb7d015 1px,transparent 1px),linear-gradient(90deg,#4cb7d015 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(transparent,#000)}.mapbox span{position:relative}.footer{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.cols,.split{grid-template-columns:1fr}main{padding:17px}.brand h1{font-size:17px}}@media(max-width:480px){header{padding:15px}.stats{grid-template-columns:1fr 1fr}.statval{font-size:25px}.panel{padding:13px}}
+
+.dashboard-tabs{display:flex;gap:9px;flex-wrap:wrap;padding:14px 28px 0;max-width:1600px;margin:0 auto}
+.tab-button{background:#0b1a2a;border:1px solid #24445f;color:#9bb5c9;padding:10px 15px;border-radius:8px;font-size:12px;letter-spacing:.5px}
+.tab-button.active{color:var(--cyan);border-color:var(--cyan);box-shadow:inset 0 0 0 1px #5ce1e622,0 0 18px #5ce1e615}
+.tab-panel[hidden]{display:none!important}
+.observatory-intro{border:1px solid #6c572d;background:linear-gradient(110deg,#241d10,#111d2a);color:#f4d89a;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.indicator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.indicator-card{background:linear-gradient(150deg,#10243a,#091523);border:1px solid #24445f;border-radius:12px;padding:16px;min-width:0}
+.indicator-card .entity{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan)}
+.indicator-card .value{font-size:26px;font-weight:750;line-height:1.25;margin:10px 0 5px;overflow-wrap:anywhere}
+.indicator-card .period{font-size:11px;color:#a6bdd0}
+.indicator-card .basis{font-size:11px;color:var(--muted);margin-top:10px}
+.indicator-card .status{display:inline-block;border:1px solid #315d90;border-radius:5px;padding:3px 6px;margin-top:9px;font-size:9px;color:#a9d5ff;letter-spacing:.6px}
+.indicator-card.gap{border-color:#725c2e;background:linear-gradient(150deg,#211d14,#0b1726)}
+.indicator-card.gap .value{color:var(--amber);font-size:20px}
+.observatory-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mini-bars{display:grid;gap:12px;margin-top:15px}
+.mini-bar-row{display:grid;grid-template-columns:86px 1fr auto;gap:9px;align-items:center;font-size:11px}
+.mini-bar{height:9px;background:#172d43;border-radius:8px;overflow:hidden}
+.mini-bar span{display:block;height:100%;background:linear-gradient(90deg,#2684be,var(--cyan));border-radius:8px}
+.metric-table{width:100%;min-width:680px;border-collapse:collapse}
+.metric-table td,.metric-table th{padding:11px;border-bottom:1px solid #183047;text-align:left;vertical-align:top}
+.metric-table th{color:#8caec5;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.metric-table a,.source-link{color:var(--cyan)}
+.source-stack{display:grid;gap:9px}
+.source-row{border:1px solid #19354b;border-radius:8px;padding:11px;background:#0b1a2a}
+.source-row strong{display:block;font-size:12px}
+.source-row small{display:block;color:var(--muted);margin-top:4px;font-size:10px}
+.method-list{margin:0;padding-left:18px;color:var(--muted);font-size:12px}
+.method-list li{margin:7px 0}
+@media(max-width:900px){.indicator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.observatory-grid{grid-template-columns:1fr}.dashboard-tabs{padding:12px 17px 0}}
+@media(max-width:480px){.indicator-grid{grid-template-columns:1fr}.indicator-card .value{font-size:23px}.tab-button{flex:1;padding:9px 8px;font-size:11px}}
+
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">HOURLY RSS WATCH</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
+<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button></nav>
+<section id="fundingTab" class="tab-panel">
 <div class="notice">AUTOMATED DISCOVERY: Public CSR and philanthropy RSS feeds are checked hourly. New feed matches are unverified leads until confirmed on a primary source. No paid APIs or AI tokens are used. Manual CSV/JSON import is also available.</div>
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
@@ -41,6 +76,52 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="panel"><div class="sectionhead" style="margin-top:0"><h2>05 / Geographic operations</h2></div><div class="mapbox"><span>GLOBAL COVERAGE GRID<br><small>Geographies appear here as records are imported.</small></span></div><div id="geo" class="tiny" style="margin-top:12px">No geographic data</div></div>
 <div class="panel"><div class="sectionhead" style="margin-top:0"><h2>06 / Verification protocol</h2></div><p class="muted">Every item should retain its original publication date, funder, implementer, amount, geography, programme purpose, funding stage, primary-source URL and verification confidence.</p><div class="barrow"><span>Primary source</span><div class="bar"><i style="width:100%"></i></div><b>1st</b></div><div class="barrow"><span>Independent corroboration</span><div class="bar"><i style="width:75%"></i></div><b>2nd</b></div><div class="barrow"><span>Unverified / demo</span><div class="bar"><i style="width:20%;background:var(--amber)"></i></div><b>Flag</b></div><div class="notice" style="margin:12px 0 0">Commitments, approvals, signed agreements and actual disbursements must remain separate. Never infer payment from an announcement.</div></div>
 </div>
+
+</section>
+<section id="disbursementTab" class="tab-panel" hidden>
+  <div class="sectionhead"><h2>07 / Global CSR disbursement observatory</h2><span class="tiny" id="disbAsOf">Source dataset date</span></div>
+  <div class="observatory-intro"><strong>Important: this is a multi-source observatory, not a single audited world total.</strong><br>Country rules, definitions and reporting years differ. The figures below are shown in separate series. They must not be added together. Missing national data means “not publicly comparable”, not zero.</div>
+  <div id="disbStatus" class="tiny" style="margin:0 0 12px">Loading source-backed country indicators…</div>
+  <div class="indicator-grid" id="disbCards"><div class="panel">Loading indicators…</div></div>
+  <div class="sectionhead"><h2>08 / Reported spend trends</h2><span class="tiny">Each chart keeps its source currency and definition</span></div>
+  <div class="observatory-grid">
+    <div class="panel">
+      <div class="sectionhead" style="margin:0"><h2>India · Development CSR expenditure</h2><span class="tiny">₹ crore</span></div>
+      <div id="indiaDisbTrend" class="mini-bars"><div class="empty">Loading India annual filings…</div></div>
+      <div class="tiny" style="margin-top:12px">FY 2019–20 to FY 2023–24 · MCA21 annual company filings, as reported to Parliament. This series is development-related CSR expenditure, not a complete global philanthropy measure.</div>
+      <div style="margin-top:10px"><a class="source-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226018&lang=3&reg=3" target="_blank" rel="noopener">Official Indian government source ↗</a></div>
+    </div>
+    <div class="panel">
+      <div class="sectionhead" style="margin:0"><h2>USA · Corporate charitable giving</h2><span class="tiny">USD billion</span></div>
+      <div id="usaDisbTrend" class="mini-bars"><div class="empty">Loading USA giving estimates…</div></div>
+      <div class="tiny" style="margin-top:12px">Giving USA / Indiana University estimates. Corporate charitable giving is broader than statutory CSR and is not directly equivalent to India's MCA measure.</div>
+      <div style="margin-top:10px"><a class="source-link" href="https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720?trk=article-ssr-frontend-pulse_little-text-block" target="_blank" rel="noopener">Giving USA / Indiana University ↗</a></div>
+    </div>
+  </div>
+  <div class="sectionhead"><h2>09 / Country and dataset coverage</h2><span class="tiny">Select a country or dataset below</span></div>
+  <div class="panel">
+    <div class="filters" style="margin-bottom:10px"><input id="disbSearch" placeholder="Filter country or dataset…"><select id="disbType"><option value="">All dataset types</option><option value="national_statutory_csr">Statutory CSR</option><option value="national_corporate_giving_estimate">Corporate giving estimate</option><option value="international_development_philanthropy_sample">Development philanthropy</option><option value="historical_selected_market_benchmark">Historical benchmark</option><option value="data_gap">Data gaps</option></select></div>
+    <div class="tablewrap"><table class="metric-table"><thead><tr><th>Country / dataset</th><th>Reported amount</th><th>Period</th><th>Measure and coverage</th><th>Source / confidence</th></tr></thead><tbody id="disbRows"><tr><td colspan="5" class="empty">Loading source data…</td></tr></tbody></table></div>
+  </div>
+  <div class="observatory-grid">
+    <div class="panel">
+      <div class="sectionhead" style="margin:0"><h2>Russia · Reporting gap</h2><badge color="warning">No comparable total</badge></div>
+      <div class="value amber" style="font-size:22px;margin:12px 0">Not publicly comparable</div>
+      <p class="muted">This dashboard has not identified a reliable, nationally comprehensive public aggregate of Russian corporate CSR disbursements using definitions comparable with the India MCA or USA Giving USA series. It is not reported as zero.</p>
+    </div>
+    <div class="panel">
+      <div class="sectionhead" style="margin:0"><h2>OECD · Development philanthropy</h2><span class="tiny">2020–2023</span></div>
+      <div class="value cyan" style="font-size:25px;margin:12px 0">US$68.2 billion</div>
+      <p class="muted">OECD's tracked development-philanthropy flows across 506 philanthropic organisations include domestic and cross-border flows. The dataset focuses on philanthropy for development, not all corporate CSR worldwide.</p>
+      <a class="source-link" href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf" target="_blank" rel="noopener">OECD report (2026) ↗</a>
+    </div>
+  </div>
+  <div class="sectionhead"><h2>10 / Methodology and limitations</h2></div>
+  <div class="panel">
+    <ul class="method-list" id="disbMethod"><li>Loading methodology…</li></ul>
+    <div class="notice" style="margin:14px 0 0">Do not interpret the OECD development-philanthropy figure, the US charitable-giving estimate and India's statutory CSR expenditure as equivalent measures. This dashboard intentionally does not calculate a combined “world CSR disbursement” by adding them.</div>
+  </div>
+</section>
 <div class="footer"><span><strong style="color:var(--cyan)">ASHRUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · CREATOR OF THIS INTELLIGENCE DASHBOARD</span><span>Hourly public RSS discovery · Free GitHub Pages · No paid API or AI tokens · Dashboard v1.1</span></div>
 </main>
 <script>
