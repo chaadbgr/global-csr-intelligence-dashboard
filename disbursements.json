@@ -116,8 +116,8 @@
       "coverage": "DZI extrapolated a rough estimate from corporate donations reported by 30 organisations in its donation index (7.9% of their income) and national household donation volume. This is not an official census; other survey methods produce materially different estimates.",
       "stage": "Estimated cash donations",
       "confidence": "Low — indicative extrapolation; methods vary substantially",
-      "source_name": "DZI Spenden-Almanach 2025, corporate giving analysis",
-      "source_url": "https://www.dzi.de/wp-content/uploads/2025/12/DZI-Spenden-Almanach-2025_0.pdf",
+      "source_name": "DZI — Spenden-Almanach landing page (2025 edition and corporate-giving article)",
+      "source_url": "https://www.dzi.de/spendenberatung/spendenauskunfte-und-information/spenden-almanach/",
       "activity_note": "Indicative estimate only; use with particular caution."
     },
     {
@@ -469,8 +469,8 @@
       "unit": "USD billion (2023 constant prices)",
       "total": 68.2,
       "basis": "OECD private philanthropy for development disbursements. This dataset is broader than corporate CSR and includes private philanthropic organisations; it is shown as global development-philanthropy context only, not as global corporate CSR.",
-      "source_name": "OECD — Private Philanthropy for Development, Third Edition, Figure 2.21",
-      "source_url": "https://www.oecd.org/en/publications/private-philanthropy-for-development-third-edition_98e676c0-en/full-report/trends-in-private-philanthropy-for-sustainable-development_90c80705.html",
+      "source_name": "OECD — Private Philanthropy for Development, Third Edition (PDF)",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf",
       "sectors": [
         {
           "sector": "Health",
