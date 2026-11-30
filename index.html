@@ -30,7 +30,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option>Unverified leads</option><option>Starter snapshot</option><option>Demo</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option>Unverified leads</option><option>Starter snapshot</option><option>Demo</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -58,8 +58,8 @@ function render(){
  const q=$("search").value.toLowerCase(),reg=$("region").value,st=$("stage").value,k=$("kind").value;
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
-  const india=/india/i.test(country(r));
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:!india))&&(!st||stage(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true));
+  const geo=country(r),india=/^india$/i.test(geo),unknown=!geo||/not disclosed/i.test(geo);
+  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?(!india&&!unknown):unknown))&&(!st||stage(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true));
  });
  $("total").textContent=records.length;
  $("india").textContent=records.filter(r=>/india/i.test(country(r))).length;
