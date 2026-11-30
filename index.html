@@ -124,6 +124,45 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 .channel-kpi b{display:block;color:var(--cyan);font-size:22px;margin-top:3px}
 .channel-filters{display:grid;grid-template-columns:minmax(180px,1fr) 170px 205px;gap:9px;margin-bottom:14px}
 .channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.channel-analytics{display:grid;gap:14px;margin:16px 0 20px}
+.channel-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.channel-visual-card{background:linear-gradient(150deg,#10243a,#091523);border:1px solid #24445f;border-radius:12px;padding:15px;min-width:0}
+.channel-visual-card.wide{grid-column:1/-1}
+.channel-visual-title{font-size:13px;font-weight:750;color:#eef8ff;margin:0 0 4px}
+.channel-visual-subtitle{font-size:10px;color:#91afc3;line-height:1.5;margin:0 0 13px}
+.channel-bar-list{display:grid;gap:9px}
+.channel-bar-row{display:grid;grid-template-columns:minmax(115px,1.1fr) minmax(80px,2fr) 24px;gap:9px;align-items:center}
+.channel-bar-label{font-size:10px;line-height:1.25;color:#c3d7e4}
+.channel-bar-track{height:8px;border-radius:20px;background:#1b3449;overflow:hidden}
+.channel-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#25a8c2,#62dfc0);min-width:2px}
+.channel-bar-value{font-size:11px;font-weight:750;text-align:right;color:#e7f7ff;font-variant-numeric:tabular-nums}
+.channel-band-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.channel-band{border:1px solid #24445f;border-radius:9px;padding:10px;background:#0a1a2a;min-width:0}
+.channel-band strong{display:block;color:#e7f5ff;font-size:11px;line-height:1.35}
+.channel-band b{display:block;color:#6fe0ca;font-size:21px;margin:3px 0;font-variant-numeric:tabular-nums}
+.channel-band p{margin:0;color:#9db7c9;font-size:9px;line-height:1.45}
+.channel-band .channel-band-names{margin-top:7px;color:#d4e4ee}
+.channel-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.channel-evidence{border-left:2px solid #35b4c7;padding:6px 8px;background:#0b1d2e;border-radius:0 7px 7px 0}
+.channel-evidence strong{display:block;color:#e0f1f8;font-size:10px;margin-bottom:3px}
+.channel-evidence span{display:block;color:#a7bfce;font-size:9px;line-height:1.4}
+.channel-evidence a{font-size:9px;color:var(--cyan);text-decoration:none;display:inline-block;margin-top:5px}
+.channel-process-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.channel-process-group{display:flex;gap:9px;align-items:flex-start;border:1px solid #24445f;border-radius:9px;padding:9px;background:#0a1a2a}
+.channel-process-group b{font-size:19px;color:#72dfcb;min-width:25px;font-variant-numeric:tabular-nums}
+.channel-process-group strong{display:block;color:#e2f1f8;font-size:10px;line-height:1.35}
+.channel-process-group span{display:block;color:#9db7c9;font-size:9px;line-height:1.4;margin-top:3px}
+.channel-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:13px}
+.channel-flow-step{border:1px solid #27465d;border-radius:9px;padding:10px 8px;background:#0b1a2a;position:relative;min-width:0}
+.channel-flow-step b{display:grid;place-items:center;border-radius:50%;width:22px;height:22px;background:#143e51;color:#82e3da;font-size:10px;margin-bottom:8px}
+.channel-flow-step strong{display:block;font-size:10px;color:#e4f3fa;line-height:1.3}
+.channel-flow-step span{display:block;font-size:9px;color:#9db7c9;line-height:1.4;margin-top:4px}
+.channel-visual-note{font-size:9px;color:#8fa9bc;line-height:1.5;margin-top:10px}
+.channel-visual-note a{color:var(--cyan);text-decoration:none}
+.channel-tag-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.channel-tag{font-size:9px;line-height:1.25;border:1px solid #31586b;color:#a6dbe1;background:#0d2737;padding:3px 6px;border-radius:20px}
+@media(max-width:900px){.channel-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.channel-visual-grid{grid-template-columns:1fr}.channel-visual-card.wide{grid-column:auto}.channel-band-grid,.channel-evidence-grid,.channel-process-groups{grid-template-columns:1fr}.channel-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.channel-bar-row{grid-template-columns:minmax(100px,1fr) minmax(70px,1.25fr) 22px}.channel-bar-label{font-size:9px}}
 .channel-card{background:linear-gradient(150deg,#10243a,#091523);border:1px solid #24445f;border-radius:11px;padding:15px;min-width:0;display:flex;flex-direction:column;gap:9px}
 .channel-card.status-ongoing{border-top:2px solid #3acb9a}
 .channel-card.status-partner{border-top:2px solid var(--cyan)}
@@ -265,6 +304,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
  <div class="sectionhead"><h2>16 / CSR Proposal Routes &amp; Indian Corporate Targets</h2><span class="tiny" id="channelsAsOf">Official routes checked 30 Nov 2026</span></div>
  <div class="proposal-intro"><strong>Where can an NGO submit a project proposal beyond time-bound RFPs?</strong><br>This directory separates standing registration / funding-request routes from annual calls and Indian corporate CSR targets. Company cards include FY2024-25 reported CSR spend and a verified contact or official route where found. “Ongoing” means a portal or registration route exists—not that a funder is approving every project every day. A past CSR spend is not an available grant balance.</div>
  <div class="channel-summary" id="channelSummary"><div class="channel-kpi"><span>Loading channels</span><b>—</b></div></div>
+ <div class="channel-analytics" id="channelAnalytics"><div class="empty">Loading CSR theme, geography and selection-process visuals…</div></div>
  <div class="panel">
   <div class="channel-filters">
    <input id="channelSearch" placeholder="Search funder, theme, eligibility or geography…">
@@ -619,6 +659,49 @@ function renderDisbursementObservatory(data){
  $("themeAsOf").textContent="India FY 2024–25 · OECD global data 2020–2023";
 
 }
+function renderChannelAnalytics(companies,data){
+ const targetCount=companies.length;
+ const themeRows=(data.graphics_legend&&data.graphics_legend.themes||[]).map(label=>({
+  label,count:companies.filter(x=>(x.theme_tags||[]).includes(label)).length
+ })).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label));
+ const maxTheme=Math.max(1,...themeRows.map(x=>x.count));
+ const geoGroups=[
+  {id:"multi_state",label:"Multi-state programme footprint",note:"Official programme footprint spans multiple states; each company's actual open project geography still needs checking."},
+  {id:"operating_area",label:"Operating / project-affected areas",note:"Priority is linked to a plant, unit, mine, station or nearby community. A location-specific DPR is usually the better starting point."},
+  {id:"regional_eligibility",label:"Defined city / regional eligibility",note:"The official criteria identify specific city clusters or eligible regions. Check whether that particular application window is open."},
+  {id:"call_specific",label:"Geography set by each call / project",note:"The public partnership route does not set one national map; the live RFP or project brief controls eligible states and districts."},
+  {id:"not_published",label:"Not publicly specified — confirm first",note:"The reviewed public pages do not define eligible states/districts for a new NGO proposal. Ask the CSR team before spending time on a full DPR."}
+ ].map(g=>({...g,items:companies.filter(x=>x.geo_band===g.id)})).filter(g=>g.items.length);
+ const selectionGroups=[
+  {id:"portal_due_diligence",label:"Portal + NGO due diligence",note:"Public registration form, screening and further due-diligence stage."},
+  {id:"periodic_rfp",label:"Competitive RFP / periodic call",note:"Time-bound technical/financial proposal; apply only to a live call."},
+  {id:"project_invitation",label:"Project-specific NGO partnership",note:"A named programme invites partners; fit is limited to that programme."},
+  {id:"company_review",label:"Company / site CSR team review",note:"Concepts are assessed against policy, local needs and programme fit; no general self-service RFP portal was verified."},
+  {id:"enquiry_only",label:"Enquiry first — open intake not verified",note:"Use the official CSR/contact route to ask who selects partners and whether a current intake exists."}
+ ].map(g=>({...g,items:companies.filter(x=>x.selection_type===g.id)})).filter(g=>g.items.length);
+ const maxSelection=Math.max(1,...selectionGroups.map(x=>x.items.length));
+ const companyNames=items=>items.map(x=>x.name.split(" · ")[0]).join(" · ");
+ const themeHtml=themeRows.map(x=>'<div class="channel-bar-row"><div class="channel-bar-label">'+esc(x.label)+'</div><div class="channel-bar-track"><div class="channel-bar-fill" style="width:'+Math.max(2,x.count/maxTheme*100)+'%"></div></div><div class="channel-bar-value">'+x.count+'</div></div>').join("");
+ const geoHtml=geoGroups.map(g=>'<div class="channel-band"><strong>'+esc(g.label)+'</strong><b>'+g.items.length+'</b><p>'+esc(g.note)+'</p><p class="channel-band-names">'+esc(companyNames(g.items))+'</p></div>').join("");
+ const processHtml=selectionGroups.map(g=>'<div class="channel-process-group"><b>'+g.items.length+'</b><div><strong>'+esc(g.label)+'</strong><span>'+esc(g.note)+'</span><span>'+esc(companyNames(g.items))+'</span></div></div>').join("");
+ const evidenceIds=["target-tata-steel","target-hul","target-wipro","target-adani-power","target-hdfc-bank","target-ntpc","target-itc","target-jindal-steel"];
+ const evidenceHtml=evidenceIds.map(id=>companies.find(x=>x.id===id)).filter(Boolean).map(x=>'<div class="channel-evidence"><strong>'+esc(x.name.split(" · ")[0])+'</strong><span>'+esc(x.geo_summary)+'</span><a href="'+esc(x.geo_source_url||x.primary_url)+'" target="_blank" rel="noopener">Official geography / selection source ↗</a></div>').join("");
+ const processFlow=[
+  ["01","Theme fit","Match the NGO's proven work and measurable outcomes to the company's stated CSR themes."],
+  ["02","Geography fit","Identify the eligible state, district, plant / unit catchment or live-call location."],
+  ["03","Compliance pack","Prepare registration, PAN, CSR-1, 12A/80G, audited accounts and track-record evidence as required by that funder."],
+  ["04","Correct route","Use the public portal, live RFP, named partnership invitation or a preliminary CSR-team enquiry."],
+  ["05","Review & delivery","Expect eligibility checks, due diligence / needs assessment and funder approval before implementation and reporting."]
+ ];
+ $("channelAnalytics").innerHTML=
+  '<div class="sectionhead"><h2>CSR Theme, Geography &amp; Selection Graphics</h2><span class="tiny">21 Indian corporate targets · source-based view</span></div>'+
+  '<div class="channel-visual-grid">'+
+   '<article class="channel-visual-card"><h3 class="channel-visual-title">01 / CSR Theme Map</h3><p class="channel-visual-subtitle">Number of company cards whose published focus mentions each theme. Themes overlap; totals can exceed '+targetCount+'.</p><div class="channel-bar-list">'+themeHtml+'</div><p class="channel-visual-note">Use this to shortlist funders by thematic fit—not as a ranking of available grant budgets.</p></article>'+
+   '<article class="channel-visual-card"><h3 class="channel-visual-title">02 / Project Geography Map</h3><p class="channel-visual-subtitle">How clearly the public sources define a target geography for the '+targetCount+' company prospects.</p><div class="channel-band-grid">'+geoHtml+'</div><p class="channel-visual-note">“Multi-state” describes a published programme footprint, not a promise that every state or NGO is eligible.</p></article>'+
+   '<article class="channel-visual-card wide"><h3 class="channel-visual-title">Geography Evidence Highlights</h3><p class="channel-visual-subtitle">Examples with explicit state, region, operating-area or selection criteria from company / foundation sources.</p><div class="channel-evidence-grid">'+evidenceHtml+'</div></article>'+
+   '<article class="channel-visual-card wide"><h3 class="channel-visual-title">03 / Selection Process Map</h3><p class="channel-visual-subtitle">Public submission routes identified across the company cards. Counts describe the route found—not funding approval or current budget availability.</p><div class="channel-process-groups">'+processHtml+'</div><div class="channel-flow">'+processFlow.map(x=>'<div class="channel-flow-step"><b>'+x[0]+'</b><strong>'+esc(x[1])+'</strong><span>'+esc(x[2])+'</span></div>').join("")+'</div><p class="channel-visual-note">The five-step pathway is a planning checklist synthesised from published routes, not a universal procedure. For example, HDFC publishes a two-stage NGO due-diligence route; NTPC publishes planning, implementation and monitoring stages; Jindal specifies technical and financial RFP submissions. <a href="https://parivartan360.in/faqs/" target="_blank" rel="noopener">HDFC process ↗</a> · <a href="https://ntpc.co.in/about-us/corporate-functions/corporate-citizenship/corporate-social-responsibility/approach-process" target="_blank" rel="noopener">NTPC process ↗</a> · <a href="https://www.jindalfoundation.com/collaborate" target="_blank" rel="noopener">Jindal RFP route ↗</a> · <a href="https://www.wiprofoundation.org/our-initiatives/education/access-to-education-selection-criteria/" target="_blank" rel="noopener">Wipro criteria ↗</a></p></article>'+
+  '</div>';
+}
 function renderProposalChannels(data){
  const channels=Array.isArray(data.channels)?data.channels:[];
  const statusClass={ongoing:"ongoing",partner:"partner",periodic:"periodic",watchlist:"watchlist"};
@@ -637,6 +720,7 @@ function renderProposalChannels(data){
   ["No rolling route verified",counts.watchlist],
   ["Indian corporate CSR targets",counts.companies]
  ].map(x=>'<div class="channel-kpi"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></div>').join("");
+ renderChannelAnalytics(channels.filter(x=>x.company_target===true),data);
  const q=$("channelSearch"),region=$("channelRegion"),intake=$("channelIntake");
  function render(){
   const query=q.value.trim().toLowerCase();
@@ -657,7 +741,10 @@ function renderProposalChannels(data){
     if(x.mca_dataset_url)links.push('<a href="'+esc(x.mca_dataset_url)+'" target="_blank" rel="noopener">Company-wise MCA source dataset ↗</a>');
    }
    const financial=x.csr_spend_fy2024_25_cr!==undefined?'<div class="channel-field"><strong>Reported CSR expenditure FY2024-25:</strong> ₹'+Number(x.csr_spend_fy2024_25_cr).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+' crore'+(x.average_net_profit_3fy_cr!==undefined?' · Average net profit (3 FYs) reported: ₹'+Number(x.average_net_profit_3fy_cr).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':'')+'</div>':'';
-   return '<article class="channel-card status-'+cls+'"><div class="channel-head"><div><div class="channel-org">'+esc(x.organisation)+'</div><h3 class="channel-title">'+esc(x.name)+'</h3></div><span class="channel-status '+cls+'">'+esc(x.status_label)+'</span></div><div class="channel-meta"><span class="channel-chip">'+esc(x.geography)+'</span><span class="channel-chip">'+esc(x.category)+'</span></div>'+financial+'<div class="channel-field"><strong>How to submit:</strong> '+esc(x.route)+'</div><div class="channel-field"><strong>Eligibility / documents:</strong> '+esc(x.eligibility)+'</div><div class="channel-field"><strong>Best fit:</strong> '+esc(x.focus)+'</div><div class="channel-caveat"><strong>Read before applying:</strong> '+esc(x.caveat)+'</div>'+(x.contact?'<div class="channel-contact"><strong>'+esc(x.contact_label||"Official contact")+'</strong> '+esc(x.contact)+'</div>':(x.contact_label?'<div class="channel-contact"><strong>Contact route:</strong> '+esc(x.contact_label)+'</div>':''))+'<div class="channel-links">'+links.join("")+'</div></article>';
+   const tags=(x.theme_tags||[]).map(t=>'<span class="channel-tag">'+esc(t)+'</span>').join("");
+   if(x.geo_source_url)links.push('<a href="'+esc(x.geo_source_url)+'" target="_blank" rel="noopener">Geography evidence ↗</a>');
+   if(x.selection_source_url&&x.selection_source_url!==x.geo_source_url)links.push('<a href="'+esc(x.selection_source_url)+'" target="_blank" rel="noopener">Selection process ↗</a>');
+   return '<article class="channel-card status-'+cls+'"><div class="channel-head"><div><div class="channel-org">'+esc(x.organisation)+'</div><h3 class="channel-title">'+esc(x.name)+'</h3></div><span class="channel-status '+cls+'">'+esc(x.status_label)+'</span></div><div class="channel-meta"><span class="channel-chip">'+esc(x.geography)+'</span><span class="channel-chip">'+esc(x.category)+'</span></div>'+financial+'<div class="channel-field"><strong>How to submit:</strong> '+esc(x.route)+'</div><div class="channel-field"><strong>Eligibility / documents:</strong> '+esc(x.eligibility)+'</div><div class="channel-field"><strong>Best fit:</strong> '+esc(x.focus)+'</div>'+(tags?'<div class="channel-field"><strong>CSR themes:</strong><div class="channel-tag-list">'+tags+'</div></div>':'')+(x.geo_summary?'<div class="channel-field"><strong>Project geography:</strong> '+esc(x.geo_summary)+'</div>':'')+(x.selection_note?'<div class="channel-field"><strong>Selection process:</strong> '+esc(x.selection_note)+'</div>':'')+'<div class="channel-caveat"><strong>Read before applying:</strong> '+esc(x.caveat)+'</div>'+(x.contact?'<div class="channel-contact"><strong>'+esc(x.contact_label||"Official contact")+'</strong> '+esc(x.contact)+'</div>':(x.contact_label?'<div class="channel-contact"><strong>Contact route:</strong> '+esc(x.contact_label)+'</div>':''))+'<div class="channel-links">'+links.join("")+'</div></article>';
   }).join(""):'<div class="empty">No channels match these filters.</div>';
  }
  [q,region,intake].forEach(el=>el.addEventListener(el===q?"input":"change",render));
