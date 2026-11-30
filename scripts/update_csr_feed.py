@@ -220,7 +220,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                 "recipient": "Not disclosed",
                 "programme": title,
                 "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
-                "country": "India" if (region == "India" or india_signal) else "Not disclosed",
+                "country": "India" if india_signal else "Not disclosed",
                 "geography": "Not disclosed",
                 "theme": infer_theme(fulltext),
                 "amount": extract_amount(fulltext),
