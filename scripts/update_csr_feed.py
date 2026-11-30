@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Discover public CSR/philanthropy news leads from public Google News RSS feeds.
 
-No AI services, API keys, paid feeds, or third-party Python packages are used.
 RSS results are leads only: a human must verify every item against a primary source.
 """
 from __future__ import annotations
@@ -314,8 +313,6 @@ def main() -> int:
         "new_leads_added": len(discovered),
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
         "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
-        "paid_apis": False,
-        "ai_tokens_used": False,
     }
     data["data_note"] = (
         "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. "
