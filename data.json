@@ -1,7 +1,47 @@
 {
-  "updated_at": "2026-11-30T20:23:29+05:30",
-  "data_note": "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private or unpublished transfers are not visible in public RSS feeds. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
+  "updated_at": "2026-11-30T20:29:19+05:30",
+  "data_note": "Automated discovery runs hourly across official grants RSS and public news/social search indexes. Search-index results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
+    {
+      "publication_date": "2026-11-30T17:30:04+05:30",
+      "published_at_utc": "2026-11-30T12:00:04+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "📣 Funding opportunities are now available for local organisations and community groups. Barnstaple Town Council's Annual and Strategic Grant applications are now open, helping to support projects that benefit our town and residents. 💷 Grants from £1,000 t - Facebook",
+      "purpose": "📣 Funding opportunities are now available for local organisations and community groups. Barnstaple Town Council's Annual and Strategic Grant applications are now open, helping to support projects that benefit our town and residents. 💷 Grants from £1,000 t Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "£1,000",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWjE0M0VSNlJFczdaOXBfU0dhUU10WW9jY01OWnoyd01Za1E3cVpNVDFSVUM0akRBcTd6S2xyMG5mTXVEeWZvNXNFNGpOOXd1Z0ExTjZUMVAzVTl6VGdsa3NlQk5taFVmcmN4R25DM05MLWN0T3BscDBKUnI0MndzNU5jLUx5YlgtNHlKVVRSMGtBcTBxYVFYQXVPeThlNUZIZWhNUzNqalEwb0RvX0RYZlAwTGJaTi05U0xOX3Baajl4RlhRY0h4UVc2TEROYlVLMXJv?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-30T07:30:22+05:30",
+      "published_at_utc": "2026-11-30T02:00:22+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Applications are now open for grants of up to $3,000 to help local sporting clubs and active recreation organisations purchase equipment, improve facilities, support volunteers and grow participation. Know a local sporting club that could benefit from $3,000 in f - Facebook",
+      "purpose": "Applications are now open for grants of up to $3,000 to help local sporting clubs and active recreation organisations purchase equipment, improve facilities, support volunteers and grow participation. Know a local sporting club that could benefit from $3,000 in f Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "$3,000",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQNHpwZU56TktlY2s3b19maG5HZnVpbTVNZ1N3cEhLczF6S2NTWmhhX1FxVGU1NzZ3cHBubjduSkNFNF9uSVdSYkdjcXFQNFpSWGJidEhsZ0hGaWNfQVJIeXpCNlhqbnU5RXpwNnpNTmlITDhCWVRyLXNrSXdhQkw1cTBmRDBrX2RjTGQtVTlZaVV4aHA0bXd0TmJhMlBHX3ZsYTNiTVVhY1dKT04tdkV4SU5QQUg5X3NHTVNmU0p6WnNhTEVyQ256aTBETC1tbUkwWFNxU0Y0dDlIQQ?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
     {
       "publication_date": "2026-11-30",
       "funder": "Sanofi Foundation",
@@ -18,6 +58,26 @@
       "source_url": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
       "confidence": "Official source link; reconfirm eligibility and current status",
       "record_type": "Snapshot — recheck"
+    },
+    {
+      "publication_date": "2026-11-28T01:47:53+05:30",
+      "published_at_utc": "2026-11-27T20:17:53+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "REQUEST FOR PROPOSAL (RFP) Operational partner for YES Sashakt - Integrated Rural Livelihoods Project Project brief YES Foundat - Yes Foundation",
+      "purpose": "REQUEST FOR PROPOSAL (RFP) Operational partner for YES Sashakt - Integrated Rural Livelihoods Project Project brief YES Foundat Yes Foundation",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Livelihoods / agriculture",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "Yes Foundation",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9vaXoxcmoyb1ZPOW1haUlQamhXcllteldlVWdCRGtVSWV2VVRQV0hNQzdvNW55Wm9VRHZjQmNwVzZTZF9OUFJILW5EUERkWURpTHl5VmVvOWZXWVBrR3pBR3RtZXptclVMT0JIYzROQVN1Zw?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
+      "discovery_method": "Google News public RSS"
     },
     {
       "publication_date": "2026-11-27T20:32:28+05:30",
@@ -37,6 +97,46 @@
       "record_type": "Unverified lead",
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-27T16:59:49+05:30",
+      "published_at_utc": "2026-11-27T11:29:49+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Open Call for Fiscal Transparency Innovation Fund (Kenya) — Grant for NGOs in Kenya | KushLink - LinkedIn",
+      "purpose": "Open Call for Fiscal Transparency Innovation Fund (Kenya) — Grant for NGOs in Kenya | KushLink LinkedIn",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Approved / sanctioned",
+      "source_publication": "LinkedIn",
+      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdGJqQ0tmdWExblZzbXF6RXVjS2N5c2dJdHVhOXZtVmh0QlVEODhfekNqNnVIaVdUOTgzV3lnUktUNTBYUlY3MTJUQy1RYWJDWThpQ2FsM2NsTVdnTFQtbktxYzdEMTR1MTlNSjNxUTdrSUxuLUJ2QWZNb29keERyTTZjajhBaGtqeGdsVXc3bERSNWF2NWE5Q3JmQ3lIeUI2QnZaMFdFdWNVM2o5Y3h3SkxFSEQxUXJfc3VKczFWNkIzYkNvYzJuNzV3?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-27T12:50:11+05:30",
+      "published_at_utc": "2026-11-27T07:20:11+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "REQUEST FOR PROPOSAL (RFP) Incubation Partnership – Promoting technology for rural development Project brief YES Foundation s - Yes Foundation",
+      "purpose": "REQUEST FOR PROPOSAL (RFP) Incubation Partnership – Promoting technology for rural development Project brief YES Foundation s Yes Foundation",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Digital inclusion / technology",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "Yes Foundation",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zakY1bnJlaUJsTUxWZW9pWmFEUzJwSXNFR0hHeUtHZThRS2NiZF9CR2FCZDhZOHF6WDFKby1ZVjQwdnlISXdxX013YnR6Qnh4amc4WHhMT3RBQV9mOHU2QnFWVllkcElSY2NqVV9Va1c?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS"
     },
     {
@@ -89,6 +189,46 @@
       "source_url": "https://www.yesfoundation.in/pdf/incubation-partnership-rfp.pdf",
       "confidence": "Official source link; reconfirm current status",
       "record_type": "Snapshot — recheck"
+    },
+    {
+      "publication_date": "2026-11-26T20:45:44+05:30",
+      "published_at_utc": "2026-11-26T15:15:44+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "EU4Health Programme (EU4H) Call for proposals - European Commission",
+      "purpose": "EU4Health Programme (EU4H) Call for proposals European Commission",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Health / nutrition",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "European Commission",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOE1JX3pobGo4djNSZi1CWW9vT3FVaFN1NHlSWnlOQkEyZ1B1Mnc2d05kX1NqM3hKanhCSmMwcXd2REZNeTBzcXcwdVBfRVo0LXlHc3B0MktkMnhWS0hVR3YxaEZqVmp4SUF5b0hrR0pXVUM0Z3c0VmhpUTBrOGwzdnE2Wld6cHJ3VUMwajFGRzI1YUJfZmVfNHJnR1E4TlU0di1PTVVDS3NobWFGcVpDaUJUN2RHdUNNX0dZY2VwZjEzX1MtcE1r?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\"",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-26T03:58:00+05:30",
+      "published_at_utc": "2026-11-25T22:28:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "New research funding opportunity! NORD's Research Grants Program is accepting proposals for research on Appendix Cancer and Pseudomyxoma Peritonei, with two awards of up to $50,000 each available. Apply by January 19, 2027: https://bit.ly/4koS8bn - Facebook",
+      "purpose": "New research funding opportunity! NORD's Research Grants Program is accepting proposals for research on Appendix Cancer and Pseudomyxoma Peritonei, with two awards of up to $50,000 each available. Apply by January 19, 2027: https://bit.ly/4koS8bn Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "$50,000",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPSWRiX2pxTGFKeS1GUzljOUNTdVZHUlZpZWtodDNQY3VKanRsd2dlSzY2UnYxTHBqNFBCMDYwTDd3NDN1QVFYTGlrd0pzejhwY2hyTUJGTGFvc0R5SFZEa0sxQ3UwYUNTbnU3M0t1YUFrTnF6T2g2NTZHQWlJWnhMVndTMlBnSmU4Q2tOUERKNS1ROV9zZXFQcC0tRXV3X003Z2l5QW91cDFib2Z6VlJDam42TzczTVUzZXFaeGEwRWl3S0ZEOFo4Z3lrWFZ2V09HelZ5bkQzaDJlUEd6RXlJai1rS3FicFgtQWd0c3h3Rk9IVk8zMndsbWtn?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
     },
     {
       "publication_date": "2026-11-26",
@@ -188,6 +328,66 @@
       "discovery_method": "Google News public RSS"
     },
     {
+      "publication_date": "2026-11-19T13:30:00+05:30",
+      "published_at_utc": "2026-11-19T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Today we announced $2.2 million in grants through the Violence Against Women Act. This funding helps survivors access mental health support, legal advocacy and more. It’s our responsibility to support survivors and help them heal and seek justice. This is a - Facebook",
+      "purpose": "Today we announced $2.2 million in grants through the Violence Against Women Act. This funding helps survivors access mental health support, legal advocacy and more. It’s our responsibility to support survivors and help them heal and seek justice. This is a Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Health / nutrition; Women / gender",
+      "amount": "$2.2 million",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPM2hDWmVrbzFBczR5UmdPQ3p5TFFsOGg2bnluZngyVDJEekJIRkV3VEpZakJTLWZuTDE2YXdWNlFZT292aFVxMk1JajFuVnBNQ0F5c1JVNW9SMjdLVUxHZkVVZlVOYm1TbzBBOEt5WHBWcy11Um13LTlPemRDWGNRV2lQNWJPaUZtWGxKLUtySmgxV1NxQVlRc3U2OWJrMnBCbkZCdXk5TW5zNGNzRHIwcDhHTUE4NjhTR2RqWG9IamRBT1pVeXdDSFpFTGVNSGNKMXZkNDl2RXZYaXd1R1M0?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-17T20:30:09+05:30",
+      "published_at_utc": "2026-11-17T15:00:09+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Engaged Research Mini-Grants: Up to $500 in Student Funding Spring 2027 cycle deadline: January 25, 2027. The Swearer Center is offering Engaged Research Mini-Grants to support undergraduate and graduate students conducting engaged research in c - Facebook",
+      "purpose": "Engaged Research Mini-Grants: Up to $500 in Student Funding Spring 2027 cycle deadline: January 25, 2027. The Swearer Center is offering Engaged Research Mini-Grants to support undergraduate and graduate students conducting engaged research in c Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "$500",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNUDZ6by1jOVVtVEJ3S1VKY3pmUFZJU2VBWXp2a1FMSF9jOUY4MkpPQU0xNmpSb2dNU3ZlVlg5QkFZcTl0LXdqellKM1JDZVdpOVJpNW9ScS1RblQ0c0RHMWQxMVJUa2tOdVc0X2pybEVEclRYSEI2NFJzLTI0NkxzOGVKV09JT0xJRENQQ1JYRkdzUGpzdWYwZW1RcGduSVo1VEJfejNfbnBEVUVnRFpCa3RWZE1yaEZnaFg3VFlNaDUya3VPbng1OUp4T2FFZFE0THFfajl5TDlWcDhiMjVNV2RJYw?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-17T13:30:00+05:30",
+      "published_at_utc": "2026-11-17T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Funding Opportunity: Environmental Justice Capacity Building Grants of up to $100,000 per Grant! The Office of Environmental Justice and Equity (OEJE) is excited to announce a new round of funding for the FY27 Environmental Justice (EJ) Capacity Building - Facebook",
+      "purpose": "Funding Opportunity: Environmental Justice Capacity Building Grants of up to $100,000 per Grant! The Office of Environmental Justice and Equity (OEJE) is excited to announce a new round of funding for the FY27 Environmental Justice (EJ) Capacity Building Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Climate / environment",
+      "amount": "$100,000",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOOGlJRHRJdF9henRBRVAxY0FOX205ajNsb1F1ZkFQWkM5VmhpMDN1aEhMTm1pYkhMZ2hKdkY5aEpfTktxUFVYZUsxMzRCTHdDMC1tLUVrR2pIMWpjWndGR0JGa1B2bVJvNlZfNFYyaTBaaVB2MVNVX1UwRWpaYnhaWkllTk9Bc2J0cF8tdXZKZFFKdG91d0VwWF9rcllRSTM1N1diRVJkT2E0bDJhelhFekhwaThyLThFOU1idkZvdzl3ZHVGdTFBT0Fkb2xtV3BXbWhiZk5DellsbDA?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
       "publication_date": "2026-11-17T11:20:57+05:30",
       "published_at_utc": "2026-11-17T05:50:57+00:00",
       "funder": "Not disclosed",
@@ -205,6 +405,86 @@
       "record_type": "Unverified lead",
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-17T02:26:25+05:30",
+      "published_at_utc": "2026-11-16T20:56:25+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "💰 **THE HAND FOUNDATION GRANTS 2026: NONPROFITS CAN APPLY FOR UP TO $100,000 AND TRANSFORMATIONAL FUNDING!** Is your nonprofit organisation looking for funding to expand its programmes, strengthen its operations or invest in esse - Facebook",
+      "purpose": "💰 **THE HAND FOUNDATION GRANTS 2026: NONPROFITS CAN APPLY FOR UP TO $100,000 AND TRANSFORMATIONAL FUNDING!** Is your nonprofit organisation looking for funding to expand its programmes, strengthen its operations or invest in esse Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "$100,000",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPU1g5cWl5RFVqQnp5dllzdjhUbDFuRUsxOWZSbFJ6bHFhb3hvUU55N0pNRTBFZlhUa3RWS25XQjFEU1VQckR0OFl5dkNpY2JPN1BHMWdEYmRRN3ZqYVVFbHhMTEtyUFZuM3lCaXotUTZXaFdYaW9TaGZHR3VTRjgxQnI4SUl2eHNTLTQ4ekxrakZILUZmNzFvZm41ZHlxYWV3SlhtNWdsbFozQVBCRGgwdHkxSDFha3JDNlk1cUREaUJyNXN4bGY3S2o0VmtUT19FV0JhOS1razZ5VGxFaHZLUnJ0c1UtQQ?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-11T01:31:51+05:30",
+      "published_at_utc": "2026-11-10T20:01:51+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "CLOSING 15 NOVEMBER! EB Research Grants 2026/27: Open Call for Applications DEBRA Australia is pleased to call for applications for new research funding for projects aimed at improving the health and wellbeing of children and adults with Epidermolysi - LinkedIn",
+      "purpose": "CLOSING 15 NOVEMBER! EB Research Grants 2026/27: Open Call for Applications DEBRA Australia is pleased to call for applications for new research funding for projects aimed at improving the health and wellbeing of children and adults with Epidermolysi LinkedIn",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Health / nutrition",
+      "amount": "Not disclosed",
+      "stage": "Unclear",
+      "source_publication": "LinkedIn",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYU0xSXRuTlhGRUt4UGpkaWlVYTFiWjhRRWNaaW1xMzlhYTJNZk42ZjgxNHZCMWp4UEY5Z2dLeG1KVVJQWTlDaVNUYWQxWGNPci00NTFDaU0xZXVQREdSb3Ftck05LV9vU1hKOS1GdjdtLXZBSE1JLVZTNktoSUFqWGJmb3lwT2k5RzdUNEUzelhkX3NfTTE5Y1F6VFZqcDdoNVNsaV9qZzNQVnFyaUVkVHdvek5aQXNsTjNz?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-10T13:30:00+05:30",
+      "published_at_utc": "2026-11-10T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Federal grant funding is at risk, and Congress has a chance to act. A proposed Office of Management and Budget rule would rewrite how nearly all federal grants are awarded and terminated, affecting roughly $1 trillion (about $3,100 per person in the US) a ye - Facebook",
+      "purpose": "Federal grant funding is at risk, and Congress has a chance to act. A proposed Office of Management and Budget rule would rewrite how nearly all federal grants are awarded and terminated, affecting roughly $1 trillion (about $3,100 per person in the US) a ye Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "$1",
+      "stage": "Approved / sanctioned",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTW1RYjk5RENlc3JocjRBMDRjRTFCWnpxcmdxVTh2Nzh1c21aUDl6eDkycjFKSm50ZlhfcWVsVjFheDRzLW44ZHlhM3BtUklrVWxWVElDdEl4X1hoNjQ1bEwyXzE5SmZUU0NwLUxyV1oySWxqbTN4Sy1VSzV4LUJ4UkUzQ1VSUWhzUUNGZTI1LW9hMEdyM05BQ3BIeGVrbFJuQ2NuWGMwcnJ1NzctekNyOGtjTXdTZDM1LXJmdjRSbERlVjh3WnNQQUNTRjRqbVRkajZOQQ?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+      "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-04T13:30:00+05:30",
+      "published_at_utc": "2026-11-04T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "🔸Tackling Poverty Support Funding 2026–2027 is now OPEN! Grants of up to £5,000 are available to support organisations tackling poverty across Denbighshire. Funding streams include: -Wider Poverty Prevention -Emergency Food Aid -Capital Funding for - Facebook",
+      "purpose": "🔸Tackling Poverty Support Funding 2026–2027 is now OPEN! Grants of up to £5,000 are available to support organisations tackling poverty across Denbighshire. Funding streams include: -Wider Poverty Prevention -Emergency Food Aid -Capital Funding for Facebook",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "£5,000",
+      "stage": "Unclear",
+      "source_publication": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWF9DNzZ1T3VaZS1ZUEt1Z3Bac2ZQdTdTU2hSbVltVEVnanJaY1g4YlJ6dEZGaThfdEZBLUlZWlBKeXRjdVhXeFA0NzVXbk1TSGRTOFY5S2M0Rkdkd2lTS1paOEZPRlF4SS1rcEU5UEFyelkxN1UxeVdNa2ZTdXRZQ1BzeUMxeG9mQmNGT2pNaGVlUmRJSzUyaFV3VTNzN3gyajI5YlJUQVdsaHBQaDRPN2tITzFqRXZVMXRBXzc2RDgxbG1jNFFHX0pnMy1HSGlGV1FYSUtWOXJBZ3ViR1ZR?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
       "discovery_method": "Google News public RSS"
     },
     {
@@ -226,64 +506,303 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS"
+    },
+    {
+      "publication_date": "2026-11-02T13:30:00+05:30",
+      "published_at_utc": "2026-11-02T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "RFP for Comprehensive and Third-Party Vehicle Insurance Services - UNGM",
+      "purpose": "RFP for Comprehensive and Third-Party Vehicle Insurance Services UNGM",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "UNGM",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5UWmlMOFAyVm9ndEg5ZC1zQTdMQldLOHUwYnlkMzJCbjlXNUZGa2hCbk5hWDhjQmpUMzkyQnNxckdaSzBWcU5JMjJpQl91dERFQWpN?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global",
+      "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
+      "discovery_method": "Google News public RSS"
     }
   ],
-  "last_run_at": "2026-11-30T20:23:29+05:30",
+  "last_run_at": "2026-11-30T20:29:19+05:30",
   "automation": {
-    "method": "Public Google News RSS search feeds",
-    "run_id": "46443957276",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46443957276",
+    "method": "Official grants registry RSS + public news/social search index",
+    "run_id": "46445028405",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46445028405",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
-    "feeds_configured": 7,
-    "feeds_succeeded": 7,
-    "feed_errors": [],
+    "feeds_configured": 32,
+    "news_search_feeds_configured": 30,
+    "official_registry_feeds_configured": 2,
+    "feeds_succeeded": 30,
+    "feed_errors": [
+      "Grants.gov · New opportunities by agency: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+      "Grants.gov · New opportunities by category: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    ],
     "feed_counts": [
       {
         "region": "India",
         "query": "India CSR funding NGO grant",
+        "source_type": "Public news search",
         "items_seen": 0,
-        "new_items": 0
+        "new_items": 0,
+        "error": null
       },
       {
         "region": "India",
         "query": "\"corporate social responsibility\" India NGO funding",
+        "source_type": "Public news search",
         "items_seen": 0,
-        "new_items": 0
+        "new_items": 0,
+        "error": null
       },
       {
         "region": "India",
         "query": "India CSR RFP NGO call for proposals",
+        "source_type": "Public news search",
         "items_seen": 0,
-        "new_items": 0
+        "new_items": 0,
+        "error": null
       },
       {
         "region": "India",
         "query": "India corporate foundation grant NGO",
+        "source_type": "Public news search",
         "items_seen": 0,
-        "new_items": 0
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "\"CSR implementation partner\" RFP India NGO",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "\"call for proposals\" corporate foundation India NGO",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:ongccsr.co.in (RFP OR \"call for\" OR proposal)",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:gailonline.com CSR (NGO OR proposal OR \"call for\")",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:sbifoundation.in (RFP OR \"call for proposals\" OR EOI)",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:infosys.org/infosys-foundation (grant OR \"call for\" OR proposal)",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:azimpremjifoundation.org (grant OR \"apply for a grant\" OR \"call for\")",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
+        "source_type": "Public news search",
+        "items_seen": 2,
+        "new_items": 2,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "IndianOil ONGC CSR NGO project proposal implementation partner",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "\"CSR project proposal\" (PSU OR company OR foundation) India",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
       },
       {
         "region": "Global",
         "query": "\"corporate foundation\" grants nonprofit funding",
+        "source_type": "Public news search",
         "items_seen": 1,
-        "new_items": 0
+        "new_items": 0,
+        "error": null
       },
       {
         "region": "Global",
         "query": "\"corporate philanthropy\" grants NGO funding",
+        "source_type": "Public news search",
         "items_seen": 0,
-        "new_items": 0
+        "new_items": 0,
+        "error": null
       },
       {
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
-        "items_seen": 4,
-        "new_items": 0
+        "source_type": "Public news search",
+        "items_seen": 1,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "international NGO grant \"call for proposals\" deadline",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "\"call for implementing partners\" NGO UN 2026",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "WHO UNICEF UNDP grant \"call for proposals\" NGO",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
+        "source_type": "Public news search",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:unpartnerportal.org/landing/opportunities (call OR partner OR concept note)",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:procurement-notices.undp.org (\"call for proposals\" OR NGO OR partner)",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\"",
+        "source_type": "Public news search",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:wellcome.org/grant-funding \"open\" OR \"funding call\"",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:amplifychange.org (grant OR \"opportunity grant\" OR \"call for\")",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:rabofoundation.com \"call for proposals\"",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+        "source_type": "Public news search",
+        "items_seen": 2,
+        "new_items": 2,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
+        "source_type": "Public news search",
+        "items_seen": 9,
+        "new_items": 9,
+        "error": null
+      },
+      {
+        "region": "Global",
+        "query": "NGO \"call for proposals\" funding foundation humanitarian climate health 2026",
+        "source_type": "Public news search",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Grants.gov · New opportunities by agency",
+        "query": "Grants.gov · New opportunities by agency",
+        "source_type": "Official grants registry RSS",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": "Grants.gov · New opportunities by agency: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      },
+      {
+        "region": "Grants.gov · New opportunities by category",
+        "query": "Grants.gov · New opportunities by category",
+        "source_type": "Official grants registry RSS",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": "Grants.gov · New opportunities by category: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
       }
     ],
-    "new_leads_added": 0,
+    "new_leads_added": 15,
     "irrelevant_legacy_leads_pruned": 0,
-    "verification_policy": "All automated RSS items are unverified leads until checked against a primary source."
+    "verification_policy": "News/social-index items are unverified leads; official registry items still require applicant-eligibility and current-deadline checks."
   },
   "data_repair_note": "Merged unique records across initial hourly refresh runs; generic grant-directory and donor-advice headlines were removed. All RSS-derived entries remain unverified pending primary-source review."
 }
