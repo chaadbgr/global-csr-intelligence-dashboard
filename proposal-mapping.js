@@ -22,7 +22,38 @@ const WORDS={
 "Sports & culture":["sport","culture","arts","heritage","youth development"],
 "Animal welfare & conservation":["animal","wildlife","livestock","veterinary","animal welfare"]
 };
-let channelData=[],feedData=[],attachments=[],profileCache=null;
+let channelData=[],feedData=[],attachments=[],profileCache=null,activePresetId=null;
+
+const RK_RUNGTA_PROFILE={
+ presetId:"rk-rungta",
+ orgName:"R K Rungta Charitable Trust",
+ legalForm:"trust",
+ registeredIndia:"yes",
+ registrationYear:2011,
+ pan:"yes",
+ section12a:"yes",
+ section80g:"no",
+ csr1:"no",
+ darpan:"no",
+ audits:"partial",
+ fcraStatus:"none",
+ fcraExpiry:"",
+ priorPermissionActive:"no",
+ experience:"",
+ projects:"",
+ annualBudget:"",
+ projectBudget:"",
+ duration:"",
+ states:["Jharkhand","Delhi"],
+ districts:["Ranchi (address shown in AY 2023-24 ITR)"],
+ themes:["Education & skills","Healthcare & nutrition","Women & child development","Environment, climate & water","Disability & inclusion","Livelihoods & agriculture"],
+ beneficiaries:["Children","Women & girls","Persons with disabilities","Elderly people","Rural households"],
+ fundingType:"national",
+ projectTitle:"",
+ projectSummary:"Trust Deed objects include education, women’s empowerment, violence prevention, environment, poor relief, disability and care facilities. The AY 2023-24 ITR lists education as the project classification. These are deed/return-based thematic signals, not proof of delivered projects. No detailed project completion reports, beneficiary counts or outcome reports were included in the uploaded pack.",
+ documents:{registration:true,pan:true,section12a:true,section80g:true,csr1:false,audits:false,darpan:false,fcra:false}
+};
+
 const clean=v=>String(v==null?"":v).trim();
 const esc=s=>clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function todayIST(){return new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});}
@@ -49,7 +80,7 @@ function getProfile(){
   districts:val("pmDistricts").split(/[,;|]/).map(x=>x.trim()).filter(Boolean),
   themes:[...document.querySelectorAll('input[name="pmTheme"]:checked')].map(x=>x.value),
   beneficiaries:[...document.querySelectorAll('input[name="pmBeneficiary"]:checked')].map(x=>x.value),
-  fundingType:val("pmFundingType"),projectTitle:val("pmProjectTitle"),projectSummary:val("pmProjectSummary"),
+  fundingType:val("pmFundingType"),projectTitle:val("pmProjectTitle"),projectSummary:val("pmProjectSummary"),presetId:activePresetId,
   documents:{registration:$("pmDocRegistration").checked,pan:$("pmDocPan").checked,section12a:$("pmDoc12a").checked,section80g:$("pmDoc80g").checked,csr1:$("pmDocCsr1").checked,audits:$("pmDocAudits").checked,darpan:$("pmDocDarpan").checked,fcra:$("pmDocFcra").checked},
   uploadedFiles:attachments.map(f=>f.name)
  };
@@ -162,6 +193,9 @@ function eligibleRfp(r,p){
 function matchChannels(p){
  return channelData.filter(c=>{
   if(p.registeredIndia!=="yes")return false;
+  // The R K Rungta case is restricted to routes checked as currently accessible,
+  // not general corporate watchlist prospects or foreign-contribution channels.
+  if(p.presetId==="rk-rungta"&&!["azim-premji","infosys-foundation","target-hdfc-bank"].includes(c.id))return false;
   // The MCA CSR eXchange and ONGC portal describe CSR registration as an entry requirement.
   if(c.id==="national-csr-exchange"&&p.csr1!=="yes")return false;
   if(c.id==="ongc-csr"&&p.csr1!=="yes")return false;
@@ -176,7 +210,12 @@ function matchChannels(p){
  .sort((a,b)=>b.fit.score-a.fit.score).slice(0,15);
 }
 function matchedRfps(p){
- return feedData.filter(isOpenDated).map(r=>({r,fit:eligibleRfp(r,p)}))
+ return feedData.filter(isOpenDated)
+ .filter(r=>{
+  if(p.presetId==="rk-rungta"&&/YES Foundation/i.test(clean(r.funder)))return false;
+  return true;
+ })
+ .map(r=>({r,fit:eligibleRfp(r,p)}))
  .filter(x=>x.fit&&x.fit.score>=60).sort((a,b)=>b.fit.score-a.fit.score).slice(0,15);
 }
 function gapNotes(p){
@@ -189,6 +228,14 @@ function gapNotes(p){
  if(p.darpan!=="yes")notes.push("NGO Darpan ID is not marked ready; some government and foreign-funding processes may ask for it.");
  if(p.fcraStatus==="registered"&&p.fcraExpiry&&p.fcraExpiry<todayIST())notes.push("Entered FCRA expiry date is in the past. Do not accept foreign contribution until status is confirmed.");
  if(p.fcraStatus==="prior"&&p.priorPermissionActive!=="yes")notes.push("Prior permission is not confirmed as active for the specific donor, amount and project.");
+ if(p.presetId==="rk-rungta"){
+  notes.push("80G: the uploaded Form 10AC is a provisional approval only through AY 2024-25; a current approval order was not included. Confirm the present 80G status before submitting CSR or donor due-diligence forms.");
+  notes.push("CSR-1 / CRN: no certificate was found in the supplied document pack. This blocks portals that expressly require a CSR Registration Number.");
+  notes.push("NGO Darpan: no Unique ID proof was supplied. This is a prerequisite for schemes such as DDRS and must be obtained/verified before proceeding.");
+  notes.push("Recent accounts: the pack contains audited statements for FY 2022-23 and FY 2023-24, but not a current three-year audited pack through FY 2024-25.");
+  notes.push("Project track record: no detailed project reports, completion certificates, beneficiary counts, outcomes, staffing list or field-presence evidence were included; thematic objects are not treated as proven delivery experience.");
+  notes.push("Address reconciliation: the AY 2023-24 ITR shows Ranchi, while the 12AB order and FY 2023-24 audited statements show Delhi. Confirm registered, correspondence and actual project addresses before applying.");
+ }
  return notes;
 }
 function cardChannel(x){
@@ -202,17 +249,68 @@ function cardRfp(x){
  const r=x.r,f=x.fit,dd=getDeadline(r);
  return '<article class="pm-result-card"><div class="pm-card-top"><div><span class="pm-status live">Open deadline · verify before applying</span><h4 style="margin-top:7px">'+esc(r.programme||r.funder)+'</h4><p>'+esc(r.funder)+' · '+esc(r.geography||r.country)+'</p></div><span class="pm-score">'+f.score+' match</span></div><p>'+esc(r.purpose||r.theme)+'</p><div class="pm-reasons"><span>'+esc(f.themes.join(", "))+'</span><span>Deadline: '+esc(r.deadline||"See notice")+'</span><span>'+esc(r.amount||"Amount not disclosed")+'</span></div><p class="pm-legal-note">Source status: '+esc(r.confidence||"Primary source link present; recheck notice amendments.")+'</p><div class="pm-card-links"><a href="'+esc(r.source_url)+'" target="_blank" rel="noopener">Open original notice ↗</a></div></article>';
 }
+
+function loadRkRungtaProfile(options={}){
+ activePresetId="rk-rungta";
+ fillProfile(RK_RUNGTA_PROFILE);
+ const p={...RK_RUNGTA_PROFILE,presetId:"rk-rungta"};
+ const status=$("pmRkProfileStatus");
+ if(status)status.textContent="Loaded from submitted documents · national funding only · FCRA excluded";
+ renderMatch(p);
+ if(options.scroll!==false){const host=$("pmResults");if(host)host.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function caseRouteCard(x){
+ const status=x.status==="open"?"<span class='pm-status live'>Public route available</span>":x.status==="enquiry"?"<span class='pm-status watch'>Conditional enquiry · verify</span>":"<span class='pm-status watch'>Due diligence / intake route</span>";
+ return '<article class="pm-result-card"><div class="pm-card-top"><div>'+status+'<h4 style="margin-top:7px">'+esc(x.name)+'</h4><p>'+esc(x.funder)+' · '+esc(x.geography)+'</p></div><span class="pm-score">'+esc(x.fitLabel)+'</span></div><p>'+esc(x.summary)+'</p><div class="pm-reasons">'+x.tags.map(t=>'<span>'+esc(t)+'</span>').join("")+'</div><p><b>Why it matches:</b> '+esc(x.why)+'</p><p><b>Before applying:</b> '+esc(x.gap)+'</p><p><b>Amount / deadline:</b> '+esc(x.amount)+" · "+esc(x.deadline)+'</p><div class="pm-card-links">'+x.links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>').join("")+'</div></article>';
+}
+function caseConditionalCard(x){
+ return '<article class="pm-result-card"><div class="pm-card-top"><div><span class="pm-status watch">Open for FY 2026-27 · not ready on current evidence</span><h4 style="margin-top:7px">'+esc(x.name)+'</h4><p>'+esc(x.funder)+'</p></div><span class="pm-score">Conditional</span></div><p>'+esc(x.summary)+'</p><p><b>Why it is not currently matched:</b> '+esc(x.reason)+'</p><div class="pm-card-links">'+x.links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>').join("")+'</div></article>';
+}
+function caseOpenRoutes(){
+ return [
+  {name:"Multi-year grant registration",funder:"Azim Premji Foundation",geography:"India · Jharkhand relevance to confirm",status:"open",fitLabel:"Best thematic fit",summary:"The Foundation accepts NGO registration details and a short organisation brief into its grant-management process. Valid registrations receive portal login details; this is an open registration route, not a promise of a grant or a specific amount.",why:"The Trust Deed includes education, women and child welfare, disability, health and environmental/community objects. The AY 2023-24 ITR classifies the listed project as Education. The Foundation describes grants for not-for-profits working with vulnerable communities; its published themes include children, disability, gender justice, health, livelihoods and water.",gap:"The submitted pack has no programme completion reports, current three-year audited accounts, beneficiary/outcome evidence or detailed Jharkhand field footprint. Submit a concise evidence-backed concept note and ask whether the current Jharkhand/Ranchi geography is in scope. No amount or fixed closing date is published for this application route.",amount:"No applicant-specific amount published",deadline:"Rolling NGO registration · no fixed date shown",tags:["Education","Women & children","Disability","Health / vulnerable groups"],links:[{url:"https://azimpremjifoundation.org/apply-for-a-grant/",label:"Official NGO registration / grant route"},{url:"https://azimpremjifoundation.org/who-we-are/how-we-are-organised/grants/",label:"Grant themes and approach"}]},
+  {name:"Request a Grant",funder:"Infosys Foundation",geography:"India · project geography to confirm",status:"open",fitLabel:"Thematic fit",summary:"The official Foundation page links NGOs to a dedicated grant request portal. This is a standing request route; the public page does not publish a current applicant-specific amount or a closing date.",why:"Published focus areas include learning, livelihoods and sport, healthcare, environmental sustainability and women’s empowerment—overlapping with the Trust Deed’s objects and the Education classification in the supplied ITR.",gap:"The Trust must establish current 80G status and submit current audited accounts, a complete NGO profile and proven implementation outcomes. The portal requests organisation identification/contact information; do not infer grant approval from portal access.",amount:"Not disclosed",deadline:"Portal route available · no public deadline stated",tags:["Education / learning","Healthcare","Environment","Women empowerment"],links:[{url:"https://www.infosys.org/infosys-foundation/initiatives.html",label:"Official Foundation focus areas"},{url:"https://www.infosys.org/infosys-foundation/contact.html",label:"Request a Grant / contact route"}]},
+  {name:"Level 1 NGO Due Diligence onboarding",funder:"HDFC Bank · Parivartan360",geography:"India · programme location to confirm",status:"due",fitLabel:"Onboarding only",summary:"The Level 1 public due-diligence form is open to existing and new NGOs seeking association. HDFC reviews the submission; only NGOs that pass internal checks receive the private Level 2 form. This is not a grant award or a live project RFP.",why:"The Bank’s published Parivartan themes include education, healthcare, livelihoods and environment, matching several Trust Deed objects and the ITR’s Education classification.",gap:"The supplied 80G order is provisional only through AY 2024-25 and a current order was not supplied. CSR-1 and a current three-year audit pack were also not found. These gaps should be resolved or explained before the due-diligence submission.",amount:"No amount stated for Level 1 onboarding",deadline:"Public Level 1 form · no closing date stated",tags:["Education","Healthcare","Livelihoods","Environment"],links:[{url:"https://parivartan360.in/",label:"Parivartan360 Level 1 form"},{url:"https://parivartan360.in/faqs/",label:"Official due-diligence process"}]}
+ ];
+}
+function caseConditionalRoutes(){
+ return [
+  {name:"DDRS — Deendayal Divyangjan Rehabilitation Scheme",funder:"Department of Empowerment of Persons with Disabilities · Government of India",summary:"The e-Anudaan portal currently states that DDRS proposals for FY 2026-27 may be submitted. The scheme supports structured rehabilitation programmes for persons with disabilities; it is not a general-purpose grant.",reason:"The Trust Deed includes disability and care-related objects, but the submitted documents do not show an established disability rehabilitation programme, specialised facilities/staff or beneficiary outcomes. The required NGO Darpan Unique ID was not supplied. DDRS requires at least two years of registration, resources/facilities and experience for the proposed programme, plus NGO Darpan registration.",links:[{url:"https://grants.depwd.gov.in/",label:"e-Anudaan · FY 2026-27 portal"},{url:"https://depwd.gov.in/en/ddrs/",label:"Official DDRS guidelines and FAQ"}]},
+  {name:"ADIP — Assistive Devices / Aids and Appliances",funder:"Department of Empowerment of Persons with Disabilities · Government of India",summary:"The e-Anudaan portal currently lists ADIP proposals as open for FY 2026-27. Eligible implementing agencies help deliver assistive devices to persons with benchmark disabilities.",reason:"No Darpan ID, disability-aids programme history, technical delivery partner, beneficiary pipeline or relevant outcome reports were supplied. The Trust Deed’s disability-related objects alone do not prove implementing-agency readiness.",links:[{url:"https://grants.depwd.gov.in/",label:"e-Anudaan · FY 2026-27 portal"},{url:"https://depwd.gov.in/en/adip-scheme/",label:"Official ADIP scheme"}]},
+  {name:"Bajaj Water Conservation Project — prospective NGO partner",funder:"Bajaj Auto Limited · CSR",summary:"A current third-party opportunity monitor reported a rolling search for a partner NGO for additional watershed/water-conservation work. The listing says no amount, deadline, eligibility rules or formal application form is stated; the funder link returned an error during this check.",reason:"Environment is an explicit Trust Deed object, but no delivered watershed/water conservation project, active field location near Bajaj operations or specialist implementation team was evidenced. Treat this as a routing enquiry only, not confirmed grant money.",links:[{url:"https://patvaar.com/grants/7",label:"Opportunity details / source-check note"}]}
+ ];
+}
+function caseExcludedRfps(){
+ return [
+  {name:"YES Sashakt — Integrated Rural Livelihoods (Palghar)",funder:"YES Foundation",detail:"₹2 crore for FY 2026-27 · Wada/Vikramgad, Palghar · deadline 7 Dec 2026, 10:00 IST",reason:"The RFP requires 5 years’ proven rural livelihoods/agriculture/FPO/enterprise experience; at least two large-scale relevant programmes; 5–10 FIG/FPOs; PVTG/tribal work; 3 years’ presence in Palghar; more than 5 permanent staff; and annual grants above ₹5 crore in each of FY 2022-23, FY 2023-24 and FY 2024-25. The uploaded pack does not evidence these mandatory conditions.",url:"https://www.yesfoundation.in/pdf/rfp-for-yes-sashakt-palghar.pdf"},
+  {name:"YES Sashakt Kendra — skills centre (Haveri)",funder:"YES Foundation",detail:"Up to ₹70 lakh for FY 2026-27 · Ranebennur, Haveri, Karnataka · deadline 7 Dec 2026, 10:00 IST",reason:"Requires 5 years’ skill/livelihood experience; 3 years’ presence in Haveri; at least 1,000 trainees in the last 3 years with placement/self-employment evidence; more than 5 permanent employees; and annual grants of at least ₹5 crore in each of FY 2022-23, FY 2023-24 and FY 2024-25. None of the Haveri operating/trainee/staff/placement evidence is in the supplied pack.",url:"https://www.yesfoundation.in/pdf/rfp-for-yes-sashakt-kendra-haveri.pdf"},
+  {name:"YES Sashakt Accelerator — incubation partner",funder:"YES Foundation",detail:"₹1.5 crore for FY 2026-27 · deadline 7 Dec 2026, 10:00 IST",reason:"The RFP is specifically for leading eligible academic institutions and incubators to run a rural-technology startup accelerator. The applicant’s trust deed and uploaded accounts do not evidence an established university/incubator or startup-acceleration track record.",url:"https://www.yesfoundation.in/pdf/incubation-partnership-rfp.pdf"}
+ ];
+}
+function renderRkRungtaReview(){
+ const routes=caseOpenRoutes(),conditional=caseConditionalRoutes(),excluded=caseExcludedRfps();
+ const routeHtml=routes.map(caseRouteCard).join("");
+ const conditionalHtml=conditional.map(caseConditionalCard).join("");
+ const excludedHtml=excluded.map(x=>'<article class="pm-result-card"><div class="pm-card-top"><div><span class="pm-status watch">Open RFP · not a suitable match on current documents</span><h4 style="margin-top:7px">'+esc(x.name)+'</h4><p>'+esc(x.funder)+' · '+esc(x.detail)+'</p></div><span class="pm-score">Not matched</span></div><p>'+esc(x.reason)+'</p><div class="pm-card-links"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open original RFP ↗</a></div></article>').join("");
+ return '<div class="pm-gap"><b>Case assessment:</b> The trust has 12AB documentation through AY 2026-27 and a trust deed with broad charitable objects. The current 80G order, CSR-1, NGO Darpan, newer audits and delivery evidence are not established by this upload. No currently open, dated RFP in the loaded feed passes all mandatory project, geography and capacity gates for this Trust. The routes below are domestic and do not require FCRA as a foreign-contribution route.</div>'+
+ '<h4 class="pm-subhead">01 · Domestic grant / CSR routes available to approach now</h4><div class="pm-result-grid">'+routeHtml+'</div>'+
+ '<h4 class="pm-subhead">02 · Government schemes open for FY 2026-27 — prerequisites missing</h4><div class="pm-result-grid">'+conditionalHtml+'</div>'+
+ '<h4 class="pm-subhead">03 · Current open RFPs screened out for this NGO</h4><div class="pm-result-grid">'+excludedHtml+'</div>'+
+ '<p class="pm-legal-note">No FCRA-based foreign grants are included. “Route available” means the official registration / due-diligence / enquiry page can be approached; it does not mean money is currently reserved for this NGO. Amounts and dates shown on excluded RFPs are programme ceilings/budgets, not funds available to this Trust.</p>';
+}
+
 function renderMatch(p){
  const channels=matchChannels(p),rfps=matchedRfps(p),gaps=gapNotes(p),fcra=includeFCRA(p);
  const host=$("pmResults");host.hidden=false;
  const liveCount=channels.filter(x=>["ongoing","partner"].includes(x.c.intake_status)).length;
  const intlCount=channels.filter(x=>x.c.geography==="International").length;
- const rfpHtml=rfps.length?rfps.map(cardRfp).join(""):'<div class="pm-empty">আপনার বর্তমান প্রোফাইলের সঙ্গে মেলা, নির্দিষ্ট deadline-সহ এবং primary source-এ যাচাইযোগ্য কোনো open RFP এই ডেটাসেটে পাওয়া যায়নি। Unverified RSS/social leads-কে এখানে apply-now সুযোগ হিসেবে দেখানো হচ্ছে না।</div>';
+ const rfpHtml= p.presetId==="rk-rungta" ? '<div class="pm-empty">এই Trust-এর নথি ও বাধ্যতামূলক RFP criteria মিলিয়ে বর্তমানে কোনও নির্দিষ্ট deadline-সহ, documented eligibility পূরণ করা open RFP পাওয়া যায়নি। বর্তমান open কিন্তু অযোগ্য RFP-গুলো নিচের “screened out” অংশে কারণসহ দেখানো হয়েছে।</div>' : rfps.length?rfps.map(cardRfp).join(""):'<div class="pm-empty">আপনার বর্তমান প্রোফাইলের সঙ্গে মেলা, নির্দিষ্ট deadline-সহ এবং primary source-এ যাচাইযোগ্য কোনো open RFP এই ডেটাসেটে পাওয়া যায়নি। Unverified RSS/social leads-কে এখানে apply-now সুযোগ হিসেবে দেখানো হচ্ছে না।</div>';
  const channelHtml=channels.length?channels.map(cardChannel).join(""):'<div class="pm-empty">এই উত্তরগুলোর ভিত্তিতে পর্যাপ্ত থিম-ভিত্তিক proposal channel মেলেনি। থিম, জেলা/রাজ্য ও experience আরও নির্দিষ্ট করে দিন।</div>';
  const intlNote=fcra?'<div class="pm-gap">FCRA eligibility declared: international partnership/grant routes are included. Before accepting any foreign contribution, verify valid registration or project/donor-specific prior permission and the current account/reporting requirements with the official FCRA portal.</div>':'<div class="pm-gap">International grant routes are hidden because active FCRA registration or valid project-specific prior permission has not been declared. Domestic Indian CSR routes remain available. Some paid procurement/service contracts may be governed differently and need separate legal review.</div>';
  const html='<div class="pm-results-head"><div><h3 style="margin:0;color:#eff8ff;font-size:15px">Your proposal matches</h3><div class="tiny">Results ranked against themes, geography, registration readiness and programme fit.</div></div><div class="pm-actions"><button class="pm-secondary" type="button" id="pmCopyReport">Copy report</button><button class="pm-secondary" type="button" id="pmDownloadReport">Download profile + matches</button></div></div>'+
  '<div class="pm-side-stat"><div><b>'+rfps.length+'</b><span>Current dated RFP matches</span></div><div><b>'+channels.length+'</b><span>Relevant proposal routes</span></div><div><b>'+liveCount+'</b><span>Portal / partner routes</span></div><div><b>'+intlCount+'</b><span>International routes shown</span></div></div>'+
  intlNote+
+ (p.presetId==="rk-rungta"?renderRkRungtaReview():"")+
  (gaps.length?'<div class="pm-gap"><b>Readiness gaps to address</b><br>'+gaps.map(esc).join("<br>")+'</div>':'<div class="pm-gap">Your self-declared document checklist is complete. Funders will still conduct their own due diligence.</div>')+
  '<h4 class="pm-subhead">01 · Best-fit open RFPs only</h4><div class="pm-result-grid">'+rfpHtml+'</div>'+
  '<h4 class="pm-subhead">02 · Best-fit national / international proposal routes</h4><div class="pm-result-grid">'+channelHtml+'</div>'+
@@ -232,7 +330,9 @@ async function init(){
  addChoices("pmThemeChoices",THEMES,"pmTheme");
  addChoices("pmBeneficiaryChoices",BENEFICIARIES,"pmBeneficiary");
  $("pmDocUpload").addEventListener("change",e=>{attachments=[...e.target.files];$("pmUploadedList").textContent=attachments.length?attachments.map(x=>x.name+" ("+Math.round(x.size/1024)+" KB)").join(" · "):"No supporting files selected.";});
- $("pmProfileUpload").addEventListener("change",e=>{const f=e.target.files[0];if(f)importProfile(f);e.target.value="";});
+ $("pmProfileUpload").addEventListener("change",e=>{const f=e.target.files[0];if(f){activePresetId=null;importProfile(f);}e.target.value="";});
+ $("pmLoadRkRungta").addEventListener("click",()=>loadRkRungtaProfile());
+
  $("pmDownloadTemplate").addEventListener("click",()=>downloadJSON({orgName:"Example NGO",legalForm:"society",registeredIndia:"yes",registrationYear:2018,pan:"yes",section12a:"yes",section80g:"yes",csr1:"yes",darpan:"yes",audits:"yes",fcraStatus:"none",experience:5,projects:12,annualBudget:5000000,projectBudget:2500000,duration:12,states:["West Bengal"],districts:["South 24 Parganas"],themes:["Healthcare & nutrition","Education & skills"],beneficiaries:["Women & girls","Children"],fundingType:"both",documents:{registration:true,pan:true,section12a:true,section80g:true,csr1:true,audits:true,darpan:true,fcra:false}},"ngo-profile-template.json"));
  $("proposalMappingForm").addEventListener("submit",e=>{e.preventDefault();const p=getProfile();if(!p.orgName){alert("Please enter the NGO name.");return;}if(!p.themes.length){alert("Select at least one thematic area.");return;}if(p.fcraStatus==="registered"&&p.fcraExpiry&&p.fcraExpiry<todayIST()){p.fcraStatus="expired";}renderMatch(p);});
  $("pmReset").addEventListener("click",()=>{if(!confirm("Clear all questionnaire answers and selected files?"))return;$("proposalMappingForm").reset();attachments=[];$("pmUploadedList").textContent="No supporting files selected.";$("pmResults").hidden=true;});
@@ -241,6 +341,7 @@ async function init(){
   if(!a.ok||!b.ok)throw new Error("One or more dashboard datasets are unavailable.");
   const pa=await a.json(),pb=await b.json();channelData=Array.isArray(pa.channels)?pa.channels:[];feedData=Array.isArray(pb.records)?pb.records:[];
   $("pmDatasetStatus").textContent="Matching library loaded · "+channelData.length+" proposal routes · "+feedData.length+" funding feed records · as of "+(pa.as_of||"latest data file");
+  loadRkRungtaProfile({scroll:false});
  }catch(err){$("pmDatasetStatus").textContent="Matching library unavailable: "+err.message;}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
