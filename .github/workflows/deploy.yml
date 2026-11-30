@@ -3,6 +3,11 @@ name: Deploy static dashboard to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "data.json"
+      - "README.md"
+      - "assets/**"
   workflow_dispatch:
 
 permissions:
