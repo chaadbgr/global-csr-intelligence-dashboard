@@ -359,6 +359,7 @@ def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
             "purpose": clean_text(str(hit.get("description") or ""))[:1000] or "Official Grants.gov federal grant opportunity. Open the notice to review full programme details.",
             "country": "United States",
             "geography": "United States federal programme; confirm whether non-US / India-based applicants are eligible",
+            "market_priority": "Rest of world",
             "theme": infer_theme(listing_text),
             "amount": extract_amount(listing_text),
             "stage": stage_label,
@@ -510,6 +511,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                 "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
                 "country": "India" if india_signal else "Not disclosed",
                 "geography": "Not disclosed",
+                "market_priority": "India-confirmed" if india_signal else ("India-focused" if region == "India" else "Rest of world"),
                 "theme": infer_theme(fulltext),
                 "amount": extract_amount(fulltext),
                 "stage": infer_stage(fulltext),
@@ -562,6 +564,8 @@ def main() -> int:
     discovered: list[dict] = []
     refreshed_existing = 0
     feed_errors: list[str] = []
+    scan_seen_at_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    scan_seen_at_ist = now_ist().isoformat(timespec="seconds")
     successful_feeds = 0
     feed_counts = []
 
@@ -587,17 +591,32 @@ def main() -> int:
                 key = stable_key(item)
                 if key in existing:
                     prior = existing_records_by_key.get(key)
-                    # Refresh official Grants.gov metadata (especially dates/status)
-                    # instead of leaving the first cached API snapshot untouched.
+                    if prior is not None:
+                        prior["last_seen_at_utc"] = scan_seen_at_utc
+                        prior["last_seen_at_ist"] = scan_seen_at_ist
+                    # Refresh official Grants.gov metadata while preserving
+                    # the original first-seen timestamp for new-lead counts.
                     if (
                         prior is not None
                         and item.get("discovery_method") == "Official Grants.gov REST API"
                         and prior.get("discovery_method") == "Official Grants.gov REST API"
                     ):
+                        first_seen = prior.get("first_seen_at_utc")
+                        first_seen_ist = prior.get("first_seen_at_ist")
                         prior.update(item)
+                        prior["last_seen_at_utc"] = scan_seen_at_utc
+                        prior["last_seen_at_ist"] = scan_seen_at_ist
+                        if first_seen:
+                            prior["first_seen_at_utc"] = first_seen
+                            prior["first_seen_at_ist"] = first_seen_ist
                         refreshed_existing += 1
                     continue
+                item["first_seen_at_utc"] = scan_seen_at_utc
+                item["first_seen_at_ist"] = scan_seen_at_ist
+                item["last_seen_at_utc"] = scan_seen_at_utc
+                item["last_seen_at_ist"] = scan_seen_at_ist
                 existing.add(key)
+                existing_records_by_key[key] = item
                 discovered.append(item)
                 added += 1
             query_label = feed[1]
@@ -634,12 +653,14 @@ def main() -> int:
         "feed_errors": feed_errors,
         "feed_counts": feed_counts,
         "new_leads_added": len(discovered),
+        "last_scan_new_leads_added": len(discovered),
+        "first_seen_tracking_enabled": True,
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
         "existing_official_registry_records_refreshed": refreshed_existing,
         "verification_policy": "News/social-index items are unverified leads; official Grants.gov entries require applicant-eligibility and current-deadline checks.",
     }
     data["data_note"] = (
-        "Automated discovery runs hourly across the official Grants.gov REST API and public news/social search indexes. Search-index results are leads, not verified grants. "
+        "Automated discovery runs hourly across the official Grants.gov REST API and public news/social search indexes. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
         "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
         "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
