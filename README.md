@@ -57,7 +57,7 @@ Either a top-level array of records or an object with a `records` array is suppo
 The live dashboard uses a multi-source hourly discovery and source-monitoring workflow:
 
 1. **Public search-index discovery:** 69 targeted Google News RSS search queries cover Indian corporate CSR/foundation portals, global foundations, multilateral agencies, sector calls, and publicly indexed LinkedIn/Facebook posts. These are search-index leads—not a direct login-based scrape or a complete social-media feed. Matches remain unverified until the original publisher’s notice is checked.
-2. **Official federal grant registry:** eight thematic searches use the public Grants.gov `search2` REST API for posted U.S. federal grant notices. These are shown as a separate source class, not as corporate CSR. Many are restricted by applicant type, geography or U.S. registration requirements; Indian NGOs must confirm eligibility on each official notice.
+2. **Public news and social search index:** targeted searches surface publicly indexed CSR, foundation and NGO funding announcements. Search results are preliminary leads and must be verified against the original programme or funder notice.
 3. **Country, thematic and proposal-channel source checks:** every distinct official URL referenced by the country matrix, global benchmarks, thematic datasets and proposal-channel directory is checked for HTTP reachability and publisher change signals (ETag, Last-Modified, Content-Length and a bounded content fingerprint).
 
 The dashboard's freshness panel shows:
@@ -81,11 +81,8 @@ The monitoring schedule checks public sources hourly, subject to scheduler delay
 - The Google News RSS search feeds include domain-specific queries for company/foundation pages and queries for public LinkedIn/Facebook posts that are indexed by the search engine. They do not provide unrestricted access to all posts on those platforms.
 - LinkedIn's official Posts API restricts organisation-post retrieval to organisations where the authenticated member has an authorised company-page role; member-post retrieval is a restricted permission available only to approved developers. Facebook Page feed access for Pages not managed by the app requires the Page Public Content Access feature. The dashboard therefore does not scrape login-protected posts, private groups, browser cookies or personal accounts.
 - Search snippets may be incomplete, outdated or unrelated. Each result is labelled by discovery source and verification confidence. The dashboard's current-open count requires an explicit future deadline and a notice that is already open; forecasted, undated and unusually distant/open-ended deadlines are not counted.
-- U.S. Grants.gov opportunities are federal grants, not corporate CSR awards. They are included for global funding intelligence, but U.S. applicant-registration, country, agency and programme restrictions may make them ineligible for an India-based NGO.
 
 Official platform references:
-- Grants.gov API Guide: https://www.grants.gov/api/api-guide
-- Grants.gov Search2 endpoint: https://www.grants.gov/api/common/search2
 - LinkedIn Posts API permissions: https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api
 - UNGM active procurement and partner notices: https://www.ungm.org/Public/Notice
 
