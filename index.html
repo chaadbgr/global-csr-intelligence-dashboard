@@ -191,11 +191,12 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 @media(max-width:760px){.refresh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+<link rel="stylesheet" href="proposal-mapping.css">
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
-<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button></nav>
+<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button></nav>
 <section id="fundingTab" class="tab-panel">
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
@@ -316,6 +317,110 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
   <div class="channel-footnote">Important: This is a maintained directory, not a promise of funding. A project request, partner concept note, tender response, vendor bid and CSR grant application are different processes. The status shown reflects the official route found at the last review date; check the linked page for changes before sharing or submitting.</div>
  </div>
 </section>
+
+<section id="proposalMappingTab" class="tab-panel" hidden>
+ <div class="sectionhead"><h2>17 / NGO Proposal Mapping</h2><span class="tiny">Personalised National + International eligibility screening</span></div>
+ <div class="pm-intro"><strong>Find funding routes that fit your NGO—not a generic list.</strong><br>Complete the profile below or import an NGO profile file. Proposal Mapping compares your legal readiness, FCRA status, themes, proven experience, geography, beneficiaries and budget against the dashboard’s proposal channels and dated funding notices. It ranks the closest matches and explains why they fit.</div>
+ <div class="pm-layout">
+  <form id="proposalMappingForm" class="pm-form">
+   <div class="pm-section">
+    <h3>01 · Organisation identity &amp; capacity</h3>
+    <p class="pm-help">Enter the legal and operational profile of the applicant organisation. Only the NGO's own data should be provided.</p>
+    <div class="pm-fields">
+     <div class="pm-field"><label for="pmOrgName">NGO / organisation name *</label><input id="pmOrgName" required placeholder="Registered legal name"></div>
+     <div class="pm-field"><label for="pmLegalForm">Legal constitution</label><select id="pmLegalForm"><option value="society">Registered Society</option><option value="trust">Public Charitable Trust</option><option value="section8">Section 8 Company</option><option value="statutory">Statutory body</option><option value="other">Other / not sure</option></select></div>
+     <div class="pm-field"><label for="pmRegisteredIndia">Registered in India?</label><select id="pmRegisteredIndia"><option value="yes">Yes</option><option value="no">No</option></select></div>
+     <div class="pm-field"><label for="pmRegYear">Year of registration</label><input id="pmRegYear" type="number" min="1900" max="2026" placeholder="e.g. 2018"></div>
+     <div class="pm-field"><label for="pmExperience">Years of relevant sector experience</label><input id="pmExperience" type="number" min="0" max="100" placeholder="e.g. 5"></div>
+     <div class="pm-field"><label for="pmProjects">Similar projects completed</label><input id="pmProjects" type="number" min="0" placeholder="e.g. 12"></div>
+     <div class="pm-field"><label for="pmAnnualBudget">Approx. annual programme budget (₹)</label><input id="pmAnnualBudget" type="number" min="0" placeholder="e.g. 5000000"></div>
+    </div>
+   </div>
+   <div class="pm-section">
+    <h3>02 · Thematic areas &amp; beneficiaries</h3>
+    <p class="pm-help">Select only themes where your NGO has actual programme experience, staff or documented outcomes—not only future interest.</p>
+    <div class="pm-label">Thematic experience (select one or more) *</div><div id="pmThemeChoices" class="pm-choice-grid"></div>
+    <div class="pm-divider"></div>
+    <div class="pm-label">Primary beneficiary groups</div><div id="pmBeneficiaryChoices" class="pm-choice-grid"></div>
+   </div>
+   <div class="pm-section">
+    <h3>03 · Project geography &amp; proposed project</h3>
+    <p class="pm-help">List the states and districts where your organisation can currently implement and monitor projects.</p>
+    <div class="pm-fields">
+     <div class="pm-field"><label for="pmStates">States / UTs covered (comma separated)</label><input id="pmStates" placeholder="West Bengal, Assam, Manipur"></div>
+     <div class="pm-field"><label for="pmDistricts">Districts / cities covered</label><input id="pmDistricts" placeholder="Kolkata, South 24 Parganas"></div>
+     <div class="pm-field"><label for="pmProjectTitle">Proposed project title</label><input id="pmProjectTitle" placeholder="Community Health & Nutrition Initiative"></div>
+     <div class="pm-field"><label for="pmProjectBudget">Funding amount requested (₹)</label><input id="pmProjectBudget" type="number" min="0" placeholder="e.g. 2500000"></div>
+     <div class="pm-field"><label for="pmDuration">Project duration (months)</label><input id="pmDuration" type="number" min="1" max="120" placeholder="e.g. 12"></div>
+     <div class="pm-field"><label for="pmFundingType">Funding geography preference</label><select id="pmFundingType"><option value="both">National + International</option><option value="national">National / Indian sources only</option><option value="international">International sources only</option></select></div>
+     <div class="pm-field full"><label for="pmProjectSummary">Project concept / outcomes (brief)</label><textarea id="pmProjectSummary" placeholder="Describe the problem, target people, locations, activities and measurable outcomes."></textarea></div>
+    </div>
+   </div>
+   <div class="pm-section">
+    <h3>04 · Statutory compliance &amp; FCRA eligibility</h3>
+    <p class="pm-help">These answers are used as screening inputs. Select the current legal status, not an application that is merely planned or pending.</p>
+    <div class="pm-fields">
+     <div class="pm-field"><label for="pmPan">Organisation PAN available?</label><select id="pmPan"><option value="yes">Yes</option><option value="no">No</option><option value="pending">In process</option></select></div>
+     <div class="pm-field"><label for="pm12a">12A / 12AB status</label><select id="pm12a"><option value="yes">Valid / active</option><option value="no">Not held</option><option value="pending">Applied / pending</option></select></div>
+     <div class="pm-field"><label for="pm80g">80G status</label><select id="pm80g"><option value="yes">Valid / active</option><option value="no">Not held</option><option value="pending">Applied / pending</option></select></div>
+     <div class="pm-field"><label for="pmCsr1">CSR-1 / CSR Registration Number</label><select id="pmCsr1"><option value="yes">Registered / active</option><option value="no">Not held</option><option value="pending">Applied / pending</option><option value="na">Not applicable / unsure</option></select></div>
+     <div class="pm-field"><label for="pmDarpan">NGO Darpan Unique ID</label><select id="pmDarpan"><option value="yes">Available</option><option value="no">Not held</option><option value="pending">Applied / pending</option></select></div>
+     <div class="pm-field"><label for="pmAudits">Last 3 years audited accounts</label><select id="pmAudits"><option value="yes">All available</option><option value="no">Not available</option><option value="partial">Partially available</option></select></div>
+     <div class="pm-field"><label for="pmFcra">FCRA status</label><select id="pmFcra"><option value="none">No FCRA registration / permission</option><option value="registered">FCRA registration active</option><option value="prior">Project-specific prior permission granted</option><option value="applied">Application pending / renewal pending</option></select></div>
+     <div class="pm-field"><label for="pmFcraExpiry">FCRA validity / expiry date (if registered)</label><input id="pmFcraExpiry" type="date"></div>
+     <div class="pm-field full"><label for="pmPriorPermission">For prior permission: is it active for the specific donor, amount &amp; project?</label><select id="pmPriorPermission"><option value="no">No / not confirmed</option><option value="yes">Yes — confirmed against the approval</option></select></div>
+    </div>
+    <div class="pm-legal-note">FCRA registration or prior permission is a hard screening gate for foreign-contribution grant routes. Prior permission is specific to the approved donor and project; an application pending is not treated as permission. This matcher is not an FCRA legal-status check.</div>
+   </div>
+   <div class="pm-section">
+    <h3>05 · Document readiness &amp; data upload</h3>
+    <p class="pm-help">Tick documents available now. Optionally upload an NGO profile JSON/CSV to pre-fill the questionnaire and attach supporting files for your own checklist.</p>
+    <div class="pm-choice-grid">
+     <label class="pm-choice"><input id="pmDocRegistration" type="checkbox"><span>Registration certificate / trust deed / MoA &amp; bylaws</span></label>
+     <label class="pm-choice"><input id="pmDocPan" type="checkbox"><span>Organisation PAN</span></label>
+     <label class="pm-choice"><input id="pmDoc12a" type="checkbox"><span>12A / 12AB certificate</span></label>
+     <label class="pm-choice"><input id="pmDoc80g" type="checkbox"><span>80G certificate</span></label>
+     <label class="pm-choice"><input id="pmDocCsr1" type="checkbox"><span>CSR-1 acknowledgement / CRN</span></label>
+     <label class="pm-choice"><input id="pmDocDarpan" type="checkbox"><span>NGO Darpan ID proof</span></label>
+     <label class="pm-choice"><input id="pmDocAudits" type="checkbox"><span>Three years' audit reports &amp; annual reports</span></label>
+     <label class="pm-choice"><input id="pmDocFcra" type="checkbox"><span>FCRA certificate / prior-permission letter (where applicable)</span></label>
+    </div>
+    <div class="pm-divider"></div>
+    <div class="pm-fields">
+     <div class="pm-field"><label for="pmProfileUpload">Upload NGO profile data (JSON / CSV)</label><input id="pmProfileUpload" type="file" accept=".json,.csv,text/csv,application/json"></div>
+     <div class="pm-field"><label for="pmDocUpload">Attach supporting documents (optional)</label><input id="pmDocUpload" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg"></div>
+     <div class="pm-field full"><div id="pmUploadedList" class="pm-file-list">No supporting files selected.</div></div>
+    </div>
+    <div class="pm-privacy"><strong>Privacy:</strong> This dashboard is a public static website. The questionnaire, profile imports and document attachments are processed only in your browser session. No document binary or NGO profile is uploaded to the repository or a server by this feature. Uploaded PDFs/Word/Excel files are not automatically read or extracted; use the questionnaire fields for matching. Do not upload sensitive beneficiary-level personal data.</div>
+   </div>
+   <div class="pm-actions">
+    <button type="submit" class="pm-primary">Find my best-fit proposals →</button>
+    <button type="button" class="pm-secondary" id="pmDownloadTemplate">Download sample NGO profile</button>
+    <button type="button" class="pm-secondary" id="pmReset">Clear form</button>
+   </div>
+  </form>
+  <aside class="pm-section pm-side">
+   <h3>How the matching works</h3>
+   <div class="pm-side-stat">
+    <div><b>32</b><span>Proposal route records</span></div>
+    <div><b>FCRA</b><span>International grant gate</span></div>
+   </div>
+   <div class="pm-divider"></div>
+   <p class="pm-help"><strong>1 · Legal fit</strong><br>Registration type, CSR-1, 12A/80G, audit readiness and FCRA status are compared with the funder's stated rules.</p>
+   <p class="pm-help"><strong>2 · Thematic fit</strong><br>Your demonstrated work is matched against the funder's published programme focus and the RFP's theme.</p>
+   <p class="pm-help"><strong>3 · Geography fit</strong><br>State / district coverage is compared with project locations and geographic criteria where those are published.</p>
+   <p class="pm-help"><strong>4 · Capacity fit</strong><br>Experience, project volume, budget range and duration help rank the most realistic options.</p>
+   <div class="pm-gap">The match score is a relative screening score—not a probability of grant approval. No company is presented as having a confirmed available CSR balance.</div>
+   <div class="pm-divider"></div>
+   <p class="pm-help"><strong>What gets shown?</strong><br>First, current dated RFPs with a primary-source link and an unexpired deadline. Second, relevant Indian CSR / foundation submission routes. Periodic calls and enquiry-only contacts remain clearly labelled, not shown as live grants.</p>
+   <p class="pm-help"><strong>FCRA rule</strong><br>International grant / foreign-contribution routes are omitted unless the profile declares active FCRA registration or a valid project-specific prior permission.</p>
+   <div id="pmDatasetStatus" class="pm-legal-note">Loading proposal and funding datasets…</div>
+   <p class="pm-legal-note pm-source-links">References: <a href="https://fcraonline.nic.in/" target="_blank" rel="noopener">MHA FCRA portal ↗</a> · <a href="https://csrxchange.gov.in/Frontend/faq" target="_blank" rel="noopener">MCA CSR eXchange FAQ ↗</a></p>
+  </aside>
+ </div>
+ <div id="pmResults" class="pm-results" hidden></div>
+</section>
+
 <div class="footer"><span><strong style="color:var(--cyan)">ASHRUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · DEVELOPER OF THIS INTELLIGENCE DASHBOARD</span><span>Global CSR intelligence · Hourly public-source monitoring · Source health and verification status</span></div>
 </main>
 <script>
@@ -759,4 +864,5 @@ fetch(new URL("disbursements.json",window.location.href).toString(),{cache:"no-s
 fetch(new URL("proposal_channels.json",window.location.href).toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("proposal_channels.json HTTP "+r.status);return r.json()}).then(renderProposalChannels).catch(err=>{$("channelGrid").innerHTML='<div class="empty">Proposal directory could not be loaded: '+esc(err.message)+'</div>';});
 
 </script>
+<script src="proposal-mapping.js" defer></script>
 </body></html>
