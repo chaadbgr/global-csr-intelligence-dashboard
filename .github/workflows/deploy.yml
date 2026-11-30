@@ -8,6 +8,8 @@ on:
       - "data.json"
       - "disbursements.json"
       - "proposal_channels.json"
+      - "proposal-mapping.js"
+      - "proposal-mapping.css"
       - "README.md"
       - ".github/workflows/deploy.yml"
       - "assets/**"
@@ -38,6 +40,7 @@ jobs:
           Path("/tmp/dashboard.js").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/dashboard.js
+          node --check proposal-mapping.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
