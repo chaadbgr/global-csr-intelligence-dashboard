@@ -74,7 +74,12 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
         "grant guide", "fundraising guide", "what is", "checklist"
     )
     title_lower = title.lower().strip()
-    if any(term in text for term in excluded) or "?" in title or title_lower.startswith(("how ", "which ", "who ", "can ", "what ")):
+    numbered_listicle = bool(re.match(r"^\d+\\s+(steps|international|corporate|foundations|grantmakers|donors|ways|reasons|companies)", title_lower))
+    if (any(term in text for term in excluded)
+            or "?" in title
+            or title_lower.startswith(("how ", "which ", "who ", "can ", "what "))
+            or numbered_listicle
+            or "icmr " in title_lower):
         return False
     signals = (
         "announc", "launch", "award", "grant", "fund", "disburs",
