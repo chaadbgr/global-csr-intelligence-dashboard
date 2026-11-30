@@ -65,6 +65,24 @@ def parse_pubdate(value: str) -> datetime | None:
     except (TypeError, ValueError, OverflowError):
         return None
 
+def looks_like_funding_announcement(title: str, description: str) -> bool:
+    text = f"{title} {description}".lower()
+    # Exclude explainers, generic donor lists and hypothetical questions.
+    excluded = (
+        "how to", "7 steps", "who gives", "which donors", "can an ngo",
+        "how can", "who pays", "donor calendar", "finding grants",
+        "grant guide", "fundraising guide", "what is", "checklist"
+    )
+    if any(term in text for term in excluded) or "?" in title:
+        return False
+    signals = (
+        "announc", "launch", "award", "grant", "fund", "disburs",
+        "sanction", "approv", "commit", "pledge", "donat", "partnership",
+        "mou", "agreement", "call", "rfp", "eoi", "invite", "selected",
+        "recipient", "beneficiar"
+    )
+    return any(term in text for term in signals)
+
 def infer_stage(text: str) -> str:
     t = text.lower()
     if re.search(r"\b(call for proposals|call for application|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|grants? programme open)\b", t):
@@ -139,6 +157,8 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
             if published < datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS):
                 continue
             fulltext = f"{title} {description}"
+            if not looks_like_funding_announcement(title, description):
+                continue
             india_signal = bool(re.search(r"\b(india|indian|bharat|rural india)\b", fulltext, re.I))
             found.append({
                 "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
@@ -147,7 +167,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                 "recipient": "Not disclosed",
                 "programme": title,
                 "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
-                "country": "India" if india_signal else ("Not disclosed" if region == "India" else "Not disclosed"),
+                "country": "India" if (region == "India" or india_signal) else "Not disclosed",
                 "geography": "Not disclosed",
                 "theme": infer_theme(fulltext),
                 "amount": "Not disclosed",
