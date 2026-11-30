@@ -312,10 +312,11 @@ function stageForDisplay(r){
  const max=new Date(today+"T00:00:00Z");max.setUTCFullYear(max.getUTCFullYear()+2);
  const maxDate=max.toISOString().slice(0,10);
  const opened=norm(field(r,"open_date","openDate"));
- if(/open|rfp|call for/i.test(stage(r))&&!d)return "Potential RFP · deadline unverified";
- if(/open|rfp|call for/i.test(stage(r))&&opened&&opened>today)return "Forecasted / not yet open";
+ const federal=sourceMethod(r).toLowerCase().includes("grants.gov");
+ if(/open|rfp|call for/i.test(stage(r))&&!d)return federal?"Potential grant · deadline unverified":"Potential RFP · deadline unverified";
+ if(/open|rfp|call for/i.test(stage(r))&&opened&&opened>today)return federal?"Forecasted grant · not yet open":"Forecasted / not yet open";
  if(/open|rfp|call for/i.test(stage(r))&&d&&d<today)return "Expired · deadline passed";
- if(/open|rfp|call for/i.test(stage(r))&&d&&d>maxDate)return "Open-ended · verify official deadline";
+ if(/open|rfp|call for/i.test(stage(r))&&d&&d>maxDate)return federal?"Open-ended grant · verify deadline":"Open-ended · verify official deadline";
  return stage(r);
 }
 function recordTag(r){
