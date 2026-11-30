@@ -163,12 +163,12 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="grid stats">
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Imported records</div></div>
 <div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny">Country = India</div></div>
-<div class="panel"><div class="statlabel">Open calls / RFPs</div><div class="statval blue" id="open">0</div><div class="tiny">Future-dated open notices only</div></div>
+<div class="panel"><div class="statlabel">Current open opportunities</div><div class="statval blue" id="open">0</div><div class="tiny">Dated, currently open calls / grants · eligibility varies</div></div>
 <div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny">Needs publication timestamps</div></div>
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Potential RFP · deadline unverified</option><option>Expired · deadline passed</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Grants.gov">Official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Potential RFP · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Open-ended · verify official deadline</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Grants.gov">Official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -301,12 +301,21 @@ function deadlineIso(r){
 function isCurrentOpen(r){
  const d=deadlineIso(r);
  const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});
- return /open|rfp|call for/i.test(stage(r))&&!!d&&d>=today;
+ const max=new Date(today+"T00:00:00Z");max.setUTCFullYear(max.getUTCFullYear()+2);
+ const maxDate=max.toISOString().slice(0,10);
+ const opened=norm(field(r,"open_date","openDate"));
+ return /open|rfp|call for/i.test(stage(r))&&!!d&&d>=today&&d<=maxDate&&(!opened||opened<=today);
 }
 function stageForDisplay(r){
  const d=deadlineIso(r);
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});
+ const max=new Date(today+"T00:00:00Z");max.setUTCFullYear(max.getUTCFullYear()+2);
+ const maxDate=max.toISOString().slice(0,10);
+ const opened=norm(field(r,"open_date","openDate"));
  if(/open|rfp|call for/i.test(stage(r))&&!d)return "Potential RFP · deadline unverified";
- if(/open|rfp|call for/i.test(stage(r))&&d&&d<new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"}))return "Expired · deadline passed";
+ if(/open|rfp|call for/i.test(stage(r))&&opened&&opened>today)return "Forecasted / not yet open";
+ if(/open|rfp|call for/i.test(stage(r))&&d&&d<today)return "Expired · deadline passed";
+ if(/open|rfp|call for/i.test(stage(r))&&d&&d>maxDate)return "Open-ended · verify official deadline";
  return stage(r);
 }
 function recordTag(r){
@@ -343,7 +352,7 @@ function render(){
  const stages={};records.forEach(r=>{let s=stage(r);stages[s]=(stages[s]||0)+1});
  const max=Math.max(1,...Object.values(stages));
  $("bars").innerHTML=Object.keys(stages).length?Object.entries(stages).map(([s,n])=>'<div class="barrow"><span>'+esc(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(""):'<div class="empty">Awaiting imported records</div>';
- const deadlines=records.filter(r=>deadlineIso(r)&&deadlineIso(r)>=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"})).sort((a,b)=>deadlineIso(a).localeCompare(deadlineIso(b))).slice(0,8);
+ const deadlines=records.filter(r=>isCurrentOpen(r)).sort((a,b)=>deadlineIso(a).localeCompare(deadlineIso(b))).slice(0,8);
  $("deadlines").innerHTML=deadlines.length?deadlines.map(r=>'<div class="deadline"><div><div class="deadtitle">'+esc(field(r,"funder","company","foundation")||"Funding opportunity")+'</div><div class="tiny">'+esc(field(r,"programme","program","project_name")||"")+'</div></div><span class="pill">'+esc(field(r,"deadline","closing_date"))+'</span></div>').join(""):'<div class="empty">No deadlines loaded</div>';
  const geo={};records.forEach(r=>{let c=country(r)||"Not disclosed";geo[c]=(geo[c]||0)+1});
  $("geo").textContent=Object.entries(geo).map(([c,n])=>c+" · "+n).join("   /   ")||"No geographic data";
