@@ -163,12 +163,12 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="grid stats">
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Imported records</div></div>
 <div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny">Country = India</div></div>
-<div class="panel"><div class="statlabel">Open calls / RFPs</div><div class="statval blue" id="open">0</div><div class="tiny">Status marked open</div></div>
+<div class="panel"><div class="statlabel">Open calls / RFPs</div><div class="statval blue" id="open">0</div><div class="tiny">Future-dated open notices only</div></div>
 <div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny">Needs publication timestamps</div></div>
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option>Unverified leads</option><option>Starter snapshot</option><option>Demo</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Grants.gov">Official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -288,20 +288,39 @@ function field(r,...keys){for(const k of keys)if(r[k]!==undefined&&r[k]!==null)r
 function esc(s){return norm(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function isDemo(r){return String(field(r,"record_type","type","confidence")).toLowerCase().includes("demo")||r.demo===true}
 function isRss(r){return String(field(r,"record_type","type")).toLowerCase().includes("rss lead")}
-function isUnverified(r){return String(field(r,"record_type","type")).toLowerCase().includes("unverified")}
+function isUnverified(r){return /unverified|official registry lead/i.test(String(field(r,"record_type","type")))}
+function sourceMethod(r){return norm(field(r,"discovery_method","source_type"))}
+function deadlineIso(r){
+ const raw=norm(field(r,"deadline","closing_date"));
+ const iso=raw.match(/\\b(20\\d{2}-\\d{2}-\\d{2})\\b/);
+ if(iso)return iso[1];
+ const md=raw.match(/\\b(\\d{1,2})[/-](\\d{1,2})[/-](20\\d{2})\\b/);
+ if(md)return md[3]+"-"+md[1].padStart(2,"0")+"-"+md[2].padStart(2,"0");
+ return "";
+}
+function isCurrentOpen(r){
+ const d=deadlineIso(r);
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});
+ return /open|rfp|call for/i.test(stage(r))&&!!d&&d>=today;
+}
+function stageForDisplay(r){
+ const d=deadlineIso(r);
+ if(/open|rfp|call for/i.test(stage(r))&&d&&d<new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"}))return "Expired · deadline passed";
+ return stage(r);
+}
 function stage(r){return norm(field(r,"stage","funding_stage","status"))||"Unclear"}
 function country(r){return norm(field(r,"country","geography","project_geography"))}
 function date(r){return norm(field(r,"publication_date","published","date","announcement_date"))}
 function render(){
- const q=$("search").value.toLowerCase(),reg=$("region").value,st=$("stage").value,k=$("kind").value;
+ const q=$("search").value.toLowerCase(),reg=$("region").value,st=$("stage").value,k=$("kind").value,src=$("sourceType").value;
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
   const geo=country(r),india=/^india$/i.test(geo),unknown=!geo||/not disclosed/i.test(geo);
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?(!india&&!unknown):unknown))&&(!st||stage(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true));
+  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?(!india&&!unknown):unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Official registry leads"?sourceMethod(r).includes("Grants.gov"):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
  });
  $("total").textContent=records.length;
  $("india").textContent=records.filter(r=>/india/i.test(country(r))).length;
- $("open").textContent=records.filter(r=>/open|rfp|call for/i.test(stage(r))).length;
+ $("open").textContent=records.filter(isCurrentOpen).length;
  const now=Date.now(),hr=records.filter(r=>{let d=Date.parse(field(r,"published_at_utc","publication_date","published","date"));return d&&now-d<3600000&&now>=d}).length;
  $("hour").textContent=records.length?hr:"—";
  const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
@@ -309,17 +328,17 @@ function render(){
  $("updated").textContent=records.length?"Last automated scan: "+scanLabel+feedLabel:"No funding records loaded";
  $("rows").innerHTML=filtered.length?filtered.map(r=>{
   const src=field(r,"source_url","url","link"),name=field(r,"funder","company","foundation")||"Not disclosed",recipient=field(r,"recipient","implementer","ngo")||"Not disclosed";
-  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+(isDemo(r)?'<span class="tag demo">DEMO</span>':isUnverified(r)?'<span class="tag pending">NEW RSS LEAD · VERIFY</span>':'<span class="tag verified">STARTER SNAPSHOT · RECHECK</span>')+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(country(r)||"Geography not disclosed")+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stage(r))?"open":/disburs/i.test(stage(r))?"verified":"pending")+'">'+esc(stage(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
+  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+(isDemo(r)?'<span class="tag demo">DEMO</span>':isUnverified(r)?'<span class="tag pending">NEW RSS LEAD · VERIFY</span>':'<span class="tag verified">STARTER SNAPSHOT · RECHECK</span>')+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(country(r)||"Geography not disclosed")+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stageForDisplay(r))?"open":/disburs/i.test(stageForDisplay(r))?"verified":"pending")+'">'+esc(stageForDisplay(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
  }).join(""):'<tr><td colspan="6" class="empty">No matching records</td></tr>';
  const stages={};records.forEach(r=>{let s=stage(r);stages[s]=(stages[s]||0)+1});
  const max=Math.max(1,...Object.values(stages));
  $("bars").innerHTML=Object.keys(stages).length?Object.entries(stages).map(([s,n])=>'<div class="barrow"><span>'+esc(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(""):'<div class="empty">Awaiting imported records</div>';
- const deadlines=records.filter(r=>field(r,"deadline","closing_date")).sort((a,b)=>new Date(field(a,"deadline","closing_date"))-new Date(field(b,"deadline","closing_date"))).slice(0,8);
+ const deadlines=records.filter(r=>deadlineIso(r)&&deadlineIso(r)>=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"})).sort((a,b)=>deadlineIso(a).localeCompare(deadlineIso(b))).slice(0,8);
  $("deadlines").innerHTML=deadlines.length?deadlines.map(r=>'<div class="deadline"><div><div class="deadtitle">'+esc(field(r,"funder","company","foundation")||"Funding opportunity")+'</div><div class="tiny">'+esc(field(r,"programme","program","project_name")||"")+'</div></div><span class="pill">'+esc(field(r,"deadline","closing_date"))+'</span></div>').join(""):'<div class="empty">No deadlines loaded</div>';
  const geo={};records.forEach(r=>{let c=country(r)||"Not disclosed";geo[c]=(geo[c]||0)+1});
  $("geo").textContent=Object.entries(geo).map(([c,n])=>c+" · "+n).join("   /   ")||"No geographic data";
 }
-["search","region","stage","kind"].forEach(id=>$(id).addEventListener("input",render));
+["search","region","stage","kind","sourceType"].forEach(id=>$(id).addEventListener("input",render));
 $("file").addEventListener("change",async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const txt=await f.text();let data;
