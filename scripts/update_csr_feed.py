@@ -10,6 +10,7 @@ import calendar
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -298,8 +299,13 @@ def main() -> int:
     now = now_ist()
     data["updated_at"] = now.isoformat(timespec="seconds")
     data["last_run_at"] = now.isoformat(timespec="seconds")
+    run_id = os.getenv("GITHUB_RUN_ID", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "chaadbgr/global-csr-intelligence-dashboard")
+    run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else ""
     data["automation"] = {
         "method": "Public Google News RSS search feeds",
+        "run_id": run_id,
+        "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
         "feeds_configured": len(FEEDS),
         "feeds_succeeded": successful_feeds,
@@ -315,7 +321,8 @@ def main() -> int:
         "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
         "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
-        "Private or unpublished transfers are not visible in public RSS feeds."
+        "Private or unpublished transfers are not visible in public RSS feeds. "
+        "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
     )
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
