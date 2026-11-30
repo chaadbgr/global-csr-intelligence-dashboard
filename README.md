@@ -53,6 +53,29 @@ Either a top-level array of records or an object with a `records` array is suppo
 ```
 
 
+## Hourly refresh and source-health monitoring
+
+The live dashboard uses two scheduled hourly discovery/check pipelines in the same GitHub Actions workflow:
+
+1. **Funding leads:** seven public Google News RSS searches are queried once per scheduled run. New results are appended as low-confidence, unverified leads. This is discovery, not primary-source verification.
+2. **Country and thematic statistics:** every distinct source URL referenced by the country matrix, global benchmarks and thematic datasets is checked for HTTP reachability and publisher change signals (ETag, Last-Modified, Content-Length and a bounded content fingerprint).
+
+The dashboard's freshness panel shows:
+- Last hourly scan time in Asia/Kolkata.
+- Number of statistical source URLs checked and reachable.
+- Sources flagged for publisher-side changes requiring review.
+- Sources restricted to automated access (for example HTTP 403) and sources returning errors.
+- Per-source last-checked time, publisher Last-Modified header and the reporting period attached to the displayed value.
+- The latest GitHub Actions run link.
+
+### Important: check frequency is not publication frequency
+
+An hourly check does **not** mean the statistical agencies publish new CSR figures every hour. For example, the MCA CSR portal currently exposes company filings through FY 2024–25 (data shown as of 31 March 2026), while OECD's total private-philanthropy dataset states that it is collected/published every three years for the 2020–2023 period. Other national surveys and annual reports follow their own release calendars.
+
+The checker deliberately does not scrape an arbitrary PDF/HTML page and guess new financial amounts. When it detects that a publisher's source changed, the last verified figures remain in place and the source is marked **Source changed · review required**. The figures must then be re-extracted and validated before the snapshot is updated. This avoids silently replacing financial data with an incorrect value.
+
+The process is designed to run hourly on GitHub Actions at minute 17 UTC (minute 47 in India, subject to GitHub scheduling delays). It uses Python's standard library and GitHub Pages; no paid APIs, paid databases, or AI tokens are used.
+
 ## Global Disbursement Observatory
 
 The dashboard's **Global Disbursements** tab now displays only markets with source-backed numeric values. Countries without a verified numeric figure, partial single-donor context, and programme initiative values not confirmed as cash disbursed are removed from the displayed grid.
