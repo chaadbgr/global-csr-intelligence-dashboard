@@ -1,11 +1,6 @@
 name: Hourly CSR intelligence refresh
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/**"
-      - ".github/workflows/hourly-csr-refresh.yml"
   schedule:
     # 17 minutes past every hour UTC (22:47, 23:47, 00:47 IST, etc.)
     # A non-zero minute avoids the busiest top-of-hour window.
@@ -33,6 +28,9 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: true
+
+      - name: Sync latest repository state before collecting
+        run: git pull --rebase origin main
 
       - name: Discover public CSR funding leads
         run: python3 scripts/update_csr_feed.py
