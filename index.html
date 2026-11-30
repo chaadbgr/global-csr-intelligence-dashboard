@@ -148,14 +148,9 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
         <option value="">All coverage types</option>
         <option value="national">National figure / estimate</option>
         <option value="sample">Sample / proxy</option>
-        <option value="initiative">Initiative value only</option>
-        <option value="partial">Partial donor context only</option>
-        <option value="gap">No national aggregate</option>
       </select>
       <select id="disbSort">
         <option value="az">Country A–Z</option>
-        <option value="available">Figures first</option>
-        <option value="gaps">Data gaps first</option>
       </select>
     </div>
     <div class="tablewrap"><table class="market-table"><thead><tr><th>Country / region</th><th>Latest reported value</th><th>Period</th><th>Measure and coverage</th><th>Data status</th><th>Source</th></tr></thead><tbody id="disbRows"><tr><td colspan="6" class="empty">Loading market matrix…</td></tr></tbody></table></div>
@@ -279,7 +274,7 @@ function renderDisbursementObservatory(data){
  const sample=countries.filter(x=>x.status==="sample_or_proxy").length;
  const noNational=0;
  $("disbAsOf").textContent="Research snapshot · "+(data.as_of||"date not supplied");
- $("disbStatus").textContent="Tracking "+countries.length+" priority countries/markets across six regions. "+countries.filter(x=>x.value!==null).length+" have a numeric reference value; this is not a complete global spending census.";
+ $("disbStatus").textContent="Showing "+countries.length+" countries with source-backed numeric indicators across "+new Set(countries.map(x=>x.region)).size+" regions. This is not a complete global spending census.";
  summary.innerHTML=[
   ["Countries shown",countries.length,"Verified numeric indicators only"],
   ["National figures / estimates",national,"Country-level series or estimates"],
@@ -313,13 +308,7 @@ function renderDisbursementObservatory(data){
    const text=[x.country,x.region,x.metric,x.coverage,x.activity_note,x.source_name,x.period,x.stage].join(" ").toLowerCase();
    return (!query||text.includes(query))&&(!region||x.region===region)&&(!type||typeFor(x)===type);
   });
-  rows.sort((a,b)=>{
-   if(sort==="available"||sort==="gaps"){
-    const av=a.value!==null?1:0,bv=b.value!==null?1:0;
-    if(av!==bv)return sort==="available"?bv-av:av-bv;
-   }
-   return a.country.localeCompare(b.country);
-  });
+  rows.sort((a,b)=>a.country.localeCompare(b.country));
   $("disbRowsCount").textContent="Showing "+rows.length+" of "+countries.length+" countries with source-backed numeric data. Amounts are not ranked across different currencies or definitions.";
   $("disbRows").innerHTML=rows.length?rows.map(x=>{
    const gap=false;
