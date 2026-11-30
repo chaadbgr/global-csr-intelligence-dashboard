@@ -73,7 +73,8 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
         "how can", "who pays", "donor calendar", "finding grants",
         "grant guide", "fundraising guide", "what is", "checklist"
     )
-    if any(term in text for term in excluded) or "?" in title:
+    title_lower = title.lower().strip()
+    if any(term in text for term in excluded) or "?" in title or title_lower.startswith(("how ", "which ", "who ", "can ", "what ")):
         return False
     signals = (
         "announc", "launch", "award", "grant", "fund", "disburs",
@@ -199,6 +200,17 @@ def main() -> int:
     records = data.get("records", [])
     if not isinstance(records, list):
         raise ValueError("data.json 'records' must be an array")
+
+    # Remove older RSS listicles, explainers and hypothetical questions that
+    # slipped into earlier discovery runs; keep curated starter records intact.
+    records = [
+        r for r in records
+        if not (
+            isinstance(r, dict)
+            and r.get("record_type") == "Unverified lead"
+            and not looks_like_funding_announcement(r.get("programme", ""), r.get("purpose", ""))
+        )
+    ]
 
     existing = {stable_key(r) for r in records if isinstance(r, dict)}
     discovered: list[dict] = []
