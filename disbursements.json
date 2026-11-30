@@ -1,0 +1,120 @@
+{
+  "as_of": "2026-11-30",
+  "title": "Global CSR & Corporate Philanthropy Disbursement Observatory",
+  "methodology": "No universally complete, real-time country-by-country CSR disbursement dataset was identified. Indicators below are deliberately kept as separate series because their definitions, reporting periods and coverage differ. Do not add the figures together or label them a complete global CSR total.",
+  "indicators": [
+    {
+      "id": "india_mca",
+      "entity": "India",
+      "label": "Statutory CSR expenditure reported by companies",
+      "display_value": "₹1,44,159.05 crore",
+      "amount": 144159.05,
+      "unit": "INR crore",
+      "period": "FY 2019–20 to FY 2023–24 cumulative",
+      "basis": "Development-related CSR expenditure in annual MCA21 company filings; not all forms of philanthropy and not a current-year real-time total.",
+      "kind": "national_statutory_csr",
+      "confidence": "High — Government of India parliamentary disclosure",
+      "source_name": "Ministry of Corporate Affairs / Press Information Bureau",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226018&lang=3&reg=3",
+      "annual": [
+        {
+          "period": "FY 2019–20",
+          "amount": 24965.82
+        },
+        {
+          "period": "FY 2020–21",
+          "amount": 26210.95
+        },
+        {
+          "period": "FY 2021–22",
+          "amount": 27141.45
+        },
+        {
+          "period": "FY 2022–23",
+          "amount": 30932.08
+        },
+        {
+          "period": "FY 2023–24",
+          "amount": 34908.75
+        }
+      ]
+    },
+    {
+      "id": "usa_givingusa",
+      "entity": "United States",
+      "label": "Corporate charitable giving estimate",
+      "display_value": "US$43.67 billion",
+      "amount": 43.67,
+      "unit": "USD billion",
+      "period": "Calendar year 2025",
+      "basis": "Giving USA / Indiana University estimate of corporate charitable giving. This is broad corporate charitable giving, not a statutory CSR measure equivalent to India's Companies Act reporting.",
+      "kind": "national_corporate_giving_estimate",
+      "confidence": "High — Giving USA / Indiana University published estimate",
+      "source_name": "Indiana University Lilly Family School of Philanthropy / Giving USA 2026",
+      "source_url": "https://news.iu.edu/philanthropy/live/news/51662-giving-usa-us-charitable-giving-rose-to-61720?trk=article-ssr-frontend-pulse_little-text-block",
+      "annual": [
+        {
+          "period": "2024",
+          "amount": 44.4
+        },
+        {
+          "period": "2025",
+          "amount": 43.67
+        }
+      ]
+    },
+    {
+      "id": "russia_gap",
+      "entity": "Russia",
+      "label": "National corporate CSR disbursement total",
+      "display_value": "Not publicly comparable",
+      "amount": null,
+      "unit": null,
+      "period": "No verified current national aggregate located",
+      "basis": "No reliable, nationally comprehensive and comparable public corporate CSR disbursement aggregate was identified for this dashboard build. This is a data gap, not zero spending.",
+      "kind": "data_gap",
+      "confidence": "Not available",
+      "source_name": "Manual research status",
+      "source_url": null,
+      "annual": []
+    },
+    {
+      "id": "oecd_development_philanthropy",
+      "entity": "OECD-tracked global development philanthropy",
+      "label": "Development philanthropy flows in the OECD dataset",
+      "display_value": "US$68.2 billion",
+      "amount": 68.2,
+      "unit": "USD billion",
+      "period": "2020–2023 cumulative",
+      "basis": "OECD's dataset/report covers 506 philanthropic organisations and reports domestic plus cross-border development philanthropy. OECD dataset metadata describes disbursements; this is broader than corporate CSR and is not a complete total for all global philanthropy.",
+      "kind": "international_development_philanthropy_sample",
+      "confidence": "High — OECD publication and dataset",
+      "source_name": "OECD, Private Philanthropy for Development (Third Edition), 2026",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/private-philanthropy-for-development-third-edition_c4f4bea1/98e676c0-en.pdf",
+      "annual": []
+    },
+    {
+      "id": "wef_global_corporate_2022",
+      "entity": "Selected markets — global corporate philanthropy benchmark",
+      "label": "Corporate philanthropy estimate, selected markets",
+      "display_value": "Approximately US$71 billion",
+      "amount": 71,
+      "unit": "USD billion",
+      "period": "2022 estimate",
+      "basis": "World Economic Forum estimate based on selected itemised corporate charitable contributions/corporate foundation grants from the US, Europe, China, South Korea, India and Australia. Includes funding and non-funding/in-kind contributions; incomplete country coverage. Not a cash-disbursement-only world total.",
+      "kind": "historical_selected_market_benchmark",
+      "confidence": "Medium — secondary synthesis of source datasets; limited geography and mixed cash/in-kind scope",
+      "source_name": "World Economic Forum, The Role of Corporate Philanthropy in Accelerating Climate and Nature Transitions (2024)",
+      "source_url": "https://www3.weforum.org/docs/WEF_The_Role_of_Corporate_Philanthropy_in_Accelerating_Climate_and_Nature_Transitions_2024.pdf",
+      "annual": []
+    }
+  ],
+  "country_policy": [
+    "A country total is shown only when a source supplies a clear national measure and period.",
+    "Different legal definitions and philanthropic methodologies are not added together.",
+    "Commitments, awards and budgets are not counted as disbursements.",
+    "A missing national aggregate is shown as unavailable, never as zero.",
+    "Foreign currencies are displayed in their reported currency; no unlabelled exchange-rate conversion is applied."
+  ],
+  "source_updates": "India's official CSR data portal publishes reporting through FY 2024–25 with company, state, district and sector filters. The five-year India cumulative figure above is the explicit development CSR total disclosed in a parliamentary answer for FY 2019–20 to FY 2023–24. See the source links for definitions and revisions."
+}
