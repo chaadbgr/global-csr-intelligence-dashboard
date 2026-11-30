@@ -65,12 +65,18 @@ FEEDS = [
     ("Global", 'NGO "call for proposals" funding foundation humanitarian climate health 2026', "en-GB", "GB"),
 ]
 
-# Official Grants.gov new-opportunity RSS feeds. These are government registry
-# listings, not third-party news summaries. They are relevant primarily to US
-# federal funding and still require applicant-eligibility checks.
-NATIVE_RSS_FEEDS = [
-    ("Grants.gov · New opportunities by agency", "https://www.grants.gov/rss/GG_NewOppByAgency.xml"),
-    ("Grants.gov · New opportunities by category", "https://www.grants.gov/rss/GG_NewOppByCategory.xml"),
+# Official Grants.gov search2 API. Queries focus on grant themes relevant to
+# civil society and development. Results are US federal assistance listings,
+# not corporate CSR; applicant eligibility must be checked in each notice.
+GRANTS_API_QUERIES = [
+    "community development",
+    "education",
+    "public health",
+    "climate change",
+    "environmental justice",
+    "rural development",
+    "workforce development",
+    "food security",
 ]
 
 def now_ist() -> datetime:
@@ -186,234 +192,136 @@ def is_future_deadline(deadline: str | None) -> bool:
         return False
 
 
-def fetch_native_rss(feed_name: str, url: str) -> tuple[list[dict], str | None]:
-    parts = urllib.parse.urlsplit(url)
-    candidates = [url]
-    for host in ("www07.grants.gov", "grants.gov"):
-        if parts.hostname != host:
-            candidates.append(urllib.parse.urlunsplit((parts.scheme, host, parts.path, parts.query, parts.fragment)))
-    payload = None
-    last_error = None
-    for candidate in candidates:
-        request = urllib.request.Request(candidate, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
+def parse_grants_date(value: str) -> str | None:
+    raw = clean_text(str(value or ""))
+    for fmt in ("%m/%d/%Y", "%m-%d-%Y", "%Y-%m-%d"):
         try:
-            context = ssl.create_default_context()
-            system_bundle = Path("/etc/ssl/certs/ca-certificates.crt")
-            if system_bundle.exists():
-                context = ssl.create_default_context(cafile=str(system_bundle))
-            with urllib.request.urlopen(request, timeout=30, context=context) as response:
-                payload = response.read(12_000_000)
-            if payload:
-                break
-        except Exception as exc:
-            last_error = f"{type(exc).__name__}: {str(exc)[:180]}"
-    if not payload:
-        return [], f"{feed_name}: {last_error or 'feed unavailable'}"
-    try:
-        root = ET.fromstring(payload)
-        items = [node for node in root.iter() if local_name(node.tag) in ("item", "entry")]
-        found = []
-        today = datetime.now(timezone.utc).date()
-        for item in items:
-            title = child_text(item, "title")
-            link = child_text(item, "link")
-            if not link:
-                for child in list(item):
-                    if local_name(child.tag) == "link":
-                        link = child.attrib.get("href", "")
-                        if link:
-                            break
-            pub = child_text(item, "pubDate") or child_text(item, "published") or child_text(item, "updated")
-            description = child_text(item, "description") or child_text(item, "summary") or child_text(item, "content")
-            published = parse_pubdate(pub)
-            if not title or not link:
-                continue
-            if not published:
-                # Atom feeds sometimes use ISO-8601 timestamps.
-                try:
-                    published = datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(timezone.utc)
-                except Exception:
-                    continue
-            if published.date() < today - timedelta(days=MAX_AGE_DAYS):
-                continue
-            fulltext = f"{title} {description}"
-            # The feed itself is an official grant registry, but retain only
-            # opportunities likely to matter to nonprofit/social-development applicants.
-            relevance = r"non.?profit|non.?government|ngo|community|education|health|environment|climate|rural|agricultur|women|youth|children|humanitarian|social|housing|food|water|workforce|training|tribal|indigenous|arts|culture|justice|economic development|public health|disaster|conservation"
-            if not re.search(relevance, fulltext, re.I):
-                continue
-            deadline = extract_deadline(fulltext)
-            if deadline and not is_future_deadline(deadline):
-                continue
-            found.append({
-                "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
-                "published_at_utc": published.isoformat(timespec="seconds"),
-                "funder": "Not disclosed in feed",
-                "recipient": "Eligible applicant to be verified",
-                "programme": title,
-                "purpose": description[:1200] or "Official Grants.gov opportunity listing. Open the source notice to review programme scope.",
-                "country": "United States",
-                "geography": "United States; confirm whether non-US applicants are eligible",
-                "theme": infer_theme(fulltext),
-                "amount": extract_amount(fulltext),
-                "stage": "Open RFP" if is_future_deadline(deadline) else "Unclear",
-                "deadline": deadline or "Check official notice",
-                "source_publication": "Grants.gov",
-                "source_url": resolve_publisher_url(link),
-                "confidence": "Official Grants.gov registry feed; confirm applicant eligibility, deadline and current status in the notice",
-                "record_type": "Official registry lead — verification pending",
-                "feed_region": "United States",
-                "feed_query": feed_name,
-                "discovery_method": "Official Grants.gov RSS",
-            })
-        return found, None
-    except Exception as exc:
-        return [], f"{feed_name}: XML parse {type(exc).__name__}: {str(exc)[:180]}"
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
 
 
-def infer_stage(text: str) -> str:
-    t = text.lower()
-    if re.search(r"\b(call for proposals|call for application|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|grants? programme open)\b", t):
-        return "Open RFP"
-    if re.search(r"\b(disbursed|funds transferred to|grant payment released|funds released to beneficiaries|donation paid to)\b", t):
-        return "Disbursed"
-    if re.search(r"\b(agreement signed|signed an? (grant )?agreement|mou signed|memorandum of understanding signed)\b", t):
-        return "Agreement signed"
-    if re.search(r"\b(approves?|approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding)\b", t) or re.search(r"\b(awards?|awarded|grants?)\b.{0,60}(\$|grant|nonprofit|ngo|fund)", t):
-        return "Approved / sanctioned"
-    if re.search(r"\b(committed|commitment of|pledged|pledges|will invest|commits? .* to)\b", t):
-        return "Committed"
-    return "Unclear"
+def find_grants_hits(payload: object) -> list[dict]:
+    """Find the Grants.gov search2 oppHits array without assuming one response wrapper."""
+    found: list[dict] = []
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if str(key).lower() == "opphits" and isinstance(value, list):
+                    found.extend(x for x in value if isinstance(x, dict))
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+    walk(payload)
+    if found:
+        return found
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict) and (x.get("opportunityId") or x.get("title"))]
+    return []
 
-def extract_amount(text: str) -> str:
-    """Extract only a currency amount explicitly printed in the source text."""
-    match = re.search(
-        r"(US\$|USD|INR|Rs\.?|₹|EUR|€|GBP|£|\$)\s?[\d,]+(?:\.\d+)?(?:\s?(?:lakh|lakhs|crore|crores|million|billion|thousand))?",
-        text,
-        re.I,
+
+def fetch_grants_api(keyword: str) -> tuple[list[dict], str | None]:
+    """Read official Grants.gov search2 results; no login or API key is required."""
+    url = "https://api.grants.gov/v1/api/search2"
+    body = {
+        "keyword": keyword,
+        "fundingInstrument": "G",
+        "status": "posted",
+        "maxResults": 100,
+        "startRecordNum": 0,
+    }
+    encoded = json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=encoded,
+        method="POST",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
     )
-    return match.group(0).strip() if match else "Not disclosed"
-
-
-def infer_theme(text: str) -> str:
-    t = text.lower()
-    themes = []
-    checks = [
-        ("Education / skills", r"education|school|scholarship|learning|skill|vocational|training"),
-        ("Health / nutrition", r"health|hospital|medical|nutrition|maternal|child health|diagnostic"),
-        ("Climate / environment", r"climate|environment|conservation|water|waste|renewable|forest|biodiversity"),
-        ("Livelihoods / agriculture", r"livelihood|agricultur|farmer|fpo|rural enterprise|employment"),
-        ("Women / gender", r"women|girl child|gender|female|self.help group|shg"),
-        ("Youth", r"youth|young people|adolescent"),
-        ("Humanitarian / disaster relief", r"disaster|flood|cyclone|drought|relief|humanitarian"),
-        ("Digital inclusion / technology", r"digital|technology|ai |artificial intelligence|connectivity"),
-    ]
-    for label, pattern in checks:
-        if re.search(pattern, t):
-            themes.append(label)
-    return "; ".join(themes) if themes else "Not classified from headline"
-
-def stable_key(record: dict) -> str:
-    url = (record.get("source_url") or "").strip()
-    if url:
-        return hashlib.sha256(url.encode("utf-8")).hexdigest()
-    raw = "|".join([
-        (record.get("programme") or "").lower(),
-        (record.get("source_publication") or "").lower(),
-        (record.get("publication_date") or "")[:10],
-    ])
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
-
-def make_feed_url(query: str, hl: str, gl: str) -> str:
-    params = urllib.parse.urlencode({
-        "q": query, "hl": hl, "gl": gl, "ceid": f"{gl}:{hl.split('-')[0]}"
-    })
-    return "https://news.google.com/rss/search?" + params
-
-def resolve_publisher_url(url: str) -> str:
-    if "news.google.com/rss/articles/" not in (url or ""):
-        return url
     try:
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
-        with urllib.request.urlopen(request, timeout=12) as response:
-            final_url = response.geturl()
-        if final_url and urllib.parse.urlsplit(final_url).hostname not in ("news.google.com", "news.googleusercontent.com"):
-            return final_url
-    except Exception:
-        pass
-    return url
-
-
-def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], str | None]:
-    url = make_feed_url(query, hl, gl)
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
-    payload = None
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(request, timeout=25) as response:
-                payload = response.read(5_000_000)
-            break
-        except urllib.error.HTTPError as exc:
-            if exc.code == 429 or 500 <= exc.code < 600:
-                if attempt < 2:
-                    time.sleep(4 * (attempt + 1))
-                    continue
-            return [], f"{region} | {query}: HTTP {exc.code}: {exc.reason}"
-        except Exception as exc:
-            if attempt < 2:
-                time.sleep(3 * (attempt + 1))
-                continue
-            return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
-    try:
-        if payload is None:
-            return [], f"{region} | {query}: feed unavailable after retries"
-        root = ET.fromstring(payload)
-        items = [n for n in root.iter() if local_name(n.tag) == "item"]
-        found = []
-        for item in items:
-            title = child_text(item, "title")
-            link = child_text(item, "link")
-            pub = child_text(item, "pubDate")
-            description = child_text(item, "description")
-            publisher = "Not disclosed"
-            for child in list(item):
-                if local_name(child.tag) == "source":
-                    publisher = clean_text("".join(child.itertext())) or publisher
-                    break
-            published = parse_pubdate(pub)
-            if not title or not link or not published:
-                continue
-            if not is_actionable_funding_item(title, description, query):
-                continue
-            if published < datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS):
-                continue
-            fulltext = f"{title} {description}"
-            if not looks_like_funding_announcement(title, description):
-                continue
-            india_signal = bool(re.search(r"\b(india|indian|bharat|rural india)\b", fulltext, re.I))
-            found.append({
-                "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
-                "published_at_utc": published.isoformat(timespec="seconds"),
-                "funder": "Not disclosed",
-                "recipient": "Not disclosed",
-                "programme": title,
-                "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
-                "country": "India" if india_signal else "Not disclosed",
-                "geography": "Not disclosed",
-                "theme": infer_theme(fulltext),
-                "amount": extract_amount(fulltext),
-                "stage": infer_stage(fulltext),
-                "source_publication": publisher,
-                "source_url": link,
-                "confidence": "Low — RSS discovery; primary-source verification pending",
-                "record_type": "Unverified lead",
-                "feed_region": region,
-                "feed_query": query,
-                "discovery_method": "Google News public RSS — social search index" if ("site:linkedin.com" in query.lower() or "site:facebook.com" in query.lower()) else "Google News public RSS",
-            })
-        return found, None
+        context = ssl.create_default_context()
+        system_bundle = Path("/etc/ssl/certs/ca-certificates.crt")
+        if system_bundle.exists():
+            context = ssl.create_default_context(cafile=str(system_bundle))
+        with urllib.request.urlopen(request, timeout=40, context=context) as response:
+            raw = response.read(12_000_000)
+        payload = json.loads(raw.decode("utf-8"))
     except Exception as exc:
-        return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
+        return [], f"Grants.gov API · {keyword}: {type(exc).__name__}: {str(exc)[:200]}"
+
+    if not isinstance(payload, (dict, list)):
+        return [], f"Grants.gov API · {keyword}: unexpected response type"
+    error_code = payload.get("errorCode") if isinstance(payload, dict) else None
+    if error_code not in (None, 0, "0", "SUCCESS"):
+        message = payload.get("msg") or payload.get("message") or payload.get("errorMessage") or "API returned a non-zero error"
+        return [], f"Grants.gov API · {keyword}: {error_code} · {str(message)[:180]}"
+
+    hits = find_grants_hits(payload)
+    today = datetime.now(timezone.utc).astimezone(IST).date()
+    found: list[dict] = []
+    for hit in hits:
+        title = clean_text(str(hit.get("title") or hit.get("opportunityTitle") or ""))
+        if not title:
+            continue
+        status = clean_text(str(hit.get("status") or hit.get("oppStatus") or hit.get("opportunityStatus") or "")).lower()
+        document_type = clean_text(str(hit.get("documentType") or hit.get("docType") or "Grants Notice"))
+        # Ignore non-grant notices even if a search result unexpectedly includes them.
+        if "grant" not in document_type.lower() and document_type:
+            continue
+        close_date = parse_grants_date(str(hit.get("closeDate") or hit.get("close_date") or ""))
+        open_date = parse_grants_date(str(hit.get("openDate") or hit.get("open_date") or ""))
+        if status and status not in ("posted", "open", "active"):
+            continue
+        if close_date:
+            close_day = datetime.strptime(close_date, "%Y-%m-%d").date()
+            if close_day < today:
+                continue
+        elif status not in ("posted", "open", "active"):
+            continue
+
+        agency = clean_text(str(hit.get("agency") or hit.get("agencyName") or hit.get("agencyCode") or "US federal agency"))
+        opportunity_id = str(hit.get("opportunityId") or hit.get("id") or "").strip()
+        opportunity_number = str(hit.get("opportunityNumber") or hit.get("opportunityNumberCode") or "").strip()
+        link = str(hit.get("grantsGovUrl") or hit.get("url") or "").strip()
+        if not link and opportunity_id:
+            link = "https://www.grants.gov/search-results-detail/" + urllib.parse.quote(opportunity_id)
+        if not link:
+            continue
+        listing_text = " ".join(str(hit.get(k) or "") for k in ("title", "agency", "agencyCode", "description", "cfdaNumbers"))
+        date_value = open_date or now_ist().date().isoformat()
+        published = datetime.strptime(date_value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        found.append({
+            "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
+            "published_at_utc": published.isoformat(timespec="seconds"),
+            "funder": agency,
+            "recipient": "Eligible applicant to be confirmed",
+            "programme": title,
+            "purpose": clean_text(str(hit.get("description") or ""))[:1000] or "Official Grants.gov federal grant opportunity. Open the notice to review full programme details.",
+            "country": "United States",
+            "geography": "United States federal programme; confirm whether non-US / India-based applicants are eligible",
+            "theme": infer_theme(listing_text),
+            "amount": extract_amount(listing_text),
+            "stage": "Open RFP" if close_date else "Potential RFP · deadline unverified",
+            "deadline": close_date or "Check official Grants.gov notice",
+            "source_publication": "Grants.gov · official federal grant registry",
+            "source_url": link,
+            "confidence": "Official Grants.gov API result; applicant eligibility, full deadline and current notice status must be confirmed on the official listing",
+            "record_type": "Official registry lead — verification pending",
+            "feed_region": "United States",
+            "feed_query": keyword,
+            "discovery_method": "Official Grants.gov REST API",
+            "opportunity_number": opportunity_number,
+            "opportunity_id": opportunity_id,
+            "agency_code": clean_text(str(hit.get("agencyCode") or "")),
+            "assistance_listing_numbers": hit.get("cfdaNumbers") or hit.get("assistanceListings") or [],
+        })
+    return found, None
 
 def main() -> int:
     try:
@@ -453,11 +361,11 @@ def main() -> int:
     feed_counts = []
 
     feed_jobs = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         for feed in FEEDS:
             feed_jobs.append((feed, pool.submit(fetch_feed, *feed), "news"))
-        for feed_name, url in NATIVE_RSS_FEEDS:
-            feed_jobs.append(((feed_name, url), pool.submit(fetch_native_rss, feed_name, url), "official"))
+        for keyword in GRANTS_API_QUERIES:
+            feed_jobs.append((("United States", keyword), pool.submit(fetch_grants_api, keyword), "grants_api"))
 
         completed = []
         for feed, future, feed_type in feed_jobs:
@@ -477,11 +385,12 @@ def main() -> int:
                 existing.add(key)
                 discovered.append(item)
                 added += 1
-            query_label = feed[1] if feed_type == "news" else feed[0]
+            query_label = feed[1]
+            source_type = "Official Grants.gov REST API" if feed_type == "grants_api" else "Public news / social search index"
             completed.append({
                 "region": feed[0],
                 "query": query_label,
-                "source_type": "Public news search" if feed_type == "news" else "Official grants registry RSS",
+                "source_type": source_type,
                 "items_seen": len(items),
                 "new_items": added,
                 "error": error,
@@ -499,22 +408,22 @@ def main() -> int:
     repo = os.getenv("GITHUB_REPOSITORY", "chaadbgr/global-csr-intelligence-dashboard")
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else ""
     data["automation"] = {
-        "method": "Official grants registry RSS + public news/social search index",
+        "method": "Official Grants.gov REST API + public news/social search index",
         "run_id": run_id,
         "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
-        "feeds_configured": len(FEEDS) + len(NATIVE_RSS_FEEDS),
+        "feeds_configured": len(FEEDS) + len(GRANTS_API_QUERIES),
         "news_search_feeds_configured": len(FEEDS),
-        "official_registry_feeds_configured": len(NATIVE_RSS_FEEDS),
+        "official_registry_queries_configured": len(GRANTS_API_QUERIES),
         "feeds_succeeded": successful_feeds,
         "feed_errors": feed_errors,
         "feed_counts": feed_counts,
         "new_leads_added": len(discovered),
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
-        "verification_policy": "News/social-index items are unverified leads; official registry items still require applicant-eligibility and current-deadline checks.",
+        "verification_policy": "News/social-index items are unverified leads; official Grants.gov entries require applicant-eligibility and current-deadline checks.",
     }
     data["data_note"] = (
-        "Automated discovery runs hourly across official grants RSS and public news/social search indexes. Search-index results are leads, not verified grants. "
+        "Automated discovery runs hourly across the official Grants.gov REST API and public news/social search indexes. Search-index results are leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
         "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
         "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
@@ -527,7 +436,7 @@ def main() -> int:
         "feeds_succeeded": successful_feeds,
         "new_leads_added": len(discovered),
         "google_news_queries": len(FEEDS),
-        "official_registry_feeds": len(NATIVE_RSS_FEEDS),
+        "official_registry_queries": len(GRANTS_API_QUERIES),
         "feed_errors": feed_errors,
     }, ensure_ascii=False, indent=2))
     # Treat partial feed outages as a successful run; the workflow logs them in data.json.
