@@ -131,6 +131,7 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
     old_item = dict(previous)
     result = {
         **source,
+        "redirect_url": response_headers.get("Location", "") if response_headers else "",
         "checked_at_utc": now_utc.isoformat(timespec="seconds"),
         "checked_at_local": now_local.isoformat(timespec="seconds"),
         "check_count": int(previous.get("check_count", 0)) + 1,
@@ -151,6 +152,12 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
 
     if status_code == 304:
         result["state"] = "reachable_unchanged"
+        result["last_success_at"] = now_utc.isoformat(timespec="seconds")
+        result["error"] = None
+        return result
+
+    if status_code is not None and 300 <= status_code < 400:
+        result["state"] = "redirected"
         result["last_success_at"] = now_utc.isoformat(timespec="seconds")
         result["error"] = None
         return result
@@ -234,7 +241,7 @@ def main() -> int:
 
     # Stable output order makes diffs and review easier.
     results.sort(key=lambda x: x["url"])
-    reachable = sum(1 for item in results if item["state"] in ("reachable", "reachable_unchanged", "source_changed_review_required", "reachable_change_detection_limited"))
+    reachable = sum(1 for item in results if item["state"] in ("reachable", "reachable_unchanged", "source_changed_review_required", "reachable_change_detection_limited", "redirected"))
     changed = sum(1 for item in results if item["review_required"])
     restricted = sum(1 for item in results if item["state"] == "access_restricted")
     temporary = sum(1 for item in results if item["state"] == "temporarily_unavailable")
