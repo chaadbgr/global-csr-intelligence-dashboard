@@ -88,5 +88,6 @@ $("file").addEventListener("change",async e=>{
  }catch(err){alert("Could not import file: "+err.message)}e.target.value="";
 });
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}tick();setInterval(tick,1000);render();
+fetch("./data.json").then(r=>{if(!r.ok)throw new Error("No starter data");return r.json()}).then(payload=>{if(Array.isArray(payload.records)){records=payload.records;render();$("updated").textContent="Snapshot loaded: "+(payload.updated_at||"date not supplied")+" · recheck source links before action";}}).catch(()=>{});
 </script>
 </body></html>
