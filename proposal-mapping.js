@@ -135,17 +135,19 @@ function channelFit(c,p){
  return {score:Math.min(100,Math.round(score+geo+status+compliance+capacity)),themes,geo,reasons};
 }
 function eligibleRfp(r,p){
- const intl=!isIndiaOpportunity(r);
+ const intl=isInternationalFunder(r);
  if(p.fundingType==="national"&&intl)return false;
  if(p.fundingType==="international"&&!intl)return false;
- if(intl&&(!includeFCRA(p)))return false;
- if(!intl&&!isIndiaOpportunity(r))return false;
+ // FCRA is a hard gate for foreign-funded grants, even when the project is in India.
+ if(intl&&!includeFCRA(p))return false;
+ // This matcher serves India-based NGOs: exclude notices limited to other countries.
+ if(!isIndiaOpportunity(r))return false;
  const hit=themeMatch([r.theme,r.purpose,r.programme].join(" "),p.themes);
  if(!hit.length)return false;
  const geo=[r.country,r.geography,r.purpose,r.programme].join(" ").toLowerCase();
  // For an Indian NGO, an international grant is relevant only when the notice
  // explicitly includes India, South Asia, or a genuinely global / worldwide scope.
- if(intl&&!/india|south asia|worldwide|global|all countries|any country|multiple countries/.test(geo))return false;
+ if(!/india|south asia|worldwide|global|all countries|any country|multiple countries|maharashtra|west bengal|karnataka|tamil nadu|gujarat|nagaland|assam|odisha|bihar|jharkhand|uttar pradesh|madhya pradesh|rajasthan|kerala|telangana|andhra pradesh|manipur|meghalaya|tripura|mizoram|arunachal|sikkim|chhattisgarh|haryana|punjab|uttarakhand|himachal|delhi|goa/.test(geo))return false;
  const places=[...p.states,...p.districts].map(x=>x.toLowerCase()).filter(Boolean);
  if(isIndiaOpportunity(r)&&places.length&&!/india|rural india/i.test(geo)&&!places.some(x=>geo.includes(x)))return false;
  if(p.projectBudget&&amountRupees(r.amount)>0&&amountRupees(r.amount)>p.projectBudget*1.6)return false;
