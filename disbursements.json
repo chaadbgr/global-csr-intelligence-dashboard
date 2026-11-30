@@ -1,7 +1,7 @@
 {
   "as_of": "2026-11-30",
   "title": "Global CSR & Corporate Giving Country Matrix",
-  "scope_note": "Priority global markets across six regions where corporate CSR, corporate philanthropy or social investment activity is material. The matrix currently tracks 42 priority countries/markets; it is not a rank order and not a census of every country on Earth. Markets with no verified national aggregate remain listed as data gaps.",
+  "scope_note": "Only countries/markets with a verified numeric source-backed indicator are shown. Countries without a verified published figure, and non-disbursement initiative announcements, are excluded from the display.",
   "methodology": "No single authoritative worldwide dataset reports all corporate CSR cash disbursements on a consistent basis. National measures vary: statutory CSR expenditure, corporate charitable donations, estimated company giving, corporate social investment, tax-reported gifts, and sampled-company surveys. Every figure is shown in its original currency with year, coverage and definition. Figures are not converted or summed into a misleading world total. Saudi Arabia's programme value is explicitly not confirmed as disbursed.",
   "countries": [
     {
@@ -22,22 +22,6 @@
       "featured": true
     },
     {
-      "country": "Austria",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent corporate-only national total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority European market; national giving definitions and coverage require further source validation."
-    },
-    {
       "country": "Bangladesh",
       "region": "Asia-Pacific",
       "status": "sample_or_proxy",
@@ -52,22 +36,6 @@
       "source_name": "Bangladesh Bank — Annual Report 2024–2025, Chapter 7 / Tables 7.04 and 7.05",
       "source_url": "https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf",
       "activity_note": "Banks spent BDT 4,573.4m and finance companies BDT 69.90m. Not a whole-economy corporate CSR total."
-    },
-    {
-      "country": "Belgium",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent corporate-only national total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority European market."
     },
     {
       "country": "Brazil",
@@ -103,22 +71,6 @@
       "activity_note": "Official corporate tax-reported donations and gifts; not statutory CSR expenditure."
     },
     {
-      "country": "Chile",
-      "region": "Latin America",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Latin American market."
-    },
-    {
       "country": "China",
       "region": "Asia-Pacific",
       "status": "national_reported",
@@ -134,38 +86,6 @@
       "source_url": "https://www.sppm.tsinghua.edu.cn/info/1059/9090.htm",
       "activity_note": "Largest corporate-donation source within the 2024 charitable-organisation receipts measure.",
       "featured": true
-    },
-    {
-      "country": "Denmark",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority European market."
-    },
-    {
-      "country": "Egypt",
-      "region": "Africa",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority North African market."
     },
     {
       "country": "France",
@@ -199,38 +119,6 @@
       "source_name": "DZI Spenden-Almanach 2025, corporate giving analysis",
       "source_url": "https://www.dzi.de/wp-content/uploads/2025/12/DZI-Spenden-Almanach-2025_0.pdf",
       "activity_note": "Indicative estimate only; use with particular caution."
-    },
-    {
-      "country": "Ghana",
-      "region": "Africa",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority West African market."
-    },
-    {
-      "country": "Hong Kong SAR",
-      "region": "Asia-Pacific",
-      "status": "partial_context",
-      "value": null,
-      "unit": null,
-      "display_value": "No whole-market total verified",
-      "period": "Latest national aggregate not located",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "Bridgespan's 2019–2023 benchmark identifies The Hong Kong Jockey Club and its Charities Trust as a very large Asian philanthropic actor (average annual giving US$575m); that single-organisation figure is not a Hong Kong-wide total.",
-      "stage": "Single-institution context only — excluded from country total",
-      "confidence": "Medium — independent global corporate philanthropy research",
-      "source_name": "Bridgespan — High-Impact Approaches to Corporate Giving",
-      "source_url": "https://www.bridgespan.org/getmedia/37c620a8-f7b9-45f9-9923-342583af7f51/high-impact-corporate-giving.pdf",
-      "activity_note": "Major philanthropic market; no national aggregate is inferred from one institution."
     },
     {
       "country": "India",
@@ -272,38 +160,6 @@
       ]
     },
     {
-      "country": "Indonesia",
-      "region": "Asia-Pacific",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent country-wide total for corporate cash disbursements was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Southeast Asian market; company-level CSR reports exist but do not yield a single national total."
-    },
-    {
-      "country": "Israel",
-      "region": "Middle East",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority market."
-    },
-    {
       "country": "Italy",
       "region": "Europe",
       "status": "sample_or_proxy",
@@ -318,70 +174,6 @@
       "source_name": "ERNOP — Philanthropy in Italy country profile",
       "source_url": "https://ernop.eu/knowledge-portal/countries/italy-geu/",
       "activity_note": "Historical proxy, not a 2025/26 spend figure."
-    },
-    {
-      "country": "Japan",
-      "region": "Asia-Pacific",
-      "status": "partial_context",
-      "value": null,
-      "unit": null,
-      "display_value": "No whole-market total verified",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A consistent recent national total was not identified in the reviewed sources. Bridgespan's 2019–2023 corporate-giver benchmark lists Toyota Group at average annual philanthropic giving of US$160m; this is one group, not Japan's country total.",
-      "stage": "Single-company-group context only — excluded from country total",
-      "confidence": "Medium — independent corporate-giving benchmark",
-      "source_name": "Bridgespan — High-Impact Approaches to Corporate Giving",
-      "source_url": "https://www.bridgespan.org/getmedia/37c620a8-f7b9-45f9-9923-342583af7f51/high-impact-corporate-giving.pdf",
-      "activity_note": "Major corporate philanthropy market; one-company benchmark is not a country total."
-    },
-    {
-      "country": "Kenya",
-      "region": "Africa",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority East African market."
-    },
-    {
-      "country": "Malaysia",
-      "region": "Asia-Pacific",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Southeast Asian market."
-    },
-    {
-      "country": "Mexico",
-      "region": "North America",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "Public donation registers may track recipient income, but a comparable national corporate-only disbursement total was not verified in this source set.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Latin American market."
     },
     {
       "country": "Netherlands",
@@ -400,54 +192,6 @@
       "activity_note": "Estimated corporate giving across the Dutch business sector."
     },
     {
-      "country": "New Zealand",
-      "region": "Asia-Pacific",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Asia-Pacific market."
-    },
-    {
-      "country": "Nigeria",
-      "region": "Africa",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority West African market."
-    },
-    {
-      "country": "Norway",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority European market."
-    },
-    {
       "country": "Pakistan",
       "region": "Asia-Pacific",
       "status": "sample_or_proxy",
@@ -462,86 +206,6 @@
       "source_name": "Overseas Investors Chamber of Commerce and Industry — CSR Report 2023–24",
       "source_url": "https://www.oicci.org/app/media/2025/04/CSR-report-2024.pdf",
       "activity_note": "PCP Corporate Philanthropy Survey release also publicised PKR 25.44bn, but contemporaneous reporting differs on whether the reference year is 2023 or 2024; this matrix does not use that disputed-period value as a national metric."
-    },
-    {
-      "country": "Philippines",
-      "region": "Asia-Pacific",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Southeast Asian market."
-    },
-    {
-      "country": "Poland",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Central European market."
-    },
-    {
-      "country": "Russia",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No verified current national aggregate located",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "No reliable, nationally comprehensive public aggregate comparable with other country measures was identified in this research pass. This is a reporting gap, not zero spending.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Country included in the matrix; absence of an aggregate must not be read as absence of CSR activity."
-    },
-    {
-      "country": "Saudi Arabia",
-      "region": "Middle East",
-      "status": "initiative_value",
-      "value": 5,
-      "unit": "SAR billion",
-      "display_value": "More than SAR 5 billion",
-      "period": "Reported 3 May 2026; cumulative/period basis not specified in the announcement",
-      "metric": "Value of social responsibility initiatives registered on the National Social Responsibility Platform",
-      "coverage": "Official ministry announcement: more than 2,145 registered companies and initiative value above SAR 5bn. The announcement does not clarify that the full value has been cash-disbursed; therefore this is not counted as actual disbursement.",
-      "stage": "Initiative value announced — disbursement not confirmed",
-      "confidence": "High — Government of Saudi Arabia, but cash disbursement basis unclear",
-      "source_name": "Saudi Ministry of Human Resources and Social Development",
-      "source_url": "https://www.hrsd.gov.sa/en/media-center/news/المسؤولية-الاجتماعية-في-المملكة",
-      "activity_note": "Reported national platform value, not an audited cash-spend total."
-    },
-    {
-      "country": "Singapore",
-      "region": "Asia-Pacific",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "Major corporate giving activity is evident in the region, but a complete national corporate-only annual total was not verified in this source set.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Regional hub for corporate philanthropy; national aggregate not found."
     },
     {
       "country": "South Africa",
@@ -576,102 +240,6 @@
       "source_url": "https://www.fki.or.kr/kor/news/statement_detail.do?bbs_id=00036810&category=ST",
       "activity_note": "Large-company survey total; not a full national economy total.",
       "featured": true
-    },
-    {
-      "country": "Spain",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority European market."
-    },
-    {
-      "country": "Sweden",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Nordic market."
-    },
-    {
-      "country": "Switzerland",
-      "region": "Europe",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "Recent national corporate-only aggregate not verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "ERNOP identifies an earlier corporate philanthropy estimate of CHF 900m, but the reference period is not sufficiently current/clear for a current country matrix value. Excluded from numeric total.",
-      "stage": "Data gap — old estimate excluded",
-      "confidence": "Not available for current period",
-      "source_name": "ERNOP — Philanthropy in Switzerland country profile",
-      "source_url": "https://ernop.eu/knowledge-portal/countries/switzerland-geu/",
-      "activity_note": "Historical estimate exists but is intentionally not presented as current."
-    },
-    {
-      "country": "Thailand",
-      "region": "Asia-Pacific",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Southeast Asian market."
-    },
-    {
-      "country": "Türkiye",
-      "region": "Middle East",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only total was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority market bridging Europe and Asia."
-    },
-    {
-      "country": "United Arab Emirates",
-      "region": "Middle East",
-      "status": "gap",
-      "value": null,
-      "unit": null,
-      "display_value": "Not publicly comparable",
-      "period": "No recent national corporate-only aggregate verified",
-      "metric": "Country-wide CSR / corporate giving total",
-      "coverage": "A reliable, recent national corporate-only aggregate was not identified in the reviewed public sources.",
-      "stage": "Data gap",
-      "confidence": "Not available",
-      "source_name": "No comparable national aggregate verified",
-      "source_url": null,
-      "activity_note": "Priority Gulf market."
     },
     {
       "country": "United Kingdom",
@@ -727,12 +295,219 @@
     }
   ],
   "methodology_rules": [
-    "The roster covers 42 priority markets across six regions; it is not a rank order and not a census of every sovereign state.",
-    "Reported statutory CSR expenditure, corporate donations, business giving, corporate social investment, tax-deducted gifts and company-sample surveys are different measures.",
-    "Do not add amounts in different currencies, years or definitions. The matrix does not calculate a single worldwide CSR disbursement total.",
-    "Country entries marked 'Not publicly comparable' are data gaps, not zero spending.",
-    "A company cohort, a foundation or a single large donor is never presented as a country's total.",
-    "Initiative values, commitments and announced programme values are not counted as cash disbursements unless the source explicitly confirms payment.",
-    "All amounts remain in the reported local currency. No hidden FX conversion is applied."
-  ]
+    "Only countries/markets with a verified numeric figure and inspectable source are shown in this matrix; countries with no verified numeric source are omitted.",
+    "National statutory CSR expenditure, corporate donations, business giving, CSI, company samples and tax-deducted gifts are different measures; the country row states its exact scope.",
+    "Do not add values across currencies, years or incompatible definitions. The matrix does not calculate a fabricated global CSR total.",
+    "Company cohorts, one major corporate giver and tax proxies are labelled as samples/proxies, not whole-country cash-disbursement totals.",
+    "Programme/initiative values not confirmed as cash disbursed are excluded from this disbursement matrix.",
+    "No hidden FX conversion is applied; amounts remain in their original reported currency."
+  ],
+  "thematic_data": {
+    "india_csr": {
+      "title": "India statutory CSR expenditure by development sector",
+      "country": "India",
+      "period": "FY 2024–25",
+      "updated_as_of": "31 March 2026",
+      "unit": "INR crore",
+      "total": 40794,
+      "basis": "Company annual filings in MCA21 registry; official development sector-wise CSR expenditure reported by Ministry of Corporate Affairs to Rajya Sabha. This is statutory CSR expenditure for India only.",
+      "source_name": "Government of India, Ministry of Corporate Affairs — Rajya Sabha Starred Question No. 17, answered 21 July 2026, Annexure",
+      "source_url": "https://sansad.in/getFile/annex/271/AS17_dnwJ73.pdf?source=pqars",
+      "portal_url": "https://mcacdm.nic.in/csr-data",
+      "sectors": [
+        {
+          "sector": "Agro forestry",
+          "amount": 87.59,
+          "share_pct": 0.21
+        },
+        {
+          "sector": "Animal welfare",
+          "amount": 560.78,
+          "share_pct": 1.37
+        },
+        {
+          "sector": "Armed Forces, Veterans, War Widows/Dependants",
+          "amount": 72.4,
+          "share_pct": 0.18
+        },
+        {
+          "sector": "Art And Culture",
+          "amount": 692.22,
+          "share_pct": 1.7
+        },
+        {
+          "sector": "Clean Ganga Fund",
+          "amount": 19.35,
+          "share_pct": 0.05
+        },
+        {
+          "sector": "Conservation of natural resources",
+          "amount": 426.28,
+          "share_pct": 1.04
+        },
+        {
+          "sector": "Education",
+          "amount": 13877.34,
+          "share_pct": 34.02
+        },
+        {
+          "sector": "Environmental Sustainability",
+          "amount": 3396.75,
+          "share_pct": 8.33
+        },
+        {
+          "sector": "Gender Equality",
+          "amount": 223.98,
+          "share_pct": 0.55
+        },
+        {
+          "sector": "Health Care",
+          "amount": 8530.6,
+          "share_pct": 20.91
+        },
+        {
+          "sector": "Livelihood Enhancement Projects",
+          "amount": 2547.71,
+          "share_pct": 6.25
+        },
+        {
+          "sector": "Other Central Government Funds",
+          "amount": 262.66,
+          "share_pct": 0.64
+        },
+        {
+          "sector": "Poverty, Eradicating Hunger, Malnutrition",
+          "amount": 1647.24,
+          "share_pct": 4.04
+        },
+        {
+          "sector": "Prime Minister's National Relief Fund",
+          "amount": 468.5,
+          "share_pct": 1.15
+        },
+        {
+          "sector": "Rural development projects",
+          "amount": 2476.96,
+          "share_pct": 6.07
+        },
+        {
+          "sector": "Safe drinking water",
+          "amount": 341.85,
+          "share_pct": 0.84
+        },
+        {
+          "sector": "Sanitation",
+          "amount": 439.32,
+          "share_pct": 1.08
+        },
+        {
+          "sector": "Senior citizens welfare",
+          "amount": 205.4,
+          "share_pct": 0.5
+        },
+        {
+          "sector": "Setting up homes and hostels for women",
+          "amount": 50.23,
+          "share_pct": 0.12
+        },
+        {
+          "sector": "Setting up orphanage",
+          "amount": 55.03,
+          "share_pct": 0.13
+        },
+        {
+          "sector": "Slum area development",
+          "amount": 38.42,
+          "share_pct": 0.09
+        },
+        {
+          "sector": "Socio-economic equalities",
+          "amount": 160.43,
+          "share_pct": 0.39
+        },
+        {
+          "sector": "Special education",
+          "amount": 423.38,
+          "share_pct": 1.04
+        },
+        {
+          "sector": "Swachh Bharat Kosh",
+          "amount": 192.97,
+          "share_pct": 0.47
+        },
+        {
+          "sector": "Technology incubators",
+          "amount": 0,
+          "share_pct": 0
+        },
+        {
+          "sector": "Training To Promote Sports",
+          "amount": 1130.02,
+          "share_pct": 2.77
+        },
+        {
+          "sector": "Vocational skills",
+          "amount": 1945.22,
+          "share_pct": 4.77
+        },
+        {
+          "sector": "Women Empowerment",
+          "amount": 521.38,
+          "share_pct": 1.28
+        },
+        {
+          "sector": "NEC/Not Mentioned",
+          "amount": 0,
+          "share_pct": 0
+        }
+      ]
+    },
+    "global_development_philanthropy": {
+      "title": "Global private philanthropy for development by sector",
+      "period": "2020–2023 cumulative",
+      "updated_as_of": "OECD Third Edition, published 24 March 2026",
+      "unit": "USD billion (2023 constant prices)",
+      "total": 68.2,
+      "basis": "OECD private philanthropy for development disbursements. This dataset is broader than corporate CSR and includes private philanthropic organisations; it is shown as global development-philanthropy context only, not as global corporate CSR.",
+      "source_name": "OECD — Private Philanthropy for Development, Third Edition, Figure 2.21",
+      "source_url": "https://www.oecd.org/en/publications/private-philanthropy-for-development-third-edition_98e676c0-en/full-report/trends-in-private-philanthropy-for-sustainable-development_90c80705.html",
+      "sectors": [
+        {
+          "sector": "Health",
+          "amount": 27.1,
+          "share_pct": 40
+        },
+        {
+          "sector": "Education",
+          "amount": 7.7,
+          "share_pct": 11
+        },
+        {
+          "sector": "Government & civil society",
+          "amount": 5.1,
+          "share_pct": 7
+        },
+        {
+          "sector": "Banking & financial services",
+          "amount": 4.4,
+          "share_pct": 6.5
+        },
+        {
+          "sector": "Agriculture, forestry & fishing",
+          "amount": 4.2,
+          "share_pct": 6.2
+        },
+        {
+          "sector": "General environment protection",
+          "amount": 3.7,
+          "share_pct": 5.4
+        },
+        {
+          "sector": "Social infrastructure & services",
+          "amount": 3.2,
+          "share_pct": 4.7
+        }
+      ]
+    }
+  }
 }
