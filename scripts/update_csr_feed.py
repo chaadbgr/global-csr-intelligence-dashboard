@@ -6,6 +6,7 @@ RSS results are leads only: a human must verify every item against a primary sou
 from __future__ import annotations
 
 import calendar
+import concurrent.futures
 import hashlib
 import html
 import json
@@ -28,14 +29,47 @@ IST = ZoneInfo("Asia/Kolkata")
 USER_AGENT = "GlobalCSRIntelligenceDashboard/1.0 (public RSS reader)"
 MAX_AGE_DAYS = 30
 MAX_RECORDS = 600
+# Google News RSS is used only as a discovery index; every item remains unverified
+# until the original publisher's notice is checked.
 FEEDS = [
     ("India", "India CSR funding NGO grant", "en-IN", "IN"),
     ("India", '"corporate social responsibility" India NGO funding', "en-IN", "IN"),
     ("India", "India CSR RFP NGO call for proposals", "en-IN", "IN"),
     ("India", "India corporate foundation grant NGO", "en-IN", "IN"),
+    ("India", '"CSR implementation partner" RFP India NGO', "en-IN", "IN"),
+    ("India", '"call for proposals" corporate foundation India NGO', "en-IN", "IN"),
+    ("India", 'site:ongccsr.co.in (RFP OR "call for" OR proposal)', "en-IN", "IN"),
+    ("India", 'site:gailonline.com CSR (NGO OR proposal OR "call for")', "en-IN", "IN"),
+    ("India", 'site:sbifoundation.in (RFP OR "call for proposals" OR EOI)', "en-IN", "IN"),
+    ("India", 'site:infosys.org/infosys-foundation (grant OR "call for" OR proposal)', "en-IN", "IN"),
+    ("India", 'site:azimpremjifoundation.org (grant OR "apply for a grant" OR "call for")', "en-IN", "IN"),
+    ("India", 'site:yesfoundation.in (RFP OR "call for proposals" OR NGO partner)', "en-IN", "IN"),
+    ("India", 'IndianOil ONGC CSR NGO project proposal implementation partner', "en-IN", "IN"),
+    ("India", '"CSR project proposal" (PSU OR company OR foundation) India', "en-IN", "IN"),
     ("Global", '"corporate foundation" grants nonprofit funding', "en-US", "US"),
     ("Global", '"corporate philanthropy" grants NGO funding', "en-US", "US"),
     ("Global", '"call for proposals" corporate foundation NGO', "en-GB", "GB"),
+    ("Global", 'international NGO grant "call for proposals" deadline', "en-GB", "GB"),
+    ("Global", '"call for implementing partners" NGO UN 2026', "en-GB", "GB"),
+    ("Global", 'WHO UNICEF UNDP grant "call for proposals" NGO', "en-GB", "GB"),
+    ("Global", 'site:ungm.org/Public/Notice ("call for implementing partners" OR "grant support" OR RFP)', "en-GB", "GB"),
+    ("Global", 'site:unpartnerportal.org/landing/opportunities (call OR partner OR concept note)', "en-GB", "GB"),
+    ("Global", 'site:procurement-notices.undp.org ("call for proposals" OR NGO OR partner)', "en-GB", "GB"),
+    ("Global", 'site:ec.europa.eu/info/funding-tenders (NGO OR civil society) "call for proposals"', "en-GB", "GB"),
+    ("Global", 'site:wellcome.org/grant-funding "open" OR "funding call"', "en-GB", "GB"),
+    ("Global", 'site:amplifychange.org (grant OR "opportunity grant" OR "call for")', "en-GB", "GB"),
+    ("Global", 'site:rabofoundation.com "call for proposals"', "en-GB", "GB"),
+    ("Global", 'site:linkedin.com/posts (CSR OR NGO OR grants) ("call for proposals" OR RFP OR funding)', "en-GB", "GB"),
+    ("Global", 'site:facebook.com (CSR OR NGO OR grants) ("call for proposals" OR RFP OR funding)', "en-US", "US"),
+    ("Global", 'NGO "call for proposals" funding foundation humanitarian climate health 2026', "en-GB", "GB"),
+]
+
+# Official Grants.gov new-opportunity RSS feeds. These are government registry
+# listings, not third-party news summaries. They are relevant primarily to US
+# federal funding and still require applicant-eligibility checks.
+NATIVE_RSS_FEEDS = [
+    ("Grants.gov · New opportunities by agency", "https://www.grants.gov/rss/GG_NewOppByAgency.xml"),
+    ("Grants.gov · New opportunities by category", "https://www.grants.gov/rss/GG_NewOppByCategory.xml"),
 ]
 
 def now_ist() -> datetime:
@@ -105,6 +139,110 @@ def is_actionable_funding_item(title: str, description: str) -> bool:
     partnership = re.search(r"\b(partners? with|partnership with|agreement signed|mou signed)\b", text)
     grant_award_amount = re.search(r"\b(grants?|awards?)\b.{0,60}(\$|₹|€|£)\s?\d", text)
     return bool(call or grant_award_amount or (event and (money or named_target or partnership)))
+
+
+def extract_deadline(text: str) -> str | None:
+    """Extract a clearly labelled closing/deadline date; never guess from an arbitrary date."""
+    plain = clean_text(text)
+    patterns = [
+        r"\b(?:current\s+)?closing date(?: for applications)?\s*[:\-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4})",
+        r"\b(?:application )?deadline\s*[:\-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4})",
+        r"\b(?:due date|close date)\s*[:\-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4})",
+        r"\b(?:current\s+)?closing date(?: for applications)?\s*[:\-]?\s*([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})",
+        r"\b(?:application )?deadline\s*[:\-]?\s*([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})",
+        r"\b(?:due date|close date)\s*[:\-]?\s*([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})",
+        r"\b(?:current\s+)?closing date(?: for applications)?\s*[:\-]?\s*(\d{4}-\d{2}-\d{2})",
+        r"\b(?:application )?deadline\s*[:\-]?\s*(\d{4}-\d{2}-\d{2})",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, plain, re.I)
+        if not match:
+            continue
+        raw = match.group(1).replace(",", "").strip()
+        for fmt in ("%m/%d/%Y", "%m-%d-%Y", "%B %d %Y", "%b %d %Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(raw, fmt).date().isoformat()
+            except ValueError:
+                pass
+    return None
+
+
+def is_future_deadline(deadline: str | None) -> bool:
+    if not deadline:
+        return False
+    try:
+        return datetime.strptime(deadline[:10], "%Y-%m-%d").date() >= datetime.now(timezone.utc).date()
+    except ValueError:
+        return False
+
+
+def fetch_native_rss(feed_name: str, url: str) -> tuple[list[dict], str | None]:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = response.read(12_000_000)
+    except Exception as exc:
+        return [], f"{feed_name}: {type(exc).__name__}: {str(exc)[:180]}"
+    try:
+        root = ET.fromstring(payload)
+        items = [node for node in root.iter() if local_name(node.tag) in ("item", "entry")]
+        found = []
+        today = datetime.now(timezone.utc).date()
+        for item in items:
+            title = child_text(item, "title")
+            link = child_text(item, "link")
+            if not link:
+                for child in list(item):
+                    if local_name(child.tag) == "link":
+                        link = child.attrib.get("href", "")
+                        if link:
+                            break
+            pub = child_text(item, "pubDate") or child_text(item, "published") or child_text(item, "updated")
+            description = child_text(item, "description") or child_text(item, "summary") or child_text(item, "content")
+            published = parse_pubdate(pub)
+            if not title or not link:
+                continue
+            if not published:
+                # Atom feeds sometimes use ISO-8601 timestamps.
+                try:
+                    published = datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(timezone.utc)
+                except Exception:
+                    continue
+            if published.date() < today - timedelta(days=MAX_AGE_DAYS):
+                continue
+            fulltext = f"{title} {description}"
+            # The feed itself is an official grant registry, but retain only
+            # opportunities likely to matter to nonprofit/social-development applicants.
+            relevance = r"non.?profit|non.?government|ngo|community|education|health|environment|climate|rural|agricultur|women|youth|children|humanitarian|social|housing|food|water|workforce|training|tribal|indigenous|arts|culture|justice|economic development|public health|disaster|conservation"
+            if not re.search(relevance, fulltext, re.I):
+                continue
+            deadline = extract_deadline(fulltext)
+            if deadline and not is_future_deadline(deadline):
+                continue
+            found.append({
+                "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
+                "published_at_utc": published.isoformat(timespec="seconds"),
+                "funder": "Not disclosed in feed",
+                "recipient": "Eligible applicant to be verified",
+                "programme": title,
+                "purpose": description[:1200] or "Official Grants.gov opportunity listing. Open the source notice to review programme scope.",
+                "country": "United States",
+                "geography": "United States; confirm whether non-US applicants are eligible",
+                "theme": infer_theme(fulltext),
+                "amount": extract_amount(fulltext),
+                "stage": "Open RFP" if is_future_deadline(deadline) else "Unclear",
+                "deadline": deadline or "Check official notice",
+                "source_publication": "Grants.gov",
+                "source_url": link,
+                "confidence": "Official Grants.gov registry feed; confirm applicant eligibility, deadline and current status in the notice",
+                "record_type": "Official registry lead — verification pending",
+                "feed_region": "United States",
+                "feed_query": feed_name,
+                "discovery_method": "Official Grants.gov RSS",
+            })
+        return found, None
+    except Exception as exc:
+        return [], f"{feed_name}: XML parse {type(exc).__name__}: {str(exc)[:180]}"
 
 
 def infer_stage(text: str) -> str:
@@ -274,22 +412,41 @@ def main() -> int:
     successful_feeds = 0
     feed_counts = []
 
-    for region, query, hl, gl in FEEDS:
-        items, error = fetch_feed(region, query, hl, gl)
-        if error:
-            feed_errors.append(error)
-        else:
-            successful_feeds += 1
-        added = 0
-        for item in items:
-            key = stable_key(item)
-            if key in existing:
-                continue
-            existing.add(key)
-            discovered.append(item)
-            added += 1
-        feed_counts.append({"region": region, "query": query, "items_seen": len(items), "new_items": added})
-        time.sleep(0.2)
+    feed_jobs = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        for feed in FEEDS:
+            feed_jobs.append((feed, pool.submit(fetch_feed, *feed), "news"))
+        for feed_name, url in NATIVE_RSS_FEEDS:
+            feed_jobs.append(((feed_name, url), pool.submit(fetch_native_rss, feed_name, url), "official"))
+
+        completed = []
+        for feed, future, feed_type in feed_jobs:
+            try:
+                items, error = future.result()
+            except Exception as exc:
+                items, error = [], f"{feed[0]}: {type(exc).__name__}: {str(exc)[:180]}"
+            if error:
+                feed_errors.append(error)
+            else:
+                successful_feeds += 1
+            added = 0
+            for item in items:
+                key = stable_key(item)
+                if key in existing:
+                    continue
+                existing.add(key)
+                discovered.append(item)
+                added += 1
+            query_label = feed[1] if feed_type == "news" else feed[0]
+            completed.append({
+                "region": feed[0],
+                "query": query_label,
+                "source_type": "Public news search" if feed_type == "news" else "Official grants registry RSS",
+                "items_seen": len(items),
+                "new_items": added,
+                "error": error,
+            })
+    feed_counts = completed
 
     # Keep the newest discoveries while preserving the hand-curated starter snapshot.
     all_records = records + discovered
@@ -302,23 +459,25 @@ def main() -> int:
     repo = os.getenv("GITHUB_REPOSITORY", "chaadbgr/global-csr-intelligence-dashboard")
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else ""
     data["automation"] = {
-        "method": "Public Google News RSS search feeds",
+        "method": "Official grants registry RSS + public news/social search index",
         "run_id": run_id,
         "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
-        "feeds_configured": len(FEEDS),
+        "feeds_configured": len(FEEDS) + len(NATIVE_RSS_FEEDS),
+        "news_search_feeds_configured": len(FEEDS),
+        "official_registry_feeds_configured": len(NATIVE_RSS_FEEDS),
         "feeds_succeeded": successful_feeds,
         "feed_errors": feed_errors,
         "feed_counts": feed_counts,
         "new_leads_added": len(discovered),
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
-        "verification_policy": "All automated RSS items are unverified leads until checked against a primary source.",
+        "verification_policy": "News/social-index items are unverified leads; official registry items still require applicant-eligibility and current-deadline checks.",
     }
     data["data_note"] = (
-        "Automated public RSS discovery runs hourly. RSS results are leads, not verified grants. "
+        "Automated discovery runs hourly across official grants RSS and public news/social search indexes. Search-index results are leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
         "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
-        "Private or unpublished transfers are not visible in public RSS feeds. "
+        "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
         "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
     )
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
