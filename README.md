@@ -72,7 +72,7 @@ The dashboard's freshness panel shows:
 
 An hourly check does **not** mean the statistical agencies publish new CSR figures every hour. For example, the MCA CSR portal currently exposes company filings through FY 2024–25 (data shown as of 31 March 2026), while OECD's total private-philanthropy dataset states that it is collected/published every three years for the 2020–2023 period. Other national surveys and annual reports follow their own release calendars.
 
-The checker deliberately does not scrape an arbitrary PDF/HTML page and guess new financial amounts. When it detects that a publisher's source changed, the last verified figures remain in place and the source is marked **Source changed · review required**. The figures must then be re-extracted and validated before the snapshot is updated. This avoids silently replacing financial data with an incorrect value.
+The checker deliberately does not scrape an arbitrary PDF/HTML page and guess new financial amounts. When a source with a stable publisher validator changes, the last verified figures remain in place and the source is marked **Source changed · review required**. Pages that provide no stable validator (or rotate page/cache tokens) are still checked for availability but are labelled **change detection limited** rather than generating false alarms. The figures must be re-extracted and validated before the snapshot is updated. This avoids silently replacing financial data with an incorrect value.
 
 The process is designed to run hourly on GitHub Actions at minute 17 UTC (minute 47 in India, subject to GitHub scheduling delays). It uses Python's standard library and GitHub Pages; no paid APIs, paid databases, or AI tokens are used.
 
