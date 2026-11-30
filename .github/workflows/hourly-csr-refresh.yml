@@ -42,7 +42,7 @@ jobs:
 
       - name: Check country and thematic source freshness
         run: |
-          python3 -m py_compile scripts/check_disbursement_sources.py
+          python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py
           python3 scripts/check_disbursement_sources.py
 
       - name: Commit refreshed data
