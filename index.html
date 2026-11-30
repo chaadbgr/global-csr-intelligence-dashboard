@@ -163,12 +163,12 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="grid stats">
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Imported records</div></div>
 <div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny">Country = India</div></div>
-<div class="panel"><div class="statlabel">Current open opportunities</div><div class="statval blue" id="open">0</div><div class="tiny">Dated, currently open calls / grants · eligibility varies</div></div>
+<div class="panel"><div class="statlabel">Current open opportunities</div><div class="statval blue" id="open">0</div><div class="tiny" id="openNote">Dated, currently open calls / grants · eligibility varies</div></div>
 <div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny">Needs publication timestamps</div></div>
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Grants.gov">Official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Official registry leads">Official registry leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public news / social search index</option><option value="Grants.gov">Official Grants.gov registry</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -321,6 +321,7 @@ function stageForDisplay(r){
 }
 function recordTag(r){
  if(isDemo(r))return '<span class="tag demo">DEMO</span>';
+ if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
  const method=sourceMethod(r).toLowerCase();
  if(method.includes("grants.gov"))return '<span class="tag pending">U.S. FEDERAL GRANT · CHECK ELIGIBILITY</span>';
  if(method.includes("social search index"))return '<span class="tag pending">SOCIAL SEARCH LEAD · VERIFY SOURCE</span>';
@@ -340,7 +341,12 @@ function render(){
  });
  $("total").textContent=records.length;
  $("india").textContent=records.filter(r=>/india/i.test(country(r))).length;
- $("open").textContent=records.filter(isCurrentOpen).length;
+ const currentOpen=records.filter(isCurrentOpen);
+ $("open").textContent=currentOpen.length;
+ const federalOpen=currentOpen.filter(r=>sourceMethod(r).toLowerCase().includes("grants.gov")).length;
+ const otherOpen=currentOpen.length-federalOpen;
+ const note=$("openNote");
+ if(note)note.textContent=federalOpen+" U.S. federal grant notices (not corporate CSR) · "+otherOpen+" other open calls; eligibility varies.";
  const now=Date.now(),hr=records.filter(r=>{let d=Date.parse(field(r,"published_at_utc","publication_date","published","date"));return d&&now-d<3600000&&now>=d}).length;
  $("hour").textContent=records.length?hr:"—";
  const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
