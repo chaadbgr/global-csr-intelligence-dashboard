@@ -1,6 +1,6 @@
 # Global CSR Intelligence Dashboard
 
-A free, static, English-language CSR funding intelligence dashboard. It uses plain HTML, CSS and JavaScript and requires no paid hosting, AI API, database subscription or AI tokens.
+A public, English-language CSR funding intelligence dashboard for exploring funding leads, country-level indicators and thematic funding trends.
 
 ## Publish with GitHub Pages
 
@@ -17,7 +17,6 @@ The workflow redeploys the static site on every push to `main`. GitHub's current
 - The snapshot is a starting set of leads from the conversation's research report. Recheck each call's status, dates, eligibility and source before applying.
 - Funding commitments, approvals, agreements, disbursements and open calls are separate stages. Never treat a commitment as a disbursement.
 - A GitHub Actions workflow checks seven public Google News RSS search feeds hourly and adds newly discovered articles to `data.json`. The schedule runs at 17 minutes past each UTC hour (47 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
-- The workflow uses Python's standard library and GitHub's built-in Actions token. It does not use paid APIs, paid feeds, third-party Python packages, or AI tokens.
 - RSS results are discovery leads only. They are labelled **Unverified lead** with low confidence until someone checks the funder/company/NGO/government primary source. The headline or RSS snippet does not establish that a grant was paid.
 - Amount, recipient, project geography and funding stage are left undisclosed/unclear unless the public headline/snippet provides a sufficiently explicit signal. Verify details on the linked source before sharing a lead as confirmed.
 - The dashboard is not directly connected to the separate ChatGPT hourly watch automation. It independently discovers public RSS results; it cannot see confidential or unpublished transfers.
@@ -66,7 +65,6 @@ The dashboard's freshness panel shows:
 - Sources flagged for publisher-side changes requiring review.
 - Sources restricted to automated access (for example HTTP 403) and sources returning errors.
 - Per-source last-checked time, publisher Last-Modified header and the reporting period attached to the displayed value.
-- The latest GitHub Actions run link.
 
 ### Important: check frequency is not publication frequency
 
@@ -74,7 +72,7 @@ An hourly check does **not** mean the statistical agencies publish new CSR figur
 
 The checker deliberately does not scrape an arbitrary PDF/HTML page and guess new financial amounts. When a source with a stable publisher validator changes, the last verified figures remain in place and the source is marked **Source changed · review required**. Pages that provide no stable validator (or rotate page/cache tokens) are still checked for availability but are labelled **change detection limited** rather than generating false alarms. The figures must be re-extracted and validated before the snapshot is updated. This avoids silently replacing financial data with an incorrect value.
 
-The process is designed to run hourly on GitHub Actions at minute 17 UTC (minute 47 in India, subject to GitHub scheduling delays). It uses Python's standard library and GitHub Pages; no paid APIs, paid databases, or AI tokens are used.
+The monitoring schedule checks public sources hourly, subject to scheduler delays. Availability checks and publisher change signals are shown separately from verified data updates.
 
 ## Global Disbursement Observatory
 
@@ -104,6 +102,3 @@ The dashboard shows top thematic allocations as horizontal bars and the full Ind
 
 The country and thematic data are maintained as a manually curated snapshot in `disbursements.json`; neither is refreshed by the hourly news/RSS workflow. Update these figures when underlying official/statistical releases change.
 
-## Cost
-
-Static files are hosted by GitHub Pages. No paid API keys or AI tokens are used. GitHub account, public repository and applicable GitHub Pages usage limits are required.
