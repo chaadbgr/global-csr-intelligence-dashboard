@@ -25,7 +25,7 @@ const WORDS={
 let channelData=[],feedData=[],attachments=[],profileCache=null;
 const clean=v=>String(v==null?"":v).trim();
 const esc=s=>clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function todayIST(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});}
+function todayIST(){return new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});}
 function addChoices(id,items,name){const host=$(id);if(!host)return;host.innerHTML=items.map((x,i)=>'<label class="pm-choice"><input type="checkbox" name="'+name+'" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("");}
 function statusLabel(c){
  const s=c.intake_status;
@@ -187,7 +187,7 @@ function cardChannel(x){
 }
 function cardRfp(x){
  const r=x.r,f=x.fit,dd=getDeadline(r);
- return '<article class="pm-result-card"><div class="pm-card-top"><div><span class="pm-status live">Open deadline · verify before applying</span><h4 style="margin-top:7px">'+esc(r.programme||r.funder)+'</h4><p>'+esc(r.funder)+' · '+esc(r.geography||r.country)+'</p></div><span class="pm-score">'+f.score+'% fit</span></div><p>'+esc(r.purpose||r.theme)+'</p><div class="pm-reasons"><span>'+esc(f.themes.join(", "))+'</span><span>Deadline: '+esc(r.deadline||"See notice")+'</span><span>'+esc(r.amount||"Amount not disclosed")+'</span></div><p class="pm-legal-note">Source status: '+esc(r.confidence||"Primary source link present; recheck notice amendments.")+'</p><div class="pm-card-links"><a href="'+esc(r.source_url)+'" target="_blank" rel="noopener">Open original notice ↗</a></div></article>';
+ return '<article class="pm-result-card"><div class="pm-card-top"><div><span class="pm-status live">Open deadline · verify before applying</span><h4 style="margin-top:7px">'+esc(r.programme||r.funder)+'</h4><p>'+esc(r.funder)+' · '+esc(r.geography||r.country)+'</p></div><span class="pm-score">'+f.score+' match</span></div><p>'+esc(r.purpose||r.theme)+'</p><div class="pm-reasons"><span>'+esc(f.themes.join(", "))+'</span><span>Deadline: '+esc(r.deadline||"See notice")+'</span><span>'+esc(r.amount||"Amount not disclosed")+'</span></div><p class="pm-legal-note">Source status: '+esc(r.confidence||"Primary source link present; recheck notice amendments.")+'</p><div class="pm-card-links"><a href="'+esc(r.source_url)+'" target="_blank" rel="noopener">Open original notice ↗</a></div></article>';
 }
 function renderMatch(p){
  const channels=matchChannels(p),rfps=matchedRfps(p),gaps=gapNotes(p),fcra=includeFCRA(p);
