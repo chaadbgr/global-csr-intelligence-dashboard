@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "proposal_channels.json"
       - ".github/workflows/hourly-csr-refresh.yml"
   schedule:
     # 17 minutes past every hour UTC (22:47, 23:47, 00:47 IST, etc.)
@@ -40,7 +41,7 @@ jobs:
       - name: Discover public CSR funding leads
         run: python3 scripts/update_csr_feed.py
 
-      - name: Check country and thematic source freshness
+      - name: Check country, thematic and proposal-channel source freshness
         run: |
           python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py
           python3 scripts/check_disbursement_sources.py
