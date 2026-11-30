@@ -40,11 +40,16 @@ jobs:
       - name: Discover public CSR funding leads
         run: python3 scripts/update_csr_feed.py
 
+      - name: Check country and thematic source freshness
+        run: |
+          python3 -m py_compile scripts/check_disbursement_sources.py
+          python3 scripts/check_disbursement_sources.py
+
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json disbursements.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
