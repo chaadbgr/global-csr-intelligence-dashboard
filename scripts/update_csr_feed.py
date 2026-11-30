@@ -93,15 +93,18 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
     return any(term in text for term in signals)
 
 def is_actionable_funding_item(title: str, description: str) -> bool:
-    """Reject generic NGO advice/donor directories; keep concrete funding events and calls."""
+    """Keep concrete funding events and application calls; reject general donor-advice articles."""
     headline = clean_text(title).lower()
     text = f"{headline} {clean_text(description).lower()}"
-    if re.match(r"^(which|who|how|where|why|can|what|before|7 steps|8 ways)\b", headline):
+    if re.match(r"^(which|who|how|where|why|can|what|before|7 steps|8 ways|\d+ (foundations|grantmakers))\b", headline):
         return False
     call = re.search(r"\b(call for proposals|call for applications|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|open call|seeking (an? )?(ngo|partner|implementing partner))\b", text)
-    action = re.search(r"\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|grants?|announces?|launches?|released funds|funds released|grant announced|funding announced|selected for funding|agreement signed|partners? with)\b", text)
-    funding_context = re.search(r"\b(csr|corporate|company|foundation|philanthrop(y|ic)|grant|funding|fund|nonprofit|ngo|social impact|community project)\b", text)
-    return bool(call or (action and funding_context))
+    event = re.search(r"\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|released|announced|launches?|signed)\b", text)
+    money = re.search(r"(\$|₹|€|£)\s?\d|\b(?:INR|USD|EUR|GBP|Rs\.?)\s?\d|\b\d[\d,]*(?:\.\d+)?\s?(?:lakh|lakhs|crore|crores|million|billion|thousand)\b", text)
+    named_target = re.search(r"\b(to|for|towards)\b.{0,100}\b(ngo|nonprofit|charit|project|programme|program|community|organization|organisation|school|hospital|beneficiar|farmers|women|children|initiative)\b", text)
+    partnership = re.search(r"\b(partners? with|partnership with|agreement signed|mou signed)\b", text)
+    return bool(call or (event and (money or named_target or partnership)))
+
 
 def infer_stage(text: str) -> str:
     t = text.lower()
