@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T20:33:18+05:30",
-  "data_note": "Automated discovery runs hourly across official grants RSS and public news/social search indexes. Search-index results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
+  "updated_at": "2026-11-30T20:37:44+05:30",
+  "data_note": "Automated discovery runs hourly across the official Grants.gov REST API and public news/social search indexes. Search-index results are leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
     {
       "publication_date": "2026-11-30T17:30:04+05:30",
@@ -768,25 +768,22 @@
       "discovery_method": "Google News public RSS"
     }
   ],
-  "last_run_at": "2026-11-30T20:33:18+05:30",
+  "last_run_at": "2026-11-30T20:37:44+05:30",
   "automation": {
-    "method": "Official grants registry RSS + public news/social search index",
-    "run_id": "46445702645",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46445702645",
+    "method": "Official Grants.gov REST API + public news/social search index",
+    "run_id": "46446651325",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46446651325",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
-    "feeds_configured": 32,
+    "feeds_configured": 38,
     "news_search_feeds_configured": 30,
-    "official_registry_feeds_configured": 2,
-    "feeds_succeeded": 30,
-    "feed_errors": [
-      "Grants.gov · New opportunities by agency: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
-      "Grants.gov · New opportunities by category: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
-    ],
+    "official_registry_queries_configured": 8,
+    "feeds_succeeded": 38,
+    "feed_errors": [],
     "feed_counts": [
       {
         "region": "India",
         "query": "India CSR funding NGO grant",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -794,7 +791,7 @@
       {
         "region": "India",
         "query": "\"corporate social responsibility\" India NGO funding",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -802,7 +799,7 @@
       {
         "region": "India",
         "query": "India CSR RFP NGO call for proposals",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -810,7 +807,7 @@
       {
         "region": "India",
         "query": "India corporate foundation grant NGO",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -818,7 +815,7 @@
       {
         "region": "India",
         "query": "\"CSR implementation partner\" RFP India NGO",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -826,7 +823,7 @@
       {
         "region": "India",
         "query": "\"call for proposals\" corporate foundation India NGO",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -834,7 +831,7 @@
       {
         "region": "India",
         "query": "site:ongccsr.co.in (RFP OR \"call for\" OR proposal)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -842,7 +839,7 @@
       {
         "region": "India",
         "query": "site:gailonline.com CSR (NGO OR proposal OR \"call for\")",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -850,7 +847,7 @@
       {
         "region": "India",
         "query": "site:sbifoundation.in (RFP OR \"call for proposals\" OR EOI)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -858,7 +855,7 @@
       {
         "region": "India",
         "query": "site:infosys.org/infosys-foundation (grant OR \"call for\" OR proposal)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -866,7 +863,7 @@
       {
         "region": "India",
         "query": "site:azimpremjifoundation.org (grant OR \"apply for a grant\" OR \"call for\")",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -874,7 +871,7 @@
       {
         "region": "India",
         "query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 2,
         "new_items": 0,
         "error": null
@@ -882,7 +879,7 @@
       {
         "region": "India",
         "query": "IndianOil ONGC CSR NGO project proposal implementation partner",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -890,7 +887,7 @@
       {
         "region": "India",
         "query": "\"CSR project proposal\" (PSU OR company OR foundation) India",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -898,15 +895,15 @@
       {
         "region": "Global",
         "query": "\"corporate foundation\" grants nonprofit funding",
-        "source_type": "Public news search",
-        "items_seen": 1,
+        "source_type": "Public news / social search index",
+        "items_seen": 3,
         "new_items": 0,
         "error": null
       },
       {
         "region": "Global",
         "query": "\"corporate philanthropy\" grants NGO funding",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -914,23 +911,23 @@
       {
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
-        "source_type": "Public news search",
-        "items_seen": 4,
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
       {
         "region": "Global",
         "query": "international NGO grant \"call for proposals\" deadline",
-        "source_type": "Public news search",
-        "items_seen": 0,
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
       {
         "region": "Global",
         "query": "\"call for implementing partners\" NGO UN 2026",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -938,7 +935,7 @@
       {
         "region": "Global",
         "query": "WHO UNICEF UNDP grant \"call for proposals\" NGO",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -946,7 +943,7 @@
       {
         "region": "Global",
         "query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 11,
         "new_items": 0,
         "error": null
@@ -954,7 +951,7 @@
       {
         "region": "Global",
         "query": "site:unpartnerportal.org/landing/opportunities (call OR partner OR concept note)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -962,7 +959,7 @@
       {
         "region": "Global",
         "query": "site:procurement-notices.undp.org (\"call for proposals\" OR NGO OR partner)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -970,15 +967,15 @@
       {
         "region": "Global",
         "query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\"",
-        "source_type": "Public news search",
-        "items_seen": 0,
+        "source_type": "Public news / social search index",
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
       {
         "region": "Global",
         "query": "site:wellcome.org/grant-funding \"open\" OR \"funding call\"",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -986,7 +983,7 @@
       {
         "region": "Global",
         "query": "site:amplifychange.org (grant OR \"opportunity grant\" OR \"call for\")",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -994,7 +991,7 @@
       {
         "region": "Global",
         "query": "site:rabofoundation.com \"call for proposals\"",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -1002,15 +999,15 @@
       {
         "region": "Global",
         "query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
-        "source_type": "Public news search",
-        "items_seen": 1,
-        "new_items": 1,
+        "source_type": "Public news / social search index",
+        "items_seen": 0,
+        "new_items": 0,
         "error": null
       },
       {
         "region": "Global",
         "query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
@@ -1018,31 +1015,79 @@
       {
         "region": "Global",
         "query": "NGO \"call for proposals\" funding foundation humanitarian climate health 2026",
-        "source_type": "Public news search",
+        "source_type": "Public news / social search index",
         "items_seen": 0,
         "new_items": 0,
         "error": null
       },
       {
-        "region": "Grants.gov · New opportunities by agency",
-        "query": "Grants.gov · New opportunities by agency",
-        "source_type": "Official grants registry RSS",
+        "region": "United States",
+        "query": "community development",
+        "source_type": "Official Grants.gov REST API",
         "items_seen": 0,
         "new_items": 0,
-        "error": "Grants.gov · New opportunities by agency: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+        "error": null
       },
       {
-        "region": "Grants.gov · New opportunities by category",
-        "query": "Grants.gov · New opportunities by category",
-        "source_type": "Official grants registry RSS",
+        "region": "United States",
+        "query": "education",
+        "source_type": "Official Grants.gov REST API",
         "items_seen": 0,
         "new_items": 0,
-        "error": "Grants.gov · New opportunities by category: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+        "error": null
+      },
+      {
+        "region": "United States",
+        "query": "public health",
+        "source_type": "Official Grants.gov REST API",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "United States",
+        "query": "climate change",
+        "source_type": "Official Grants.gov REST API",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "United States",
+        "query": "environmental justice",
+        "source_type": "Official Grants.gov REST API",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "United States",
+        "query": "rural development",
+        "source_type": "Official Grants.gov REST API",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "United States",
+        "query": "workforce development",
+        "source_type": "Official Grants.gov REST API",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "United States",
+        "query": "food security",
+        "source_type": "Official Grants.gov REST API",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
       }
     ],
-    "new_leads_added": 1,
+    "new_leads_added": 0,
     "irrelevant_legacy_leads_pruned": 0,
-    "verification_policy": "News/social-index items are unverified leads; official registry items still require applicant-eligibility and current-deadline checks."
+    "verification_policy": "News/social-index items are unverified leads; official Grants.gov entries require applicant-eligibility and current-deadline checks."
   },
   "data_repair_note": "Merged unique records across initial hourly refresh runs; generic grant-directory and donor-advice headlines were removed. All RSS-derived entries remain unverified pending primary-source review."
 }
