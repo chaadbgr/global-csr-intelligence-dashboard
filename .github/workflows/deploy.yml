@@ -28,6 +28,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: Validate dashboard JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", source, re.S)
+          if not match:
+              raise SystemExit("No dashboard script found")
+          Path("/tmp/dashboard.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/dashboard.js
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website
