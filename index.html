@@ -162,9 +162,9 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Imported records</div></div>
-<div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny">Country = India</div></div>
+<div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny" id="indiaNote">Confirmed India plus India-focused leads</div></div>
 <div class="panel"><div class="statlabel">Current open opportunities</div><div class="statval blue" id="open">0</div><div class="tiny" id="openNote">Dated, currently open calls / grants · eligibility varies</div></div>
-<div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny">Needs publication timestamps</div></div>
+<div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny" id="hourNote">Based on first-seen discovery time over the last 60 minutes</div></div>
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
@@ -291,20 +291,43 @@ function isRss(r){return String(field(r,"record_type","type")).toLowerCase().inc
 function isUnverified(r){return /unverified|official registry lead/i.test(String(field(r,"record_type","type")))}
 function sourceMethod(r){return norm(field(r,"discovery_method","source_type"))}
 function deadlineIso(r){
- const raw=norm(field(r,"deadline","closing_date"));
- const iso=raw.match(/\\b(20\\d{2}-\\d{2}-\\d{2})\\b/);
+ const raw=norm(field(r,"deadline","closing_date","close_date"));
+ const iso=raw.match(/(20[0-9]{2}-[0-9]{2}-[0-9]{2})/);
  if(iso)return iso[1];
- const md=raw.match(/\\b(\\d{1,2})[/-](\\d{1,2})[/-](20\\d{2})\\b/);
+ const md=raw.match(/([0-9]{1,2})[/-]([0-9]{1,2})[/-](20[0-9]{2})/);
  if(md)return md[3]+"-"+md[1].padStart(2,"0")+"-"+md[2].padStart(2,"0");
  return "";
 }
+function marketRank(r){
+ const geo=norm(field(r,"country","geography","project_geography"));
+ const priority=norm(field(r,"market_priority"));
+ if(/^india$/i.test(geo)||priority==="India-confirmed")return 0;
+ if(priority==="India-focused"||norm(r.feed_region)==="India")return 1;
+ if((geo&&!/not disclosed|not specified|unknown/i.test(geo))||["Global","United States"].includes(norm(r.feed_region)))return 2;
+ return 3;
+}
+function marketLabel(r){
+ const rank=marketRank(r);
+ if(rank===0)return norm(field(r,"geography"))||"India";
+ if(rank===1)return "India-focused · geography / eligibility to verify";
+ const geo=norm(field(r,"country","geography","project_geography"));
+ if(rank===2)return (geo&&!/not disclosed|not specified|unknown/i.test(geo))?geo:"Rest of world · geography not disclosed";
+ return "Geography not disclosed";
+}
+function isSupplierProcurement(r){
+ return /supplier procurement|procurement notice/i.test(norm(field(r,"stage","record_type")));
+}
 function isCurrentOpen(r){
+ if(isSupplierProcurement(r))return false;
+ const rawStage=stage(r).toLowerCase();
+ if(/expired|forecasted|potential|open-ended|deadline unverified/i.test(rawStage))return false;
  const d=deadlineIso(r);
  const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});
- const max=new Date(today+"T00:00:00Z");max.setUTCFullYear(max.getUTCFullYear()+2);
+ const max=new Date(today+"T00:00:00Z");
+ max.setUTCFullYear(max.getUTCFullYear()+2);
  const maxDate=max.toISOString().slice(0,10);
  const opened=norm(field(r,"open_date","openDate"));
- return /open|rfp|call for/i.test(stage(r))&&!!d&&d>=today&&d<=maxDate&&(!opened||opened<=today);
+ return /open|rfp|call for/i.test(rawStage)&&!!d&&d>=today&&d<=maxDate&&(!opened||opened<=today);
 }
 function stageForDisplay(r){
  const d=deadlineIso(r);
@@ -313,15 +336,18 @@ function stageForDisplay(r){
  const maxDate=max.toISOString().slice(0,10);
  const opened=norm(field(r,"open_date","openDate"));
  const federal=sourceMethod(r).toLowerCase().includes("grants.gov");
+ if(isSupplierProcurement(r))return "Supplier procurement · not NGO grant";
  if(/open|rfp|call for/i.test(stage(r))&&!d)return federal?"Potential grant · deadline unverified":"Potential RFP · deadline unverified";
  if(/open|rfp|call for/i.test(stage(r))&&opened&&opened>today)return federal?"Forecasted grant · not yet open":"Forecasted / not yet open";
  if(/open|rfp|call for/i.test(stage(r))&&d&&d<today)return "Expired · deadline passed";
  if(/open|rfp|call for/i.test(stage(r))&&d&&d>maxDate)return federal?"Open-ended grant · verify deadline":"Open-ended · verify official deadline";
  return stage(r);
 }
+
 function recordTag(r){
  if(isDemo(r))return '<span class="tag demo">DEMO</span>';
  if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
+ if(marketRank(r)===1)return '<span class="tag pending">INDIA-FOCUSED SEARCH · GEOGRAPHY TO VERIFY</span>';
  const method=sourceMethod(r).toLowerCase();
  if(method.includes("grants.gov"))return '<span class="tag pending">U.S. FEDERAL GRANT · CHECK ELIGIBILITY</span>';
  if(method.includes("social search index"))return '<span class="tag pending">SOCIAL SEARCH LEAD · VERIFY SOURCE</span>';
@@ -336,25 +362,41 @@ function render(){
  const q=$("search").value.toLowerCase(),reg=$("region").value,st=$("stage").value,k=$("kind").value,src=$("sourceType").value;
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
-  const geo=country(r),india=/^india$/i.test(geo),unknown=!geo||/not disclosed/i.test(geo);
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?(!india&&!unknown):unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Official registry leads"?sourceMethod(r).includes("Grants.gov"):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
+  const market=marketRank(r),india=market<=1,rest=market===2,unknown=market===3;
+  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Official registry leads"?sourceMethod(r).includes("Grants.gov"):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
  });
  $("total").textContent=records.length;
- $("india").textContent=records.filter(r=>/india/i.test(country(r))).length;
+ const indiaConfirmed=records.filter(r=>marketRank(r)===0&&!isSupplierProcurement(r)).length;
+ const indiaFocused=records.filter(r=>marketRank(r)===1&&!isSupplierProcurement(r)).length;
+ $("india").textContent=indiaConfirmed+indiaFocused;
+ const indiaMetricNote=$("indiaNote");
+ if(indiaMetricNote)indiaMetricNote.textContent=indiaConfirmed+" confirmed · "+indiaFocused+" India-focused leads to verify";
  const currentOpen=records.filter(isCurrentOpen);
  $("open").textContent=currentOpen.length;
+ const indiaOpen=currentOpen.filter(r=>marketRank(r)<=1).length;
+ const restOpen=currentOpen.filter(r=>marketRank(r)===2).length;
  const federalOpen=currentOpen.filter(r=>sourceMethod(r).toLowerCase().includes("grants.gov")).length;
- const otherOpen=currentOpen.length-federalOpen;
  const note=$("openNote");
- if(note)note.textContent=federalOpen+" U.S. federal grant notices (not corporate CSR) · "+otherOpen+" other open calls; eligibility varies.";
- const now=Date.now(),hr=records.filter(r=>{let d=Date.parse(field(r,"published_at_utc","publication_date","published","date"));return d&&now-d<3600000&&now>=d}).length;
- $("hour").textContent=records.length?hr:"—";
+ if(note)note.textContent="India: "+indiaOpen+" · Rest of world: "+restOpen+" (U.S. federal grants: "+federalOpen+")";
+ const now=Date.now(),hr=records.filter(r=>{const d=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc"));return d&&now-d>=0&&now-d<3600000}).length;
+ $("hour").textContent=hr;
+ const hourNote=$("hourNote");
+ if(hourNote)hourNote.textContent=hr? "Newly first detected in the last 60 minutes · not original publication time" : "No unique records first detected in the last 60 minutes; repeated/previously known items are not counted.";
  const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
  const feedLabel=window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok":"";
  $("updated").textContent=records.length?"Last automated scan: "+scanLabel+feedLabel:"No funding records loaded";
- $("rows").innerHTML=filtered.length?filtered.map(r=>{
+ const ordered=filtered.slice().sort((a,b)=>{
+  const marketDiff=marketRank(a)-marketRank(b);
+  if(marketDiff)return marketDiff;
+  const openDiff=Number(isCurrentOpen(b))-Number(isCurrentOpen(a));
+  if(openDiff)return openDiff;
+  const dateDiff=Date.parse(date(b)||0)-Date.parse(date(a)||0);
+  if(Number.isFinite(dateDiff)&&dateDiff)return dateDiff;
+  return String(b.first_seen_at_utc||"").localeCompare(String(a.first_seen_at_utc||""));
+ });
+ $("rows").innerHTML=ordered.length?ordered.map(r=>{
   const src=field(r,"source_url","url","link"),name=field(r,"funder","company","foundation")||"Not disclosed",recipient=field(r,"recipient","implementer","ngo")||"Not disclosed";
-  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+recordTag(r)+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(country(r)||"Geography not disclosed")+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stageForDisplay(r))?"open":/disburs/i.test(stageForDisplay(r))?"verified":"pending")+'">'+esc(stageForDisplay(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
+  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+recordTag(r)+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(marketLabel(r))+'</div></td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stageForDisplay(r))?"open":/disburs/i.test(stageForDisplay(r))?"verified":"pending")+'">'+esc(stageForDisplay(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
  }).join(""):'<tr><td colspan="6" class="empty">No matching records</td></tr>';
  const stages={};records.forEach(r=>{let s=stage(r);stages[s]=(stages[s]||0)+1});
  const max=Math.max(1,...Object.values(stages));
