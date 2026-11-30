@@ -134,6 +134,12 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
         result["error"] = None
         return result
 
+    if status_code in (401, 403, 429):
+        result["state"] = "access_restricted"
+        return result
+    if status_code is not None and 500 <= status_code <= 599:
+        result["state"] = "temporarily_unavailable"
+        return result
     if status_code not in (200, 206):
         result["state"] = "unavailable"
         return result
@@ -195,9 +201,11 @@ def main() -> int:
 
     # Stable output order makes diffs and review easier.
     results.sort(key=lambda x: x["url"])
-    reachable = sum(1 for item in results if item["state"] != "unavailable")
+    reachable = sum(1 for item in results if item["state"] in ("reachable", "reachable_unchanged", "source_changed_review_required"))
     changed = sum(1 for item in results if item["review_required"])
-    unavailable = len(results) - reachable
+    restricted = sum(1 for item in results if item["state"] == "access_restricted")
+    temporary = sum(1 for item in results if item["state"] == "temporarily_unavailable")
+    unavailable = sum(1 for item in results if item["state"] == "unavailable")
     run_id = os.getenv("GITHUB_RUN_ID", "")
     repo = os.getenv("GITHUB_REPOSITORY", "chaadbgr/global-csr-intelligence-dashboard")
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else ""
@@ -209,6 +217,8 @@ def main() -> int:
         "sources_total": len(results),
         "sources_reachable": reachable,
         "sources_changed_review_required": changed,
+        "sources_access_restricted": restricted,
+        "sources_temporarily_unavailable": temporary,
         "sources_unavailable": unavailable,
         "run_url": run_url,
         "run_id": run_id,
@@ -226,6 +236,8 @@ def main() -> int:
         "sources_total": len(results),
         "sources_reachable": reachable,
         "sources_changed_review_required": changed,
+        "sources_access_restricted": restricted,
+        "sources_temporarily_unavailable": temporary,
         "sources_unavailable": unavailable,
         "run_url": run_url,
     }
