@@ -16,7 +16,7 @@ The workflow redeploys the static site on every push to `main`. GitHub's current
 - The dashboard loads its initial funding snapshot from `data.json` and the India-first Opportunity Radar from `opportunities.json`.
 - The snapshot is a starting set of leads from the conversation's research report. Recheck each call's status, dates, eligibility and source before applying.
 - Funding commitments, approvals, agreements, disbursements and open calls are separate stages. Never treat a commitment as a disbursement.
-- A GitHub Actions workflow checks 193 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 17 minutes past each UTC hour (47 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
+- A GitHub Actions workflow checks 193 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 37 minutes past each UTC hour (7 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
 - RSS results are discovery leads only. They are labelled **Unverified lead** with low confidence until someone checks the funder/company/NGO/government primary source. The headline or RSS snippet does not establish that a grant was paid.
 - Amount, recipient, project geography and funding stage are left undisclosed/unclear unless the public headline/snippet provides a sufficiently explicit signal. Verify details on the linked source before sharing a lead as confirmed.
 - **Official Grants.gov registry integration:** the refresh workflow calls the unauthenticated public `search2` and `fetchOpportunity` REST endpoints. It targets posted and forecasted records with the U.S. IRS nonprofit / unrestricted applicant facets and Grant or Cooperative Agreement instruments. Each imported record is labelled **Grant Notice** (not CSR expenditure and not a news/public notice). Forecasts are planning leads, not open calls. U.S. 501(c)(3) categories are not equivalent to Indian NGO legal registrations; foreign applicants must read the full Notice of Funding Opportunity (NOFO) to confirm permission and any U.S. registration requirements.
@@ -58,9 +58,9 @@ Either a top-level array of records or an object with a `records` array is suppo
 
 The hourly collector is protected by a separate watchdog workflow:
 
-- The main refresh is scheduled at 17 minutes past each UTC hour (47 minutes past each IST hour).
-- A separate watchdog runs at 42 minutes past each UTC hour (12 minutes past each IST hour), after the expected refresh window.
-- If `dashboard_health.json` is missing or more than 80 minutes old, and no refresh is already queued or running, the watchdog dispatches a recovery run automatically.
+- The main refresh is scheduled at 37 minutes past each UTC hour (07 minutes past each IST hour).
+- A separate watchdog checks every 15 minutes at 7, 22, 37 and 52 minutes past UTC (37, 52, 07 and 22 minutes past IST), so it can detect a missed run shortly after the expected refresh window.
+- If `dashboard_health.json` is missing or more than 55 minutes old, and no refresh is already queued or running, the watchdog dispatches a recovery run automatically. Recovery dispatches have a 30-minute cooldown to prevent infinite retry loops.
 - The watchdog also checks every completed hourly run. A failed run opens one repository issue and mentions `@chaadbgr`; it does not create a new issue every hour. After a fresh snapshot is published, the watchdog comments on and closes the alert automatically.
 - The main dashboard and Opportunity Radar re-fetch published snapshots every five minutes while the tab is open. Proposal Mapping refreshes its matching library when the main dashboard receives updated data, while preserving the visitor's NGO form values.
 - The dashboard displays a stale-data warning when the published health snapshot is more than 90 minutes old.
@@ -122,7 +122,7 @@ The public dashboard now includes a dedicated **Opportunity Radar** at `opportun
 - major philanthropic foundations and billionaire-scale grantmakers (monitoring directory, not presumed open);
 - charity dinners, benefit auctions and fundraising galas (events, not grants).
 
-The existing hourly workflow now includes 20 focused discovery queries and exports `opportunities.json` from the same public RSS / Grants.gov collection. The feed grows from 173 to 193 targeted searches. It retains source URLs, discovery queries, deadline extraction notes and last-scan timestamps. The existing schedule remains hourly (17 minutes past UTC / 47 minutes past IST), subject to GitHub scheduler delays.
+The existing hourly workflow now includes 20 focused discovery queries and exports `opportunities.json` from the same public RSS / Grants.gov collection. The feed grows from 173 to 193 targeted searches. It retains source URLs, discovery queries, deadline extraction notes and last-scan timestamps. The existing schedule remains hourly (37 minutes past UTC / 07 minutes past IST), subject to GitHub scheduler delays.
 
 **Strict status policy:** RSS/search results remain unverified leads; a headline deadline is not an official deadline; a global result is not assumed to accept Indian NGOs; a charity event is never displayed as a grant; procurement is kept distinct from grant funding. The system does not mark a lead as verified-open or India-eligible. Those flags stay false until primary-source and applicant-eligibility review is performed. The funder watchlist in `funder_directory.json` is a directory of official monitoring routes, not evidence that those organisations are currently accepting applications.
 
