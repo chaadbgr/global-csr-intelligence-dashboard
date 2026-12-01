@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "opportunities.html"
+      - "opportunities.js"
+      - "opportunities.json"
+      - "funder_directory.json"
       - "data.json"
       - "disbursements.json"
       - "proposal_channels.json"
@@ -46,6 +50,7 @@ jobs:
           PY
           node --check /tmp/dashboard.js
           node --check proposal-mapping.js
+          node --check opportunities.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
