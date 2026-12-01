@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data.json"
 IST = ZoneInfo("Asia/Kolkata")
 USER_AGENT = "GlobalCSRIntelligenceDashboard/1.0 (public RSS reader)"
-MAX_AGE_DAYS = 30
-MAX_RECORDS = 1000
+MAX_AGE_DAYS = 120
+MAX_RECORDS = 1800
 # Google News RSS is used only as a discovery index; every item remains unverified
 # until the original publisher's notice is checked.
 FEEDS = [
@@ -579,6 +579,285 @@ def resolve_publisher_url(url: str) -> str:
     return url
 
 
+
+GRANTS_GOV_API = "https://api.grants.gov/v1/api"
+GRANTS_GOV_PAGE_SIZE = 100
+GRANTS_GOV_MAX_RESULTS = 650
+GRANTS_GOV_ELIGIBILITIES = "12|13|99"  # nonprofit 501(c)(3), nonprofit non-501(c)(3), unrestricted
+GRANTS_GOV_INSTRUMENTS = "G|CA"       # grant and cooperative agreement
+
+def grants_gov_post(endpoint: str, body: dict, timeout: int = 25) -> dict:
+    """Call a public, unauthenticated Grants.gov REST API endpoint."""
+    url = f"{GRANTS_GOV_API}/{endpoint}"
+    payload = json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                result = json.loads(response.read(8_000_000).decode("utf-8"))
+            if not isinstance(result, dict) or int(result.get("errorcode", 0) or 0) != 0:
+                raise ValueError(str(result.get("msg", "Grants.gov returned an API error"))[:240])
+            return result
+        except urllib.error.HTTPError as exc:
+            last_error = f"HTTP {exc.code}: {exc.reason}"
+            if exc.code == 429 or 500 <= exc.code < 600:
+                if attempt < 2:
+                    time.sleep(2 ** attempt * 2)
+                    continue
+            raise RuntimeError(last_error) from exc
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {str(exc)[:200]}"
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
+    raise RuntimeError(last_error or "Grants.gov API request failed")
+
+
+def parse_grants_gov_date(value: str) -> str | None:
+    """Normalize Grants.gov API date strings without guessing missing deadlines."""
+    raw = clean_text(str(value or "")).strip()
+    if not raw:
+        return None
+    for fmt in (
+        "%m/%d/%Y", "%m/%d/%Y %I:%M:%S %p",
+        "%Y-%m-%d", "%Y-%m-%dT%H:%M:%S",
+        "%b %d, %Y", "%B %d, %Y",
+        "%b %d %Y %I:%M:%S %p %Z",
+    ):
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    match = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", raw)
+    return match.group(1) if match else None
+
+
+def grants_gov_detail(opportunity_id: str) -> dict:
+    response = grants_gov_post("fetchOpportunity", {"opportunityId": int(opportunity_id)})
+    data = response.get("data", {})
+    return data if isinstance(data, dict) else {}
+
+
+def build_grants_gov_record(hit: dict, detail: dict, seen_utc: str, seen_ist: str) -> dict | None:
+    opportunity_id = str(hit.get("id") or detail.get("id") or "").strip()
+    number = str(hit.get("number") or detail.get("opportunityNumber") or "").strip()
+    title = clean_text(str(hit.get("title") or detail.get("opportunityTitle") or ""))
+    if not opportunity_id or not title:
+        return None
+
+    synopsis = detail.get("synopsis") if isinstance(detail.get("synopsis"), dict) else {}
+    forecast = detail.get("forecast") if isinstance(detail.get("forecast"), dict) else {}
+    agency_name = clean_text(str(
+        synopsis.get("agencyName") or
+        (detail.get("agencyDetails") or {}).get("agencyName") if isinstance(detail.get("agencyDetails"), dict)
+        else hit.get("agencyName") or hit.get("agencyCode") or "U.S. federal agency"
+    ))
+    agency_code = str(hit.get("agencyCode") or synopsis.get("agencyCode") or "").strip()
+    description = clean_text(str(
+        synopsis.get("synopsisDesc") or forecast.get("forecastDesc") or
+        detail.get("opportunityTitle") or title
+    ))
+    applicants = synopsis.get("applicantTypes") if isinstance(synopsis.get("applicantTypes"), list) else []
+    applicant_names = [clean_text(str(x.get("description", ""))) for x in applicants if isinstance(x, dict) and x.get("description")]
+    instruments = synopsis.get("fundingInstruments") if isinstance(synopsis.get("fundingInstruments"), list) else []
+    instrument_names = [clean_text(str(x.get("description", ""))) for x in instruments if isinstance(x, dict) and x.get("description")]
+    categories = synopsis.get("fundingActivityCategories") if isinstance(synopsis.get("fundingActivityCategories"), list) else []
+    category_names = [clean_text(str(x.get("description", ""))) for x in categories if isinstance(x, dict) and x.get("description")]
+
+    close_date = parse_grants_gov_date(str(hit.get("closeDate") or synopsis.get("responseDateDesc") or ""))
+    open_date = parse_grants_gov_date(str(hit.get("openDate") or synopsis.get("postingDate") or forecast.get("estimatedPostDate") or ""))
+    status_raw = str(hit.get("oppStatus") or "").strip().lower()
+    if status_raw == "forecasted":
+        stage = "Forecasted grant · not yet open"
+    elif status_raw == "posted":
+        stage = "Open grant notice"
+    else:
+        stage = "Unclear"
+
+    ceiling = clean_text(str(synopsis.get("awardCeilingFormatted") or synopsis.get("awardCeiling") or ""))
+    floor = clean_text(str(synopsis.get("awardFloorFormatted") or synopsis.get("awardFloor") or ""))
+    if ceiling or floor:
+        amount = "Award range: " + (floor or "not stated") + " to " + (ceiling or "not stated") + " (USD)"
+    else:
+        amount = "Not disclosed"
+    total_funding = clean_text(str(synopsis.get("estimatedTotalProgramFunding") or ""))
+    if total_funding and amount == "Not disclosed":
+        amount = "Total programme funding: " + total_funding + " (USD)"
+
+    eligibility_text = "; ".join(applicant_names) if applicant_names else "The API query matched nonprofit or unrestricted eligibility facets; confirm the detailed applicant section in the official NOFO."
+    deadline_value = close_date or "Not disclosed"
+    url = f"https://www.grants.gov/search-results-detail/{opportunity_id}"
+    posted = open_date or now_ist().date().isoformat()
+    applicant_caveat = (
+        "U.S. federal notice. The API search is filtered to U.S. nonprofit 501(c)(3), nonprofit non-501(c)(3), "
+        "or unrestricted eligibility categories. These U.S. IRS categories are not equivalent to Indian NGO registrations. "
+        "An India-based or other foreign NGO must verify that foreign organisations may apply in the full NOFO; do not assume eligibility."
+    )
+    fulltext = " ".join([title, description, " ".join(category_names), " ".join(instrument_names)])
+    return {
+        "publication_date": posted,
+        "funder": agency_name,
+        "recipient": "Not yet selected",
+        "programme": title,
+        "purpose": description[:1400] or "See the official Grants.gov notice for scope and application details.",
+        "country": "United States",
+        "geography": "U.S. federal programme; foreign applicants only where the full notice explicitly permits",
+        "market_priority": "Rest of world",
+        "theme": "; ".join(infer_theme(fulltext).split("; ")) if infer_theme(fulltext) != "Not classified from headline" else ("; ".join(category_names) or "Not classified from notice"),
+        "amount": amount,
+        "stage": stage,
+        "deadline": deadline_value,
+        "open_date": open_date or "Not disclosed",
+        "funding_opportunity_number": number,
+        "grants_gov_id": opportunity_id,
+        "agency_code": agency_code,
+        "eligible_applicant_types": applicant_names,
+        "eligibility_note": eligibility_text + " " + applicant_caveat,
+        "funding_instruments": instrument_names,
+        "assistance_listing_numbers": hit.get("alnist", []),
+        "source_publication": "Grants.gov · U.S. federal government",
+        "source_url": url,
+        "confidence": "Official Grants.gov REST API metadata; verify the full NOFO, applicant restrictions and closing time before applying.",
+        "record_type": "Official Grant Notice",
+        "notice_class": "Grant Notice",
+        "source_class": "Grant Notice",
+        "discovery_method": "Official Grants.gov REST API",
+        "first_seen_at_utc": seen_utc,
+        "first_seen_at_ist": seen_ist,
+        "last_seen_at_utc": seen_utc,
+        "last_seen_at_ist": seen_ist,
+        "grant_registry_status": status_raw,
+        "grant_registry_source": "https://www.grants.gov/api/common/search2",
+        "feed_region": "United States",
+        "feed_query": "Grants.gov official nonprofit and unrestricted grant notices",
+    }
+
+
+def fetch_grants_gov_opportunities(existing_by_key: dict, seen_utc: str, seen_ist: str) -> tuple[list[dict], dict]:
+    """Collect a bounded, paginated set of official U.S. federal nonprofit grant notices."""
+    stats = {
+        "source": "Grants.gov public REST API",
+        "query_eligibility_codes": GRANTS_GOV_ELIGIBILITIES,
+        "query_funding_instruments": GRANTS_GOV_INSTRUMENTS,
+        "query_statuses": "posted|forecasted",
+        "maximum_records": GRANTS_GOV_MAX_RESULTS,
+        "total_hits_reported": 0,
+        "pages_fetched": 0,
+        "details_requested": 0,
+        "details_failed": 0,
+        "records_added": 0,
+        "records_reseen": 0,
+        "errors": [],
+    }
+    hits_by_id: dict[str, dict] = {}
+    try:
+        first = grants_gov_post("search2", {
+            "rows": GRANTS_GOV_PAGE_SIZE,
+            "startRecordNum": 0,
+            "keyword": "",
+            "oppNum": "",
+            "eligibilities": GRANTS_GOV_ELIGIBILITIES,
+            "agencies": "",
+            "oppStatuses": "posted|forecasted",
+            "aln": "",
+            "fundingCategories": "",
+            "fundingInstruments": GRANTS_GOV_INSTRUMENTS,
+        })
+        first_data = first.get("data", {}) if isinstance(first.get("data"), dict) else {}
+        total_hits = int(first_data.get("hitCount", 0) or 0)
+        stats["total_hits_reported"] = total_hits
+        pages = min(
+            (GRANTS_GOV_MAX_RESULTS + GRANTS_GOV_PAGE_SIZE - 1) // GRANTS_GOV_PAGE_SIZE,
+            max(1, (total_hits + GRANTS_GOV_PAGE_SIZE - 1) // GRANTS_GOV_PAGE_SIZE),
+        )
+        for page in range(pages):
+            if page == 0:
+                page_data = first_data
+            else:
+                response = grants_gov_post("search2", {
+                    "rows": GRANTS_GOV_PAGE_SIZE,
+                    "startRecordNum": page * GRANTS_GOV_PAGE_SIZE,
+                    "keyword": "",
+                    "oppNum": "",
+                    "eligibilities": GRANTS_GOV_ELIGIBILITIES,
+                    "agencies": "",
+                    "oppStatuses": "posted|forecasted",
+                    "aln": "",
+                    "fundingCategories": "",
+                    "fundingInstruments": GRANTS_GOV_INSTRUMENTS,
+                })
+                page_data = response.get("data", {}) if isinstance(response.get("data"), dict) else {}
+            stats["pages_fetched"] += 1
+            page_hits = page_data.get("oppHits", []) if isinstance(page_data.get("oppHits"), list) else []
+            for hit in page_hits:
+                if not isinstance(hit, dict):
+                    continue
+                opportunity_id = str(hit.get("id", "")).strip()
+                if opportunity_id:
+                    hits_by_id[opportunity_id] = hit
+            if not page_hits:
+                break
+    except Exception as exc:
+        stats["errors"].append("Search API: " + str(exc)[:260])
+
+    hits = list(hits_by_id.values())[:GRANTS_GOV_MAX_RESULTS]
+    new_hits = []
+    for hit in hits:
+        opportunity_id = str(hit.get("id", "")).strip()
+        if not opportunity_id:
+            continue
+        url = f"https://www.grants.gov/search-results-detail/{opportunity_id}"
+        key = stable_key({"source_url": url})
+        prior = existing_by_key.get(key)
+        hit_deadline = parse_grants_gov_date(str(hit.get("closeDate") or ""))
+        hit_status = str(hit.get("oppStatus") or "").strip().lower()
+        if prior is not None:
+            prior["last_seen_at_utc"] = seen_utc
+            prior["last_seen_at_ist"] = seen_ist
+            if hit_deadline:
+                prior["deadline"] = hit_deadline
+            if hit_status == "posted":
+                prior["stage"] = "Open grant notice"
+            elif hit_status == "forecasted":
+                prior["stage"] = "Forecasted grant · not yet open"
+            prior["grant_registry_status"] = hit_status
+            stats["records_reseen"] += 1
+        else:
+            new_hits.append(hit)
+
+    def get_record(hit: dict) -> dict | None:
+        opportunity_id = str(hit.get("id", "")).strip()
+        try:
+            return build_grants_gov_record(hit, grants_gov_detail(opportunity_id), seen_utc, seen_ist)
+        except Exception as exc:
+            stats["details_failed"] += 1
+            # The official search result still supplies a usable, source-linked lead.
+            return build_grants_gov_record(hit, {}, seen_utc, seen_ist)
+
+    stats["details_requested"] = len(new_hits)
+    discovered: list[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(get_record, hit) for hit in new_hits]
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                record = future.result()
+                if record:
+                    discovered.append(record)
+            except Exception as exc:
+                stats["errors"].append("Record build: " + str(exc)[:180])
+    stats["records_added"] = len(discovered)
+    return discovered, stats
+
 def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], str | None]:
     url = make_feed_url(query, hl, gl)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
@@ -679,20 +958,8 @@ def main() -> int:
         0, int(previous_automation.get("peak_hourly_new_leads", 0) or 0)
     )
 
-    # Permanently exclude U.S. federal grant registry listings from this dashboard.
-    before_federal_prune = len(records)
-    records = [
-        r for r in records
-        if not (
-            isinstance(r, dict)
-            and (
-                r.get("discovery_method") == "Official Grants.gov REST API"
-                or "grants.gov" in str(r.get("source_url", "")).lower()
-                or "grants.gov" in str(r.get("source_publication", "")).lower()
-            )
-        )
-    ]
-    removed_federal_grant_records = before_federal_prune - len(records)
+    # Preserve source-backed U.S. federal grant notices as a separate Grant Notice class.
+    removed_federal_grant_records = 0
 
     # Remove older RSS listicles, explainers and hypothetical questions that
     # slipped into earlier discovery runs; keep curated starter records intact.
@@ -762,6 +1029,18 @@ def main() -> int:
             })
     feed_counts = completed
 
+    # Add official federal grant registry records separately from CSR/public notices.
+    grants_gov_records, grants_gov_stats = fetch_grants_gov_opportunities(
+        existing_records_by_key, scan_seen_at_utc, scan_seen_at_ist
+    )
+    for item in grants_gov_records:
+        key = stable_key(item)
+        if key in existing:
+            continue
+        existing.add(key)
+        existing_records_by_key[key] = item
+        discovered.append(item)
+
     # Keep the newest discoveries while preserving the hand-curated starter snapshot.
     all_records = records + discovered
     all_records.sort(key=lambda r: r.get("publication_date", ""), reverse=True)
@@ -783,7 +1062,9 @@ def main() -> int:
         "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
         "feeds_configured": len(FEEDS),
+        "grants_gov": grants_gov_stats,
         "news_search_feeds_configured": len(FEEDS),
+        "official_grant_registry": "Grants.gov nonprofit / unrestricted eligibility API",
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "feed_errors": feed_errors,
@@ -798,7 +1079,7 @@ def main() -> int:
         "verification_policy": "Public search-index results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
     }
     data["data_note"] = (
-        "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
+        "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. It also imports official U.S. federal Grant Notices from the unauthenticated Grants.gov REST API using nonprofit / unrestricted eligibility facets. U.S. IRS nonprofit categories are not equivalent to Indian NGO registrations; foreign applicants must verify eligibility in the complete notice. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
         "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Named countries and funders are extracted only when explicitly stated in the headline/snippet. "
         "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
@@ -808,6 +1089,7 @@ def main() -> int:
     print(json.dumps({
         "run_at": now.isoformat(timespec="seconds"),
         "feeds_configured": len(FEEDS),
+        "grants_gov": grants_gov_stats,
         "feeds_succeeded": successful_feeds,
         "new_leads_added": len(discovered),
         "existing_records_reclassified": reclassified_existing_records,
