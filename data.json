@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T22:59:17+05:30",
+  "updated_at": "2026-12-01T08:05:46+05:30",
   "data_note": "Automated discovery runs hourly through publicly indexed news and social search sources focused on India and international corporate CSR and philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
     {
@@ -26,8 +26,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
       "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-30T17:30:04+05:30",
@@ -105,8 +105,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-28T17:01:56+05:30",
@@ -132,8 +132,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
       "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-28T01:47:53+05:30",
@@ -154,8 +154,8 @@
       "feed_region": "India",
       "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-27T20:32:28+05:30",
@@ -240,8 +240,8 @@
       "feed_region": "India",
       "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-27",
@@ -313,8 +313,8 @@
       "feed_region": "Global",
       "feed_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\"",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-26T18:33:32+05:30",
@@ -395,8 +395,8 @@
       "feed_region": "Global",
       "feed_query": "\"corporate foundation\" grants nonprofit funding",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-24T21:25:46+05:30",
@@ -417,8 +417,8 @@
       "feed_region": "Global",
       "feed_query": "\"corporate foundation\" grants nonprofit funding",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-23T23:43:24+05:30",
@@ -444,8 +444,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
       "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-22T09:33:07+05:30",
@@ -466,8 +466,8 @@
       "feed_region": "Global",
       "feed_query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
       "discovery_method": "Google News public RSS — social search index",
-      "last_seen_at_utc": "2026-11-30T17:21:08+00:00",
-      "last_seen_at_ist": "2026-11-30T22:51:08+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-21T17:55:47+05:30",
@@ -488,8 +488,8 @@
       "feed_region": "Global",
       "feed_query": "\"corporate foundation\" grants nonprofit funding",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T16:41:20+00:00",
-      "last_seen_at_ist": "2026-11-30T22:11:20+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-20T13:30:00+05:30",
@@ -510,8 +510,8 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
-      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-19T14:32:28+05:30",
@@ -532,8 +532,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-19T13:30:00+05:30",
@@ -574,8 +574,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-17T20:30:09+05:30",
@@ -636,8 +636,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-17T11:20:57+05:30",
@@ -700,8 +700,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-11T13:30:00+05:30",
@@ -722,8 +722,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-11T01:31:51+05:30",
@@ -784,8 +784,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-09T13:30:00+05:30",
@@ -806,8 +806,8 @@
       "feed_region": "Global",
       "feed_query": "site:rockefellerfoundation.org (grant OR \"call for proposals\" OR funding opportunity)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-08T13:30:00+05:30",
@@ -828,8 +828,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-07T00:14:02+05:30",
@@ -850,8 +850,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-06T13:30:00+05:30",
@@ -872,8 +872,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-04T13:30:00+05:30",
@@ -914,8 +914,8 @@
       "feed_region": "Global",
       "feed_query": "site:ifad.org (call for proposals OR NGO partner OR grant)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-02T19:10:48+05:30",
@@ -936,8 +936,8 @@
       "feed_region": "Global",
       "feed_query": "site:unops.org (call for proposals OR implementing partner OR NGO)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-02T16:53:52+05:30",
@@ -958,8 +958,8 @@
       "feed_region": "Global",
       "feed_query": "\"call for proposals\" corporate foundation NGO",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:10:26+00:00",
-      "last_seen_at_ist": "2026-11-30T22:40:26+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
       "publication_date": "2026-11-01T12:30:00+05:30",
@@ -1005,15 +1005,15 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T15:25:14+00:00",
       "first_seen_at_ist": "2026-11-30T20:55:14+05:30",
-      "last_seen_at_utc": "2026-11-30T17:29:13+00:00",
-      "last_seen_at_ist": "2026-11-30T22:59:13+05:30"
+      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
+      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     }
   ],
-  "last_run_at": "2026-11-30T22:59:17+05:30",
+  "last_run_at": "2026-12-01T08:05:46+05:30",
   "automation": {
     "method": "Public news / social search index",
-    "run_id": "46473831166",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46473831166",
+    "run_id": "46562242087",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46562242087",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 69,
     "news_search_feeds_configured": 69,
@@ -1136,7 +1136,7 @@
         "region": "Global",
         "query": "\"corporate foundation\" grants nonprofit funding",
         "source_type": "Public Notice",
-        "items_seen": 1,
+        "items_seen": 3,
         "new_items": 0,
         "error": null
       },
@@ -1152,7 +1152,7 @@
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
         "source_type": "Public Notice",
-        "items_seen": 1,
+        "items_seen": 2,
         "new_items": 0,
         "error": null
       },
@@ -1184,7 +1184,7 @@
         "region": "Global",
         "query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
         "source_type": "Public Notice",
-        "items_seen": 0,
+        "items_seen": 10,
         "new_items": 0,
         "error": null
       },
@@ -1240,7 +1240,7 @@
         "region": "Global",
         "query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
         "source_type": "Public Notice",
-        "items_seen": 0,
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
