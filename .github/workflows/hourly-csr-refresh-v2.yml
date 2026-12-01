@@ -1,5 +1,7 @@
 name: Hourly CSR intelligence refresh
 
+# Completed runs are independently checked by csr-refresh-watchdog.yml.
+
 on:
   push:
     branches: [main]
