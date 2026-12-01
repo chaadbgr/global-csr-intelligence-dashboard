@@ -349,4 +349,24 @@ async function init(){
  }catch(err){$("pmDatasetStatus").textContent="Matching library unavailable: "+err.message;}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+
+// Refresh the matching library when the main dashboard fetches a newer public snapshot.
+// The visitor's current NGO form values are preserved.
+window.addEventListener("dashboard-snapshots-updated",async()=>{
+ try{
+  const stamp=Date.now();
+  const [a,b]=await Promise.all([
+   fetch("proposal_channels.json?ts="+stamp,{cache:"no-store"}),
+   fetch("data.json?ts="+stamp,{cache:"no-store"})
+  ]);
+  if(!a.ok||!b.ok)throw new Error("One or more dashboard datasets are unavailable.");
+  const pa=await a.json(),pb=await b.json();
+  channelData=Array.isArray(pa.channels)?pa.channels:[];
+  feedData=Array.isArray(pb.records)?pb.records:[];
+  $("pmDatasetStatus").textContent="Matching library refreshed · "+channelData.length+" proposal routes · "+feedData.length+" funding feed records · as of "+(pa.as_of||"latest data file");
+  if($("pmResults")&&!$("pmResults").hidden)renderMatch(getProfile());
+ }catch(err){
+  console.warn("Proposal Mapping background refresh failed:",err);
+ }
+});
 })();
