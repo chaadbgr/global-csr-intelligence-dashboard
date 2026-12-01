@@ -83,7 +83,7 @@ jobs:
                 "@chaadbgr **The CSR dashboard automation needs attention.**",
                 "",
                 stale
-                  ? "The last successful health snapshot is missing or older than the 80-minute recovery threshold."
+                  ? "The last successful health snapshot is missing or older than the 55-minute recovery threshold."
                   : "The latest hourly refresh workflow failed.",
                 "",
                 detail,
