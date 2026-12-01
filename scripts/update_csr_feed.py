@@ -491,6 +491,43 @@ def infer_funder(text: str) -> str:
                 return name
     return "Not disclosed"
 
+def refresh_existing_records(records: list[dict]) -> int:
+    """Re-evaluate older RSS leads using the current deadline, stage, country and funder rules."""
+    updated = 0
+    for record in records:
+        if not isinstance(record, dict) or record.get("record_type") != "Unverified lead":
+            continue
+        programme = str(record.get("programme", ""))
+        purpose = str(record.get("purpose", ""))
+        publisher = str(record.get("source_publication", ""))
+        fulltext = clean_text(" ".join((programme, purpose, publisher)))
+
+        stage = infer_stage(fulltext)
+        if record.get("stage") != stage:
+            record["stage"] = stage
+            updated += 1
+
+        deadline = extract_deadline(fulltext)
+        if deadline and record.get("deadline") != deadline:
+            record["deadline"] = deadline
+            updated += 1
+
+        if not record.get("country") or record.get("country") == "Not disclosed":
+            country = infer_country(fulltext)
+            if country != "Not disclosed":
+                record["country"] = country
+                if record.get("geography") in (None, "", "Not disclosed"):
+                    record["geography"] = country
+                updated += 1
+
+        if not record.get("funder") or record.get("funder") == "Not disclosed":
+            funder = infer_funder(fulltext)
+            if funder != "Not disclosed":
+                record["funder"] = funder
+                updated += 1
+
+    return updated
+
 def stable_key(record: dict) -> str:
     url = (record.get("source_url") or "").strip()
     if url:
@@ -672,6 +709,7 @@ def main() -> int:
     before_prune = len(records)
     records = [r for r in records if not (isinstance(r, dict) and "unverified" in str(r.get("record_type", "")).lower() and not is_actionable_funding_item(str(r.get("programme", "")), str(r.get("purpose", ""))))]
     removed_irrelevant_leads = before_prune - len(records)
+    reclassified_existing_records = refresh_existing_records(records)
     existing_records_by_key = {stable_key(r): r for r in records if isinstance(r, dict)}
     existing = set(existing_records_by_key)
     discovered: list[dict] = []
@@ -756,6 +794,7 @@ def main() -> int:
         "first_seen_tracking_enabled": True,
         "removed_legacy_us_federal_grant_records": removed_federal_grant_records,
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
+        "existing_records_reclassified": reclassified_existing_records,
         "verification_policy": "Public search-index results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
     }
     data["data_note"] = (
@@ -771,6 +810,7 @@ def main() -> int:
         "feeds_configured": len(FEEDS),
         "feeds_succeeded": successful_feeds,
         "new_leads_added": len(discovered),
+        "existing_records_reclassified": reclassified_existing_records,
         "google_news_queries": len(FEEDS),
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global thematic and corporate philanthropy"],
         "feed_errors": feed_errors,
