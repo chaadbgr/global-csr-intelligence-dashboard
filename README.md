@@ -58,7 +58,7 @@ Either a top-level array of records or an object with a `records` array is suppo
 
 The live dashboard uses a multi-source hourly discovery and source-monitoring workflow:
 
-1. **Expanded public search-index discovery:** 173 regional and funder-specific Google News RSS searches target corporate CSR programmes, foundations, philanthropy, UN agencies, multilateral programmes, government grant notices and climate/environment funds across the regions listed above. Results are preliminary search-index leads, not direct API records or verified awards. Each item must be checked against the original funder notice.
+1. **Expanded public search-index discovery:** 193 regional and funder-specific Google News RSS searches target corporate CSR programmes, foundations, philanthropy, UN agencies, multilateral programmes, government grant notices and climate/environment funds across the regions listed above. Results are preliminary search-index leads, not direct API records or verified awards. Each item must be checked against the original funder notice.
 2. **Official-source targeting:** the search set includes specific searches for official systems and funders such as the UN Partner Portal, UNOPS Grant+, EU Funding & Tenders, Global Affairs Canada, Australian DFAT/AusConnect, GEF Small Grants, Grants.gov documentation, national development agencies and corporate foundations. A search query targeting a source does not mean the dashboard has a direct API connection to it; access, eligibility, and opening status must be verified at the original source.
 3. **Country, thematic and proposal-channel source checks:** every distinct official URL referenced by the country matrix, global benchmarks, thematic datasets and proposal-channel directory is checked for HTTP reachability and publisher change signals (ETag, Last-Modified, Content-Length and a bounded content fingerprint).
 
@@ -76,6 +76,17 @@ An hourly check does **not** mean the statistical agencies publish new CSR figur
 The checker deliberately does not scrape an arbitrary PDF/HTML page and guess new financial amounts. When a source with a stable publisher validator changes, the last verified figures remain in place and the source is marked **Source changed · review required**. Pages that provide no stable validator (or rotate page/cache tokens) are still checked for availability but are labelled **change detection limited** rather than generating false alarms. The figures must be re-extracted and validated before the snapshot is updated. This avoids silently replacing financial data with an incorrect value.
 
 The monitoring schedule checks public sources hourly, subject to scheduler delays. Availability checks and publisher change signals are shown separately from verified data updates.
+
+### Section refresh contract
+
+- **Funding Intelligence** and **Opportunity Radar** are rebuilt by the hourly collector from public search-index results and the Grants.gov public API. The collector retries transient failures, refuses to publish a new snapshot when fewer than half of configured RSS searches succeed, prunes unverified search leads older than 120 days, and removes official grant notices more than 30 days past their deadline.
+- **Global Disbursements** and **Thematic Funding** run hourly source-health checks across their referenced official URLs. Their figures remain the latest verified published values and retain their reporting periods; a source change is flagged for review rather than guessed into a new monetary value.
+- **Proposal Channels** URLs are checked in the same hourly source-monitoring pass. Curated route descriptions, intake states and eligibility caveats are not silently rewritten from an HTTP response.
+- **Proposal Mapping** is calculated in the browser using the latest Funding Intelligence records and Proposal Channels directory available when the page loads, together with the NGO profile entered by the visitor.
+- `dashboard_health.json` is regenerated hourly and reports a freshness state for every dashboard section. The Pages workflow runs only after collection, source checks and snapshot validation succeed.
+
+This is automated on a best-effort hourly GitHub Actions schedule, not a 24/7 uptime guarantee. GitHub scheduling, Pages publishing, upstream rate limits and publisher outages remain external dependencies. If validation fails, the previous published snapshots are preserved and the failed Actions run remains visible for diagnosis.
+
 
 
 ### Multi-source discovery limitations
