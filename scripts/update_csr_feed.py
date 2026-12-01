@@ -277,7 +277,7 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
         "announc", "launch", "award", "grant", "fund", "disburs", "applications are open", "applications now open", "now accepting applications", "open call",
         "sanction", "approv", "commit", "pledge", "donat", "partnership",
         "mou", "agreement", "call", "rfp", "eoi", "invite", "selected",
-        "recipient", "beneficiar"
+        "recipient", "beneficiar", "charity dinner", "charity gala", "fundraising gala", "benefit dinner", "benefit auction", "charity auction", "donor gala"
     )
     return any(term in text for term in signals)
 
