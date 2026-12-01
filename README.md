@@ -16,12 +16,12 @@ The workflow redeploys the static site on every push to `main`. GitHub's current
 - The dashboard loads its initial snapshot from `data.json`.
 - The snapshot is a starting set of leads from the conversation's research report. Recheck each call's status, dates, eligibility and source before applying.
 - Funding commitments, approvals, agreements, disbursements and open calls are separate stages. Never treat a commitment as a disbursement.
-- A GitHub Actions workflow checks 173 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 17 minutes past each UTC hour (47 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
+- A GitHub Actions workflow checks 173 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 23 minutes past each UTC hour (53 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
 - RSS results are discovery leads only. They are labelled **Unverified lead** with low confidence until someone checks the funder/company/NGO/government primary source. The headline or RSS snippet does not establish that a grant was paid.
 - Amount, recipient, project geography and funding stage are left undisclosed/unclear unless the public headline/snippet provides a sufficiently explicit signal. Verify details on the linked source before sharing a lead as confirmed.
 - The dashboard is not directly connected to the separate ChatGPT hourly watch automation. It independently discovers public RSS results; it cannot see confidential or unpublished transfers.
 - The dashboard can import JSON or CSV in the browser. Imports are session-local; to make a new dataset permanent for all visitors, update `data.json` in this repository.
-- Automated records are deduplicated by source URL. Up to 600 recent records are retained.
+- Automated records are deduplicated by source URL. Up to 1,000 records are retained, ordered by publication date.
 
 ## JSON format
 
