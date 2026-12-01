@@ -582,7 +582,7 @@ def resolve_publisher_url(url: str) -> str:
 
 GRANTS_GOV_API = "https://api.grants.gov/v1/api"
 GRANTS_GOV_PAGE_SIZE = 100
-GRANTS_GOV_MAX_RESULTS = 650
+GRANTS_GOV_MAX_RESULTS = 900
 GRANTS_GOV_ELIGIBILITIES = "12|13|99"  # nonprofit 501(c)(3), nonprofit non-501(c)(3), unrestricted
 GRANTS_GOV_INSTRUMENTS = "G|CA"       # grant and cooperative agreement
 
