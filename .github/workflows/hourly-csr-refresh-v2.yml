@@ -1,6 +1,7 @@
 name: Hourly CSR intelligence refresh
 
 # Completed runs are independently checked by csr-refresh-watchdog.yml.
+# Recovery verification: this harmless workflow-file commit starts one collector run.
 
 on:
   push:
