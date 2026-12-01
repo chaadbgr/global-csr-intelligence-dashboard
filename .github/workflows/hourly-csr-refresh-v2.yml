@@ -102,4 +102,4 @@ jobs:
               exit 1
             fi
           fi
-
+# Scheduler registration refresh: no runtime behaviour change.
