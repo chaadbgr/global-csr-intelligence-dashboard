@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/csr-refresh-watchdog.yml"
-  # Runs 25 minutes after the expected hourly refresh, giving the collector time to finish.
+  # Independent health checks every 15 minutes, away from the start-of-hour peak.
   schedule:
-    - cron: "42 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   workflow_run:
     workflows: ["Hourly CSR intelligence refresh"]
@@ -35,7 +35,7 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const issueTitle = "[Automation] CSR dashboard refresh needs attention";
-            const staleAfterMinutes = 80;
+            const staleAfterMinutes = 55;
             const eventRun = context.eventName === "workflow_run" ? context.payload.workflow_run : null;
 
             let health = null;
@@ -106,16 +106,26 @@ jobs:
                 core.warning("Automation health alert remains open as issue #" + issueNumber);
               }
 
-              if (context.eventName === "schedule" && stale) {
+              if (stale) {
                 const runs = await github.rest.actions.listWorkflowRuns({
                   owner, repo, workflow_id: "hourly-csr-refresh-v2.yml",
-                  branch: "main", per_page: 10
+                  branch: "main", per_page: 50
                 });
                 const active = runs.data.workflow_runs.find(run =>
                   ["queued", "in_progress", "waiting", "requested"].includes(run.status)
                 );
+                const recoveryRuns = runs.data.workflow_runs
+                  .filter(run => run.event === "workflow_dispatch" &&
+                    (!Number.isFinite(parsedTime) || Date.parse(run.created_at) > parsedTime))
+                  .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+                const lastRecovery = recoveryRuns[0];
+                const recoveryCoolingDown = !!lastRecovery &&
+                  (Date.now() - Date.parse(lastRecovery.created_at)) < 30 * 60 * 1000;
+
                 if (active) {
                   core.notice("Recovery refresh is already " + active.status + ": " + active.html_url);
+                } else if (recoveryCoolingDown) {
+                  core.warning("A recovery refresh was already dispatched within the last 30 minutes: " + lastRecovery.html_url);
                 } else {
                   await github.rest.actions.createWorkflowDispatch({
                     owner, repo, workflow_id: "hourly-csr-refresh-v2.yml", ref: "main"
