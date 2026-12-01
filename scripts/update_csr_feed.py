@@ -657,10 +657,10 @@ def build_grants_gov_record(hit: dict, detail: dict, seen_utc: str, seen_ist: st
 
     synopsis = detail.get("synopsis") if isinstance(detail.get("synopsis"), dict) else {}
     forecast = detail.get("forecast") if isinstance(detail.get("forecast"), dict) else {}
+    agency_details = detail.get("agencyDetails") if isinstance(detail.get("agencyDetails"), dict) else {}
     agency_name = clean_text(str(
-        synopsis.get("agencyName") or
-        (detail.get("agencyDetails") or {}).get("agencyName") if isinstance(detail.get("agencyDetails"), dict)
-        else hit.get("agencyName") or hit.get("agencyCode") or "U.S. federal agency"
+        synopsis.get("agencyName") or agency_details.get("agencyName") or
+        hit.get("agencyName") or hit.get("agencyCode") or "U.S. federal agency"
     ))
     agency_code = str(hit.get("agencyCode") or synopsis.get("agencyCode") or "").strip()
     description = clean_text(str(
@@ -686,6 +686,10 @@ def build_grants_gov_record(hit: dict, detail: dict, seen_utc: str, seen_ist: st
 
     ceiling = clean_text(str(synopsis.get("awardCeilingFormatted") or synopsis.get("awardCeiling") or ""))
     floor = clean_text(str(synopsis.get("awardFloorFormatted") or synopsis.get("awardFloor") or ""))
+    if ceiling.lower() in {"none", "null", "n/a", "not disclosed"}:
+        ceiling = ""
+    if floor.lower() in {"none", "null", "n/a", "not disclosed"}:
+        floor = ""
     if ceiling or floor:
         amount = "Award range: " + (floor or "not stated") + " to " + (ceiling or "not stated") + " (USD)"
     else:
@@ -822,6 +826,8 @@ def fetch_grants_gov_opportunities(existing_by_key: dict, seen_utc: str, seen_is
         hit_deadline = parse_grants_gov_date(str(hit.get("closeDate") or ""))
         hit_status = str(hit.get("oppStatus") or "").strip().lower()
         if prior is not None:
+            if "none to none" in str(prior.get("amount", "")).lower():
+                prior["amount"] = "Not disclosed"
             prior["last_seen_at_utc"] = seen_utc
             prior["last_seen_at_ist"] = seen_ist
             if hit_deadline:
@@ -1045,6 +1051,10 @@ def main() -> int:
     all_records = records + discovered
     all_records.sort(key=lambda r: r.get("publication_date", ""), reverse=True)
     data["records"] = all_records[:MAX_RECORDS]
+    grants_gov_stats["records_currently_retained"] = sum(
+        1 for r in data["records"] if isinstance(r, dict) and r.get("discovery_method") == "Official Grants.gov REST API"
+    )
+    grants_gov_stats["tracked_records_total"] = len(data["records"])
     now = now_ist()
     data["updated_at"] = now.isoformat(timespec="seconds")
     data["last_run_at"] = now.isoformat(timespec="seconds")
@@ -1062,6 +1072,8 @@ def main() -> int:
         "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
         "feeds_configured": len(FEEDS),
+        "total_records_retained": len(data["records"]),
+        "official_grant_notices_in_dataset": grants_gov_stats["records_currently_retained"],
         "grants_gov": grants_gov_stats,
         "news_search_feeds_configured": len(FEEDS),
         "official_grant_registry": "Grants.gov nonprofit / unrestricted eligibility API",
