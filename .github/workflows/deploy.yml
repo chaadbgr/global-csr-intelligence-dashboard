@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "back-to-top.js"
       - "opportunities.html"
       - "opportunities.js"
       - "opportunities.json"
