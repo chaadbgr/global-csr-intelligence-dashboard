@@ -53,6 +53,7 @@ jobs:
           node --check /tmp/dashboard.js
           node --check proposal-mapping.js
           node --check opportunities.js
+          node --check back-to-top.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
