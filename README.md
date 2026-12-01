@@ -54,6 +54,20 @@ Either a top-level array of records or an object with a `records` array is suppo
 ```
 
 
+## Independent Cloudflare scheduler
+
+A separate Cloudflare Worker implementation is now included under cloudflare/scheduler. It uses Cloudflare Cron Triggers to check the dashboard every 15 minutes and, only when the latest successful collector run or published snapshot is stale, dispatches the existing hourly-csr-refresh-v2.yml workflow through GitHub's API. The original GitHub schedule remains enabled as a second trigger; the workflow concurrency group prevents simultaneous collectors from racing.
+
+**Important: repository code is prepared, but the Cloudflare service is not live until it is deployed into your Cloudflare account and the GitHub token is added as an encrypted Cloudflare secret.** No Cloudflare credentials are stored in this repository.
+
+- Cloudflare checks at UTC minutes 00, 15, 30 and 45 (India Standard Time minutes 30, 45, 00 and 15).
+- It skips when a collector is already queued/running or when a recent successful run and fresh published health snapshot are both confirmed.
+- It applies a 30-minute cooldown after a failed run.
+- Its read-only /health endpoint reports the latest GitHub Actions run and dashboard snapshot freshness.
+- A fine-grained GitHub token restricted to this repository with Actions read/write permission is required. Store it only as the Cloudflare secret GITHUB_TOKEN.
+
+Follow the one-time installation, token creation, deploy, and verification steps in cloudflare/scheduler/README.md. A CI workflow checks JavaScript syntax and performs a Wrangler dry-run build whenever these Worker files change.
+
 ## Reliability watchdog, automatic recovery and alerts
 
 The hourly collector is protected by a separate watchdog workflow:
