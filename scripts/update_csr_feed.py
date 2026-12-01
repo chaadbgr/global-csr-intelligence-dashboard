@@ -28,7 +28,7 @@ DATA_FILE = ROOT / "data.json"
 IST = ZoneInfo("Asia/Kolkata")
 USER_AGENT = "GlobalCSRIntelligenceDashboard/1.0 (public RSS reader)"
 MAX_AGE_DAYS = 30
-MAX_RECORDS = 600
+MAX_RECORDS = 1000
 # Google News RSS is used only as a discovery index; every item remains unverified
 # until the original publisher's notice is checked.
 FEEDS = [
@@ -59,8 +59,6 @@ FEEDS = [
     ("Global", 'site:wellcome.org/grant-funding "open" OR "funding call"', "en-GB", "GB"),
     ("Global", 'site:amplifychange.org (grant OR "opportunity grant" OR "call for")', "en-GB", "GB"),
     ("Global", 'site:rabofoundation.com "call for proposals"', "en-GB", "GB"),
-    ("Global", 'site:linkedin.com/posts (CSR OR NGO OR grants) ("call for proposals" OR RFP OR funding)', "en-GB", "GB"),
-    ("Global", 'site:facebook.com (CSR OR NGO OR grants) ("call for proposals" OR RFP OR funding)', "en-US", "US"),
     ("Global", 'NGO "call for proposals" funding foundation humanitarian climate health 2026', "en-GB", "GB"),
     ("India", 'site:bharatpetroleum.in (CSR OR "corporate social responsibility") (NGO OR RFP OR proposal OR EOI)', "en-IN", "IN"),
     ("India", 'site:ntpc.co.in CSR (NGO OR RFP OR proposal OR "call for")', "en-IN", "IN"),
@@ -101,6 +99,112 @@ FEEDS = [
     ("Global", 'site:unops.org (call for proposals OR implementing partner OR NGO)', "en-GB", "GB"),
     ("Global", 'site:who.int (call for proposals OR grant OR research funding NGO)', "en-GB", "GB"),
     ("Global", 'site:worldbank.org (grant OR "call for proposals" OR NGO partner)', "en-GB", "GB"),
+    ("India", "site:csrxchange.gov.in CSR NGO project proposals funding partners", "en-IN", "IN"),
+    ("India", "site:csrxchange.gov.in \"Call for Proposals\" OR \"Expression of Interest\"", "en-IN", "IN"),
+    ("India", "site:indianoil.in CSR NGO implementation partner project proposal", "en-IN", "IN"),
+    ("India", "site:hindustanpetroleum.com CSR NGO project proposal RFP", "en-IN", "IN"),
+    ("India", "site:moil.nic.in CSR NGO funding EOI RFP", "en-IN", "IN"),
+    ("India", "site:nhpcindia.com CSR NGO project implementation proposal", "en-IN", "IN"),
+    ("India", "site:recindia.nic.in CSR NGO grant proposal EOI", "en-IN", "IN"),
+    ("India", "site:bhartifoundation.org grant partner NGO education call", "en-IN", "IN"),
+    ("India", "site:the/nudge.org NGO partnership RFP grant India", "en-IN", "IN"),
+    ("India", "site:indiacsr.in NGO grant RFP CSR call for proposals", "en-IN", "IN"),
+    ("India", "site:csrbox.org India CSR RFP NGO funding call 2026", "en-IN", "IN"),
+    ("India", "India NGO grant CSR proposal call for applications December 2026", "en-IN", "IN"),
+    ("Global - Africa", "Africa NGO grants call for proposals civil society organisation 2026", "en-ZA", "ZA"),
+    ("Global - Africa", "site:awdf.org grants \"call for applications\" OR \"call for proposals\"", "en-GH", "GH"),
+    ("Global - Africa", "site:afdb.org \"call for proposals\" civil society grants", "en-ZA", "ZA"),
+    ("Global - Africa", "site:au.int grants call for proposals NGOs civil society", "en-KE", "KE"),
+    ("Global - Africa", "site:cepf.net Africa call for proposals grants civil society", "en-GB", "GB"),
+    ("Global - Africa", "site:segalsfamilyfoundation.org funding grants apply NGO Africa", "en-ZA", "ZA"),
+    ("Global - Africa", "site:mastercardfdn.org call for proposals partner NGO Africa", "en-KE", "KE"),
+    ("Global - Africa", "site:africanwomensdevelopmentfund.org grant applications women organisations", "en-GH", "GH"),
+    ("Global - Africa", "site:tonyelumelufoundation.org application programme grant Africa", "en-NG", "NG"),
+    ("Global - Africa", "site:acbf-pact.org grants call civil society Africa", "en-ZA", "ZA"),
+    ("Global - Africa", "site:fundforafrica.org grant NGO call for proposals", "en-NG", "NG"),
+    ("Global - Africa", "site:unwomen.org Africa \"call for proposals\" civil society", "en-KE", "KE"),
+    ("Global - Africa", "site:undp.org Africa grant call CSO NGO funding opportunity", "en-ZA", "ZA"),
+    ("Global - Africa", "site:ifad.org Africa \"call for proposals\" rural development grant", "en-KE", "KE"),
+    ("Global - Asia Pacific", "Asia Pacific NGO grants call for proposals civil society 2026", "en-SG", "SG"),
+    ("Global - Asia Pacific", "site:aseanfoundation.org grant call for proposals NGO", "en-SG", "SG"),
+    ("Global - Asia Pacific", "site:asiafoundation.org grants \"call for proposals\" civil society", "en-SG", "SG"),
+    ("Global - Asia Pacific", "site:apnic.foundation grant open call nonprofit Asia Pacific", "en-SG", "SG"),
+    ("Global - Asia Pacific", "site:jica.go.jp NGO grant scheme grassroots human security application", "en-JP", "JP"),
+    ("Global - Asia Pacific", "site:koica.go.kr civil society NGO partnership grant call", "en-KR", "KR"),
+    ("Global - Asia Pacific", "site:dfat.gov.au \"Direct Aid Program\" grant NGO call", "en-AU", "AU"),
+    ("Global - Asia Pacific", "site:ausconnect.dfat.gov.au opportunities CSO grants RFP", "en-AU", "AU"),
+    ("Global - Asia Pacific", "site:mfat.govt.nz contestable fund NGO grant applications", "en-NZ", "NZ"),
+    ("Global - Asia Pacific", "site:adb.org \"call for proposals\" civil society organisation grant", "en-PH", "PH"),
+    ("Global - Asia Pacific", "site:connect4impact.worldbank.org grant civil society community funding", "en-SG", "SG"),
+    ("Global - Asia Pacific", "site:pacificwomen.org grants open call civil society", "en-AU", "AU"),
+    ("Global - Asia Pacific", "site:asean.org funding call grants civil society organisations", "en-SG", "SG"),
+    ("Global - Europe", "site:ec.europa.eu/info/funding-tenders/opportunities calls for proposals grants NGO", "en-GB", "GB"),
+    ("Global - Europe", "site:ukri.org/opportunity funding opportunities grant open call", "en-GB", "GB"),
+    ("Global - Europe", "site:gov.uk/find-government-grants charities voluntary community grant", "en-GB", "GB"),
+    ("Global - Europe", "site:international-climate-initiative.com funding call proposals NGO", "en-GB", "GB"),
+    ("Global - Europe", "site:iki-small-grants.de call for proposals grants civil society", "en-DE", "DE"),
+    ("Global - Europe", "site:eeas.europa.eu \"call for proposals\" NGO grant civil society", "en-GB", "GB"),
+    ("Global - Europe", "site:norad.no grants civil society call for proposals", "en-GB", "GB"),
+    ("Global - Europe", "site:sida.se grants civil society organisations call", "en-GB", "GB"),
+    ("Global - Europe", "site:danida.um.dk grants civil society call for applications", "en-GB", "GB"),
+    ("Global - Europe", "site:fondationdefrance.org appel à projets associations financement", "fr-FR", "FR"),
+    ("Global - Europe", "site:opensocietyfoundations.org grants open call civil society Europe", "en-GB", "GB"),
+    ("Global - Europe", "site:coe.int grants NGOs call for proposals civil society", "en-GB", "GB"),
+    ("Global - Latin America", "Latin America Caribbean NGO grants call for proposals civil society 2026", "es-MX", "MX"),
+    ("Global - Latin America", "site:iadb.org grants call for proposals civil society organisations", "es-MX", "MX"),
+    ("Global - Latin America", "site:idblab.org call for proposals grant social innovation", "es-MX", "MX"),
+    ("Global - Latin America", "site:caf.com convocatoria fondos organizaciones sociales desarrollo", "es-MX", "MX"),
+    ("Global - Latin America", "site:fundacionavina.org convocatoria fondos organizaciones sociedad civil", "es-MX", "MX"),
+    ("Global - Latin America", "site:bndes.gov.br edital socioambiental organizações sociais", "pt-BR", "BR"),
+    ("Global - Latin America", "site:femsa.com fundación convocatoria proyectos sociales", "es-MX", "MX"),
+    ("Global - Latin America", "site:thegef.org Latin America small grants call civil society", "es-MX", "MX"),
+    ("Global - Latin America", "site:unwomen.org Americas \"call for proposals\" civil society", "es-MX", "MX"),
+    ("Global - Latin America", "site:undp.org Latin America grant call NGO funding opportunity", "es-MX", "MX"),
+    ("Global - Middle East and North Africa", "Middle East North Africa NGO grants call for proposals civil society 2026", "en-AE", "AE"),
+    ("Global - Middle East and North Africa", "site:unwomen.org Arab States \"call for proposals\" civil society", "ar-SA", "SA"),
+    ("Global - Middle East and North Africa", "site:undp.org Arab States grant call NGO civil society", "ar-SA", "SA"),
+    ("Global - Middle East and North Africa", "site:afac.org grant call applications Arab culture civil society", "ar-LB", "LB"),
+    ("Global - Middle East and North Africa", "site:king-salman-hum.org grants NGO humanitarian support", "ar-SA", "SA"),
+    ("Global - Middle East and North Africa", "site:alwaleedphilanthropies.org partnerships grants NGO", "ar-SA", "SA"),
+    ("Global - Middle East and North Africa", "site:abdulhameedshoman.com grants awards nonprofit community", "ar-JO", "JO"),
+    ("Global - Multilateral and thematic", "site:unpartnerportal.org/landing/opportunities partnership opportunity NGO UNICEF UN Women UNHCR", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:grantplus.unops.org/funding-opportunity \"Funding Opportunities\" grant call", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:procurement-notices.undp.org NGO implementing partner call for proposals", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:unicef.org \"partnership opportunities\" civil society organisations call", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:unfpa.org call for proposals NGO implementing partner", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:unhcr.org NGO partnership call for proposals implementing partner", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:wfp.org NGO partner call for proposals grants", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:unesco.org \"International Fund for Cultural Diversity\" call applications", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:unesco.org \"Participation Programme\" applications funding NGOs", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:undef.org apply grant civil society organisations call", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:grandchallenges.org open call grants applications", "en-US", "US"),
+    ("Global - Multilateral and thematic", "site:grandchallengescanada.org funding opportunities call for proposals", "en-CA", "CA"),
+    ("Global - Multilateral and thematic", "site:idrc-crdi.ca funding opportunities call for proposals NGO", "en-CA", "CA"),
+    ("Global - Multilateral and thematic", "site:theglobalfund.org funding opportunity civil society community grant", "en-GB", "GB"),
+    ("Global - Multilateral and thematic", "site:rotary.org global grants application community development", "en-US", "US"),
+    ("Global - Multilateral and thematic", "site:wellcome.org/grant-funding schemes funding call applications", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:thegef.org call for proposals small grants programme civil society", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:csochallenge.org apply grant civil society environmental solutions", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:greenclimate.fund funding proposal call for proposals civil society", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:adaptation-fund.org call for proposals NGO climate adaptation", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:blueactionfund.org call for proposals grants marine conservation", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:darwininitiative.org.uk grant call conservation applications", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:cepf.net call for proposals grants biodiversity civil society", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:climatejusticefund.org grants call for proposals grassroots", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:globalinnovation.fund open call funding applications social innovation", "en-GB", "GB"),
+    ("Global - Climate and environment", "site:amplifychange.org grants opportunity call for proposals", "en-GB", "GB"),
+    ("Global - Corporate philanthropy", "site:mastercardfdn.org grants partner applications civil society", "en-GB", "GB"),
+    ("Global - Corporate philanthropy", "site:fordfoundation.org open call grants application opportunity", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:gatesfoundation.org grants request for proposals open call", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:rockefellerfoundation.org funding opportunity grants call for proposals", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:packard.org grants call for proposals nonprofit", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:macfound.org grants open call nonprofit", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:ikeafoundation.org open call grants partners", "en-GB", "GB"),
+    ("Global - Corporate philanthropy", "site:legofoundation.com grant call for applications education", "en-GB", "GB"),
+    ("Global - Corporate philanthropy", "site:globalfundforchildren.org open call grants partners", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:google.org grants open call nonprofit organisations", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:cisco.com foundation grants nonprofit call for proposals", "en-US", "US"),
+    ("Global - Corporate philanthropy", "site:walmart.org grants nonprofit applications open", "en-US", "US")
 ]
 
 def now_ist() -> datetime:
@@ -150,7 +254,7 @@ def looks_like_funding_announcement(title: str, description: str) -> bool:
             or re.match(r"^\d+%", title_lower)):
         return False
     signals = (
-        "announc", "launch", "award", "grant", "fund", "disburs",
+        "announc", "launch", "award", "grant", "fund", "disburs", "applications are open", "applications now open", "now accepting applications", "open call",
         "sanction", "approv", "commit", "pledge", "donat", "partnership",
         "mou", "agreement", "call", "rfp", "eoi", "invite", "selected",
         "recipient", "beneficiar"
@@ -163,7 +267,7 @@ def is_actionable_funding_item(title: str, description: str, query: str = "") ->
     text = f"{headline} {clean_text(description).lower()}"
     if re.match(r"^(which|who|how|where|why|can|what|before|7 steps|8 ways|\d+ (foundations|grantmakers))\b", headline):
         return False
-    call = re.search(r"\b(call for proposals|call for applications|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|open call|seeking (an? )?(ngo|partner|implementing partner))\b", text)
+    call = re.search(r"\b(call for proposals|call for applications?|applications? (?:are )?(?:now )?open|now accepting applications|accepting applications|invites? proposals|request for proposals|\brfp\b|\beoi\b|open call|seeking (an? )?(ngo|partner|implementing partner))\b", text)
     event = re.search(r"\b(awards?|awarded|approves?|approved|sanctions?|sanctioned|disburses?|disbursed|commits?|committed|pledges?|pledged|donates?|donated|released|announced|launches?|signed)\b", text)
     supplier_procurement = re.search(r"\b(vehicle insurance|insurance services|supply of|procurement of goods|purchase of|vendor registration|construction works|office supplies|hardware supply|software development services|individual consultant|consultancy services|third.party services|facility management|vehicle maintenance)\b", text)
     implementing_call = re.search(r"\b(call for proposals|call for applications|call for implementing partners|implementing partner|ngo partner|non.?profit|civil society|community organisation|community organization|grant support.call for proposal)\b", text)
@@ -218,19 +322,18 @@ def is_future_deadline(deadline: str | None) -> bool:
 
 def infer_stage(text: str) -> str:
     t = text.lower()
-    if re.search(r"\b(call for proposals|call for application|applications? (are )?open|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|grants? programme open)\b", t):
+    if re.search(r"\b(call for proposals|call for applications?|applications? (?:are )?(?:now )?open|now accepting applications|accepting applications|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|submissions? open|grants? programme open)\b", t):
         return "Open RFP"
     if re.search(r"\b(disbursed|funds transferred to|grant payment released|funds released to beneficiaries|donation paid to)\b", t):
         return "Disbursed"
     if re.search(r"\b(agreement signed|signed an? (grant )?agreement|mou signed|memorandum of understanding signed)\b", t):
         return "Agreement signed"
-    if re.search(r"\b(approves?|approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding)\b", t) or re.search(r"\b(awards?|awarded|grants?)\b.{0,60}(\$|grant|nonprofit|ngo|fund)", t):
+    if re.search(r"\b(approves?|approved|sanctioned|board approval|grant awarded|awarded a grant|selected for funding|selected as grant recipient)\b", t):
         return "Approved / sanctioned"
     if re.search(r"\b(committed|commitment of|pledged|pledges|will invest|commits? .* to)\b", t):
         return "Committed"
     return "Unclear"
-
-def extract_amount(text: str) -> str:
+(text: str) -> str:
     """Extract only a currency amount explicitly printed in the source text."""
     match = re.search(
         r"(US\$|USD|INR|Rs\.?|₹|EUR|€|GBP|£|\$)\s?[\d,]+(?:\.\d+)?(?:\s?(?:lakh|lakhs|crore|crores|million|billion|thousand))?",
@@ -257,6 +360,130 @@ def infer_theme(text: str) -> str:
         if re.search(pattern, t):
             themes.append(label)
     return "; ".join(themes) if themes else "Not classified from headline"
+
+
+COUNTRY_ALIASES = {
+    "India": ("India", "Indian"),
+    "Bangladesh": ("Bangladesh",),
+    "Nepal": ("Nepal",),
+    "Pakistan": ("Pakistan",),
+    "Sri Lanka": ("Sri Lanka",),
+    "Bhutan": ("Bhutan",),
+    "Maldives": ("Maldives",),
+    "Afghanistan": ("Afghanistan",),
+    "Myanmar": ("Myanmar", "Burma"),
+    "Thailand": ("Thailand",),
+    "Vietnam": ("Vietnam", "Viet Nam"),
+    "Philippines": ("Philippines",),
+    "Indonesia": ("Indonesia",),
+    "Malaysia": ("Malaysia",),
+    "Cambodia": ("Cambodia",),
+    "Laos": ("Laos", "Lao PDR"),
+    "Japan": ("Japan",),
+    "South Korea": ("South Korea", "Republic of Korea"),
+    "Australia": ("Australia",),
+    "New Zealand": ("New Zealand",),
+    "Kenya": ("Kenya",),
+    "Uganda": ("Uganda",),
+    "Tanzania": ("Tanzania",),
+    "Rwanda": ("Rwanda",),
+    "Ethiopia": ("Ethiopia",),
+    "Nigeria": ("Nigeria",),
+    "Ghana": ("Ghana",),
+    "South Africa": ("South Africa",),
+    "Senegal": ("Senegal",),
+    "Zambia": ("Zambia",),
+    "Zimbabwe": ("Zimbabwe",),
+    "Malawi": ("Malawi",),
+    "Mozambique": ("Mozambique",),
+    "Cameroon": ("Cameroon",),
+    "Egypt": ("Egypt",),
+    "Jordan": ("Jordan",),
+    "Lebanon": ("Lebanon",),
+    "Iraq": ("Iraq",),
+    "Yemen": ("Yemen",),
+    "Palestine": ("Palestine", "West Bank", "Gaza"),
+    "Türkiye": ("Türkiye", "Turkey"),
+    "United Kingdom": ("United Kingdom", "UK", "Britain"),
+    "United States": ("United States", "USA", "U.S."),
+    "Canada": ("Canada",),
+    "Mexico": ("Mexico",),
+    "Brazil": ("Brazil",),
+    "Colombia": ("Colombia",),
+    "Peru": ("Peru",),
+    "Argentina": ("Argentina",),
+    "Chile": ("Chile",),
+    "Ecuador": ("Ecuador",),
+    "Guatemala": ("Guatemala",),
+    "Honduras": ("Honduras",),
+    "Ukraine": ("Ukraine",),
+    "France": ("France",),
+    "Germany": ("Germany",),
+    "Sweden": ("Sweden",),
+    "Norway": ("Norway",),
+    "Switzerland": ("Switzerland",),
+    "Netherlands": ("Netherlands",),
+    "Belgium": ("Belgium",),
+    "Spain": ("Spain",),
+    "Italy": ("Italy",),
+}
+FUNDER_ALIASES = [
+    ("Global Environment Facility", ("Global Environment Facility", "GEF Small Grants")),
+    ("Green Climate Fund", ("Green Climate Fund",)),
+    ("Adaptation Fund", ("Adaptation Fund",)),
+    ("Global Affairs Canada", ("Global Affairs Canada",)),
+    ("European Commission", ("European Commission", "EU Commission")),
+    ("United Nations Development Programme", ("United Nations Development Programme", "UNDP")),
+    ("UNICEF", ("UNICEF",)),
+    ("UN Women", ("UN Women",)),
+    ("UNHCR", ("UNHCR",)),
+    ("UNFPA", ("UNFPA",)),
+    ("World Food Programme", ("World Food Programme", "WFP")),
+    ("UNOPS", ("UNOPS",)),
+    ("World Health Organization", ("World Health Organization", "WHO")),
+    ("Food and Agriculture Organization", ("Food and Agriculture Organization", "FAO")),
+    ("African Development Bank", ("African Development Bank", "AfDB")),
+    ("Asian Development Bank", ("Asian Development Bank", "ADB")),
+    ("Inter-American Development Bank", ("Inter-American Development Bank", "IDB")),
+    ("Wellcome", ("Wellcome",)),
+    ("Gates Foundation", ("Gates Foundation", "Bill & Melinda Gates Foundation")),
+    ("Ford Foundation", ("Ford Foundation",)),
+    ("Rockefeller Foundation", ("Rockefeller Foundation",)),
+    ("Mastercard Foundation", ("Mastercard Foundation",)),
+    ("IKEA Foundation", ("IKEA Foundation",)),
+    ("LEGO Foundation", ("LEGO Foundation",)),
+    ("Global Fund", ("The Global Fund", "Global Fund to Fight AIDS")),
+    ("Sanofi Foundation", ("Sanofi Foundation",)),
+    ("Australian Government", ("Australian Government", "DFAT", "Department of Foreign Affairs and Trade")),
+    ("Japan International Cooperation Agency", ("Japan International Cooperation Agency", "JICA")),
+    ("Korea International Cooperation Agency", ("Korea International Cooperation Agency", "KOICA")),
+    ("Tata Trusts", ("Tata Trusts",)),
+    ("SBI Foundation", ("SBI Foundation",)),
+    ("HDFC Bank", ("HDFC Bank",)),
+    ("Reliance Foundation", ("Reliance Foundation",)),
+    ("Infosys Foundation", ("Infosys Foundation",)),
+    ("Azim Premji Foundation", ("Azim Premji Foundation",)),
+    ("ONGC", ("ONGC", "Oil and Natural Gas Corporation")),
+    ("IndianOil", ("IndianOil", "Indian Oil Corporation")),
+]
+
+def infer_country(text: str) -> str:
+    """Return a country only when the headline/snippet explicitly names one."""
+    value = clean_text(text)
+    for country, aliases in COUNTRY_ALIASES.items():
+        for alias in aliases:
+            if re.search(r"(?<![A-Za-z])" + re.escape(alias) + r"(?![A-Za-z])", value, re.I):
+                return country
+    return "Not disclosed"
+
+def infer_funder(text: str) -> str:
+    """Identify only named funders explicitly present in the headline/snippet."""
+    value = clean_text(text)
+    for name, aliases in FUNDER_ALIASES:
+        for alias in aliases:
+            if re.search(r"(?<![A-Za-z])" + re.escape(alias) + r"(?![A-Za-z])", value, re.I):
+                return name
+    return "Not disclosed"
 
 def stable_key(record: dict) -> str:
     url = (record.get("source_url") or "").strip()
@@ -356,16 +583,20 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
             if not looks_like_funding_announcement(title, description):
                 continue
             india_signal = bool(re.search(r"\b(india|indian|bharat|rural india)\b", fulltext, re.I))
+            extracted_country = infer_country(fulltext)
+            if extracted_country == "Not disclosed" and india_signal:
+                extracted_country = "India"
             found.append({
                 "publication_date": published.astimezone(IST).isoformat(timespec="seconds"),
                 "published_at_utc": published.isoformat(timespec="seconds"),
-                "funder": "Not disclosed",
+                "funder": infer_funder(fulltext),
                 "recipient": "Not disclosed",
                 "programme": title,
                 "purpose": description[:900] or "See source article; programme purpose not yet extracted.",
-                "country": "India" if india_signal else "Not disclosed",
-                "geography": "Not disclosed",
-                "market_priority": "India-confirmed" if india_signal else ("India-focused" if region == "India" else "Rest of world"),
+                "country": extracted_country,
+                "geography": extracted_country if extracted_country != "Not disclosed" else "Not disclosed",
+                "market_priority": "India-confirmed" if extracted_country == "India" else ("India-focused" if region == "India" else "Rest of world"),
+                "search_region": region,
                 "theme": infer_theme(fulltext),
                 "amount": extract_amount(fulltext),
                 "stage": infer_stage(fulltext),
@@ -502,7 +733,7 @@ def main() -> int:
         len(discovered),
     )
     data["automation"] = {
-        "method": "Public news / social search index",
+        "method": "Expanded global public search index with official-source targeting",
         "run_id": run_id,
         "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
@@ -520,7 +751,7 @@ def main() -> int:
         "verification_policy": "Public news/social search results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
     }
     data["data_note"] = (
-        "Automated discovery runs hourly through publicly indexed news and social search sources focused on India and international corporate CSR and philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
+        "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
         "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
         "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
@@ -533,6 +764,7 @@ def main() -> int:
         "feeds_succeeded": successful_feeds,
         "new_leads_added": len(discovered),
         "google_news_queries": len(FEEDS),
+        "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global thematic and corporate philanthropy"],
         "feed_errors": feed_errors,
     }, ensure_ascii=False, indent=2))
     # Treat partial feed outages as a successful run; the workflow logs them in data.json.
