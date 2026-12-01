@@ -13,10 +13,10 @@ The workflow redeploys the static site on every push to `main`. GitHub's current
 
 ## Data and verification
 
-- The dashboard loads its initial snapshot from `data.json`.
+- The dashboard loads its initial funding snapshot from `data.json` and the India-first Opportunity Radar from `opportunities.json`.
 - The snapshot is a starting set of leads from the conversation's research report. Recheck each call's status, dates, eligibility and source before applying.
 - Funding commitments, approvals, agreements, disbursements and open calls are separate stages. Never treat a commitment as a disbursement.
-- A GitHub Actions workflow checks 173 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 23 minutes past each UTC hour (53 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
+- A GitHub Actions workflow checks 193 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 23 minutes past each UTC hour (53 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
 - RSS results are discovery leads only. They are labelled **Unverified lead** with low confidence until someone checks the funder/company/NGO/government primary source. The headline or RSS snippet does not establish that a grant was paid.
 - Amount, recipient, project geography and funding stage are left undisclosed/unclear unless the public headline/snippet provides a sufficiently explicit signal. Verify details on the linked source before sharing a lead as confirmed.
 - **Official Grants.gov registry integration:** the refresh workflow calls the unauthenticated public `search2` and `fetchOpportunity` REST endpoints. It targets posted and forecasted records with the U.S. IRS nonprofit / unrestricted applicant facets and Grant or Cooperative Agreement instruments. Each imported record is labelled **Grant Notice** (not CSR expenditure and not a news/public notice). Forecasts are planning leads, not open calls. U.S. 501(c)(3) categories are not equivalent to Indian NGO legal registrations; foreign applicants must read the full Notice of Funding Opportunity (NOFO) to confirm permission and any U.S. registration requirements.
@@ -87,6 +87,22 @@ The monitoring schedule checks public sources hourly, subject to scheduler delay
 Official platform references:
 - LinkedIn Posts API permissions: https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api
 - UNGM active procurement and partner notices: https://www.ungm.org/Public/Notice
+
+## India-first Opportunity Radar
+
+The public dashboard now includes a dedicated **Opportunity Radar** at `opportunities.html`, linked from the main dashboard. It separates:
+- India CSR and institutional funding;
+- global grants specifically searched for Indian NGOs;
+- other international grants whose India eligibility must be checked;
+- UN / multilateral procurement, implementing-partner and consortium leads;
+- major philanthropic foundations and billionaire-scale grantmakers (monitoring directory, not presumed open);
+- charity dinners, benefit auctions and fundraising galas (events, not grants).
+
+The existing hourly workflow now includes 20 focused discovery queries and exports `opportunities.json` from the same public RSS / Grants.gov collection. The feed grows from 173 to 193 targeted searches. It retains source URLs, discovery queries, deadline extraction notes and last-scan timestamps. The existing schedule remains hourly (23 minutes past UTC / 53 minutes past IST), subject to GitHub scheduler delays.
+
+**Strict status policy:** RSS/search results remain unverified leads; a headline deadline is not an official deadline; a global result is not assumed to accept Indian NGOs; a charity event is never displayed as a grant; procurement is kept distinct from grant funding. The system does not mark a lead as verified-open or India-eligible. Those flags stay false until primary-source and applicant-eligibility review is performed. The funder watchlist in `funder_directory.json` is a directory of official monitoring routes, not evidence that those organisations are currently accepting applications.
+
+The collector cannot access private portals, login-only content or unpublished invitations. Automatic public-source discovery cannot replace review of the complete official call, FCRA restrictions, Indian statutory compliance or tender-specific consortium rules.
 
 ## Global Disbursement Observatory
 
