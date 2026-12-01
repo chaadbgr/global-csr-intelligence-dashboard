@@ -54,6 +54,19 @@ Either a top-level array of records or an object with a `records` array is suppo
 ```
 
 
+## Reliability watchdog, automatic recovery and alerts
+
+The hourly collector is protected by a separate watchdog workflow:
+
+- The main refresh is scheduled at 17 minutes past each UTC hour (47 minutes past each IST hour).
+- A separate watchdog runs at 42 minutes past each UTC hour (12 minutes past each IST hour), after the expected refresh window.
+- If `dashboard_health.json` is missing or more than 80 minutes old, and no refresh is already queued or running, the watchdog dispatches a recovery run automatically.
+- The watchdog also checks every completed hourly run. A failed run opens one repository issue and mentions `@chaadbgr`; it does not create a new issue every hour. After a fresh snapshot is published, the watchdog comments on and closes the alert automatically.
+- The main dashboard and Opportunity Radar re-fetch published snapshots every five minutes while the tab is open. Proposal Mapping refreshes its matching library when the main dashboard receives updated data, while preserving the visitor's NGO form values.
+- The dashboard displays a stale-data warning when the published health snapshot is more than 90 minutes old.
+
+GitHub Actions scheduling is best-effort, not a guaranteed real-time service. The watchdog adds an independent scheduled check and self-dispatch recovery within GitHub Actions, but it cannot run if GitHub Actions itself is disabled, the repository is unavailable, GitHub has a wider outage, or the repository's Actions permissions are revoked. A direct `@chaadbgr` issue mention is the alert channel; GitHub account notification preferences determine how that mention is delivered.
+
 ## Hourly refresh and source-health monitoring
 
 The live dashboard uses a multi-source hourly discovery and source-monitoring workflow:
