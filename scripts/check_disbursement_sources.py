@@ -97,6 +97,13 @@ def previous_by_url(monitor: dict) -> dict[str, dict]:
     }
 
 
+def write_json_atomic(path: Path, payload: dict) -> None:
+    """Write a complete JSON snapshot before replacing the published file."""
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
 def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local: datetime) -> dict:
     previous = previous or {}
     headers = {
@@ -114,23 +121,40 @@ def check_one(source: dict, previous: dict | None, now_utc: datetime, now_local:
     response_headers = {}
     sample = b""
     error = None
-    try:
-        request = urllib.request.Request(source["url"], headers=headers, method="GET")
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            status_code = response.getcode()
-            response_headers = response.headers
-            sample = response.read(SAMPLE_BYTES)
-    except urllib.error.HTTPError as exc:
-        status_code = exc.code
-        response_headers = exc.headers or {}
-        if exc.code != 304:
+    attempts = 0
+    # Retry transient publisher/network failures, but do not retry access-denied responses.
+    for attempt in range(3):
+        attempts = attempt + 1
+        try:
+            request = urllib.request.Request(source["url"], headers=headers, method="GET")
+            with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+                status_code = response.getcode()
+                response_headers = response.headers
+                sample = response.read(SAMPLE_BYTES)
+            error = None
+            break
+        except urllib.error.HTTPError as exc:
+            status_code = exc.code
+            response_headers = exc.headers or {}
+            if exc.code == 304:
+                error = None
+                break
+            if (exc.code == 429 or 500 <= exc.code <= 599) and attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
             error = f"HTTP {exc.code}: {str(exc.reason)[:180]}"
-    except Exception as exc:  # network and TLS exceptions are recorded, not fatal to other sources
-        error = f"{type(exc).__name__}: {str(exc)[:180]}"
+            break
+        except Exception as exc:  # network and TLS exceptions are retried, then recorded
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
+            error = f"{type(exc).__name__}: {str(exc)[:180]}"
+            break
 
     old_item = dict(previous)
     result = {
         **source,
+        "attempts": attempts,
         "redirect_url": response_headers.get("Location", "") if response_headers else "",
         "checked_at_utc": now_utc.isoformat(timespec="seconds"),
         "checked_at_local": now_local.isoformat(timespec="seconds"),
@@ -270,7 +294,7 @@ def main() -> int:
         ),
         "sources": results,
     }
-    DATA_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json_atomic(DATA_FILE, payload)
     summary = {
         "checked_at_local": now_local.isoformat(timespec="seconds"),
         "sources_total": len(results),
