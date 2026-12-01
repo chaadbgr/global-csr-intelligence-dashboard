@@ -1,6 +1,10 @@
 name: CSR refresh watchdog and recovery
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/csr-refresh-watchdog.yml"
   # Runs 25 minutes after the expected hourly refresh, giving the collector time to finish.
   schedule:
     - cron: "42 * * * *"
@@ -43,7 +47,7 @@ jobs:
               if (Array.isArray(response.data) || !response.data.content) {
                 throw new Error("dashboard_health.json is not a readable file");
               }
-              const decoded = Buffer.from(response.data.content.replace(/\\n/g, ""), "base64").toString("utf8");
+              const decoded = Buffer.from(response.data.content.replace(/\n/g, ""), "base64").toString("utf8");
               health = JSON.parse(decoded);
             } catch (error) {
               readError = error.message;
