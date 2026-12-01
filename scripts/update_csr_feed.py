@@ -204,7 +204,27 @@ FEEDS = [
     ("Global - Corporate philanthropy", "site:globalfundforchildren.org open call grants partners", "en-US", "US"),
     ("Global - Corporate philanthropy", "site:google.org grants open call nonprofit organisations", "en-US", "US"),
     ("Global - Corporate philanthropy", "site:cisco.com foundation grants nonprofit call for proposals", "en-US", "US"),
-    ("Global - Corporate philanthropy", "site:walmart.org grants nonprofit applications open", "en-US", "US")
+    ("Global - Corporate philanthropy", "site:walmart.org grants nonprofit applications open", "en-US", "US"),
+    ("India - Global grants for Indian NGOs", '"Indian NGO" international grant global call for proposals India', "en-IN", "IN"),
+    ("India - Global grants for Indian NGOs", 'Indian nonprofit organisation eligible international foundation grant open call', "en-IN", "IN"),
+    ("India - Global grants for Indian NGOs", 'India NGO climate health education global development grant application', "en-IN", "IN"),
+    ("India - Global grants for Indian NGOs", '"India" "eligible countries" international grant civil society application', "en-IN", "IN"),
+    ("Global - International bids", 'India NGO implementing partner RFP UNDP UNICEF international development 2026', "en-GB", "GB"),
+    ("Global - International bids", 'site:ungm.org/Public/Notice India NGO partner RFP procurement civil society', "en-GB", "GB"),
+    ("Global - International bids", 'site:unpartnerportal.org/landing/opportunities India NGO CSO partner call concept note', "en-GB", "GB"),
+    ("Global - International bids", 'Indian NGO consortium partner international development procurement tender bid', "en-GB", "GB"),
+    ("Global - International bids", 'India eligible international consultancy RFP implementing partner NGO consortium', "en-GB", "GB"),
+    ("Global - Major philanthropy", '"billionaire philanthropy" foundation grant NGO open call 2026', "en-US", "US"),
+    ("Global - Major philanthropy", '"family foundation" India NGO grant call applications 2026', "en-US", "US"),
+    ("Global - Major philanthropy", 'site:gatesfoundation.org "request for proposals" OR "Grand Challenges" grant call', "en-US", "US"),
+    ("Global - Major philanthropy", 'site:wellcome.org/grant-funding India organisation grant call applications open', "en-GB", "GB"),
+    ("Global - Major philanthropy", 'site:rockefellerfoundation.org grants funding opportunity applications open', "en-GB", "GB"),
+    ("Global - Major philanthropy", 'site:bezos-earth-fund.org grant call applications open conservation', "en-US", "US"),
+    ("India - Charity events", '"charity dinner" India fundraising NGO gala 2026', "en-IN", "IN"),
+    ("India - Charity events", '"charity gala" India fundraising dinner donor event 2026', "en-IN", "IN"),
+    ("India - Charity events", '"benefit dinner" philanthropy fundraiser India charity auction 2026', "en-IN", "IN"),
+    ("Global - Charity events", '"charity gala" international philanthropy fundraising dinner NGO 2026', "en-GB", "GB"),
+    ("Global - Charity events", '"charity dinner" donor gala international NGO fundraising auction 2026', "en-GB", "GB")
 ]
 
 def now_ist() -> datetime:
@@ -273,6 +293,7 @@ def is_actionable_funding_item(title: str, description: str, query: str = "") ->
     implementing_call = re.search(r"\b(call for proposals|call for applications|call for implementing partners|implementing partner|ngo partner|non.?profit|civil society|community organisation|community organization|grant support.call for proposal)\b", text)
     if supplier_procurement and not implementing_call:
         return False
+    charity_event_notice = re.search(r"\\b(charity dinner|charity gala|fundraising gala|benefit dinner|benefit auction|charity auction|philanthropy gala|donor gala)\\b", text)
     if "site:linkedin.com" in query.lower() or "site:facebook.com" in query.lower():
         social_open_call = re.search(r"\b(open call|call for proposals|call for applications|applications? (are )?open|apply now|request for proposal|\brfp\b|deadline|submissions? open|invites? applications)\b", text)
         social_target = re.search(r"\b(ngo|non.?profit|charity|civil society|community (?:group|organisation|organization)|implementing partner|women.led|youth.led|social enterprise|foundation|registered organisation|registered organization)\b", text)
@@ -282,7 +303,7 @@ def is_actionable_funding_item(title: str, description: str, query: str = "") ->
     named_target = re.search(r"\b(to|for|towards)\b.{0,100}\b(ngo|nonprofit|charit|project|programme|program|community|organization|organisation|school|hospital|beneficiar|farmers|women|children|initiative)\b", text)
     partnership = re.search(r"\b(partners? with|partnership with|agreement signed|mou signed)\b", text)
     grant_award_amount = re.search(r"\b(grants?|awards?)\b.{0,60}(\$|₹|€|£)\s?\d", text)
-    return bool(call or grant_award_amount or (event and (money or named_target or partnership)))
+    return bool(call or charity_event_notice or grant_award_amount or (event and (money or named_target or partnership)))
 
 
 def extract_deadline(text: str) -> str | None:
@@ -471,6 +492,13 @@ FUNDER_ALIASES = [
     ("Azim Premji Foundation", ("Azim Premji Foundation",)),
     ("ONGC", ("ONGC", "Oil and Natural Gas Corporation")),
     ("IndianOil", ("IndianOil", "Indian Oil Corporation")),
+    ("Bezos Earth Fund", ("Bezos Earth Fund",)),
+    ("Bloomberg Philanthropies", ("Bloomberg Philanthropies",)),
+    ("John D. and Catherine T. MacArthur Foundation", ("MacArthur Foundation",)),
+    ("Oak Foundation", ("Oak Foundation",)),
+    ("David and Lucile Packard Foundation", ("Packard Foundation",)),
+    ("UBS Optimus Foundation", ("UBS Optimus Foundation",)),
+    ("OpenAI Foundation", ("OpenAI Foundation",))
 ]
 
 def infer_country(text: str) -> str:
@@ -944,6 +972,165 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
         return [], f"{region} | {query}: {type(exc).__name__}: {exc}"
 
 
+
+def opportunity_category(record: dict) -> str:
+    """Classify a discovery lead for the India-first Opportunity Radar."""
+    title = clean_text(str(record.get("programme", "")))
+    desc = clean_text(str(record.get("purpose", "")))
+    query = str(record.get("feed_query", ""))
+    region = str(record.get("search_region", record.get("feed_region", "")))
+    funder = str(record.get("funder", ""))
+    text = f"{title} {desc} {query} {funder}".lower()
+
+    if re.search(r"\\b(charity dinner|charity gala|fundraising gala|benefit dinner|benefit auction|charity auction|philanthropy gala|donor gala)\\b", text):
+        return "charity_event"
+    if any(term in query.lower() for term in ("international bids", "ungm", "unpartnerportal", "consortium", "procurement")) or re.search(r"\\b(ungm|un partner portal|procurement notice|implementing partner|consortium partner|international tender)\\b", text):
+        return "global_bid"
+    if any(term in query.lower() for term in ("global grants for indian ngos", "eligible countries", "indian ngo")) and re.search(r"\\b(global|international|cross.border|eligible countries|indian ngo)\\b", text):
+        return "india_global_grant"
+    if any(term in query.lower() for term in ("major philanthropy", "billionaire", "family foundation")) or any(name in text for name in ("gates foundation", "bill & melinda gates", "rockefeller foundation", "ford foundation", "bezos earth fund", "bloomberg philanthropies", "macarthur foundation", "oak foundation", "packard foundation", "mastercard foundation", "wellcome", "skoll foundation", "ubs optimus")):
+        return "major_philanthropy"
+    if str(record.get("country", "")).lower() == "india" or region == "India" or re.search(r"\\b(india|indian|bharat)\\b", text):
+        return "india_csr"
+    return "global_grant"
+
+
+def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_seen_at_ist: str,
+                               successful_feeds: int, feed_errors: list[str], run_id: str,
+                               run_url: str) -> dict:
+    """Publish discovery leads with conservative verification and eligibility states."""
+    today = now_ist().date()
+    directory_path = ROOT / "funder_directory.json"
+    try:
+        directory = json.loads(directory_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        directory = {"as_of": today.isoformat(), "funders": []}
+
+    opportunities = []
+    seen = set()
+    for record in records:
+        if not isinstance(record, dict) or record.get("record_type") not in ("Unverified lead", "Grant Notice"):
+            continue
+        title = clean_text(str(record.get("programme", "")))
+        source_url = str(record.get("source_url", "")).strip()
+        if not title or not source_url:
+            continue
+        category = opportunity_category(record)
+        key = hashlib.sha256(source_url.encode("utf-8")).hexdigest()
+        if key in seen:
+            continue
+        seen.add(key)
+
+        deadline = str(record.get("deadline", "") or "").strip()
+        deadline_date = None
+        if deadline and deadline.lower() not in ("not disclosed", "n/a", "unknown"):
+            try:
+                deadline_date = datetime.strptime(deadline[:10], "%Y-%m-%d").date()
+            except ValueError:
+                deadline_date = None
+
+        stage = str(record.get("stage", "Unclear"))
+        if category == "charity_event":
+            status_key, status_label = "event_lead", "Event lead · not a grant"
+        elif deadline_date and deadline_date < today:
+            status_key, status_label = "deadline_passed", "Deadline may have passed · verify"
+        elif "Forecast" in stage:
+            status_key, status_label = "forecast", "Forecast · not yet open"
+        elif deadline_date and stage in ("Open RFP", "Open grant notice"):
+            status_key, status_label = "potentially_open", "Potentially open · source check required"
+        elif record.get("record_type") == "Grant Notice":
+            status_key, status_label = "official_notice", "Official registry notice · foreign eligibility unconfirmed"
+        else:
+            status_key, status_label = "needs_review", "Unverified lead · check original call"
+
+        if category == "india_csr":
+            india_relevance = "India-focused lead · applicant and project criteria still need checking"
+            applicant_route = "Indian NGO applicant route not yet confirmed"
+        elif category == "india_global_grant":
+            india_relevance = "India-targeted global grant search · Indian applicant eligibility not yet confirmed"
+            applicant_route = "Indian lead applicant eligibility not yet confirmed"
+        elif category == "global_bid":
+            india_relevance = "International opportunity · check if Indian entities may bid or join a consortium"
+            applicant_route = "Lead bidder / consortium partner / subcontractor role not yet confirmed"
+        elif category == "charity_event":
+            india_relevance = "Event geography and Indian NGO participation route need confirmation"
+            applicant_route = "Attendance / beneficiary nomination / speaker / implementation partner not yet confirmed"
+        else:
+            india_relevance = "Global lead · Indian NGO eligibility must be confirmed in the official call"
+            applicant_route = "Indian NGO lead-applicant or partner eligibility not yet confirmed"
+
+        record_type = str(record.get("record_type", ""))
+        source_kind = "Official Grants.gov registry" if record_type == "Grant Notice" else "Public search-index discovery"
+        opportunities.append({
+            "id": key[:16],
+            "category": category,
+            "title": title,
+            "funder": str(record.get("funder", "Not disclosed")),
+            "summary": str(record.get("purpose", "See original source."))[:1000],
+            "geography": str(record.get("geography", record.get("country", "Not disclosed"))),
+            "country": str(record.get("country", "Not disclosed")),
+            "theme": str(record.get("theme", "Not classified")),
+            "amount": str(record.get("amount", "Not disclosed")),
+            "deadline": deadline if deadline else "Not disclosed",
+            "deadline_note": "Extracted from a headline/snippet; verify the original call" if deadline_date else "No clearly labelled deadline was extracted",
+            "stage": stage,
+            "status_key": status_key,
+            "status_label": status_label,
+            "india_relevance": india_relevance,
+            "applicant_route": applicant_route,
+            "eligibility_note": "Not verified from the primary source. Read the full call / tender and confirm Indian entity eligibility, project geography, FCRA and other statutory requirements.",
+            "verification_status": "Unverified discovery lead" if record_type == "Unverified lead" else "Official registry record; applicant eligibility not verified",
+            "verified_open": False,
+            "verified_eligible_in_india": False,
+            "record_type": record_type,
+            "source_kind": source_kind,
+            "source_publication": str(record.get("source_publication", "Not disclosed")),
+            "source_url": source_url,
+            "publication_date": str(record.get("publication_date", "Not disclosed")),
+            "last_checked_at_utc": scan_seen_at_utc,
+            "last_checked_at_ist": scan_seen_at_ist,
+            "discovery_query": str(record.get("feed_query", "")),
+        })
+
+    opportunities.sort(key=lambda item: (item.get("publication_date", ""), item.get("title", "")), reverse=True)
+    opportunities = opportunities[:900]
+    counts = {}
+    for item in opportunities:
+        counts[item["category"]] = counts.get(item["category"], 0) + 1
+
+    return {
+        "schema_version": 1,
+        "generated_at_utc": scan_seen_at_utc,
+        "generated_at_ist": scan_seen_at_ist,
+        "automation": {
+            "workflow": "Hourly CSR intelligence refresh",
+            "run_id": run_id,
+            "run_url": run_url,
+            "frequency": "Hourly best-effort GitHub Actions schedule",
+            "feeds_configured": len(FEEDS),
+            "feeds_succeeded": successful_feeds,
+            "feed_errors": feed_errors,
+            "verification_policy": "RSS/search-index items are leads only. No record is marked open or Indian-eligible until the primary notice and eligibility are independently verified.",
+        },
+        "counts": counts,
+        "verified_open_india_eligible": 0,
+        "opportunities": opportunities,
+        "funders": directory.get("funders", []),
+        "funder_directory_as_of": directory.get("as_of", today.isoformat()),
+        "data_note": "Automated discovery is not automatic eligibility approval. Charity events are not grants; supplier tenders, grants and consortium opportunities are distinct routes.",
+    }
+
+
+def write_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_seen_at_ist: str,
+                               successful_feeds: int, feed_errors: list[str],
+                               run_id: str, run_url: str) -> dict:
+    payload = build_opportunity_snapshot(records, scan_seen_at_utc, scan_seen_at_ist,
+                                          successful_feeds, feed_errors, run_id, run_url)
+    output = ROOT / "opportunities.json"
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return {"opportunities_retained": len(payload["opportunities"]), "category_counts": payload["counts"]}
+
+
 def main() -> int:
     try:
         payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -1098,12 +1285,17 @@ def main() -> int:
         "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
     )
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    opportunity_stats = write_opportunity_snapshot(
+        data["records"], scan_seen_at_utc, scan_seen_at_ist, successful_feeds,
+        feed_errors, run_id, run_url
+    )
     print(json.dumps({
         "run_at": now.isoformat(timespec="seconds"),
         "feeds_configured": len(FEEDS),
         "grants_gov": grants_gov_stats,
         "feeds_succeeded": successful_feeds,
         "new_leads_added": len(discovered),
+        "opportunity_radar": opportunity_stats,
         "existing_records_reclassified": reclassified_existing_records,
         "google_news_queries": len(FEEDS),
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global thematic and corporate philanthropy"],
