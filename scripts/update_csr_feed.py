@@ -297,13 +297,14 @@ def extract_deadline(text: str) -> str | None:
         r"\b(?:due date|close date)\s*[:\-]?\s*([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})",
         r"\b(?:current\s+)?closing date(?: for applications)?\s*[:\-]?\s*(\d{4}-\d{2}-\d{2})",
         r"\b(?:application )?deadline\s*[:\-]?\s*(\d{4}-\d{2}-\d{2})",
+        r"\b(?:application )?deadline\s*[:\-]?\s*(\d{1,2}[- ](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[- ,]+\d{4})",
     ]
     for pattern in patterns:
         match = re.search(pattern, plain, re.I)
         if not match:
             continue
         raw = match.group(1).replace(",", "").strip()
-        for fmt in ("%m/%d/%Y", "%m-%d-%Y", "%B %d %Y", "%b %d %Y", "%Y-%m-%d"):
+        for fmt in ("%m/%d/%Y", "%m-%d-%Y", "%B %d %Y", "%b %d %Y", "%Y-%m-%d", "%d-%b-%Y", "%d %b %Y", "%d %B %Y"):
             try:
                 return datetime.strptime(raw, fmt).date().isoformat()
             except ValueError:
@@ -322,7 +323,11 @@ def is_future_deadline(deadline: str | None) -> bool:
 
 def infer_stage(text: str) -> str:
     t = text.lower()
-    if re.search(r"\b(call for proposals|call for applications?|applications? (?:are )?(?:now )?open|now accepting applications|accepting applications|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|submissions? open|grants? programme open)\b", t):
+    call = bool(re.search(r"\b(call for proposals|call for applications?|applications? (?:are )?(?:now )?open|now accepting applications|accepting applications|invites? proposals|request for proposals|\brfp\b|\beoi\b|apply now|submissions? open|grants? programme open)\b", t))
+    if call:
+        deadline = extract_deadline(text)
+        if deadline and not is_future_deadline(deadline):
+            return "Closed / expired"
         return "Open RFP"
     if re.search(r"\b(disbursed|funds transferred to|grant payment released|funds released to beneficiaries|donation paid to)\b", t):
         return "Disbursed"
@@ -600,6 +605,7 @@ def fetch_feed(region: str, query: str, hl: str, gl: str) -> tuple[list[dict], s
                 "search_region": region,
                 "theme": infer_theme(fulltext),
                 "amount": extract_amount(fulltext),
+                "deadline": extract_deadline(fulltext) or "Not disclosed",
                 "stage": infer_stage(fulltext),
                 "source_publication": publisher,
                 "source_url": link,
