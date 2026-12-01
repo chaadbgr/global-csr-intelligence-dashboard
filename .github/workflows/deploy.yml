@@ -8,6 +8,7 @@ on:
       - "opportunities.html"
       - "opportunities.js"
       - "opportunities.json"
+      - "dashboard_health.json"
       - "funder_directory.json"
       - "data.json"
       - "disbursements.json"
