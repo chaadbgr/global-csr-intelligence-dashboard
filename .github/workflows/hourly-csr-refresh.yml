@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/**"
       - "proposal_channels.json"
+      - "funder_directory.json"
       - ".github/workflows/hourly-csr-refresh.yml"
   schedule:
     # Run at :23 UTC every hour (:53 IST). Offset from the top of the hour
@@ -48,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json disbursements.json
+          git add data.json disbursements.json opportunities.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
@@ -72,7 +73,7 @@ jobs:
                 python3 scripts/update_csr_feed.py
                 python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py
                 python3 scripts/check_disbursement_sources.py
-                git add data.json disbursements.json
+                git add data.json disbursements.json opportunities.json
                 if git diff --cached --quiet; then
                   echo "Latest main already contains the refreshed snapshot."
                   pushed=true
