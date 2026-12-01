@@ -735,7 +735,7 @@ function renderDisbursementObservatory(data){
    return '<tr><td><b>'+esc(x.country)+'</b><div class="small">'+esc(x.region)+'</div></td><td><div class="amount">'+esc(x.display_value||"Not disclosed")+'</div><div class="small">'+esc(x.metric||"Country measure")+'</div></td><td>'+esc(x.period||"Not disclosed")+'</td><td>'+esc(x.coverage||"Coverage not disclosed")+'<div class="small">'+esc(x.stage||"Stage not supplied")+'</div></td><td><span class="coverage-chip '+(gap?"gap":initiative?"initiative":"")+'">'+esc(labelFor(x))+'</span><div class="small">'+esc(x.confidence||"Not rated")+'</div></td><td>'+source+'</td></tr>';
   }).join(""):'<tr><td colspan="6" class="empty">No countries match these filters.</td></tr>';
  }
- ["disbSearch","disbRegion","disbType","disbSort"].forEach(id=>$(id).addEventListener(id==="disbSearch"?"input":"change",renderRows));
+ ["disbSearch","disbRegion","disbType","disbSort"].forEach(id=>{const el=$(id);if(el){if(id==="disbSearch")el.oninput=renderRows;else el.onchange=renderRows;}});
  renderRows();
  function bars(rows){
   if(!Array.isArray(rows)||!rows.length)return '<div class="empty">No annual series available</div>';
@@ -776,8 +776,8 @@ function renderDisbursementObservatory(data){
    rows.sort(sort==="az"?(a,b)=>a.sector.localeCompare(b.sector):sort==="share"?(a,b)=>b.share_pct-a.share_pct:(a,b)=>b.amount-a.amount);
    $("indiaThemeRows").innerHTML=rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.sector)+'</td><td><b>'+Number(x.amount).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></td><td>'+Number(x.share_pct).toFixed(2)+'%</td></tr>').join("")||'<tr><td colspan="4" class="empty">No matching thematic area.</td></tr>';
   };
-  $("themeSearch").addEventListener("input",sortRows);
-  $("themeSort").addEventListener("change",sortRows);
+  $("themeSearch").oninput=sortRows;
+  $("themeSort").onchange=sortRows;
   sortRows();
   const top=[...indiaTheme.sectors].sort((a,b)=>b.amount-a.amount).slice(0,3);
   $("themeInsights").innerHTML='<p class="muted">In India FY 2024–25, <strong>Education</strong> received the largest reported statutory CSR allocation at ₹13,877.34 crore ('+top[0].share_pct.toFixed(2)+'%). <strong>Health Care</strong> ranked second at ₹8,530.60 crore (20.91%), followed by <strong>Environmental Sustainability</strong> at ₹3,396.75 crore (8.33%). Together, these three sectors represent approximately '+top.reduce((a,x)=>a+x.share_pct,0).toFixed(2)+'% of reported Indian CSR expenditure.</p>';
@@ -882,7 +882,7 @@ function renderProposalChannels(data){
    return '<article class="channel-card status-'+cls+'"><div class="channel-head"><div><div class="channel-org">'+esc(x.organisation)+'</div><h3 class="channel-title">'+esc(x.name)+'</h3></div><span class="channel-status '+cls+'">'+esc(x.status_label)+'</span></div><div class="channel-meta"><span class="channel-chip">'+esc(x.geography)+'</span><span class="channel-chip">'+esc(x.category)+'</span></div>'+financial+'<div class="channel-field"><strong>How to submit:</strong> '+esc(x.route)+'</div><div class="channel-field"><strong>Eligibility / documents:</strong> '+esc(x.eligibility)+'</div><div class="channel-field"><strong>Best fit:</strong> '+esc(x.focus)+'</div>'+(tags?'<div class="channel-field"><strong>CSR themes:</strong><div class="channel-tag-list">'+tags+'</div></div>':'')+(x.geo_summary?'<div class="channel-field"><strong>Project geography:</strong> '+esc(x.geo_summary)+'</div>':'')+(x.selection_note?'<div class="channel-field"><strong>Selection process:</strong> '+esc(x.selection_note)+'</div>':'')+'<div class="channel-caveat"><strong>Read before applying:</strong> '+esc(x.caveat)+'</div>'+(x.contact?'<div class="channel-contact"><strong>'+esc(x.contact_label||"Official contact")+'</strong> '+esc(x.contact)+'</div>':(x.contact_label?'<div class="channel-contact"><strong>Contact route:</strong> '+esc(x.contact_label)+'</div>':''))+'<div class="channel-links">'+links.join("")+'</div></article>';
   }).join(""):'<div class="empty">No channels match these filters.</div>';
  }
- [q,region,intake].forEach(el=>el.addEventListener(el===q?"input":"change",render));
+ [q,region,intake].forEach(el=>{if(el){if(el===q)el.oninput=render;else el.onchange=render;}});
  render();
 }
 document.querySelectorAll(".tab-button").forEach(button=>button.addEventListener("click",()=>{
@@ -893,6 +893,53 @@ document.querySelectorAll(".tab-button").forEach(button=>button.addEventListener
 fetch(new URL("disbursements.json",window.location.href).toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("disbursements.json HTTP "+r.status);return r.json()}).then(renderDisbursementObservatory).catch(err=>{$("disbStatus").textContent="Disbursement data could not be loaded: "+err.message;});
 fetch(new URL("proposal_channels.json",window.location.href).toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("proposal_channels.json HTTP "+r.status);return r.json()}).then(renderProposalChannels).catch(err=>{$("channelGrid").innerHTML='<div class="empty">Proposal directory could not be loaded: '+esc(err.message)+'</div>';});
 fetch(new URL("dashboard_health.json",window.location.href).toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("dashboard_health.json HTTP "+r.status);return r.json()}).then(payload=>{window.dashboardHealth=payload;renderFreshnessPanels();}).catch(err=>{console.warn("Dashboard health manifest unavailable:",err);});
+
+// A long-open tab silently re-fetches the latest published JSON snapshots.
+// This does not reload the page or reset search filters / scroll position.
+const DASHBOARD_AUTO_REFRESH_MS=5*60*1000;
+let dashboardRefreshInFlight=false;
+let lastDashboardRefreshAttemptAt=Date.now();
+async function refreshDashboardSnapshots(){
+ if(document.hidden||dashboardRefreshInFlight)return;
+ dashboardRefreshInFlight=true;
+ lastDashboardRefreshAttemptAt=Date.now();
+ try{
+  const stamp=Date.now();
+  const getJSON=async name=>{
+   const url=new URL(name,window.location.href);
+   url.searchParams.set("ts",String(stamp));
+   const response=await fetch(url.toString(),{cache:"no-store"});
+   if(!response.ok)throw new Error(name+" HTTP "+response.status);
+   return response.json();
+  };
+  const [funding,disbursements,channels,health]=await Promise.all([
+   getJSON("data.json"),
+   getJSON("disbursements.json"),
+   getJSON("proposal_channels.json"),
+   getJSON("dashboard_health.json")
+  ]);
+  if(!Array.isArray(funding.records)||!Array.isArray(channels.channels))throw new Error("A dashboard snapshot has an unexpected structure.");
+  records=funding.records;
+  window.lastRunAt=funding.last_run_at||funding.updated_at||"";
+  window.feedCount=funding.automation?.feeds_succeeded;
+  window.feedTotal=funding.automation?.feeds_configured;
+  window.fundingFeedFreshness=funding;
+  render();
+  renderDisbursementObservatory(disbursements);
+  renderProposalChannels(channels);
+  window.dashboardHealth=health;
+  renderFreshnessPanels();
+  window.dispatchEvent(new Event("dashboard-snapshots-updated"));
+ }catch(error){
+  console.warn("Dashboard background refresh failed; keeping the last loaded snapshot:",error);
+ }finally{
+  dashboardRefreshInFlight=false;
+ }
+}
+setInterval(()=>{if(!document.hidden)refreshDashboardSnapshots();},DASHBOARD_AUTO_REFRESH_MS);
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&Date.now()-lastDashboardRefreshAttemptAt>=DASHBOARD_AUTO_REFRESH_MS)refreshDashboardSnapshots();
+});
 
 </script>
 <script src="proposal-mapping.js" defer></script>
