@@ -37,19 +37,30 @@ jobs:
         run: git pull --rebase origin main
 
       - name: Discover public CSR and philanthropy notices
-        run: python3 scripts/update_csr_feed.py
+        run: |
+          # Retry the full collection when a transient upstream outage prevents a valid snapshot.
+          for attempt in 1 2 3; do
+            if python3 scripts/update_csr_feed.py; then
+              exit 0
+            fi
+            echo "Collector attempt ${attempt} failed; retrying after a short backoff." >&2
+            sleep $((attempt * 10))
+          done
+          echo "Collector failed after three attempts; keeping the previously published snapshot." >&2
+          exit 1
 
       - name: Check country, thematic and proposal-channel source freshness
         run: |
-          python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py
+          python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py scripts/validate_dashboard_snapshots.py
           python3 scripts/check_disbursement_sources.py
+          python3 scripts/validate_dashboard_snapshots.py
 
-      # deploy.yml publishes the site when data.json or another public asset changes.
+      # deploy.yml publishes the site only after this complete refresh job succeeds.
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json disbursements.json opportunities.json
+          git add data.json disbursements.json opportunities.json dashboard_health.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
