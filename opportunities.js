@@ -6,6 +6,7 @@ const safeUrl = value => { try { const u = new URL(String(value || "")); return 
 const labels = {india_csr:"India CSR & institutional funding",india_global_grant:"Global grants for Indian NGOs",global_grant:"International grants",global_bid:"International bids & consortium",major_philanthropy:"Major philanthropy",charity_event:"Charity dinner / fundraising event"};
 let snapshot = {opportunities:[],funders:[]};
 function fmtDate(value) { if(!value||value==="Not disclosed") return "Not disclosed"; const d=new Date(value); if(Number.isNaN(d.getTime())) return value; return new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(d); }
+function fmtDateTime(value) { if(!value) return "Not recorded"; const d=new Date(value); if(Number.isNaN(d.getTime())) return value; return new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).format(d)+" IST"; }
 function badgeClass(key) { return key==="charity_event"||key==="event_lead"?"event":key==="potentially_open"?"open":key==="deadline_passed"?"closed":key==="official_notice"?"official":""; }
 function renderOpportunity(item) {
  const src=safeUrl(item.source_url), cat=labels[item.category]||"Funding lead";
@@ -42,11 +43,15 @@ function renderAll() {
  $("verifiedCount").textContent=String(snapshot.verified_open_india_eligible||0);
  const fq=$("funderSearch").value.trim().toLowerCase(), ft=$("funderType").value;
  renderFunders((snapshot.funders||[]).filter(f=>(!ft||f.funder_type===ft)&&(!fq||JSON.stringify(f).toLowerCase().includes(fq))));
- $("updatedAt").textContent=snapshot.generated_at_ist?"Last scan "+fmtDate(snapshot.generated_at_ist):"Waiting for first scan";
+ $("updatedAt").textContent=snapshot.generated_at_ist?"Last scan "+fmtDateTime(snapshot.generated_at_ist):"Waiting for first scan";
  $("policyText").textContent=snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Unverified public-source discovery · primary-source review required";
 }
-async function load() {
- $("opportunityCards").innerHTML='<div class="empty">Refreshing opportunity snapshot…</div>';
+let lastRefreshAttemptAt=0, loadInFlight=false;
+async function load(quiet=false) {
+ if(loadInFlight)return;
+ loadInFlight=true;
+ lastRefreshAttemptAt=Date.now();
+ if(!quiet)$("opportunityCards").innerHTML='<div class="empty">Refreshing opportunity snapshot…</div>';
  try {
   const response=await fetch("opportunities.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok) throw new Error("opportunities.json HTTP "+response.status);
@@ -55,11 +60,20 @@ async function load() {
   if(!Array.isArray(snapshot.funders)) snapshot.funders=[];
   renderAll();
  } catch(error) {
-  $("opportunityCards").innerHTML='<div class="empty">Opportunity snapshot unavailable: '+esc(error.message)+'</div>';
-  $("feedSummary").textContent="Automated dataset could not be loaded.";
+  console.warn("Opportunity background refresh failed:",error);
+  if(!snapshot.opportunities.length){
+   $("opportunityCards").innerHTML='<div class="empty">Opportunity snapshot unavailable: '+esc(error.message)+'</div>';
+   $("feedSummary").textContent="Automated dataset could not be loaded.";
+  }
+ } finally {
+  loadInFlight=false;
  }
 }
 ["search","category","status","scope","onlyIndiaEligible","funderSearch","funderType"].forEach(id=>$(id).addEventListener(id==="search"||id==="funderSearch"?"input":"change",renderAll));
-$("refreshView").addEventListener("click",load);
-load();
+$("refreshView").addEventListener("click",()=>load(false));
+load(false);
+// Poll the latest published snapshot without resetting filters or reloading the page.
+const AUTO_REFRESH_MS=5*60*1000;
+setInterval(()=>{if(!document.hidden)load(true);},AUTO_REFRESH_MS);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastRefreshAttemptAt>=AUTO_REFRESH_MS)load(true);});
 })();
