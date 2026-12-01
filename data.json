@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01T08:05:46+05:30",
-  "data_note": "Automated discovery runs hourly through publicly indexed news and social search sources focused on India and international corporate CSR and philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
+  "updated_at": "2026-12-01T08:47:29+05:30",
+  "data_note": "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. Confirm each item on the funder/company/NGO/government primary source before relying on it. Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Named countries and funders are extracted only when explicitly stated in the headline/snippet. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data.",
   "records": [
     {
       "publication_date": "2026-11-30T22:30:37+05:30",
@@ -26,8 +26,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
       "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-30T17:30:04+05:30",
@@ -105,8 +105,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-28T17:01:56+05:30",
@@ -132,8 +132,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
       "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-28T01:47:53+05:30",
@@ -154,8 +154,8 @@
       "feed_region": "India",
       "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-27T20:32:28+05:30",
@@ -218,8 +218,8 @@
       "feed_region": "Global",
       "feed_query": "international NGO grant \"call for proposals\" deadline",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
-      "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-27T12:50:11+05:30",
@@ -240,8 +240,8 @@
       "feed_region": "India",
       "feed_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-27",
@@ -313,8 +313,8 @@
       "feed_region": "Global",
       "feed_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\"",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-26T18:33:32+05:30",
@@ -337,6 +337,34 @@
       "discovery_method": "Google News public RSS",
       "last_seen_at_utc": "2026-11-30T17:12:03+00:00",
       "last_seen_at_ist": "2026-11-30T22:42:03+05:30"
+    },
+    {
+      "publication_date": "2026-11-26T06:36:39+05:30",
+      "published_at_utc": "2026-11-26T01:06:39+00:00",
+      "funder": "Gates Foundation",
+      "recipient": "Not disclosed",
+      "programme": "Bill & Melinda Gates Foundation Commits $350 Million Nationally, Starting in Washington State, To Help Students Succeed in the Classroom - Gates Foundation",
+      "purpose": "Bill & Melinda Gates Foundation Commits $350 Million Nationally, Starting in Washington State, To Help Students Succeed in the Classroom Gates Foundation",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Corporate philanthropy",
+      "theme": "Not classified from headline",
+      "amount": "$350 Million",
+      "stage": "Committed",
+      "source_publication": "Gates Foundation",
+      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZDF3Um9lb1RvZWJGTW96X3gwWHdZWi13TldZMEdtRXhlaTFJOU9ZbTBKZ3g3dVBKakpMS3ZuZ0NrSkc5ZEZOVGVQMFhDa1ZyQ010azBIY3VUOUNFaHI4c1hWQ3F6UFZQMUNyRVI3ZWZXT1pnWnE1cWVhdl84NjQ0NHJoRTZMWFRaa3Z4TWZiT2lKLTBoUGJLTWNQNk4xVEFzbGxYQ0RTWUNhTXVtQUJXTE11Rnp4QldjUHc?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Corporate philanthropy",
+      "feed_query": "site:gatesfoundation.org grants request for proposals open call",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-26T03:58:00+05:30",
@@ -417,8 +445,8 @@
       "feed_region": "Global",
       "feed_query": "\"corporate foundation\" grants nonprofit funding",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-23T23:43:24+05:30",
@@ -444,8 +472,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T17:10:26+00:00",
       "first_seen_at_ist": "2026-11-30T22:40:26+05:30",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-22T09:33:07+05:30",
@@ -492,6 +520,34 @@
       "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
     },
     {
+      "publication_date": "2026-11-20T22:13:16+05:30",
+      "published_at_utc": "2026-11-20T16:43:16+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Grant Award: SRHR Funding for Research on Safe Abortion – Open Call for Proposals - Norad.no",
+      "purpose": "Grant Award: SRHR Funding for Research on Safe Abortion – Open Call for Proposals Norad.no",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Europe",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "Norad.no",
+      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU2xTVHNtMWNzTFBPeG5CSVhCLTREeWFJaUxQVkVrVmYycEVrcHdieWk1emhvSlNYaE0xTXlzdFZWUHRCdFhMM09qd2kxWGFzZl9rSW5IZGoxdFo5Zl9KSUJNcUxJbFdHdk5ab3ZlTl9VNi1Ddk5XQzhvbkVEUnV2S2hSNkpXLUNUTlprSWF6SWlWbW9EWlZWb1U5dE1BWEIxQUc5VF9pZ0pGcG1hR2J4R0J0ZHhBbFdOcFNvU1FwR3M0MmtLQlMtX1ROZVRicHFVUHROajFjRjlkbkk?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Europe",
+      "feed_query": "site:norad.no grants civil society call for proposals",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
+    },
+    {
       "publication_date": "2026-11-20T13:30:00+05:30",
       "published_at_utc": "2026-11-20T08:00:00+00:00",
       "funder": "Not disclosed",
@@ -532,8 +588,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-19T13:30:00+05:30",
@@ -574,8 +630,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-17T20:30:09+05:30",
@@ -636,8 +692,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-17T11:20:57+05:30",
@@ -700,8 +756,36 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
+    },
+    {
+      "publication_date": "2026-11-15T05:15:23+05:30",
+      "published_at_utc": "2026-11-14T23:45:23+00:00",
+      "funder": "Gates Foundation",
+      "recipient": "Not disclosed",
+      "programme": "Solutions Implementation Learning Grant RFP - Gates Foundation",
+      "purpose": "Solutions Implementation Learning Grant RFP Gates Foundation",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Corporate philanthropy",
+      "theme": "Education / skills",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "Gates Foundation",
+      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONXJGUzBzZEJUeXhYaVlfSkRZcFJhVldZV293T2IyWm4zMzhyVUJTZmVTSllqUllTcEpFWE9nd1BtUl9VRElLUEJ6TF9GLVZRUmZWbnJnQlZFSG83RmdpaUpMR0I1bk9SQXFSM2xrck05VmN2ZFlLLWtKeFlDdDdLSFNtR2RvX0ZzX0JEVXgtWGVKNjEzTlp3bFZWYVk0MmhQUW0tOUE0OVJ4VnN5R1haVVpPTHczLXRZeWc?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Corporate philanthropy",
+      "feed_query": "site:gatesfoundation.org grants request for proposals open call",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-11T13:30:00+05:30",
@@ -722,8 +806,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-11T01:31:51+05:30",
@@ -784,8 +868,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-09T13:30:00+05:30",
@@ -806,8 +890,36 @@
       "feed_region": "Global",
       "feed_query": "site:rockefellerfoundation.org (grant OR \"call for proposals\" OR funding opportunity)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
+    },
+    {
+      "publication_date": "2026-11-09T13:30:00+05:30",
+      "published_at_utc": "2026-11-09T08:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for proposals to support initiatives for the conservation, restoration and resilience of marine and coastal ecosystems in West Africa - European External Action Service (EEAS)",
+      "purpose": "Call for proposals to support initiatives for the conservation, restoration and resilience of marine and coastal ecosystems in West Africa European External Action Service (EEAS)",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Europe",
+      "theme": "Climate / environment",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "European External Action Service (EEAS)",
+      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOWXlLS3N5MW83WGx0dHVFSGtuVW9DZjFFX21mSVRtN3hQemxwaVBHZTlTb0dQSkp2S0hBc0h2Z2VPWEF1RW9JcF9CY0JVdzVPZ0o1OURFZEtWQlYyNzRVRVk4MldtUHp0VVN2U0ItTGp5S19tWEhXZ0JBYmxleWswaHpTcUdaS2NZaGx4SDVyaDZma1ktTFh5NzAwRFNDQ290Q3U4dWdNSWh3NkJKWFZXQ0VVcDdfM2JwZy1VN0FLU3B2UnFXcWk3LWJMWWx1bHBpLWltTHF5cEV4d1k?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Europe",
+      "feed_query": "site:eeas.europa.eu \"call for proposals\" NGO grant civil society",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-08T13:30:00+05:30",
@@ -828,8 +940,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-07T00:14:02+05:30",
@@ -850,8 +962,8 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-06T13:30:00+05:30",
@@ -872,8 +984,36 @@
       "feed_region": "Global",
       "feed_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
+    },
+    {
+      "publication_date": "2026-11-05T17:31:55+05:30",
+      "published_at_utc": "2026-11-05T12:01:55+00:00",
+      "funder": "Asian Development Bank",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Civil Society Program (CSP) for the 60th ADB Annual Meeting - Asian Development Bank",
+      "purpose": "Call for Proposals: Civil Society Program (CSP) for the 60th ADB Annual Meeting Asian Development Bank",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Asia Pacific",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "Asian Development Bank",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRElpeXh5Vl8zcE9vMzBjbEk3UkIxbU1oV29rY091aVFzYVpiNERfNlBySnZlWmhtZ05qZVhWTlIwNmZtVUZjMG1oLWxLTWx5MUZiTGdZTFF3V2FmZkw2azExLUoyV2FDY2hKR3NTNkVocHpRdUpBaTd6SEpOazliMVN1M0Z6bUVrNnBWcTBoUGhIZ2hDSE9z?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Asia Pacific",
+      "feed_query": "site:adb.org \"call for proposals\" civil society organisation grant",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-04T13:30:00+05:30",
@@ -896,6 +1036,62 @@
       "discovery_method": "Google News public RSS"
     },
     {
+      "publication_date": "2026-11-04T13:30:00+05:30",
+      "published_at_utc": "2026-11-04T08:00:00+00:00",
+      "funder": "European Commission",
+      "recipient": "Not disclosed",
+      "programme": "EU4Health Programme (EU4H) Call for proposals - European Commission",
+      "purpose": "EU4Health Programme (EU4H) Call for proposals European Commission",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Europe",
+      "theme": "Health / nutrition",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "European Commission",
+      "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTkNQcGR2eVF2dGo5WF9hbkczcTRqaml2MHUyXzhzdnh6cHFiSEpsRXpQVEtIazNaWllXekRBVHo2dUZPMmR3cVdLbWFndDhlQmNuOGt4MDJoQ25ZVVV3UWhnVFUzSW02ajNuYXlLNzNhei1NOUIxQzdKT2wzWm41a2poclA3SmU4bUp0SWxka015dklsNE9zUTlmQ3ItS05HM0hwM1RfVDZKME9nUVgxcWF1WV95YlZFem9SckQ2TGlrVkU?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Europe",
+      "feed_query": "site:ec.europa.eu/info/funding-tenders/opportunities calls for proposals grants NGO",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
+    },
+    {
+      "publication_date": "2026-11-03T13:39:41+05:30",
+      "published_at_utc": "2026-11-03T08:09:41+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Upcoming Call for Proposals for the Mountains of Central Asia Biodiversity Hotspot - Critical Ecosystem Partnership Fund (CEPF)",
+      "purpose": "Upcoming Call for Proposals for the Mountains of Central Asia Biodiversity Hotspot Critical Ecosystem Partnership Fund (CEPF)",
+      "country": "Not disclosed",
+      "geography": "Not disclosed",
+      "market_priority": "Rest of world",
+      "search_region": "Global - Africa",
+      "theme": "Climate / environment",
+      "amount": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "Critical Ecosystem Partnership Fund (CEPF)",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FV2xGMmNEWFFaLXNUYjFTWG84eFEwUHBLVEhwMTVDRjMwQTBKXzlaMmdxRmZBUXdBNmZ0R2dpd1hUUTJDd0FmUkxXS0N0QURuNkhDX0xfUEwtYnd6MEcxRTVKY1FfS1V2aWdPeHpZcTYxMDh3ZlRGYjdYWTVBLVE?oc=5",
+      "confidence": "Low — RSS discovery; primary-source verification pending",
+      "record_type": "Unverified lead",
+      "feed_region": "Global - Africa",
+      "feed_query": "site:cepf.net Africa call for proposals grants civil society",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "first_seen_at_ist": "2026-12-01T08:47:20+05:30",
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
+    },
+    {
       "publication_date": "2026-11-03T13:30:00+05:30",
       "published_at_utc": "2026-11-03T08:00:00+00:00",
       "funder": "Not disclosed",
@@ -914,8 +1110,8 @@
       "feed_region": "Global",
       "feed_query": "site:ifad.org (call for proposals OR NGO partner OR grant)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-02T19:10:48+05:30",
@@ -936,8 +1132,8 @@
       "feed_region": "Global",
       "feed_query": "site:unops.org (call for proposals OR implementing partner OR NGO)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-02T16:53:52+05:30",
@@ -980,8 +1176,8 @@
       "feed_region": "Global",
       "feed_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)",
       "discovery_method": "Google News public RSS",
-      "last_seen_at_utc": "2026-11-30T17:21:08+00:00",
-      "last_seen_at_ist": "2026-11-30T22:51:08+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     },
     {
       "publication_date": "2026-11-01T12:30:00+05:30",
@@ -1005,19 +1201,28 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-11-30T15:25:14+00:00",
       "first_seen_at_ist": "2026-11-30T20:55:14+05:30",
-      "last_seen_at_utc": "2026-12-01T02:35:42+00:00",
-      "last_seen_at_ist": "2026-12-01T08:05:42+05:30"
+      "last_seen_at_utc": "2026-12-01T03:17:20+00:00",
+      "last_seen_at_ist": "2026-12-01T08:47:20+05:30"
     }
   ],
-  "last_run_at": "2026-12-01T08:05:46+05:30",
+  "last_run_at": "2026-12-01T08:47:29+05:30",
   "automation": {
-    "method": "Public news / social search index",
-    "run_id": "46562242087",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46562242087",
+    "method": "Expanded global public search index with official-source targeting",
+    "run_id": "46567397189",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/46567397189",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
-    "feeds_configured": 69,
-    "news_search_feeds_configured": 69,
-    "feeds_succeeded": 69,
+    "feeds_configured": 173,
+    "news_search_feeds_configured": 173,
+    "coverage_regions": [
+      "India",
+      "Africa",
+      "Asia-Pacific",
+      "Europe",
+      "Latin America and Caribbean",
+      "Middle East and North Africa",
+      "Global climate/environment, UN/multilateral and corporate philanthropy"
+    ],
+    "feeds_succeeded": 173,
     "feed_errors": [],
     "feed_counts": [
       {
@@ -1136,7 +1341,7 @@
         "region": "Global",
         "query": "\"corporate foundation\" grants nonprofit funding",
         "source_type": "Public Notice",
-        "items_seen": 3,
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
@@ -1152,7 +1357,7 @@
         "region": "Global",
         "query": "\"call for proposals\" corporate foundation NGO",
         "source_type": "Public Notice",
-        "items_seen": 2,
+        "items_seen": 0,
         "new_items": 0,
         "error": null
       },
@@ -1160,7 +1365,7 @@
         "region": "Global",
         "query": "international NGO grant \"call for proposals\" deadline",
         "source_type": "Public Notice",
-        "items_seen": 0,
+        "items_seen": 1,
         "new_items": 0,
         "error": null
       },
@@ -1208,7 +1413,7 @@
         "region": "Global",
         "query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\"",
         "source_type": "Public Notice",
-        "items_seen": 1,
+        "items_seen": 0,
         "new_items": 0,
         "error": null
       },
@@ -1231,22 +1436,6 @@
       {
         "region": "Global",
         "query": "site:rabofoundation.com \"call for proposals\"",
-        "source_type": "Public Notice",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": null
-      },
-      {
-        "region": "Global",
-        "query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
-        "source_type": "Public Notice",
-        "items_seen": 1,
-        "new_items": 0,
-        "error": null
-      },
-      {
-        "region": "Global",
-        "query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)",
         "source_type": "Public Notice",
         "items_seen": 0,
         "new_items": 0,
@@ -1571,15 +1760,863 @@
         "items_seen": 0,
         "new_items": 0,
         "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:csrxchange.gov.in CSR NGO project proposals funding partners",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:csrxchange.gov.in \"Call for Proposals\" OR \"Expression of Interest\"",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:indianoil.in CSR NGO implementation partner project proposal",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:hindustanpetroleum.com CSR NGO project proposal RFP",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:moil.nic.in CSR NGO funding EOI RFP",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:nhpcindia.com CSR NGO project implementation proposal",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:recindia.nic.in CSR NGO grant proposal EOI",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:bhartifoundation.org grant partner NGO education call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:the/nudge.org NGO partnership RFP grant India",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:indiacsr.in NGO grant RFP CSR call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "site:csrbox.org India CSR RFP NGO funding call 2026",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "India",
+        "query": "India NGO grant CSR proposal call for applications December 2026",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "Africa NGO grants call for proposals civil society organisation 2026",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:awdf.org grants \"call for applications\" OR \"call for proposals\"",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:afdb.org \"call for proposals\" civil society grants",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:au.int grants call for proposals NGOs civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:cepf.net Africa call for proposals grants civil society",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:segalsfamilyfoundation.org funding grants apply NGO Africa",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:mastercardfdn.org call for proposals partner NGO Africa",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:africanwomensdevelopmentfund.org grant applications women organisations",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:tonyelumelufoundation.org application programme grant Africa",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:acbf-pact.org grants call civil society Africa",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:fundforafrica.org grant NGO call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:unwomen.org Africa \"call for proposals\" civil society",
+        "source_type": "Public Notice",
+        "items_seen": 2,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:undp.org Africa grant call CSO NGO funding opportunity",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Africa",
+        "query": "site:ifad.org Africa \"call for proposals\" rural development grant",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "Asia Pacific NGO grants call for proposals civil society 2026",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:aseanfoundation.org grant call for proposals NGO",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:asiafoundation.org grants \"call for proposals\" civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:apnic.foundation grant open call nonprofit Asia Pacific",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:jica.go.jp NGO grant scheme grassroots human security application",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:koica.go.kr civil society NGO partnership grant call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:dfat.gov.au \"Direct Aid Program\" grant NGO call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:ausconnect.dfat.gov.au opportunities CSO grants RFP",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:mfat.govt.nz contestable fund NGO grant applications",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:adb.org \"call for proposals\" civil society organisation grant",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:connect4impact.worldbank.org grant civil society community funding",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:pacificwomen.org grants open call civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "query": "site:asean.org funding call grants civil society organisations",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:ec.europa.eu/info/funding-tenders/opportunities calls for proposals grants NGO",
+        "source_type": "Public Notice",
+        "items_seen": 2,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:ukri.org/opportunity funding opportunities grant open call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:gov.uk/find-government-grants charities voluntary community grant",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:international-climate-initiative.com funding call proposals NGO",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:iki-small-grants.de call for proposals grants civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:eeas.europa.eu \"call for proposals\" NGO grant civil society",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:norad.no grants civil society call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:sida.se grants civil society organisations call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:danida.um.dk grants civil society call for applications",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:fondationdefrance.org appel à projets associations financement",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:opensocietyfoundations.org grants open call civil society Europe",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Europe",
+        "query": "site:coe.int grants NGOs call for proposals civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "Latin America Caribbean NGO grants call for proposals civil society 2026",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:iadb.org grants call for proposals civil society organisations",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:idblab.org call for proposals grant social innovation",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:caf.com convocatoria fondos organizaciones sociales desarrollo",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:fundacionavina.org convocatoria fondos organizaciones sociedad civil",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:bndes.gov.br edital socioambiental organizações sociais",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:femsa.com fundación convocatoria proyectos sociales",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:thegef.org Latin America small grants call civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:unwomen.org Americas \"call for proposals\" civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Latin America",
+        "query": "site:undp.org Latin America grant call NGO funding opportunity",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "Middle East North Africa NGO grants call for proposals civil society 2026",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "site:unwomen.org Arab States \"call for proposals\" civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "site:undp.org Arab States grant call NGO civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "site:afac.org grant call applications Arab culture civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "site:king-salman-hum.org grants NGO humanitarian support",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "site:alwaleedphilanthropies.org partnerships grants NGO",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "query": "site:abdulhameedshoman.com grants awards nonprofit community",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:unpartnerportal.org/landing/opportunities partnership opportunity NGO UNICEF UN Women UNHCR",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:grantplus.unops.org/funding-opportunity \"Funding Opportunities\" grant call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:procurement-notices.undp.org NGO implementing partner call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:unicef.org \"partnership opportunities\" civil society organisations call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:unfpa.org call for proposals NGO implementing partner",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:unhcr.org NGO partnership call for proposals implementing partner",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:wfp.org NGO partner call for proposals grants",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:unesco.org \"International Fund for Cultural Diversity\" call applications",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:unesco.org \"Participation Programme\" applications funding NGOs",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:undef.org apply grant civil society organisations call",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:grandchallenges.org open call grants applications",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:grandchallengescanada.org funding opportunities call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:idrc-crdi.ca funding opportunities call for proposals NGO",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:theglobalfund.org funding opportunity civil society community grant",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:rotary.org global grants application community development",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "query": "site:wellcome.org/grant-funding schemes funding call applications",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:thegef.org call for proposals small grants programme civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:csochallenge.org apply grant civil society environmental solutions",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:greenclimate.fund funding proposal call for proposals civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:adaptation-fund.org call for proposals NGO climate adaptation",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:blueactionfund.org call for proposals grants marine conservation",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:darwininitiative.org.uk grant call conservation applications",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:cepf.net call for proposals grants biodiversity civil society",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:climatejusticefund.org grants call for proposals grassroots",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:globalinnovation.fund open call funding applications social innovation",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Climate and environment",
+        "query": "site:amplifychange.org grants opportunity call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:mastercardfdn.org grants partner applications civil society",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:fordfoundation.org open call grants application opportunity",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:gatesfoundation.org grants request for proposals open call",
+        "source_type": "Public Notice",
+        "items_seen": 2,
+        "new_items": 2,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:rockefellerfoundation.org funding opportunity grants call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 1,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:packard.org grants call for proposals nonprofit",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:macfound.org grants open call nonprofit",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:ikeafoundation.org open call grants partners",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:legofoundation.com grant call for applications education",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:globalfundforchildren.org open call grants partners",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:google.org grants open call nonprofit organisations",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:cisco.com foundation grants nonprofit call for proposals",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "query": "site:walmart.org grants nonprofit applications open",
+        "source_type": "Public Notice",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": null
       }
     ],
-    "new_leads_added": 0,
-    "last_scan_new_leads_added": 0,
-    "peak_hourly_new_leads": 3,
+    "new_leads_added": 7,
+    "last_scan_new_leads_added": 7,
+    "peak_hourly_new_leads": 7,
     "first_seen_tracking_enabled": true,
     "removed_legacy_us_federal_grant_records": 0,
     "irrelevant_legacy_leads_pruned": 0,
-    "verification_policy": "Public news/social search results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source."
+    "verification_policy": "Public search-index results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source."
   },
   "data_repair_note": "Merged unique records across initial hourly refresh runs; generic grant-directory and donor-advice headlines were removed. All RSS-derived entries remain unverified pending primary-source review."
 }
