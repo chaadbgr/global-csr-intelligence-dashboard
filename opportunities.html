@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Opportunity Radar | Global CSR Intelligence</title>
+<style>
+:root{--bg:#050b14;--panel:#0b1726;--line:#18334c;--cyan:#5ce1e6;--text:#e7f1fa;--muted:#8ba4ba;--green:#6ce0ad;--amber:#f5c66a;--red:#ff8181}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#12304a 0,transparent 42%),linear-gradient(145deg,#050b14,#07111e 55%,#081522);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,Arial;min-height:100vh}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:1px solid var(--line);background:#07111fee;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;border:1px solid var(--cyan);border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-size:20px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}.brand h1{margin:1px 0;font-size:18px;letter-spacing:.6px}.subline{font-size:10px;color:#9db8cc;letter-spacing:.6px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}a,button{font:inherit}button,.btn{cursor:pointer;background:#10243a;color:var(--text);border:1px solid #24445f;border-radius:8px;padding:9px 12px;text-decoration:none}button:hover,.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+main{max-width:1500px;margin:auto;padding:24px 28px 52px}.hero{border:1px solid #1d4560;border-radius:14px;padding:22px;background:linear-gradient(120deg,#0c2235,#0c1a2b 72%);display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}.hero h2{font-size:26px;margin:4px 0 8px;line-height:1.2}.hero p{color:#a9bfce;margin:0;max-width:760px}.hero-tag{display:inline-flex;border:1px solid #286d55;color:#8ce5ba;padding:4px 8px;border-radius:5px;font-size:10px;letter-spacing:.7px;text-transform:uppercase}.hero-side{border-left:1px solid var(--line);padding-left:20px;color:#a8c2d3;font-size:12px}.hero-side strong{color:#e8f6ff}
+.notice{margin:14px 0;border:1px solid #66512c;background:#211d15;color:#f1d696;border-radius:9px;padding:12px 14px;font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0 24px}.kpi{background:linear-gradient(145deg,#10243a,#091523);border:1px solid #203e58;border-radius:10px;padding:13px}.kpi .label{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}.kpi .value{font-size:25px;font-weight:750;margin-top:5px;color:var(--cyan)}.kpi .note{font-size:10px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 12px}.sectionhead h2{font-size:12px;color:#a7c2d8;text-transform:uppercase;letter-spacing:1.7px;margin:0}.tiny{font-size:10px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:2fr 1.15fr 1.15fr 1fr;gap:9px;background:#0b1726;border:1px solid var(--line);padding:13px;border-radius:11px}.filters input,.filters select{width:100%;min-width:0;background:#10243a;color:var(--text);border:1px solid #24445f;border-radius:8px;padding:10px;font:inherit}.filters .wide{grid-column:1/-1;display:flex;gap:12px;align-items:center;color:#afc5d4;font-size:11px}.filters input[type=checkbox]{width:auto}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.op-card{background:linear-gradient(150deg,#0d1b2b,#091523);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.op-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.op-title{font-size:14px;font-weight:700;margin:2px 0 5px}.op-funder{font-size:10px;color:var(--cyan)}.tag{display:inline-block;padding:3px 7px;border:1px solid #28506b;border-radius:5px;color:#9ed8ea;font-size:9px;white-space:normal}.tag.open{border-color:#80652d;color:#f4cb7c}.tag.event{border-color:#68538a;color:#cbb4f3}.tag.closed{border-color:#764141;color:#ffaaaa}.tag.official{border-color:#286d55;color:#86e2bb}
+.op-meta{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.op-summary{color:#b4c6d3;font-size:11px;margin:8px 0 10px}.op-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.op-field{border:1px solid #18364d;background:#0a1928;border-radius:7px;padding:8px;font-size:10px;color:#9ab1c3;min-width:0}.op-field b{display:block;color:#d9eaf4;font-size:10px;margin-bottom:3px}.op-caveat{background:#211d15;border:1px solid #594827;color:#e4c98e;padding:8px 9px;border-radius:7px;font-size:10px}.op-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.op-links a{font-size:10px;color:var(--cyan);text-decoration:none}.empty{background:#0b1726;border:1px dashed #28465d;border-radius:10px;text-align:center;color:var(--muted);padding:28px;grid-column:1/-1}
+.directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.funder-card{background:#0b1a2a;border:1px solid #1b3a52;border-radius:10px;padding:12px;min-width:0}.funder-card h3{font-size:12px;margin:0 0 4px}.funder-card .focus{font-size:10px;color:#aac0ce;margin:5px 0}.funder-card .route{font-size:10px;color:#d0deea;margin:7px 0}.funder-card .note{font-size:9px;color:#e4c98e;background:#211d15;border:1px solid #594827;border-radius:6px;padding:7px}.funder-card a{display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px;text-decoration:none}.status-line{font-size:10px;color:var(--green);margin-top:5px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-side{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.kpis{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:1fr 1fr}.directory{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{padding:14px}.brand h1{font-size:16px}main{padding:15px}.hero{padding:16px}.hero h2{font-size:22px}.kpis{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.directory{grid-template-columns:1fr}.op-fields{grid-template-columns:1fr}}
+</style>
+<script src="opportunities.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>OPPORTUNITY RADAR</h1><div class="subline">INDIA FIRST · GLOBAL ACCESS · Created by Ashrujit Basu</div></div></div>
+ <div class="actions"><a class="btn" href="index.html">← Main dashboard</a><button id="refreshView" type="button">Reload data</button><span class="tiny" id="updatedAt">Loading automation status…</span></div>
+</header>
+<main>
+ <section class="hero">
+  <div><span class="hero-tag">India-first · International access</span><h2>Funding, global bids and philanthropic opportunities for Indian NGOs.</h2><p>One monitored workspace for Indian CSR, international grants, UN and multilateral procurement, consortium participation, major philanthropic foundations and charity fundraising events.</p></div>
+  <div class="hero-side"><strong>How the automation works</strong><br>Hourly public-source discovery + official Grants.gov registry ingestion. Every lead retains its source and last-seen timestamp. Search-index leads are not promoted to verified open calls without primary-source and eligibility review.</div>
+ </section>
+ <div class="notice"><strong>Verification rule:</strong> An unverified lead is not an open grant. A global call is not marked eligible for an Indian NGO until the official notice confirms applicant geography and participation rules. Charity dinners and galas are events, not grants.</div>
+ <section class="kpis">
+  <div class="kpi"><div class="label">Tracked leads</div><div class="value" id="totalCount">—</div><div class="note">Discovery records</div></div>
+  <div class="kpi"><div class="label">India-focused</div><div class="value" id="indiaCount">—</div><div class="note">India CSR and NGO leads</div></div>
+  <div class="kpi"><div class="label">Global bids</div><div class="value" id="bidCount">—</div><div class="note">Lead / partner route to verify</div></div>
+  <div class="kpi"><div class="label">Philanthropy</div><div class="value" id="philanthropyCount">—</div><div class="note">Major foundation leads</div></div>
+  <div class="kpi"><div class="label">Verified India-eligible</div><div class="value" id="verifiedCount">0</div><div class="note">Only after primary-source review</div></div>
+ </section>
+ <section>
+  <div class="sectionhead"><h2>01 / Live opportunity discovery feed</h2><span class="tiny" id="feedSummary">Waiting for the first automated scan…</span></div>
+  <div class="filters">
+   <input id="search" placeholder="Search funder, programme, theme, geography or keyword…">
+   <select id="category"><option value="">All opportunity categories</option><option value="india_csr">India CSR &amp; institutional funding</option><option value="india_global_grant">Global grants for Indian NGOs</option><option value="global_grant">Other international grants</option><option value="global_bid">International bids &amp; consortium roles</option><option value="major_philanthropy">Major philanthropic foundations</option><option value="charity_event">Charity dinners &amp; fundraising galas</option></select>
+   <select id="status"><option value="">All verification statuses</option><option value="potentially_open">Potentially open · verify source</option><option value="official_notice">Official registry notice · check eligibility</option><option value="needs_review">Unverified lead</option><option value="deadline_passed">Deadline may have passed</option><option value="forecast">Forecast / not yet open</option><option value="event_lead">Event lead · not a grant</option></select>
+   <select id="scope"><option value="">All geography / eligibility</option><option value="india">India-focused leads</option><option value="global">Global calls with Indian eligibility to verify</option></select>
+   <div class="wide"><input id="onlyIndiaEligible" type="checkbox"><label for="onlyIndiaEligible">Show only leads with India eligibility explicitly verified (this remains empty until primary-source verification)</label></div>
+  </div>
+  <div class="cards" id="opportunityCards"><div class="empty">Loading the opportunity snapshot…</div></div>
+ </section>
+ <section>
+  <div class="sectionhead"><h2>02 / Major philanthropies &amp; institutional funders</h2><span class="tiny" id="directoryCount">Loading directory…</span></div>
+  <div class="filters" style="grid-template-columns:2fr 1fr"><input id="funderSearch" placeholder="Search Gates, Rockefeller, Ford, Wellcome, Indian foundations…"><select id="funderType"><option value="">All funder types</option><option value="major_philanthropy">Major global philanthropy</option><option value="india_philanthropy">India-based philanthropy</option><option value="multilateral_bids">International grant / procurement portals</option><option value="charity_events">Charity event sources</option></select></div>
+  <div class="directory" id="funderDirectory"><div class="empty">Loading funder watchlist…</div></div>
+ </section>
+ <section>
+  <div class="sectionhead"><h2>03 / Participation and verification guide</h2></div>
+  <div class="op-card"><div class="op-fields">
+   <div class="op-field"><b>India CSR / foundations</b>Confirm registration form, 12A/12AB, 80G, CSR-1, audited accounts, years of experience and eligible project districts.</div>
+   <div class="op-field"><b>Global grants</b>Read the call document for eligible countries, legal entity requirements, bank/payment restrictions, FCRA implications and whether India-based NGOs may apply directly.</div>
+   <div class="op-field"><b>UN / international bids</b>Separate grants from procurement. Check supplier registration, past performance, lead-bidder rules, local partner requirements and subcontracting permissions.</div>
+   <div class="op-field"><b>Consortium opportunities</b>Verify lead applicant, partner roles, cost-sharing, geography, due diligence and consortium agreement before committing resources.</div>
+   <div class="op-field"><b>Charity dinners / galas</b>Check whether the event allows NGO beneficiary nomination, speaking slots, auction lots or implementation partnerships. Ticket access alone is not funding.</div>
+   <div class="op-field"><b>Major foundations</b>Many large philanthropies use invitation-led grantmaking. A funder watchlist is not an open application. Wait for a published call or official invitation route.</div>
+  </div></div>
+ </section>
+ <footer><span>Global CSR Intelligence · India First · Global Access</span><span id="policyText">Public-source discovery · source and eligibility caveats retained</span></footer>
+</main>
+</body></html>
