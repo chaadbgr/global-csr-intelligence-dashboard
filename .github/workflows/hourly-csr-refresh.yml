@@ -16,6 +16,12 @@ on:
 permissions:
   contents: write
 
+# Prevent simultaneous hourly, push-triggered and manually triggered refreshes
+# from racing while writing the shared data snapshots.
+concurrency:
+  group: global-csr-intelligence-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -47,16 +53,33 @@ jobs:
             echo "No data changes to commit."
           else
             git commit -m "Hourly CSR intelligence refresh"
-            # Retry safely if a simultaneous dashboard edit advances main during this run.
             pushed=false
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase origin/main
-              if git push origin HEAD:main; then
-                pushed=true
-                break
+              if git rebase origin/main; then
+                if git push origin HEAD:main; then
+                  pushed=true
+                  break
+                fi
+                echo "Push attempt ${attempt} was rejected by a concurrent update."
+              else
+                # A simultaneous edit to data.json or disbursements.json cannot be
+                # merged safely by replaying an old generated snapshot. Re-run from
+                # the newest main instead so manual/curated records are preserved.
+                echo "Rebase conflict detected; refreshing against latest main."
+                git rebase --abort || true
+                git reset --hard origin/main
+                python3 scripts/update_csr_feed.py
+                python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py
+                python3 scripts/check_disbursement_sources.py
+                git add data.json disbursements.json
+                if git diff --cached --quiet; then
+                  echo "Latest main already contains the refreshed snapshot."
+                  pushed=true
+                  break
+                fi
+                git commit -m "Hourly CSR intelligence refresh (rebased collection)"
               fi
-              echo "Push attempt ${attempt} did not succeed; retrying after sync."
               sleep $((attempt * 3))
             done
             if [ "$pushed" != "true" ]; then
