@@ -82,9 +82,10 @@ jobs:
                 git rebase --abort || true
                 git reset --hard origin/main
                 python3 scripts/update_csr_feed.py
-                python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py
+                python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py scripts/validate_dashboard_snapshots.py
                 python3 scripts/check_disbursement_sources.py
-                git add data.json disbursements.json opportunities.json
+                python3 scripts/validate_dashboard_snapshots.py
+                git add data.json disbursements.json opportunities.json dashboard_health.json
                 if git diff --cached --quiet; then
                   echo "Latest main already contains the refreshed snapshot."
                   pushed=true
