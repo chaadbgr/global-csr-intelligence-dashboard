@@ -1,0 +1,25 @@
+name: Validate Cloudflare CSR scheduler
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/scheduler/**"
+      - ".github/workflows/cloudflare-scheduler-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Validate JavaScript syntax
+        run: node --check cloudflare/scheduler/worker.js
+
+      - name: Validate Wrangler configuration and build without deploying
+        run: npx --yes wrangler@latest deploy --dry-run --outdir=/tmp/csr-scheduler-dry-run --config cloudflare/scheduler/wrangler.toml
