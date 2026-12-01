@@ -615,17 +615,18 @@ function renderFreshnessPanels(){
   const sectionHealth=(()=>{
    const health=window.dashboardHealth;
    if(!health||!Array.isArray(health.sections))return "";
-   const now=Date.now(),maxAgeMs=4*60*60*1000;
+   const now=Date.now(),maxAgeMs=90*60*1000; // Show a visible warning before the 80-minute watchdog retry threshold.
    const ageMs=value=>{const parsed=value?Date.parse(value):NaN;return Number.isFinite(parsed)?now-parsed:Infinity;};
    const manifestAge=ageMs(health.generated_at_utc);
-   const overall=manifestAge>maxAgeMs?"STALE":String(health.overall_status||"unknown").toUpperCase();
+   const overall=manifestAge>maxAgeMs?"STALE · RECOVERY CHECK":String(health.overall_status||"unknown").toUpperCase();
+   const staleNotice=manifestAge>maxAgeMs?'<br><span class="source-state offline"><b>UPDATE DELAYED:</b> Latest published snapshot is '+Math.max(1,Math.round(manifestAge/60000))+' minutes old. Automatic recovery is being checked; last published data is preserved.</span>':"";
    const statuses=health.sections.map(x=>{
     const stamp=x.updated_at||x.last_source_check||health.source_monitor?.checked_at_ist;
     const stale=ageMs(stamp)>maxAgeMs;
     const status=stale?"STALE":String(x.status||"unknown").replace(/_/g," ");
     return esc(x.name)+": "+esc(status);
    }).join(' · ');
-   return '<br><b>Section status ('+esc(overall)+'):</b> '+statuses;
+   return staleNotice+'<br><b>Section status ('+esc(overall)+'):</b> '+statuses;
   })();
   const rows=[...sources].sort((a,b)=>{
    const rank=x=>x.review_required?0:x.state==="unavailable"?1:2;
