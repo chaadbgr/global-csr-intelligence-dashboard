@@ -333,7 +333,8 @@ def infer_stage(text: str) -> str:
     if re.search(r"\b(committed|commitment of|pledged|pledges|will invest|commits? .* to)\b", t):
         return "Committed"
     return "Unclear"
-(text: str) -> str:
+
+def extract_amount(text: str) -> str:
     """Extract only a currency amount explicitly printed in the source text."""
     match = re.search(
         r"(US\$|USD|INR|Rs\.?|₹|EUR|€|GBP|£|\$)\s?[\d,]+(?:\.\d+)?(?:\s?(?:lakh|lakhs|crore|crores|million|billion|thousand))?",
@@ -739,6 +740,7 @@ def main() -> int:
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
         "feeds_configured": len(FEEDS),
         "news_search_feeds_configured": len(FEEDS),
+        "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "feed_errors": feed_errors,
         "feed_counts": feed_counts,
@@ -748,12 +750,12 @@ def main() -> int:
         "first_seen_tracking_enabled": True,
         "removed_legacy_us_federal_grant_records": removed_federal_grant_records,
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
-        "verification_policy": "Public news/social search results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
+        "verification_policy": "Public search-index results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
     }
     data["data_note"] = (
         "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
         "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
-        "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. "
+        "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Named countries and funders are extracted only when explicitly stated in the headline/snippet. "
         "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
         "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
     )
