@@ -1,0 +1,19 @@
+name = "global-csr-intelligence-scheduler"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "chaadbgr"
+GITHUB_REPO = "global-csr-intelligence-dashboard"
+GITHUB_WORKFLOW_FILE = "hourly-csr-refresh-v2.yml"
+GITHUB_REF = "main"
+DASHBOARD_HEALTH_URL = "https://chaadbgr.github.io/global-csr-intelligence-dashboard/dashboard_health.json"
+SUCCESS_WINDOW_MINUTES = "65"
+SNAPSHOT_WINDOW_MINUTES = "70"
+FAILURE_COOLDOWN_MINUTES = "30"
+
+[triggers]
+# Every 15 minutes: UTC :00, :15, :30, :45; India :30, :45, :00, :15.
+# The existing GitHub schedule is at :07 IST; this Worker detects a missed run shortly after.
+crons = ["0,15,30,45 * * * *"]
