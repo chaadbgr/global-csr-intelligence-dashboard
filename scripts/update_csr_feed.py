@@ -1127,7 +1127,9 @@ def write_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
     payload = build_opportunity_snapshot(records, scan_seen_at_utc, scan_seen_at_ist,
                                           successful_feeds, feed_errors, run_id, run_url)
     output = ROOT / "opportunities.json"
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary = output.with_suffix(output.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, output)
     return {"opportunities_retained": len(payload["opportunities"]), "category_counts": payload["counts"]}
 
 
@@ -1146,6 +1148,53 @@ def main() -> int:
     records = data.get("records", [])
     if not isinstance(records, list):
         raise ValueError("data.json 'records' must be an array")
+
+    # Expire old search-index leads so obsolete calls do not accumulate indefinitely.
+    # Curated/source-verified records are preserved; historical statistical data is handled separately.
+    stale_cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
+    expired_public_leads = 0
+    expired_grant_notices = 0
+
+    def record_timestamp(record: dict, *keys: str) -> datetime | None:
+        for key in keys:
+            raw = str(record.get(key, "") or "").strip()
+            if not raw:
+                continue
+            try:
+                parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                return parsed.astimezone(timezone.utc)
+            except ValueError:
+                try:
+                    return datetime.strptime(raw[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                except ValueError:
+                    continue
+        return None
+
+    fresh_records = []
+    grants_expiry_cutoff = datetime.now(timezone.utc).date() - timedelta(days=30)
+    for record in records:
+        if not isinstance(record, dict):
+            fresh_records.append(record)
+            continue
+        if record.get("record_type") == "Unverified lead":
+            published_at = record_timestamp(record, "published_at_utc", "publication_date", "first_seen_at_utc")
+            if published_at and published_at < stale_cutoff:
+                expired_public_leads += 1
+                continue
+        if record.get("record_type") == "Grant Notice":
+            deadline = parse_grants_gov_date(str(record.get("deadline", "")))
+            if deadline:
+                try:
+                    if datetime.strptime(deadline, "%Y-%m-%d").date() < grants_expiry_cutoff:
+                        expired_grant_notices += 1
+                        continue
+                except ValueError:
+                    pass
+        fresh_records.append(record)
+    records = fresh_records
+
     previous_automation = data.get("automation", {}) if isinstance(data.get("automation"), dict) else {}
     previous_peak_hourly_new_leads = max(
         0, int(previous_automation.get("peak_hourly_new_leads", 0) or 0)
@@ -1234,6 +1283,14 @@ def main() -> int:
         existing_records_by_key[key] = item
         discovered.append(item)
 
+    # Do not publish a new "fresh" snapshot when most public discovery feeds failed.
+    minimum_feeds_required = max(1, (len(FEEDS) + 1) // 2)
+    if successful_feeds < minimum_feeds_required:
+        raise RuntimeError(
+            f"Only {successful_feeds}/{len(FEEDS)} discovery feeds succeeded; "
+            f"at least {minimum_feeds_required} are required. Previous published snapshots are preserved."
+        )
+
     # Keep the newest discoveries while preserving the hand-curated starter snapshot.
     all_records = records + discovered
     all_records.sort(key=lambda r: r.get("publication_date", ""), reverse=True)
@@ -1255,6 +1312,9 @@ def main() -> int:
     )
     data["automation"] = {
         "method": "Expanded global public search index with official-source targeting",
+        "minimum_feeds_required_for_publish": minimum_feeds_required,
+        "stale_unverified_leads_pruned": expired_public_leads,
+        "expired_grant_notices_pruned": expired_grant_notices,
         "run_id": run_id,
         "run_url": run_url,
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
@@ -1284,7 +1344,9 @@ def main() -> int:
         "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
         "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
     )
-    DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    data_tmp = DATA_FILE.with_suffix(DATA_FILE.suffix + ".tmp")
+    data_tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(data_tmp, DATA_FILE)
     opportunity_stats = write_opportunity_snapshot(
         data["records"], scan_seen_at_utc, scan_seen_at_ist, successful_feeds,
         feed_errors, run_id, run_url
