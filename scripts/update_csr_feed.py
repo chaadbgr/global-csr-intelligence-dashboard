@@ -293,7 +293,7 @@ def is_actionable_funding_item(title: str, description: str, query: str = "") ->
     implementing_call = re.search(r"\b(call for proposals|call for applications|call for implementing partners|implementing partner|ngo partner|non.?profit|civil society|community organisation|community organization|grant support.call for proposal)\b", text)
     if supplier_procurement and not implementing_call:
         return False
-    charity_event_notice = re.search(r"\\b(charity dinner|charity gala|fundraising gala|benefit dinner|benefit auction|charity auction|philanthropy gala|donor gala)\\b", text)
+    charity_event_notice = re.search(r"\b(charity dinner|charity gala|fundraising gala|benefit dinner|benefit auction|charity auction|philanthropy gala|donor gala)\b", text)
     if "site:linkedin.com" in query.lower() or "site:facebook.com" in query.lower():
         social_open_call = re.search(r"\b(open call|call for proposals|call for applications|applications? (are )?open|apply now|request for proposal|\brfp\b|deadline|submissions? open|invites? applications)\b", text)
         social_target = re.search(r"\b(ngo|non.?profit|charity|civil society|community (?:group|organisation|organization)|implementing partner|women.led|youth.led|social enterprise|foundation|registered organisation|registered organization)\b", text)
@@ -982,15 +982,15 @@ def opportunity_category(record: dict) -> str:
     funder = str(record.get("funder", ""))
     text = f"{title} {desc} {query} {funder}".lower()
 
-    if re.search(r"\\b(charity dinner|charity gala|fundraising gala|benefit dinner|benefit auction|charity auction|philanthropy gala|donor gala)\\b", text):
+    if re.search(r"\b(charity dinner|charity gala|fundraising gala|benefit dinner|benefit auction|charity auction|philanthropy gala|donor gala)\b", text):
         return "charity_event"
-    if any(term in query.lower() for term in ("international bids", "ungm", "unpartnerportal", "consortium", "procurement")) or re.search(r"\\b(ungm|un partner portal|procurement notice|implementing partner|consortium partner|international tender)\\b", text):
+    if any(term in query.lower() for term in ("international bids", "ungm", "unpartnerportal", "consortium", "procurement")) or re.search(r"\b(ungm|un partner portal|procurement notice|implementing partner|consortium partner|international tender)\b", text):
         return "global_bid"
-    if any(term in query.lower() for term in ("global grants for indian ngos", "eligible countries", "indian ngo")) and re.search(r"\\b(global|international|cross.border|eligible countries|indian ngo)\\b", text):
+    if any(term in query.lower() for term in ("global grants for indian ngos", "eligible countries", "indian ngo")) and re.search(r"\b(global|international|cross.border|eligible countries|indian ngo)\b", text):
         return "india_global_grant"
     if any(term in query.lower() for term in ("major philanthropy", "billionaire", "family foundation")) or any(name in text for name in ("gates foundation", "bill & melinda gates", "rockefeller foundation", "ford foundation", "bezos earth fund", "bloomberg philanthropies", "macarthur foundation", "oak foundation", "packard foundation", "mastercard foundation", "wellcome", "skoll foundation", "ubs optimus")):
         return "major_philanthropy"
-    if str(record.get("country", "")).lower() == "india" or region == "India" or re.search(r"\\b(india|indian|bharat)\\b", text):
+    if str(record.get("country", "")).lower() == "india" or region == "India" or re.search(r"\b(india|indian|bharat)\b", text):
         return "india_csr"
     return "global_grant"
 
@@ -1127,7 +1127,7 @@ def write_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
     payload = build_opportunity_snapshot(records, scan_seen_at_utc, scan_seen_at_ist,
                                           successful_feeds, feed_errors, run_id, run_url)
     output = ROOT / "opportunities.json"
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"opportunities_retained": len(payload["opportunities"]), "category_counts": payload["counts"]}
 
 
