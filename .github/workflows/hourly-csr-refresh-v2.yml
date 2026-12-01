@@ -11,8 +11,8 @@ on:
       - "funder_directory.json"
       - ".github/workflows/hourly-csr-refresh-v2.yml"
   schedule:
-    # Re-registered hourly schedule at :17 UTC (:47 IST), away from the top of the hour.
-    - cron: "17 * * * *"
+    # Re-register at :37 UTC (:07 IST), away from the busiest start-of-hour window.
+    - cron: "37 * * * *"
   workflow_dispatch:
 
 permissions:
