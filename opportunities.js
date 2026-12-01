@@ -43,7 +43,12 @@ function renderAll() {
  $("verifiedCount").textContent=String(snapshot.verified_open_india_eligible||0);
  const fq=$("funderSearch").value.trim().toLowerCase(), ft=$("funderType").value;
  renderFunders((snapshot.funders||[]).filter(f=>(!ft||f.funder_type===ft)&&(!fq||JSON.stringify(f).toLowerCase().includes(fq))));
- $("updatedAt").textContent=snapshot.generated_at_ist?"Last scan "+fmtDateTime(snapshot.generated_at_ist):"Waiting for first scan";
+ const scanStamp=snapshot.generated_at_utc||snapshot.generated_at_ist||"";
+ const scanMs=scanStamp?Date.parse(scanStamp):NaN;
+ const scanStale=!Number.isFinite(scanMs)||Date.now()-scanMs>90*60*1000;
+ $("updatedAt").textContent=scanStale
+  ?"⚠ STALE · Automatic update delayed · last scan "+(snapshot.generated_at_ist?fmtDateTime(snapshot.generated_at_ist):"not recorded")
+  :"Last scan "+fmtDateTime(snapshot.generated_at_ist||snapshot.generated_at_utc)+" · automatic refresh active";
  $("policyText").textContent=snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Unverified public-source discovery · primary-source review required";
 }
 let lastRefreshAttemptAt=0, loadInFlight=false;
