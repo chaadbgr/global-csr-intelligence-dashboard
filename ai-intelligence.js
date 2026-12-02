@@ -52,7 +52,7 @@ async function connect(){
   applications=crm.applications||[];
   renderCrm();
   status("crmStatus","Private D1 connected","connected");
-  status("aiConnectionStatus","Connected · AI, D1 and admin verified","connected");
+  status("aiConnectionStatus","Connected · AI, D1 and admin verified","connected");window.dispatchEvent(new Event("ai-backend-connected"));
   help.textContent="Connection successful · Worker v"+d.version+" · "+applications.length+" CRM record(s) loaded. Token stays in this browser session.";
   output(node("div","ai-output-card","Backend connection successful. AI service, private database and admin authentication are ready."));
  }catch(e){

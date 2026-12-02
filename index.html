@@ -193,6 +193,8 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 </style>
 <link rel="stylesheet" href="proposal-mapping.css">
 <link rel="stylesheet" href="ai-intelligence.css">
+<link rel="stylesheet" href="private-funding-intelligence.css">
+<link rel="stylesheet" href="company-intelligence.css">
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
@@ -454,6 +456,115 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
    <div class="ai-crm-toolbar"><div class="pm-field"><label for="crmFilter">Filter by pipeline status</label><select id="crmFilter"><option value="">All applications</option><option value="lead">New leads</option><option value="assessment">Assessment</option><option value="matched">Matched</option><option value="drafting">DPR / proposal</option><option value="submitted">Submitted</option><option value="clarification">Clarification / follow-up</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="on_hold">On hold</option><option value="disbursed">Disbursed</option></select></div><span id="crmCount" class="tiny">No CRM records loaded.</span></div>
    <div id="crmApplicationList" class="ai-crm-list"><div class="pm-empty">Connect the private backend to load CRM records.</div></div>
    <p class="pm-legal-note">This first CRM version stores structured application metadata and notes only, not uploaded documents. Enable individual user access, privacy and retention controls before sharing with staff or NGOs.</p>
+  </section>
+  <section class="pm-section cii-panel" id="indiaCompanyIntelligence">
+   <div class="pfi-heading"><div><div class="ai-module-kicker">04 / INDIA COMPANY & DECISION INTELLIGENCE</div><h3>India Local Company Intelligence</h3><p class="cii-lead">Discover corporate CSR and philanthropy signals for grassroots NGOs. The AI reads official annual reports, company CSR pages, exchange filings and public disclosures to map regional priorities, historical grants, named public decision-makers, local project locations, implementation partners and evidence-backed decision patterns. Historical partner data is not represented as an open RFP; private thoughts are not inferred.</p></div><span id="ciiStatus" class="ai-state">Connect backend to load company database</span></div>
+   <div class="pfi-card">
+    <h4>Company discovery and private watchlist</h4>
+    <p class="pm-help">India-first records. Size is classified as Micro / Small / Medium only when current investment and turnover evidence supports the applicable MSME criteria. Missing financial evidence remains Unknown.</p>
+    <form id="ciiAddForm" class="pfi-form">
+     <div class="pfi-form-grid">
+      <div class="pfi-field"><label for="ciiNewName">Company name</label><input id="ciiNewName" required maxlength="220" placeholder="Local company / manufacturing group"></div>
+      <div class="pfi-field"><label for="ciiNewSector">Industry / sector</label><input id="ciiNewSector" maxlength="160" placeholder="Manufacturing, retail, logistics, IT"></div>
+      <div class="pfi-field"><label for="ciiNewCity">Headquarters city</label><input id="ciiNewCity" maxlength="100" placeholder="Kolkata / Howrah / Durgapur"></div>
+      <div class="pfi-field"><label for="ciiNewState">State</label><input id="ciiNewState" maxlength="100" value="West Bengal"></div>
+      <div class="pfi-field"><label for="ciiNewWebsite">Company website</label><input id="ciiNewWebsite" type="url" placeholder="https://company.in"></div>
+      <div class="pfi-field"><label for="ciiNewSource">Official CSR / annual report URL</label><input id="ciiNewSource" type="url" placeholder="https://company.in/csr or annual report"></div>
+     </div>
+     <div class="pfi-actions"><button id="ciiAddBtn" type="submit" class="pm-primary">Add company to proprietary database</button><button id="ciiRefresh" type="button" class="pm-secondary">Refresh company database</button></div>
+    </form>
+    <div class="cii-tools">
+     <div class="pfi-field"><label for="ciiSearch">Search companies, sectors and location</label><input id="ciiSearch" placeholder="Search company, district, sector…"></div>
+     <div class="pfi-field"><label for="ciiState">State / region</label><select id="ciiState"><option value="">All India</option><option>West Bengal</option><option>Jharkhand</option><option>Bihar</option><option>Odisha</option><option>Assam</option><option>Manipur</option><option>Tripura</option><option>Delhi</option><option>Maharashtra</option></select></div>
+     <div class="pfi-field"><label for="ciiSize">Company size (evidence-based)</label><select id="ciiSize"><option value="">All sizes</option><option value="micro">Micro</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="unknown">Unknown / not verified</option></select></div>
+    </div>
+    <div id="ciiCount" class="pfi-muted">Company records loading after backend connection.</div>
+    <div id="ciiCompanyList" class="cii-company-list"><div class="pm-empty">Connect the AI backend to load private company intelligence.</div></div>
+    <div id="ciiDetailPanel" class="cii-detail"><div class="pm-empty">Select “View evidence & decision patterns” on a company to inspect public signals, named decision-makers, partners and AI hypotheses.</div></div>
+    <div id="ciiMessage" class="pfi-message" aria-live="polite">No private company data is shown until the authenticated backend is connected.</div>
+    <p class="pfi-danger-note">Decision-maker intelligence uses names and roles published in official public records only. The engine does not access private communications or claim to know a person's undisclosed thoughts. “Likely next focus” is labelled as a low/medium-confidence hypothesis grounded in evidence, not a confirmed decision.</p>
+   </div>
+  </section>
+  <section class="pm-section pfi-panel" id="privateFundingIntelligence">
+   <div class="pfi-heading"><div><div class="ai-module-kicker">05 / PRIVATE INTELLIGENCE DATABASE</div><h3>Private Funding Intelligence Engine</h3><p class="pfi-lead">Direct portal monitoring, login-based notice capture, source-backed RFP extraction, client-specific profiles, historical versions and personalised matching. All records below are stored privately in Cloudflare D1 and are not published in the public dashboard dataset.</p></div><span id="pfiStatus" class="ai-state">Connect backend to load private vault</span></div>
+   <div class="pfi-grid">
+    <article class="pfi-card">
+     <h4>01 / Source Watchlist <span id="pfiSourceCount" class="pfi-muted">—</span></h4>
+     <p class="pm-help">Official funder pages and partnership portals. Public pages are scanned every six hours; login-based portals are kept manual-only.</p>
+     <form id="pfiSourceForm" class="pfi-form">
+      <div class="pfi-form-grid">
+       <div class="pfi-field"><label for="pfiSourceName">Portal / funder name</label><input id="pfiSourceName" required maxlength="180" placeholder="e.g. Corporate foundation"></div>
+       <div class="pfi-field"><label for="pfiSourceRegion">Region</label><select id="pfiSourceRegion"><option>India</option><option>Global</option><option>Asia-Pacific</option><option>Africa</option><option>Europe</option><option>Latin America</option></select></div>
+       <div class="pfi-field full"><label for="pfiSourceUrl">Official source URL (HTTPS)</label><input id="pfiSourceUrl" type="url" required placeholder="https://official-funder.org/opportunities"></div>
+       <div class="pfi-field"><label for="pfiSourceAccess">Access type</label><select id="pfiSourceAccess"><option value="public">Public page — auto scan</option><option value="portal_login">My login required — manual capture</option><option value="manual">Private / email / other — manual capture</option></select></div>
+       <div class="pfi-field"><label for="pfiSourceDescription">Internal note</label><input id="pfiSourceDescription" maxlength="400" placeholder="Programme, sector or access note"></div>
+      </div>
+      <div class="pfi-actions"><button type="submit" class="pm-primary">Add private source</button><button type="button" id="pfiScanBtn" class="pm-secondary">Scan public sources now</button></div>
+     </form>
+     <div id="pfiSourceList" class="pfi-source-list"><div class="pm-empty">Connect the backend to load the watchlist.</div></div>
+    </article>
+    <article class="pfi-card">
+     <h4>02 / Capture a Private RFP or Notice</h4>
+     <p class="pm-help">Paste text from a portal after signing in with your own authorised account, or provide a public HTML notice URL. For a PDF, copy its selectable text and paste it here.</p>
+     <form id="pfiCaptureForm" class="pfi-form">
+      <div class="pfi-field"><label for="pfiCaptureName">Source / funder name</label><input id="pfiCaptureName" maxlength="180" placeholder="e.g. SBI Foundation partner portal"></div>
+      <div class="pfi-field"><label for="pfiCaptureUrl">Original RFP / application URL</label><input id="pfiCaptureUrl" type="url" placeholder="https://..."></div>
+      <div class="pfi-field"><label for="pfiCaptureText">Notice / RFP text</label><textarea id="pfiCaptureText" maxlength="15000" placeholder="Paste the call title, eligibility, geography, budget, deadline and application instructions…" rows="7"></textarea></div>
+      <div class="pfi-actions"><button id="pfiCaptureBtn" type="submit" class="pm-primary">Extract and save privately</button></div>
+      <p class="pfi-danger-note">Do not paste passwords, OTPs, Aadhaar, PAN, bank details, private personal data or confidential documents you are not authorised to share. The AI will make its own notice-status decision from the submitted evidence.</p>
+     </form>
+    </article>
+    <article class="pfi-card">
+     <h4>03 / NGO & Client Profiles <span id="pfiProfileCount" class="pfi-muted">—</span></h4>
+     <p class="pm-help">Save separate profiles for each NGO/client. Matching uses themes, beneficiaries, states, budget, applicant type and FCRA status.</p>
+     <form id="pfiProfileForm" class="pfi-form">
+      <div class="pfi-form-grid">
+       <div class="pfi-field"><label for="pfiProfileName">Profile name</label><input id="pfiProfileName" required maxlength="140" placeholder="e.g. Manipur Health NGO"></div>
+       <div class="pfi-field"><label for="pfiOrgName">Organisation name</label><input id="pfiOrgName" required maxlength="180"></div>
+       <div class="pfi-field full"><label for="pfiProjectTitle">Project title</label><input id="pfiProjectTitle" maxlength="220"></div>
+       <div class="pfi-field full"><label for="pfiProjectSummary">Project concept / track record summary</label><textarea id="pfiProjectSummary" rows="4" maxlength="3000"></textarea></div>
+       <div class="pfi-field"><label for="pfiThemes">Themes (comma separated)</label><input id="pfiThemes" placeholder="Health, nutrition, WASH"></div>
+       <div class="pfi-field"><label for="pfiBeneficiaries">Beneficiaries</label><input id="pfiBeneficiaries" placeholder="Women, children, tribal groups"></div>
+       <div class="pfi-field"><label for="pfiStates">States / countries</label><input id="pfiStates" placeholder="Manipur, West Bengal"></div>
+       <div class="pfi-field"><label for="pfiDistricts">Districts</label><input id="pfiDistricts" placeholder="Churachandpur, Imphal West"></div>
+       <div class="pfi-field"><label for="pfiApplicantType">Applicant type</label><select id="pfiApplicantType"><option value="NGO">NGO</option><option value="Trust">Trust</option><option value="Society">Society</option><option value="Section 8 company">Section 8 company</option><option value="Academic institution">Academic institution</option><option value="Other">Other</option></select></div>
+       <div class="pfi-field"><label for="pfiFundingScope">Funding scope</label><select id="pfiFundingScope"><option value="national">India only</option><option value="both" selected>India + international</option><option value="international">International only</option></select></div>
+       <div class="pfi-field"><label for="pfiBudgetMin">Minimum budget (INR)</label><input id="pfiBudgetMin" type="number" min="0"></div>
+       <div class="pfi-field"><label for="pfiBudgetMax">Maximum budget (INR)</label><input id="pfiBudgetMax" type="number" min="0"></div>
+       <div class="pfi-field"><label for="pfiFcraStatus">FCRA status</label><select id="pfiFcraStatus"><option value="unknown">Not confirmed</option><option value="registered">FCRA registration</option><option value="prior">Prior permission</option><option value="none">No FCRA</option></select></div>
+       <div class="pfi-field"><label for="pfiFcraExpiry">FCRA expiry (if registered)</label><input id="pfiFcraExpiry" type="date"></div>
+       <div class="pfi-field"><label for="pfiPriorPermission">Prior permission active?</label><select id="pfiPriorPermission"><option value="">Not applicable / unknown</option><option value="yes">Yes</option><option value="no">No</option></select></div>       <div class="pfi-field"><label for="pfiRegistrationType">Registration type / legal form</label><input id="pfiRegistrationType" maxlength="100" placeholder="Public charitable trust / registered society / Section 8"></div>
+       <div class="pfi-field"><label for="pfiRegistrationDate">Registration date</label><input id="pfiRegistrationDate" type="date"></div>
+       <div class="pfi-field"><label for="pfiCsr1Status">CSR-1 status</label><select id="pfiCsr1Status"><option value="unknown">Unknown / not confirmed</option><option value="yes">Registered</option><option value="no">Not registered</option><option value="not_applicable">Not applicable</option></select></div>
+       <div class="pfi-field"><label for="pfiTwelveAStatus">12A / 12AB status</label><select id="pfiTwelveAStatus"><option value="unknown">Unknown / not confirmed</option><option value="yes">Active</option><option value="no">Not active</option><option value="not_applicable">Not applicable</option></select></div>
+       <div class="pfi-field"><label for="pfiEightyGStatus">80G status</label><select id="pfiEightyGStatus"><option value="unknown">Unknown / not confirmed</option><option value="yes">Active</option><option value="no">Not active</option><option value="not_applicable">Not applicable</option></select></div>
+       <div class="pfi-field"><label for="pfiDarpanStatus">NGO Darpan status</label><select id="pfiDarpanStatus"><option value="unknown">Unknown / not confirmed</option><option value="yes">Registered</option><option value="no">Not registered</option><option value="not_applicable">Not applicable</option></select></div>
+       <div class="pfi-field"><label for="pfiAuditedYears">Audited financial years available</label><input id="pfiAuditedYears" type="number" min="0" max="20" step="1" placeholder="e.g. 3"></div>
+       <div class="pfi-field full"><label for="pfiPastExperience">Past project experience (summary)</label><textarea id="pfiPastExperience" rows="3" maxlength="1600" placeholder="Relevant projects, locations, funders, amounts and outcomes; do not include confidential details."></textarea></div>
+       <div class="pfi-field full"><label for="pfiOrgDocumentsSummary">Organisation documents and evidence summary</label><textarea id="pfiOrgDocumentsSummary" rows="3" maxlength="1600" placeholder="Describe which registration certificates, CSR-1, 12A, 80G, Darpan and audit documents are available. Do not enter PAN, Aadhaar, bank details or document numbers."></textarea></div>
+      </div>
+      <div class="pfi-actions"><button type="submit" id="pfiSaveProfileBtn" class="pm-primary">Save private profile</button></div>
+     </form>
+    </article>
+    <article class="pfi-card">
+     <h4>04 / Personalised AI Opportunity Matching</h4>
+     <p class="pm-help">BGE-M3 retrieves relevant opportunities. GPT-OSS 120B autonomously decides Open / Closed / Rolling and Eligible / Ineligible / Insufficient information. Decisions are saved automatically when you save a profile, capture a notice or the scheduled scan finds changes.</p>
+     <div class="pfi-field"><label for="pfiProfileSelect">NGO / client profile</label><select id="pfiProfileSelect"><option value="">Create a profile first</option></select></div>
+     <p class="pfi-danger-note">No human approval step: the AI engine automatically reassesses this profile after each profile save, new opportunity capture and scheduled source refresh.</p>
+     <div id="pfiMatchResults" class="pfi-opportunities"><div class="pm-empty">AI eligibility verdicts load automatically when you select a saved profile.</div></div>
+    </article>
+    <article class="pfi-card" style="grid-column:1/-1">
+     <div class="pfi-heading"><div><h4>05 / Proprietary RFP & Grant Vault <span id="pfiVaultCount" class="pfi-muted">—</span></h4><p class="pm-help">Private records, source snapshots, autonomous AI status decisions and eligibility verdict history.</p></div><button type="button" id="pfiRefreshBtn" class="pm-secondary">Refresh private database</button></div>
+     <div class="pfi-toolbar">
+      <div class="pfi-field"><label for="pfiSearch">Search by RFP, funder, geography or theme</label><input id="pfiSearch" placeholder="Search your stored opportunities"></div>
+      <div class="pfi-field"><label for="pfiVerificationFilter">AI RFP status</label><select id="pfiVerificationFilter"><option value="">All AI decisions</option><option value="ai_verified_open">AI verified open</option><option value="ai_verified_rolling">AI verified rolling</option><option value="ai_verified_closed">AI verified closed</option><option value="ai_unverifiable">AI unverifiable</option><option value="discarded">AI discarded</option></select></div>
+     </div>
+     <div id="pfiOpportunityCount" class="pfi-muted">No records loaded.</div>
+     <div id="pfiOpportunityList" class="pfi-opportunities"><div class="pm-empty">Connect to load private RFP records.</div></div>
+    </article>
+   </div>
+   <div id="pfiMessage" class="pfi-message" aria-live="polite">Private funding intelligence is available after backend connection.</div>
+   <p class="pfi-danger-note">Only public pages are automatically scanned. For portals requiring a login, use your own authorised account and paste or capture the notice; this system does not bypass login, CAPTCHA, paywalls or portal restrictions. AI extraction is not legal due diligence and every opportunity must be checked against the original call.</p>
   </section>
  </div>
 </section>
@@ -975,5 +1086,7 @@ document.addEventListener("visibilitychange",()=>{
 </script>
 <script src="proposal-mapping.js" defer></script>
 <script src="ai-intelligence.js" defer></script>
+<script src="private-funding-intelligence.js" defer></script>
+<script src="company-intelligence-client.js" defer></script>
   <script src="back-to-top.js" defer></script>
 </body></html>

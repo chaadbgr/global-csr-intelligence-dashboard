@@ -1,0 +1,22 @@
+name = "ashrujit-csr-intelligence-api"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+workers_dev = true
+account_id = "30c62cfd21d3199246df64563a207cb4"
+
+[vars]
+ALLOWED_ORIGINS = "https://ashrujitadvisory.services,https://www.ashrujitadvisory.services"
+TEXT_MODEL = "@cf/openai/gpt-oss-120b"
+EMBEDDING_MODEL = "@cf/baai/bge-m3"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ashrujit-csr-intelligence"
+database_id = "9e4d6e85-a06b-4c54-a875-0bbd40511be2"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 * * * *"]

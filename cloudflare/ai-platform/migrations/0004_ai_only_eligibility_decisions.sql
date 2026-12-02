@@ -1,0 +1,10 @@
+ALTER TABLE funding_profile_matches ADD COLUMN eligibility_confidence TEXT NOT NULL DEFAULT 'low';
+ALTER TABLE funding_profile_matches ADD COLUMN eligibility_reason TEXT NOT NULL DEFAULT '';
+ALTER TABLE funding_profile_matches ADD COLUMN criteria_met_json TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE funding_profile_matches ADD COLUMN criteria_failed_json TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE funding_profile_matches ADD COLUMN missing_information_json TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE funding_profile_matches ADD COLUMN documents_to_prepare_json TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE funding_profile_matches ADD COLUMN questions_to_funder_json TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE funding_profile_matches ADD COLUMN source_decision TEXT NOT NULL DEFAULT 'unverifiable';
+ALTER TABLE funding_profile_matches ADD COLUMN decided_by_model TEXT NOT NULL DEFAULT '';
+ALTER TABLE funding_profile_matches ADD COLUMN decision_timestamp TEXT NOT NULL DEFAULT '';

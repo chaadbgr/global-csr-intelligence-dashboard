@@ -1,3 +1,5 @@
+import { companyRoute, scheduledCompanyScan } from "./company-intelligence.js";
+import { fundingRoute, scheduledFundingScan } from "./funding-intelligence.js";
 const DEFAULT_TEXT_MODEL="@cf/openai/gpt-oss-120b";
 const DEFAULT_EMBEDDING_MODEL="@cf/baai/bge-m3";
 const STATUSES=new Set(["lead","assessment","matched","drafting","submitted","clarification","approved","rejected","on_hold","disbursed"]);
@@ -66,10 +68,10 @@ async function crm(req,env,u){
  if(item){const id=decodeURIComponent(item[1]);if(req.method==="PATCH"){const v=validateCrm(await body(req),true),entries=Object.entries(v);if(!entries.length)throw new Error("No update fields supplied.");const sql="UPDATE applications SET "+entries.map(x=>x[0]+"=?").concat(["updated_at=?"]).join(",")+" WHERE id=?",values=entries.map(x=>x[1]).concat([new Date().toISOString(),id]);await env.DB.prepare(sql).bind.apply(null,values).run();return {ok:true};}if(req.method==="DELETE"){await env.DB.prepare("DELETE FROM application_activity WHERE application_id=?").bind(id).run();await env.DB.prepare("DELETE FROM applications WHERE id=?").bind(id).run();return {ok:true};}}
  return null;
 }
-export default {async fetch(req,env){
+export default {async scheduled(controller,env,ctx){const job=Promise.all([scheduledFundingScan(env),scheduledCompanyScan(env)]);if(ctx&&ctx.waitUntil)ctx.waitUntil(job);else await job;},async fetch(req,env){
  const u=new URL(req.url);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors(req,env)});
  if(u.pathname==="/api/health"&&req.method==="GET")return send(req,env,{ok:true,version:"0.1.0",database_ready:!!env.DB,ai_ready:!!env.AI,admin_configured:!!(env.APP_ADMIN_TOKEN&&env.APP_ADMIN_TOKEN.length>=32),text_model:env.TEXT_MODEL||DEFAULT_TEXT_MODEL,embedding_model:env.EMBEDDING_MODEL||DEFAULT_EMBEDDING_MODEL},200);
  if(!u.pathname.startsWith("/api/"))return send(req,env,{error:"Not found"},404);
  if(!await auth(req,env))return send(req,env,{error:"Unauthorised. Check APP_ADMIN_TOKEN."},401);
- try{if(u.pathname==="/api/ai/thematic"&&req.method==="POST")return send(req,env,await thematic(req,env),200);if(u.pathname==="/api/ai/spending"&&req.method==="POST")return send(req,env,await spending(req,env),200);if(u.pathname==="/api/ai/match"&&req.method==="POST")return send(req,env,await matches(req,env),200);if(u.pathname.startsWith("/api/crm/")){const v=await crm(req,env,u);if(v!==null)return send(req,env,v,200);}return send(req,env,{error:"API route not found"},404);}catch(e){return send(req,env,{error:text(e&&e.message||"Request failed",500)},400);}
+ try{if(u.pathname.startsWith("/api/funding/companies")){const v=await companyRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname.startsWith("/api/funding/")){const v=await fundingRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname==="/api/ai/thematic"&&req.method==="POST")return send(req,env,await thematic(req,env),200);if(u.pathname==="/api/ai/spending"&&req.method==="POST")return send(req,env,await spending(req,env),200);if(u.pathname==="/api/ai/match"&&req.method==="POST")return send(req,env,await matches(req,env),200);if(u.pathname.startsWith("/api/crm/")){const v=await crm(req,env,u);if(v!==null)return send(req,env,v,200);}return send(req,env,{error:"API route not found"},404);}catch(e){return send(req,env,{error:text(e&&e.message||"Request failed",500)},400);}
 }};
