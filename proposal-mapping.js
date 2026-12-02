@@ -178,7 +178,6 @@ function matchChannels(p){
 }
 function matchedRfps(p){
  return feedData.filter(isOpenDated)
- .filter(r=>{
  .map(r=>({r,fit:eligibleRfp(r,p)}))
  .filter(x=>x.fit&&x.fit.score>=60).sort((a,b)=>b.fit.score-a.fit.score).slice(0,15);
 }
