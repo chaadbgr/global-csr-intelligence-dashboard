@@ -19,6 +19,9 @@ on:
       - "proposal_channels.json"
       - "proposal-mapping.js"
       - "proposal-mapping.css"
+      - "ai-intelligence.js"
+      - "ai-intelligence.css"
+      - "cloudflare/ai-platform/**"
       - "README.md"
       - ".github/workflows/deploy.yml"
       - "assets/**"
@@ -55,6 +58,9 @@ jobs:
           PY
           node --check /tmp/dashboard.js
           node --check proposal-mapping.js
+          node --check ai-intelligence.js
+          cp cloudflare/ai-platform/src/index.js /tmp/ai-worker.mjs
+          node --check /tmp/ai-worker.mjs
           node --check opportunities.js
           node --check back-to-top.js
           python3 - <<'PY'
