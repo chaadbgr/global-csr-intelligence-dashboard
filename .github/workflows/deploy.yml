@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "about.html"
+      - "contact.html"
+      - "thank-you.html"
       - "back-to-top.js"
       - "opportunities.html"
       - "opportunities.js"
@@ -54,6 +57,16 @@ jobs:
           node --check proposal-mapping.js
           node --check opportunities.js
           node --check back-to-top.js
+          python3 - <<'PY'
+          from pathlib import Path
+          for page in ("about.html", "contact.html", "thank-you.html"):
+              if not Path(page).is_file():
+                  raise SystemExit(f"Required page missing: {page}")
+          contact = Path("contact.html").read_text(encoding="utf-8")
+          for required in ("ashrujit2026@outlook.com", "+91 70446 12407", "formsubmit.co", "Kolkata"):
+              if required not in contact:
+                  raise SystemExit(f"Contact page missing required item: {required}")
+          PY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

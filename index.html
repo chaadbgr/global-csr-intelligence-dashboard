@@ -196,7 +196,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
-<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a></nav>
+<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
 <section id="fundingTab" class="tab-panel">
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
@@ -886,7 +886,7 @@ function renderProposalChannels(data){
  [q,region,intake].forEach(el=>{if(el){if(el===q)el.oninput=render;else el.onchange=render;}});
  render();
 }
-document.querySelectorAll(".tab-button").forEach(button=>button.addEventListener("click",()=>{
+document.querySelectorAll("button.tab-button").forEach(button=>button.addEventListener("click",()=>{
  const target=button.getAttribute("data-tab-target");
  document.querySelectorAll(".tab-button").forEach(b=>b.classList.toggle("active",b===button));
  document.querySelectorAll(".tab-panel").forEach(panel=>panel.hidden=panel.id!==target);
