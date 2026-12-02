@@ -22,7 +22,50 @@ function renderMatches(d){const root=node("div","ai-output-card");root.append(no
 function candidates(s){const a=(s.rfps||[]).map(x=>{const r=x.record||{};return {id:x.id,kind:"rfp",title:r.programme||r.funder,funder:r.funder||"",summary:r.purpose||r.description||"",geography:r.geography||r.country||"",theme:r.theme||"",deadline:r.deadline||"",stage:r.stage||"",record_type:r.record_type||"",source_url:r.source_url||"",confidence:r.confidence||"",rules_score:x.fit.score||0,is_international:!!x.fit.intl};});const b=(s.channels||[]).map(x=>{const c=x.record||{};return {id:x.id,kind:"channel",title:c.name||"Proposal route",funder:c.organisation||"",summary:c.focus||c.eligibility||"",geography:c.geography||"",theme:(c.theme_tags||[]).join("; "),stage:c.intake_status||"",source_url:c.primary_url||"",rules_score:x.fit.score||0,is_international:c.geography==="International"};});return a.concat(b).filter(x=>x.source_url);}
 function renderCrm(){const host=$("crmApplicationList");host.replaceChildren();const filter=$("crmFilter").value,rows=applications.filter(x=>!filter||x.status===filter);$("crmCount").textContent=rows.length+" of "+applications.length+" records";if(!rows.length){host.append(node("div","pm-empty","No application records for this filter."));return;}rows.forEach(item=>{const card=node("article","ai-crm-card"),head=node("div","ai-crm-card-head"),title=node("div","");title.append(node("h4","",item.project_title||"Untitled project"));title.append(node("p","",(item.org_name||"NGO")+" · "+(item.funder||"Funder")));const meta=stages.find(s=>s[0]===item.status);head.append(title,node("span","ai-crm-pill",meta?meta[1]:item.status));card.append(head);card.append(node("p","",(item.deadline?"Deadline "+item.deadline:"No deadline")+" · "+(item.next_action?"Next: "+item.next_action:"No next action")));if(item.source_url){const a=node("a","ai-source","Official source ↗");a.href=item.source_url;a.target="_blank";a.rel="noopener noreferrer";card.append(a);}const controls=node("div","ai-crm-card-controls"),sel=node("select","");stages.forEach(s=>{const o=node("option","",s[1]);o.value=s[0];sel.append(o);});sel.value=item.status;const save=node("button","pm-secondary","Update status");save.type="button";save.addEventListener("click",async()=>{try{await api("/api/crm/applications/"+encodeURIComponent(item.id),{status:sel.value},"PATCH");await loadCrm();}catch(e){status("crmStatus",e.message,"error");}});controls.append(sel,save);card.append(controls);host.append(card);});}
 async function loadCrm(){status("crmStatus","Loading private CRM");try{const d=await api("/api/crm/applications",undefined,"GET");applications=d.applications||[];status("crmStatus","Private D1 connected","connected");renderCrm();}catch(e){status("crmStatus",e.message,"error");$("crmApplicationList").replaceChildren(node("div","ai-error",e.message));}}
-async function connect(){const u=base(),k=key();if(!u||!k){status("aiConnectionStatus","Worker URL and token required","error");return;}localStorage.setItem(apiKey,u);sessionStorage.setItem(tokenKey,k);try{const r=await fetch(u+"/api/health",{cache:"no-store"}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Health check failed");status("aiConnectionStatus",d.ai_ready&&d.database_ready?"AI and D1 connected":"Worker reachable; check AI/D1 bindings","connected");$("aiConfigHelp").textContent="Worker version "+d.version+". Admin token stays in this browser session.";await loadCrm();}catch(e){status("aiConnectionStatus",e.message,"error");$("aiConfigHelp").textContent="Check Worker URL, CORS, AI/D1 bindings and APP_ADMIN_TOKEN secret.";}}
+async function connect(){
+ const btn=$("aiConnectBtn"),label="Connect & check backend",u=base(),k=key(),help=$("aiConfigHelp");
+ if(!u||!k){
+  const message="Worker URL and admin token required. Enter both fields above.";
+  status("aiConnectionStatus",message,"error");
+  help.textContent=message;
+  output(node("div","ai-error",message));
+  return;
+ }
+ try{
+  localStorage.setItem(apiKey,u);
+  sessionStorage.setItem(tokenKey,k);
+  btn.disabled=true;
+  btn.textContent="Connecting…";
+  status("aiConnectionStatus","Checking Worker and authentication…","loading");
+  help.textContent="Contacting Cloudflare Worker and verifying the private CRM connection.";
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  let r,d;
+  try{
+   r=await fetch(u+"/api/health",{headers:{"Authorization":"Bearer "+k},cache:"no-store",signal:controller.signal});
+   d=await r.json().catch(()=>({error:"Worker returned an invalid response."}));
+  }finally{clearTimeout(timer);}
+  if(!r.ok||!d.ok)throw new Error(d.error||("Worker health check failed (HTTP "+r.status+")."));
+  if(!d.admin_configured)throw new Error("Worker is online, but APP_ADMIN_TOKEN is not configured in Cloudflare.");
+  if(!d.ai_ready||!d.database_ready)throw new Error("Worker is online, but the AI or D1 binding is not ready.");
+  status("aiConnectionStatus","Worker online · checking private CRM…","loading");
+  const crm=await api("/api/crm/applications",undefined,"GET");
+  applications=crm.applications||[];
+  renderCrm();
+  status("crmStatus","Private D1 connected","connected");
+  status("aiConnectionStatus","Connected · AI, D1 and admin verified","connected");
+  help.textContent="Connection successful · Worker v"+d.version+" · "+applications.length+" CRM record(s) loaded. Token stays in this browser session.";
+  output(node("div","ai-output-card","Backend connection successful. AI service, private database and admin authentication are ready."));
+ }catch(e){
+  const message=e&&e.name==="AbortError"?"Connection timed out after 15 seconds. Check the Worker URL and network.":(e&&e.message||"Connection failed.");
+  status("aiConnectionStatus",message,"error");
+  status("crmStatus","CRM connection not verified","error");
+  help.textContent="Connection failed: "+message;
+  output(node("div","ai-error",message));
+ }finally{
+  btn.disabled=false;
+  btn.textContent=label;
+ }
+}
 function init(){if(!$("aiIntelligenceSuite"))return;$("aiApiBase").value=localStorage.getItem(apiKey)||"";$("aiAdminToken").value=sessionStorage.getItem(tokenKey)||"";$("aiConnectBtn").addEventListener("click",connect);$("aiClearTokenBtn").addEventListener("click",()=>{sessionStorage.removeItem(tokenKey);$("aiAdminToken").value="";status("aiConnectionStatus","Session token cleared");$("crmApplicationList").replaceChildren(node("div","pm-empty","Reconnect to load private CRM records."));});$("aiThematicBtn").addEventListener("click",async()=>{try{await load();await run($("aiThematicBtn"),"/api/ai/thematic",{profile:profile(),evidence:sourceEvidence(),spendingData:spendPayload()},"Analyse thematic priorities",renderThematic);}catch(e){output(node("div","ai-error",e.message));}});$("aiSpendingBtn").addEventListener("click",async()=>{try{await load();const leads=records.filter(r=>/disbursed|actual expenditure|spent|released/i.test(String(r.stage||""))&&!/unverified lead/i.test(String(r.record_type||""))).slice(0,25);await run($("aiSpendingBtn"),"/api/ai/spending",{spendingData:spendPayload(),reportedDisbursementLeads:leads},"Analyse spending patterns",renderSpending);}catch(e){output(node("div","ai-error",e.message));}});$("aiMatchBtn").addEventListener("click",async()=>{try{const snap=window.getProposalMatchSnapshot?window.getProposalMatchSnapshot():null;if(!snap)throw new Error("Complete and submit the NGO profile first.");await run($("aiMatchBtn"),"/api/ai/match",{profile:snap.profile,candidates:candidates(snap)},"Enhance latest proposal matches",renderMatches);}catch(e){output(node("div","ai-error",e.message));}});$("crmApplicationForm").addEventListener("submit",async e=>{e.preventDefault();const p={org_name:$("crmOrgName").value.trim(),project_title:$("crmProjectTitle").value.trim(),funder:$("crmFunder").value.trim(),opportunity_title:$("crmOpportunity").value.trim(),status:$("crmStatusSelect").value,requested_amount:$("crmAmount").value?Number($("crmAmount").value):null,currency:"INR",deadline:$("crmDeadline").value||null,source_url:$("crmSourceUrl").value.trim(),next_action:$("crmNextAction").value.trim(),next_action_date:$("crmNextDate").value||null,notes:$("crmNotes").value.trim()};if(!p.org_name||!p.project_title||!p.funder){status("crmStatus","NGO, project and funder are required","error");return;}try{await api("/api/crm/applications",p,"POST");$("crmApplicationForm").reset();status("crmStatus","Saved to private CRM","connected");await loadCrm();}catch(err){status("crmStatus",err.message,"error");}});$("crmResetBtn").addEventListener("click",()=>$("crmApplicationForm").reset());$("crmRefreshBtn").addEventListener("click",loadCrm);$("crmFilter").addEventListener("change",renderCrm);$("aiApiBase").addEventListener("change",()=>localStorage.setItem(apiKey,base()));if(base())status("aiConnectionStatus","Worker URL saved · connect to verify");}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
