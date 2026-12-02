@@ -1,0 +1,18 @@
+name = "ashrujit-csr-intelligence-api"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://ashrujitadvisory.services,https://www.ashrujitadvisory.services"
+TEXT_MODEL = "@cf/openai/gpt-oss-120b"
+EMBEDDING_MODEL = "@cf/baai/bge-m3"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ashrujit-csr-intelligence"
+database_id = "REPLACE_WITH_DATABASE_ID"
+migrations_dir = "migrations"
