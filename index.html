@@ -199,7 +199,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
-<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
+<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="#indiaCompanyIntelligence" style="text-decoration:none;display:inline-block">Company Intelligence</a><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
 <section id="fundingTab" class="tab-panel">
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
@@ -1089,4 +1089,41 @@ document.addEventListener("visibilitychange",()=>{
 <script src="private-funding-intelligence.js" defer></script>
 <script src="company-intelligence-client.js" defer></script>
   <script src="back-to-top.js" defer></script>
+
+<script>
+(function(){
+  function activateHashTarget(){
+    var id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch(e) { return; }
+    if(!id) return;
+    var target = document.getElementById(id);
+    if(!target) return;
+    var panel = target.closest ? target.closest(".tab-panel") : null;
+    if(panel){
+      document.querySelectorAll(".tab-panel").forEach(function(p){ p.hidden = p !== panel; });
+      document.querySelectorAll(".tab-button[data-tab-target]").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-tab-target") === panel.id);
+      });
+    }
+    target.style.scrollMarginTop = "112px";
+    window.requestAnimationFrame(function(){
+      target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  }
+  document.addEventListener("DOMContentLoaded", activateHashTarget);
+  window.addEventListener("hashchange", activateHashTarget);
+  document.addEventListener("click", function(event){
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if(!link) return;
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch(e) { return; }
+    if(url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+    if(url.hash === window.location.hash){
+      event.preventDefault();
+      activateHashTarget();
+    }
+  });
+})();
+</script>
+
 </body></html>
