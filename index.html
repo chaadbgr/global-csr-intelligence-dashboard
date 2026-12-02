@@ -192,6 +192,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 </style>
 <link rel="stylesheet" href="proposal-mapping.css">
+<link rel="stylesheet" href="ai-intelligence.css">
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
@@ -322,11 +323,6 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
  <div class="sectionhead"><h2>17 / NGO Proposal Mapping</h2><span class="tiny">Personalised National + International eligibility screening</span></div>
  <div class="pm-intro"><strong>Find funding routes that fit your NGO—not a generic list.</strong><br>Complete the profile below or import an NGO profile file. Proposal Mapping compares your legal readiness, FCRA status, themes, proven experience, geography, beneficiaries and budget against the dashboard’s proposal channels and dated funding notices. It ranks the closest matches and explains why they fit.</div>
 
- <div class="pm-section" id="pmRkRungtaPresetCard" style="margin:0 0 14px">
-  <div class="pm-card-top"><div><h3>Client file preloaded · R K Rungta Charitable Trust</h3><p class="pm-help">Profile prepared from the 12 documents supplied in this chat. The public dashboard stores only the organisation name, high-level eligibility flags and programme themes—not PAN, bank/account details, FDR values, individual identifiers or document files.</p></div><span class="pm-status live">National only · No FCRA</span></div>
-  <div class="pm-gap"><strong>Document review summary:</strong> Trust Deed and PAN provided; 12AB order shown through AY 2026–27; the only 80G order supplied is provisional through AY 2024–25; CSR-1 and NGO Darpan proof not found in the upload; audited statements supplied for FY 2022–23 and FY 2023–24, but more recent accounts and project/beneficiary outcome reports were not supplied. Trust Deed objects are not treated as proof of delivered programmes. <strong>Privacy:</strong> this is a public website; the NGO name and summary flags below are visible to anyone with the link. Obtain the client’s permission before sharing this page. No PAN number, bank statement, FDR value or personal identifiers are displayed.</div>
-  <div class="pm-actions"><button type="button" class="pm-primary" id="pmLoadRkRungta">Load this NGO profile &amp; show funding matches →</button><span class="pm-legal-note" id="pmRkProfileStatus">Profile ready · matching starts after funding data loads</span></div>
- </div>
  <div class="pm-layout">
   <form id="proposalMappingForm" class="pm-form">
    <div class="pm-section">
@@ -346,7 +342,6 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
     <h3>02 · Thematic areas &amp; beneficiaries</h3>
     <p class="pm-help">Select only themes where your NGO has actual programme experience, staff or documented outcomes—not only future interest.</p>
     <div class="pm-label">Thematic experience (select one or more) *</div><div id="pmThemeChoices" class="pm-choice-grid"></div>
-    <div class="pm-gap" id="pmRkThemeEvidenceNote" hidden>এই client profile-এ নির্বাচিত thematic area Trust Deed-এর objects ও ITR project classification থেকে নেওয়া; এগুলো verified implementation experience বা beneficiary outcome-এর প্রমাণ নয়।</div>
     <div class="pm-divider"></div>
     <div class="pm-label">Primary beneficiary groups</div><div id="pmBeneficiaryChoices" class="pm-choice-grid"></div>
    </div>
@@ -426,6 +421,41 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
   </aside>
  </div>
  <div id="pmResults" class="pm-results" hidden></div>
+
+ <div class="ai-suite" id="aiIntelligenceSuite">
+  <div class="sectionhead"><h2>18 / AI Intelligence Layer</h2><span class="tiny">Multilingual machine-learning analysis · source-grounded reasoning</span></div>
+  <div class="pm-intro"><strong>AI-assisted CSR intelligence, connected to the current datasets.</strong><br>AI analyses funding themes, corporate spend signals and proposal fit. Statutory eligibility and FCRA remain governed by deterministic screening rules—not AI guesses.</div>
+  <section class="pm-section ai-config">
+   <div class="ai-config-head"><div><h3>Secure AI connection</h3><p class="pm-help">Enter the deployed Cloudflare Worker URL and private admin token stored as APP_ADMIN_TOKEN. The token stays in this browser session only.</p></div><span id="aiConnectionStatus" class="ai-state">Backend not connected</span></div>
+   <div class="ai-config-grid"><div class="pm-field"><label for="aiApiBase">Cloudflare Worker API URL</label><input id="aiApiBase" type="url" placeholder="https://your-worker.workers.dev"></div><div class="pm-field"><label for="aiAdminToken">Private admin token</label><input id="aiAdminToken" type="password" autocomplete="off"></div></div>
+   <div class="pm-actions" style="margin-top:10px"><button type="button" class="pm-primary" id="aiConnectBtn">Connect &amp; check backend</button><button type="button" class="pm-secondary" id="aiClearTokenBtn">Clear session token</button><span id="aiConfigHelp" class="pm-legal-note">No AI request is sent until you connect.</span></div>
+  </section>
+  <div class="ai-module-grid">
+   <article class="pm-section ai-module"><div class="ai-module-kicker">01 · THEMATIC INTELLIGENCE</div><h3>AI thematic priorities</h3><p class="pm-help">Analyse the NGO concept against MCA sector allocations, company spend signals, funder priorities and dated source-linked opportunities.</p><button class="pm-primary" type="button" id="aiThematicBtn">Analyse thematic priorities</button></article>
+   <article class="pm-section ai-module"><div class="ai-module-kicker">02 · SPENDING INTELLIGENCE</div><h3>Corporate spending analysis</h3><p class="pm-help">Interpret sector allocation, company-level reported spend and country indicators without combining incompatible measures.</p><button class="pm-primary" type="button" id="aiSpendingBtn">Analyse spending patterns</button></article>
+   <article class="pm-section ai-module"><div class="ai-module-kicker">03 · SEMANTIC PROPOSAL MATCHING</div><h3>AI match ranking</h3><p class="pm-help">Use multilingual BGE-M3 embeddings to rank only the opportunities already passed by the rules-based eligibility screen.</p><button class="pm-primary" type="button" id="aiMatchBtn">Enhance latest proposal matches</button></article>
+  </div>
+  <div id="aiAnalysisOutput" class="ai-output" aria-live="polite"><div class="pm-empty">Connect the backend, complete the NGO profile and run an AI analysis to view source-linked results.</div></div>
+  <section class="pm-section ai-crm" id="fundingApplicationCrm">
+   <div class="ai-config-head"><div><div class="ai-module-kicker">04 · PRIVATE WORKSPACE</div><h3>Funding Application CRM</h3><p class="pm-help">Track NGO leads, project assessment, matched funding, DPR preparation, submissions, follow-ups, approvals and disbursements in private D1 storage.</p></div><span id="crmStatus" class="ai-state">Backend required</span></div>
+   <form id="crmApplicationForm" class="ai-crm-form"><div class="pm-fields">
+    <div class="pm-field"><label for="crmOrgName">NGO / client organisation *</label><input id="crmOrgName" required maxlength="180"></div>
+    <div class="pm-field"><label for="crmProjectTitle">Project title *</label><input id="crmProjectTitle" required maxlength="220"></div>
+    <div class="pm-field"><label for="crmFunder">Company / foundation / funder *</label><input id="crmFunder" required maxlength="180"></div>
+    <div class="pm-field"><label for="crmOpportunity">Opportunity / application</label><input id="crmOpportunity" maxlength="240"></div>
+    <div class="pm-field"><label for="crmStatusSelect">Pipeline status</label><select id="crmStatusSelect"><option value="lead">New NGO / client lead</option><option value="assessment">Project assessment</option><option value="matched">Funding opportunity matched</option><option value="drafting">DPR / proposal preparation</option><option value="submitted">Submitted</option><option value="clarification">Company follow-up / clarification</option><option value="approved">Approved / sanctioned</option><option value="rejected">Rejected</option><option value="on_hold">On hold</option><option value="disbursed">Disbursement tracking</option></select></div>
+    <div class="pm-field"><label for="crmAmount">Amount requested (INR)</label><input id="crmAmount" type="number" min="0" step="0.01"></div>
+    <div class="pm-field"><label for="crmDeadline">Deadline</label><input id="crmDeadline" type="date"></div>
+    <div class="pm-field"><label for="crmSourceUrl">Official source / application URL</label><input id="crmSourceUrl" type="url"></div>
+    <div class="pm-field"><label for="crmNextAction">Next action</label><input id="crmNextAction" maxlength="240"></div>
+    <div class="pm-field"><label for="crmNextDate">Next action date</label><input id="crmNextDate" type="date"></div>
+    <div class="pm-field full"><label for="crmNotes">Internal notes (do not enter PAN, Aadhaar, bank details or passwords)</label><textarea id="crmNotes" maxlength="5000"></textarea></div>
+   </div><div class="pm-actions"><button class="pm-primary" type="submit" id="crmSaveBtn">Save application record</button><button class="pm-secondary" type="button" id="crmResetBtn">Clear form</button><button class="pm-secondary" type="button" id="crmRefreshBtn">Refresh CRM</button></div></form>
+   <div class="ai-crm-toolbar"><div class="pm-field"><label for="crmFilter">Filter by pipeline status</label><select id="crmFilter"><option value="">All applications</option><option value="lead">New leads</option><option value="assessment">Assessment</option><option value="matched">Matched</option><option value="drafting">DPR / proposal</option><option value="submitted">Submitted</option><option value="clarification">Clarification / follow-up</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="on_hold">On hold</option><option value="disbursed">Disbursed</option></select></div><span id="crmCount" class="tiny">No CRM records loaded.</span></div>
+   <div id="crmApplicationList" class="ai-crm-list"><div class="pm-empty">Connect the private backend to load CRM records.</div></div>
+   <p class="pm-legal-note">This first CRM version stores structured application metadata and notes only, not uploaded documents. Enable individual user access, privacy and retention controls before sharing with staff or NGOs.</p>
+  </section>
+ </div>
 </section>
 
 <div class="footer"><span><strong style="color:var(--cyan)">ASHRUJIT BASU</strong> · LAWYER &amp; CSR CONSULTANT · DEVELOPER OF THIS INTELLIGENCE DASHBOARD</span><span>Global CSR intelligence · Hourly public-source monitoring · Source health and verification status</span></div>
@@ -944,5 +974,6 @@ document.addEventListener("visibilitychange",()=>{
 
 </script>
 <script src="proposal-mapping.js" defer></script>
+<script src="ai-intelligence.js" defer></script>
   <script src="back-to-top.js" defer></script>
 </body></html>

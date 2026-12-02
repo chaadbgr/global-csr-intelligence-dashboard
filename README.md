@@ -184,3 +184,8 @@ The directory is checked against official pages and manually maintained. The hou
 
 The country and thematic data are maintained as a manually curated snapshot in `disbursements.json`; neither is refreshed by the hourly news/RSS workflow. Update these figures when underlying official/statistical releases change.
 
+
+
+## AI Intelligence and private Application CRM
+
+An AI and private CRM interface has been added inside Proposal Mapping. The Cloudflare Worker API and D1 schema deployment instructions are in cloudflare/ai-platform/README.md. The new controls remain inactive until the Worker is deployed and its secret and D1 bindings are configured. The current public NGO-specific preset has been removed from the website source; older Git history is not rewritten by this change.
