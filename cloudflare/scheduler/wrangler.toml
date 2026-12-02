@@ -17,3 +17,10 @@ FAILURE_COOLDOWN_MINUTES = "30"
 # Every 15 minutes: UTC :00, :15, :30, :45; India :30, :45, :00, :15.
 # The existing GitHub schedule is at :07 IST; this Worker detects a missed run shortly after.
 crons = ["0,15,30,45 * * * *"]
+
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = true
+head_sampling_rate = 1
