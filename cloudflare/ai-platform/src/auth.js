@@ -34,7 +34,7 @@ async function googleSigningKeys(force=false){
   if(!response.ok)throw fail("Google sign-in could not be verified right now. Please try again.",503);
   const data=await response.json(),keys=Array.isArray(data.keys)?data.keys:[];
   if(!keys.length)throw fail("Google sign-in could not be verified right now. Please try again.",503);
-  const cacheControl=response.headers.get("Cache-Control")||"",match=cacheControl.match(/max-age=(\\d+)/i);
+  const cacheControl=response.headers.get("Cache-Control")||"",match=cacheControl.match(/max-age=(\d+)/i);
   const ttl=Math.max(60,Math.min(86400,Number(match&&match[1]||300)));
   googleKeyCache={keys,expiresAt:Date.now()+ttl*1000};
   return keys;
@@ -55,7 +55,7 @@ async function verifyGoogleCredential(env,credential,expectedNonce){
   }catch{verified=false;}
   if(!verified)throw fail("Google sign-in response is invalid.",401);
   const aud=Array.isArray(claims.aud)?claims.aud:[claims.aud],stamp=Math.floor(Date.now()/1000);
-  if(!aud.includes(String(env.GOOGLE_CLIENT_ID||""))||!["accounts.google.com","https://accounts.google.com"].includes(claims.iss)||!Number.isFinite(Number(claims.exp))||Number(claims.exp)<=stamp||!Number.isFinite(Number(claims.iat))||Number(claims.iat)>stamp+60||!constantEqual(claims.nonce,expectedNonce))
+  if(!aud.includes(String(env.GOOGLE_CLIENT_ID||""))||(claims.azp&&claims.azp!==String(env.GOOGLE_CLIENT_ID||""))||!["accounts.google.com","https://accounts.google.com"].includes(claims.iss)||!Number.isFinite(Number(claims.exp))||Number(claims.exp)<=stamp||!Number.isFinite(Number(claims.iat))||Number(claims.iat)>stamp+60||!constantEqual(claims.nonce,expectedNonce))
     throw fail("Google sign-in expired or could not be verified. Please try again.",401);
   const email=emailValue(claims.email);
   if(!claims.sub||!email||!(claims.email_verified===true||claims.email_verified==="true"))throw fail("Google did not confirm this email address.",401);
