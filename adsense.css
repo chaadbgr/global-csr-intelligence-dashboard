@@ -1,0 +1,62 @@
+.adsense-slot[hidden] {
+  display: none !important;
+}
+
+.adsense-slot:not([hidden]) {
+  width: min(calc(100% - 32px), 1180px);
+  min-height: 96px;
+  margin: 16px auto 20px;
+  padding: 8px 0;
+  color: #8ba4ba;
+  text-align: center;
+}
+
+.adsense-slot:not([hidden])::before {
+  content: "ADVERTISEMENT";
+  display: block;
+  margin-bottom: 5px;
+  font: 9px/1.4 Inter, ui-sans-serif, system-ui, Arial, sans-serif;
+  letter-spacing: 1.4px;
+  color: #8ba4ba;
+}
+
+.adsense-slot--infeed:not([hidden]) {
+  width: 100%;
+  margin: 18px 0;
+}
+
+.adsense-legal-links {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 28px 20px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.adsense-legal-links a,
+.privacy-link {
+  color: #8ba4ba;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.adsense-legal-links a:hover,
+.privacy-link:hover {
+  color: #5ce1e6;
+}
+
+@media (max-width: 600px) {
+  .adsense-slot:not([hidden]) {
+    width: calc(100% - 28px);
+    min-height: 86px;
+    margin: 12px auto 16px;
+  }
+
+  .adsense-slot--infeed:not([hidden]) {
+    width: 100%;
+  }
+
+  .adsense-legal-links {
+    padding: 0 17px 18px;
+  }
+}
