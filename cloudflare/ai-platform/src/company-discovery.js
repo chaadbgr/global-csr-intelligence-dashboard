@@ -200,10 +200,10 @@ async function verifyHistoryRelationships(env,pool,profile){
   "Every relationship must explicitly name the company and the recipient NGO; explicitly mention the target state; and state a funding / grant / implementation / partnership relationship. The recipient must not be the company itself or its own CSR wing.",
   "The evidence_quote must be copied verbatim as one contiguous sentence or passage from a supplied title, snippet or article_text, and must itself contain the company name, recipient NGO name, target state and relationship wording.",
   "Do not infer amounts, years, legal status or theme. theme must be one of the NGO's supplied themes. Omit doubtful records. Confidence only high or medium.",
-  "Return JSON only: {relationships:[{company_name,portal_id,recipient_ngo_name,relationship_type,target_state,theme,year,amount,evidence_url,evidence_quote,confidence,fit_score,fit_reasons:[...]}]}. Maximum 18 relationships."
+  "Return JSON only: {relationships:[{company_name,portal_id,recipient_ngo_name,relationship_type,target_state,theme,year,amount,evidence_url,evidence_quote,confidence,fit_score,fit_reasons:[...]}]}. Maximum 20 relationships."
  ].join(" ");
  let ai={relationships:[]},aiError="";
- try{ai=await useGpt(env,prompt,{ngo_profile:profile,history_sources:sources},2400);}
+ try{ai=await useGpt(env,prompt,{ngo_profile:profile,history_sources:sources},3600);}
  catch(e){aiError=clean(e&&e.message||"AI evidence verification could not be parsed.",260);}
  const byUrl=new Map(sources.map(x=>[x.url,x])),valid=[];
  for(const rel of (Array.isArray(ai.relationships)?ai.relationships:[]).slice(0,25)){
