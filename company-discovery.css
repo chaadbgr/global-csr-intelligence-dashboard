@@ -57,3 +57,14 @@
 .fd-group-heading p{margin:0;color:#9ab2c5;font-size:10px;line-height:1.5}
 .fd-group-count{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 8px;border:1px solid #36566e;border-radius:16px;color:#78dce5;font-size:12px}
 .fd-national-proof{border-color:#38536a;background:#0b1b2b}
+
+.fd-connect-panel{display:grid;gap:10px;margin:0 0 16px;padding:15px 16px;border:1px solid #31516c;border-radius:11px;background:linear-gradient(120deg,#10253a,#0b1928)}
+.fd-connect-copy h3{margin:0 0 4px;color:#e8f5fd;font-size:14px}
+.fd-connect-copy p{margin:0;color:#a8c2d5;font-size:11px;line-height:1.55}
+.fd-connect-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fd-connect-controls input{flex:1 1 260px;min-width:0;box-sizing:border-box;background:#081522;color:#e5f0f7;border:1px solid #2a4962;border-radius:7px;padding:10px 11px;font:inherit;font-size:12px}
+.fd-connect-controls button{white-space:nowrap}
+.fd-connect-status{font-size:11px;color:#a9c6d8;min-height:16px}
+.fd-connect-status.connected{color:#9ce4c8}
+.fd-connect-status.error{color:#ffb8a9}
+@media(max-width:650px){.fd-connect-controls{display:grid;grid-template-columns:1fr}.fd-connect-controls button{width:100%}}

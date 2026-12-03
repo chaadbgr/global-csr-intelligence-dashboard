@@ -5,6 +5,15 @@ const $=id=>document.getElementById(id),clean=v=>String(v==null?"":v).trim();
 function base(){return clean(localStorage.getItem(API_KEY)||DEFAULT_API_BASE).replace(/\/+$/,"");}
 function token(){return clean(sessionStorage.getItem(TOKEN_KEY));}
 function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;}
+function connectionStatus(text,kind){const n=$("fdConnectStatus");if(n){n.textContent=text;n.className="fd-connect-status"+(kind?" "+kind:"");}}
+function connectFromDiscovery(){
+ const input=$("fdAdminToken"),target=$("aiAdminToken"),button=$("aiConnectBtn");
+ if(!input||!target||!button){connectionStatus("The secure connection controls could not be found on this page.","error");return;}
+ if(!clean(input.value)){connectionStatus("Enter your private Worker admin credential above.","error");return;}
+ target.value=input.value;input.value="";
+ connectionStatus("Passing the credential to the secure AI connection checker…");
+ const statusNode=$("aiConnectionStatus");if(statusNode){const observer=new MutationObserver(()=>{if(statusNode.classList.contains("connected")){connectionStatus("Connected successfully · private admin session verified.","connected");message("Backend connection verified. Company Discovery search is ready.",false);observer.disconnect();}else if(statusNode.classList.contains("error")){connectionStatus("Connection failed: "+statusNode.textContent,"error");observer.disconnect();}});observer.observe(statusNode,{attributes:true,childList:true,characterData:true,subtree:true});}button.click();
+}
 function message(text,error){const n=$("fdMessage");if(n){n.textContent=text;n.className="fd-message"+(error?" error":"");}}
 function safeLink(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"";}catch{return "";}}
 async function api(path,body){
@@ -81,7 +90,7 @@ function renderCandidate(c,group){
 async function runSearch(event){
  event.preventDefault();
  if(!base()){message("Cloudflare Worker URL is not configured. Check the AI Intelligence Layer connection settings.",true);return;}
- if(!token()){message("Private admin session missing in this browser tab. Open AI Intelligence Layer in THIS SAME TAB, enter the Worker APP_ADMIN_TOKEN (not your Cloudflare API token), and click Connect & check backend. Then return to this search. Do not open a second tab: the admin token is tab-specific.",true);return;}
+ if(!token()){message("Connect the private backend in the panel directly above this form, then click Search again.",true);connectionStatus("Private session missing. Enter your private Worker credential above and click Connect backend.","error");return;}
  const p=profile();if(!p.state){message("Select your NGO's primary operating state.",true);return;}
  if(!p.themes.length){message("Please select at least one NGO programme theme.",true);return;}
  if(!p.project_summary){message("Add a short description of your NGO project and intended outcomes.",true);return;}
@@ -117,9 +126,13 @@ async function runSearch(event){
 function init(){
  if(!$("findCompaniesForNgo"))return;
  $("fdForm").addEventListener("submit",runSearch);
+ $("fdConnectBtn").addEventListener("click",connectFromDiscovery);
+ $("fdAdminToken").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();connectFromDiscovery();}});
+ $("fdClearTokenBtn").addEventListener("click",()=>{$("aiClearTokenBtn").click();$("fdAdminToken").value="";connectionStatus("Private session cleared.");message("Backend session cleared.",false);});
+ window.addEventListener("ai-backend-connected",()=>{connectionStatus("Connected successfully · private admin session verified.","connected");message("Backend connection verified. Company Discovery search is ready.",false);});
  $("fdClearBtn").addEventListener("click",()=>{$("fdForm").reset();$("fdResults").replaceChildren();$("fdCoverage").replaceChildren();$("fdSummary").textContent="No search yet";message("NGO profile fields cleared.");});
- if(!token())message("Worker URL is configured. This tab needs a private admin session: connect in AI Intelligence Layer using APP_ADMIN_TOKEN, then return to this search.",true);
- else message("Admin session token found in this tab. Confirm connection in AI Intelligence Layer before searching.");
+ if(!token()){message("Connect the private backend in the panel above to enable company discovery.",true);connectionStatus("Private session not connected in this tab.","error");}
+ else {connectionStatus("Private session found in this tab. Confirm the connection status in AI Intelligence Layer.");message("Private session found. Backend connection is available to this search.");}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

@@ -240,7 +240,8 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <section id="findCompaniesForNgo" class="tab-panel" hidden>
  <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
  <div class="fd-intro"><strong>Two decision lists — local relationship evidence first, national options second.</strong><br><strong>Priority list (up to 20):</strong> companies with a verified past funding / implementation relationship with a named NGO in your state; nearby-state companies are considered when local matches are fewer than three. <strong>Other National / Pan-India list (up to 20):</strong> multi-state companies with public evidence of similar CSR themes, even when a local NGO partnership is not verified. These are separate evidence classes.</div>
- <div class="fd-layout">
+  <section class="fd-connect-panel"><div class="fd-connect-copy"><h3>Secure backend connection</h3><p>Enter the private Worker admin credential (not your Cloudflare account API token). It will stay only in this browser tab session.</p></div><div class="fd-connect-controls"><input id="fdAdminToken" type="password" autocomplete="off" placeholder="Private Worker admin credential" aria-label="Private Worker admin credential"><button id="fdConnectBtn" class="pm-primary" type="button">Connect backend</button><button id="fdClearTokenBtn" class="pm-secondary" type="button">Clear session</button></div><div id="fdConnectStatus" class="fd-connect-status" role="status" aria-live="polite">Connection not verified in this tab.</div></section>
+<div class="fd-layout">
   <form id="fdForm" class="fd-form">
    <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">The state sets the priority geography. The result will be divided into local / nearby historical partners and national / multi-state similar-theme prospects.</p></div>
    <div class="fd-field"><label for="fdNgoName">NGO name (optional, helps identify previous partnerships)</label><input id="fdNgoName" placeholder="Enter your NGO's registered name"></div>
@@ -253,7 +254,6 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
    <div class="fd-field"><label for="fdProject">Project description / outcomes *</label><textarea id="fdProject" placeholder="Describe the problem, beneficiaries, activities, district and measurable outcomes."></textarea></div>
    <button id="fdSearchBtn" class="pm-primary" type="submit">Find CSR Companies for My NGO</button>
    <button id="fdClearBtn" class="pm-secondary" type="button">Clear search</button>
-   <a href="#aiIntelligenceSuite" style="font-size:11px;color:#76dfe9">Need to connect the backend? Open AI connection ↗</a>
    <div id="fdMessage" class="fd-message" aria-live="polite"></div>
   </form>
   <div class="fd-results-wrap">
@@ -1157,10 +1157,10 @@ document.addEventListener("visibilitychange",()=>{
 
 </script>
 <script src="proposal-mapping.js" defer></script>
-<script src="ai-intelligence.js?v=20261203-authfix" defer></script>
+<script src="ai-intelligence.js?v=20261203-inlineconnect" defer></script>
 <script src="private-funding-intelligence.js" defer></script>
 <script src="company-intelligence-client.js" defer></script>
-<script src="company-discovery-client.js?v=20261203-authfix" defer></script>
+<script src="company-discovery-client.js?v=20261203-inlineconnect" defer></script>
   <script src="back-to-top.js" defer></script>
 
 <script>
