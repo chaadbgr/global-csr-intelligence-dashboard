@@ -22,6 +22,11 @@ function phoneValue(v){
 function otp(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%1000000).padStart(6,"0");}
 function randomToken(){const a=new Uint8Array(32);crypto.getRandomValues(a);return hex(a);}
 let googleKeyCache={expiresAt:0,keys:[]};
+const GOOGLE_AUTH_ORIGINS=new Set(["https://ashrujitadvisory.services","https://www.ashrujitadvisory.services"]);
+function assertGoogleOrigin(req){
+  const origin=clean(req.headers.get("Origin"),200);
+  if(!GOOGLE_AUTH_ORIGINS.has(origin))throw fail("Google sign-in is only available on the official dashboard.",403);
+}
 function base64UrlBytes(value){
   const raw=String(value||"").replace(/-/g,"+").replace(/_/g,"/");
   const binary=atob(raw+"=".repeat((4-raw.length%4)%4));
@@ -63,6 +68,7 @@ async function verifyGoogleCredential(env,credential,expectedNonce){
 }
 async function googleNonce(req,env){
   if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
+  assertGoogleOrigin(req);
   await parseBody(req);
   const ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
   await throttle(env,"google-nonce-ip:"+ip,20,900);
@@ -73,6 +79,7 @@ async function googleNonce(req,env){
 }
 async function googleLogin(req,env){
   if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
+  assertGoogleOrigin(req);
   const body=await parseBody(req),stamp=now(),ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
   await throttle(env,"google-login-ip:"+ip,30,900);
   const claims=await verifyGoogleCredential(env,body.credential,body.nonce);
