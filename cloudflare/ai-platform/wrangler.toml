@@ -5,7 +5,7 @@ workers_dev = true
 account_id = "30c62cfd21d3199246df64563a207cb4"
 
 [vars]
-ALLOWED_ORIGINS = "https://ashrujitadvisory.services,https://www.ashrujitadvisory.services"
+ALLOWED_ORIGINS = "https://ashrujitadvisory.services,https://www.ashrujitadvisory.services,https://chaadbgr.github.io"
 TEXT_MODEL = "@cf/openai/gpt-oss-120b"
 EMBEDDING_MODEL = "@cf/baai/bge-m3"
 
