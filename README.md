@@ -11,6 +11,10 @@ A public, English-language CSR funding intelligence dashboard for exploring fund
 
 The workflow redeploys the static site on every push to `main`. GitHub's current Pages publishing instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
+## Google AdSense preparation
+
+The shared AdSense integration is prepared on the adsense-preparation branch and remains disabled until a real publisher ID, approved site, consent configuration and ad-unit IDs are supplied. There is no ads.txt file until Google provides the authorised seller line. Review ADSENSE_SETUP.md for the custom-domain dependency and activation steps.
+
 ## Data and verification
 
 - The dashboard loads its initial funding snapshot from `data.json` and the India-first Opportunity Radar from `opportunities.json`.
