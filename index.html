@@ -206,7 +206,8 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 <section id="findCompaniesForNgo" class="tab-panel" hidden>
  <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
- <div class="fd-intro"><strong>Three evidence classes — verified CSR profiles, relevant CSR companies and research leads.</strong><br><strong>01 · Verified CSR Profiles:</strong> official National CSR eXchange company profiles with matching CSR themes and a relevant operating footprint. This verifies the directory profile, not a past grant to your NGO. <strong>02 · Relevant CSR Companies:</strong> companies with public evidence of similar CSR activity. <strong>03 · Unverified Research Leads:</strong> directory-based leads needing additional checks before outreach.</div>
+ <div class="fd-intro"><strong>Local / regional companies are ranked first across every Indian state.</strong><br>Search results prioritise businesses with public donation / CSR activity and a separately evidenced local headquarters, factory, plant or regional business footprint. National / multi-state companies appear afterwards. A donation article is not automatically a CSR-2 filing or an open grant.</div>
+  <div class="fd-intro" style="margin-top:10px"><strong>MCA CSR filings monitor:</strong> the official MCA Corporate Data Management portal publishes company-wise and project-wise CSR data by financial year, state, district and development sector. The dashboard checks the portal snapshot hourly. <span id="fdMcaSnapshot">Connect the secure backend to view the latest observed MCA CSR data snapshot.</span> <a href="https://mcacdm.nic.in/csr-data" target="_blank" rel="noopener noreferrer">Open MCA CSR Data Portal</a>. Individual CSR-2 filing events are not exposed as a real-time API feed.</div>
   <section class="fd-connect-panel"><div class="fd-connect-copy"><h3>Secure backend connection</h3><p>Enter the private Worker admin credential (not your Cloudflare account API token). It will stay only in this browser tab session.</p></div><div class="fd-connect-controls"><input id="fdAdminToken" type="password" autocomplete="off" placeholder="Private Worker admin credential" aria-label="Private Worker admin credential"><button id="fdConnectBtn" class="pm-primary" type="button">Connect backend</button><button id="fdClearTokenBtn" class="pm-secondary" type="button">Clear session</button></div><div id="fdConnectStatus" class="fd-connect-status" role="status" aria-live="polite">Connection not verified in this tab.</div></section>
 <div class="fd-layout">
   <form id="fdForm" class="fd-form">
@@ -228,15 +229,19 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
    <div id="fdCoverage" class="fd-coverage"></div>
    <div id="fdResults"></div>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>01 · Verified CSR Profiles</h4><p>Up to 40 · Official directory profile, relevant CSR themes and operating footprint checked; past NGO partnership is shown separately only when evidenced</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>01 · Local / Regional Companies — Donation &amp; CSR Evidence</h4><p>Up to 25 · Local manufacturers, food brands, industrial units, consumer businesses and regional companies with public activity and local-base evidence</p></div><span id="fdLocalCount" class="fd-group-count">0</span></div>
+    <div id="fdLocalResults"><div class="fd-empty">Local / regional companies for the selected state will appear here first.</div></div>
+   </section>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>02 · Verified CSR Profiles</h4><p>Up to 40 · Official directory profile, relevant CSR themes and operating footprint checked; past NGO partnership is shown separately only when evidenced</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
     <div id="fdPriorityResults"><div class="fd-empty">The strongest local and nearby-state relationship evidence will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>02 · Relevant CSR Companies</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>03 · National / Multi-state CSR Companies</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
     <div id="fdNationalResults"><div class="fd-empty">National companies with evidence of similar CSR projects will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>03 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>04 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
     <div id="fdLeadResults"><div class="fd-empty">Additional research leads will appear here when available.</div></div>
    </section>
   </div>

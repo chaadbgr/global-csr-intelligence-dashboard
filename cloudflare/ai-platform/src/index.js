@@ -69,10 +69,36 @@ async function crm(req,env,u){
  if(item){const id=decodeURIComponent(item[1]);if(req.method==="PATCH"){const v=validateCrm(await body(req),true),entries=Object.entries(v);if(!entries.length)throw new Error("No update fields supplied.");const sql="UPDATE applications SET "+entries.map(x=>x[0]+"=?").concat(["updated_at=?"]).join(",")+" WHERE id=?",values=entries.map(x=>x[1]).concat([new Date().toISOString(),id]);await env.DB.prepare(sql).bind.apply(null,values).run();return {ok:true};}if(req.method==="DELETE"){await env.DB.prepare("DELETE FROM application_activity WHERE application_id=?").bind(id).run();await env.DB.prepare("DELETE FROM applications WHERE id=?").bind(id).run();return {ok:true};}}
  return null;
 }
-export default {async scheduled(controller,env,ctx){const job=Promise.all([scheduledFundingScan(env),scheduledCompanyScan(env)]);if(ctx&&ctx.waitUntil)ctx.waitUntil(job);else await job;},async fetch(req,env){
+
+const MCA_CSR_DATA_URL="https://mcacdm.nic.in/csr-data";
+function snapshotDate(label){const v=String(label||"").replace(/(\d)(st|nd|rd|th)\b/ig,"$1").trim(),t=Date.parse(v);return Number.isFinite(t)?new Date(t).toISOString().slice(0,10):text(v,80);}
+async function monitorMcaCsrData(env){
+ if(!env.DB)return;
+ try{
+  const response=await fetch(MCA_CSR_DATA_URL,{headers:{"Accept":"text/html","User-Agent":"Mozilla/5.0 (compatible; AshrujitCSRIntelligence/1.0; +https://ashrujitadvisory.services)"},signal:AbortSignal.timeout(18000)});
+  if(!response.ok)throw new Error("MCA CSR data portal returned HTTP "+response.status+".");
+  const html=await response.text();if(html.length>4000000)throw new Error("MCA CSR portal page exceeded the safety limit.");
+  const match=html.match(/CSR Data as on\s*([^<(]+?)\s*\(\s*(FY\s*[^)]+)\)/i);
+  if(!match)throw new Error("The public MCA CSR data snapshot date was not found on the page.");
+  const label=text(match[1],80),fy=text(match[2],30),asOf=snapshotDate(label),stamp=new Date().toISOString();
+  const prior=await env.DB.prepare("SELECT snapshot_as_of,financial_year FROM mca_csr_portal_snapshots ORDER BY last_checked DESC LIMIT 1").first();
+  const changed=!prior||prior.snapshot_as_of!==asOf||prior.financial_year!==fy;
+  const sql="INSERT INTO mca_csr_portal_snapshots(id,snapshot_as_of,as_of_label,financial_year,source_url,status,first_seen,last_seen,last_checked) VALUES(?,?,?,?,?,'available',?,?,?) ON CONFLICT(snapshot_as_of,financial_year) DO UPDATE SET as_of_label=excluded.as_of_label,status='available',last_seen=excluded.last_seen,last_checked=excluded.last_checked";
+  await env.DB.prepare(sql).bind(crypto.randomUUID(),asOf,label,fy,MCA_CSR_DATA_URL,stamp,stamp,stamp).run();
+  if(changed)console.log(JSON.stringify({task:"mca_csr_portal_snapshot_check",status:"new_snapshot_observed",snapshot_as_of:asOf,financial_year:fy,at:stamp}));
+ }catch(e){console.log(JSON.stringify({task:"mca_csr_portal_snapshot_check",status:"error",error:text(e&&e.message||"Monitor failed",220),at:new Date().toISOString()}));}
+}
+async function getMcaCsrDataStatus(env){
+ if(!env.DB)throw new Error("D1 database binding is missing.");
+ const latest=await env.DB.prepare("SELECT * FROM mca_csr_portal_snapshots WHERE status='available' ORDER BY last_checked DESC LIMIT 1").first();
+ const checks=await env.DB.prepare("SELECT snapshot_as_of,as_of_label,financial_year,status,first_seen,last_seen,last_checked,source_url FROM mca_csr_portal_snapshots ORDER BY last_checked DESC LIMIT 12").all();
+ return {ok:true,source_url:MCA_CSR_DATA_URL,latest_snapshot:latest||null,history:checks.results||[],monitor_cadence:"Hourly portal snapshot check",data_scope:"Publicly disclosed company-wise and project-wise CSR activity data as exposed by the MCA CSR Data portal. This date does not represent a real-time feed of individual CSR-2 submissions."};
+}
+
+export default {async scheduled(controller,env,ctx){const job=Promise.all([scheduledFundingScan(env),scheduledCompanyScan(env),monitorMcaCsrData(env)]);if(ctx&&ctx.waitUntil)ctx.waitUntil(job);else await job;},async fetch(req,env){
  const u=new URL(req.url);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors(req,env)});
  if(u.pathname==="/api/health"&&req.method==="GET")return send(req,env,{ok:true,version:"0.1.0",database_ready:!!env.DB,ai_ready:!!env.AI,admin_configured:!!(env.APP_ADMIN_TOKEN&&env.APP_ADMIN_TOKEN.length>=32),text_model:env.TEXT_MODEL||DEFAULT_TEXT_MODEL,embedding_model:env.EMBEDDING_MODEL||DEFAULT_EMBEDDING_MODEL},200);
  if(!u.pathname.startsWith("/api/"))return send(req,env,{error:"Not found"},404);
  if(!await auth(req,env))return send(req,env,{error:"Unauthorised. Check APP_ADMIN_TOKEN."},401);
- try{if(u.pathname==="/api/funding/discover-companies"&&req.method==="POST")return send(req,env,await discoverCompanies(req,env),200);if(u.pathname==="/api/funding/discovery-save"&&req.method==="POST")return send(req,env,await saveDiscoveredCompany(req,env),200);if(u.pathname.startsWith("/api/funding/companies")){const v=await companyRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname.startsWith("/api/funding/")){const v=await fundingRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname==="/api/ai/thematic"&&req.method==="POST")return send(req,env,await thematic(req,env),200);if(u.pathname==="/api/ai/spending"&&req.method==="POST")return send(req,env,await spending(req,env),200);if(u.pathname==="/api/ai/match"&&req.method==="POST")return send(req,env,await matches(req,env),200);if(u.pathname.startsWith("/api/crm/")){const v=await crm(req,env,u);if(v!==null)return send(req,env,v,200);}return send(req,env,{error:"API route not found"},404);}catch(e){return send(req,env,{error:text(e&&e.message||"Request failed",500)},400);}
+ try{if(u.pathname==="/api/funding/csr-filings/check"&&req.method==="POST"){await monitorMcaCsrData(env);return send(req,env,await getMcaCsrDataStatus(env),200);}if(u.pathname==="/api/funding/csr-filings/status"&&req.method==="GET")return send(req,env,await getMcaCsrDataStatus(env),200);if(u.pathname==="/api/funding/discover-companies"&&req.method==="POST")return send(req,env,await discoverCompanies(req,env),200);if(u.pathname==="/api/funding/discovery-save"&&req.method==="POST")return send(req,env,await saveDiscoveredCompany(req,env),200);if(u.pathname.startsWith("/api/funding/companies")){const v=await companyRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname.startsWith("/api/funding/")){const v=await fundingRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname==="/api/ai/thematic"&&req.method==="POST")return send(req,env,await thematic(req,env),200);if(u.pathname==="/api/ai/spending"&&req.method==="POST")return send(req,env,await spending(req,env),200);if(u.pathname==="/api/ai/match"&&req.method==="POST")return send(req,env,await matches(req,env),200);if(u.pathname.startsWith("/api/crm/")){const v=await crm(req,env,u);if(v!==null)return send(req,env,v,200);}return send(req,env,{error:"API route not found"},404);}catch(e){return send(req,env,{error:text(e&&e.message||"Request failed",500)},400);}
 }};

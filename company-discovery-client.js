@@ -22,6 +22,22 @@ async function api(path,body){
  const data=await response.json().catch(()=>({error:"The Worker returned an invalid response."}));
  if(!response.ok)throw new Error(data.error||("HTTP "+response.status));return data;
 }
+async function getApi(path){
+ if(!base()||!token())throw new Error("Connect the AI backend first in the AI Intelligence Layer.");
+ const response=await fetch(base()+path,{method:"GET",headers:{"Authorization":"Bearer "+token()},cache:"no-store"});
+ const data=await response.json().catch(()=>({error:"The Worker returned an invalid response."}));
+ if(!response.ok)throw new Error(data.error||("HTTP "+response.status));return data;
+}
+async function refreshMcaCsrStatus(){
+ const host=$("fdMcaSnapshot");if(!host)return;
+ if(!token()){host.textContent="Connect the secure backend to view the latest observed MCA CSR data snapshot.";return;}
+ try{
+  const data=await getApi("/api/funding/csr-filings/status"),latest=data.latest_snapshot;
+  if(!latest){host.textContent="MCA portal monitoring is enabled; waiting for the first hourly snapshot check.";return;}
+  const checked=latest.last_checked?new Date(latest.last_checked).toLocaleString("en-IN"):"not yet recorded";
+  host.textContent="Latest published MCA CSR data snapshot: "+(latest.as_of_label||latest.snapshot_as_of)+" · "+latest.financial_year+". Portal checked: "+checked+". "+data.monitor_cadence+". Individual filing-level updates are not a real-time feed.";
+ }catch(e){host.textContent="MCA CSR data monitor status unavailable: "+e.message;}
+}
 function selectedThemes(){return Array.from($("fdThemes").selectedOptions).map(x=>x.value).filter(Boolean);}
 function profile(){
  return {ngo_name:clean($("fdNgoName")?.value),state:clean($("fdState").value),districts:clean($("fdDistrict").value).split(/[,;|]/).map(x=>x.trim()).filter(Boolean),
@@ -30,6 +46,7 @@ function profile(){
 }
 function className(c){
  if(c==="csr_activity_publicly_reported")return "Publicly reported CSR / donation activity";
+ if(c==="local_company_public_activity")return "Local company · donation / CSR evidence";
  if(c==="historical_ngo_partnership_verified")return "Past NGO funding / partnership verified";
  if(c==="verified_csr_profile")return "Verified CSR profile · official directory";
  if(c==="unverified_research_lead")return "Unverified research lead";
@@ -40,6 +57,8 @@ function className(c){
 function renderCoverage(data){
  const c=data.coverage||{},p=data.selection_policy||{},host=$("fdCoverage");if(!host)return;host.replaceChildren();
  const facts=[
+  ["Local company activity leads",c.local_company_activity_records||data.local_company_count||0],
+  ["Local articles checked",c.local_company_activity_sources_checked||0],
   ["Verified CSR profiles",c.verified_official_csr_profiles||data.verified_csr_profile_count||0],
   ["Past NGO partners confirmed",c.strict_historical_partner_records||data.strict_historical_partner_count||0],
   ["Local directory profiles",p.local_company_candidates_screened||0],
@@ -63,6 +82,17 @@ function renderCandidate(c,group){
  badges.append(node("span","fd-badge neutral",c.geo_label||""));
  card.append(badges);
  if(c.verification_scope)card.append(node("p","fd-muted",c.verification_scope));
+ if(group==="local"){
+  const wrap=node("div","fd-history-proof fd-national-proof");
+  wrap.append(node("strong","","Public local activity evidence"));
+  if(c.activity_type)wrap.append(node("p","fd-history-partner",c.activity_type));
+  if(c.project_or_beneficiary)wrap.append(node("p","fd-muted",c.project_or_beneficiary));
+  if(c.amount_text)wrap.append(node("p","fd-history-partner","Reported contribution: "+c.amount_text));
+  if(c.activity_quote)wrap.append(node("blockquote","fd-history-quote","“"+c.activity_quote+"”"));
+  wrap.append(node("strong","","Local business-footprint evidence"));
+  if(c.local_presence_quote)wrap.append(node("blockquote","fd-history-quote","“"+c.local_presence_quote+"”"));
+  card.append(wrap);
+ }
  const history=(c.history_evidence||[])[0];
  if(group==="priority"&&history){
   const wrap=node("div","fd-history-proof");
@@ -99,18 +129,21 @@ async function runSearch(event){
  const p=profile();if(!p.state){message("Select your NGO's primary operating state.",true);return;}
  if(!p.themes.length){message("Please select at least one NGO programme theme.",true);return;}
  if(!p.project_summary){message("Add a short description of your NGO project and intended outcomes.",true);return;}
- const button=$("fdSearchBtn"),results=$("fdResults"),priorityHost=$("fdPriorityResults"),nationalHost=$("fdNationalResults"),leadHost=$("fdLeadResults");
+ const button=$("fdSearchBtn"),results=$("fdResults"),localHost=$("fdLocalResults"),priorityHost=$("fdPriorityResults"),nationalHost=$("fdNationalResults"),leadHost=$("fdLeadResults");
  button.disabled=true;button.textContent="Checking company profiles…";
- results.replaceChildren(node("div","fd-loading","Checking official CSR company profiles, public CSR activity and additional research leads as separate evidence classes."));
+ results.replaceChildren(node("div","fd-loading","Searching local / regional businesses in the selected state first, then official CSR profiles and national companies."));
  $("fdSummary").textContent="Company and public CSR research in progress…";$("fdCoverage").replaceChildren();
- priorityHost.replaceChildren();nationalHost.replaceChildren();if(leadHost)leadHost.replaceChildren();
+ if(localHost)localHost.replaceChildren();priorityHost.replaceChildren();nationalHost.replaceChildren();if(leadHost)leadHost.replaceChildren();
  message("Search started. Verified profile matching is separate from proof of past NGO partnership.");
  try{
   const data=await api("/api/funding/discover-companies",p);
+  const local=data.local_company_results||[];
   const priority=data.verified_csr_profiles||data.priority_companies||[];
   const national=data.relevant_csr_companies||data.other_national_companies||[];
   const leads=data.unverified_research_leads||[];
   results.replaceChildren();renderCoverage(data);
+  if($("fdLocalCount"))$("fdLocalCount").textContent=local.length+"/25";
+  if(localHost){if(!local.length)localHost.append(node("div","fd-empty","No local business passed both public donation / CSR activity and local-footprint evidence checks in this run. Local leads are not fabricated when evidence is missing."));else local.forEach(x=>localHost.append(renderCandidate(x,"local")));}
   $("fdPriorityCount").textContent=priority.length+"/40";
   $("fdNationalCount").textContent=national.length+"/20";
   if($("fdLeadCount"))$("fdLeadCount").textContent=leads.length+"/20";
@@ -120,14 +153,15 @@ async function runSearch(event){
   if(!national.length)nationalHost.append(node("div","fd-empty","No additional national company passed the public similar-theme CSR activity check in this run."));
   else national.forEach(x=>nationalHost.append(renderCandidate(x,"national")));
   if(leadHost){if(!leads.length)leadHost.append(node("div","fd-empty","No additional directory-based research leads matched this profile."));else leads.forEach(x=>leadHost.append(renderCandidate(x,"leads")));}
-  $("fdSummary").textContent=priority.length+" verified CSR profiles · "+national.length+" relevant CSR companies · "+leads.length+" research leads · "+(data.auto_saved_count||0)+" saved";
+  $("fdSummary").textContent=local.length+" local companies · "+priority.length+" official CSR profiles · "+national.length+" national / multi-state CSR companies · "+leads.length+" research leads · "+(data.auto_saved_count||0)+" saved";
+  refreshMcaCsrStatus();
   if(data.verified_past_ngo_partners&&data.verified_past_ngo_partners.length)results.append(node("div","fd-note",data.verified_past_ngo_partners.length+" profile(s) also have separately verified historical NGO-partnership evidence."));
   if(data.selection_policy&&data.selection_policy.neighbour_fallback_used)results.append(node("div","fd-note","Nearby-state fallback was used for strict historical partnership evidence because fewer than three verified local partners qualified."));
   if(data.source_errors&&data.source_errors.length)results.append(node("div","fd-caution",data.source_errors.map(x=>x.source+": "+x.error).join(" · ")));
   if(data.history_verification_errors&&data.history_verification_errors.length)results.append(node("div","fd-caution","Historical partnership verification note: "+data.history_verification_errors.join(" · ")));
   if(data.note)results.append(node("p","fd-disclaimer",data.note));
-  if(data.limitations&&data.limitations.length){const box=node("div","fd-method");box.append(node("strong","","How to interpret the three evidence classes"));const ul=node("ul","");data.limitations.forEach(x=>ul.append(node("li","",x)));box.append(ul);results.append(box);}
-  message("Completed: "+priority.length+" official CSR profiles, "+national.length+" relevant CSR companies and "+leads.length+" research leads. Evidence classes are kept separate.");
+  if(data.limitations&&data.limitations.length){const box=node("div","fd-method");box.append(node("strong","","How to interpret the evidence classes"));const ul=node("ul","");data.limitations.forEach(x=>ul.append(node("li","",x)));box.append(ul);results.append(box);}
+  message("Completed: "+local.length+" local company leads, "+priority.length+" official CSR profiles, "+national.length+" national / multi-state CSR companies and "+leads.length+" research leads. Local companies are ranked first.");
  }catch(e){results.replaceChildren(node("div","fd-error",e.message));$("fdSummary").textContent="Search failed";message(e.message,true);}
  finally{button.disabled=false;button.textContent="Find CSR Companies for My NGO";}
 }
@@ -137,10 +171,10 @@ function init(){
  $("fdConnectBtn").addEventListener("click",connectFromDiscovery);
  $("fdAdminToken").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();connectFromDiscovery();}});
  $("fdClearTokenBtn").addEventListener("click",()=>{$("aiClearTokenBtn").click();$("fdAdminToken").value="";connectionStatus("Private session cleared.");message("Backend session cleared.",false);});
- window.addEventListener("ai-backend-connected",()=>{connectionStatus("Connected successfully · private admin session verified.","connected");message("Backend connection verified. Company Discovery search is ready.",false);});
+ window.addEventListener("ai-backend-connected",()=>{connectionStatus("Connected successfully · private admin session verified.","connected");message("Backend connection verified. Company Discovery search is ready.",false);refreshMcaCsrStatus();});
  $("fdClearBtn").addEventListener("click",()=>{$("fdForm").reset();$("fdResults").replaceChildren();$("fdCoverage").replaceChildren();$("fdSummary").textContent="No search yet";message("NGO profile fields cleared.");});
  if(!token()){message("Connect the private backend in the panel above to enable company discovery.",true);connectionStatus("Private session not connected in this tab.","error");}
- else {connectionStatus("Private session found in this tab. Confirm the connection status in AI Intelligence Layer.");message("Private session found. Backend connection is available to this search.");}
+ else {connectionStatus("Private session found in this tab. Confirm the connection status in AI Intelligence Layer.");message("Private session found. Backend connection is available to this search.");refreshMcaCsrStatus();}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
