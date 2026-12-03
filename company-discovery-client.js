@@ -49,7 +49,8 @@ function className(c){
  if(c==="csr_activity_publicly_reported")return "Publicly reported CSR / donation activity";
  if(c==="local_company_public_activity")return "Local company · donation / CSR evidence";
  if(c==="historical_ngo_partnership_verified")return "Past NGO funding / partnership verified";
- if(c==="verified_csr_profile")return "Verified CSR profile · official directory";
+ if(c==="verified_csr_profile")return "Official CSR directory profile · target state listed";
+ if(c==="secondary_csr_exchange_profile")return "Secondary CSR directory profile · outside target state";
  if(c==="unverified_research_lead")return "Unverified research lead";
  if(c==="national_similar_theme_csr_evidence")return "National company · similar CSR activity evidenced";
  if(c==="csr_exchange_directory_listed")return "Listed in National CSR eXchange";
@@ -58,15 +59,15 @@ function className(c){
 function renderCoverage(data){
  const c=data.coverage||{},p=data.selection_policy||{},host=$("fdCoverage");if(!host)return;host.replaceChildren();
  const facts=[
-  ["Local company activity leads",c.local_company_activity_records||data.local_company_count||0],
-  ["Local articles checked",c.local_company_activity_sources_checked||0],
-  ["Verified CSR profiles",c.verified_official_csr_profiles||data.verified_csr_profile_count||0],
-  ["Past NGO partners confirmed",c.strict_historical_partner_records||data.strict_historical_partner_count||0],
-  ["Local directory profiles",p.local_company_candidates_screened||0],
-  ["Nearby-state profiles",p.neighbour_company_candidates_screened||0],
-  ["National profiles checked",c.national_company_profiles_checked||0],
-  ["National CSR sources found",c.national_similar_theme_sources_checked||0],
-  ["Other relevant CSR companies",data.relevant_count||0],
+  ["Local companies with public activity",c.local_company_activity_records||data.local_company_count||0],
+  ["Local news articles found",c.local_company_activity_articles_found||0],
+  ["Articles inspected",c.local_company_activity_sources_checked||0],
+  ["CSR directory profiles · target state",c.verified_official_csr_profiles||data.verified_csr_profile_count||0],
+  ["Verified past NGO partnerships",c.strict_historical_partner_records||data.strict_historical_partner_count||0],
+  ["Nearby-state directory profiles",c.neighbour_directory_profiles||0],
+  ["National directory profiles",c.national_directory_profiles||0],
+  ["National profiles researched for activity",c.national_company_profiles_checked||0],
+  ["National project / activity sources found",c.national_similar_theme_sources_checked||0],
   ["Unverified research leads",c.unverified_research_leads||data.unverified_lead_count||0]
  ];
  facts.forEach(x=>{const card=node("div","fd-coverage-card");card.append(node("strong","",Number(x[1]).toLocaleString("en-IN")),node("span","",x[0]));host.append(card);});
@@ -130,39 +131,45 @@ async function runSearch(event){
  const p=profile();if(!p.state){message("Select your NGO's primary operating state.",true);return;}
  if(!p.themes.length){message("Please select at least one NGO programme theme.",true);return;}
  if(!p.project_summary){message("Add a short description of your NGO project and intended outcomes.",true);return;}
- const button=$("fdSearchBtn"),results=$("fdResults"),localHost=$("fdLocalResults"),priorityHost=$("fdPriorityResults"),nationalHost=$("fdNationalResults"),leadHost=$("fdLeadResults");
+ const button=$("fdSearchBtn"),results=$("fdResults"),localHost=$("fdLocalResults"),priorityHost=$("fdPriorityResults"),secondaryHost=$("fdSecondaryResults"),nationalHost=$("fdNationalResults"),leadHost=$("fdLeadResults");
  button.disabled=true;button.textContent="Checking company profiles…";
  results.replaceChildren(node("div","fd-loading","Searching local / regional businesses in the selected state first, then official CSR profiles and national companies."));
  $("fdSummary").textContent="Company and public CSR research in progress…";$("fdCoverage").replaceChildren();
- if(localHost)localHost.replaceChildren();priorityHost.replaceChildren();nationalHost.replaceChildren();if(leadHost)leadHost.replaceChildren();
+ if(localHost)localHost.replaceChildren();priorityHost.replaceChildren();if(secondaryHost)secondaryHost.replaceChildren();nationalHost.replaceChildren();if(leadHost)leadHost.replaceChildren();
  message("Search started. Verified profile matching is separate from proof of past NGO partnership.");
  try{
   const data=await api("/api/funding/discover-companies",p);
   const local=data.local_company_results||[];
-  const priority=data.verified_csr_profiles||data.priority_companies||[];
+  const priority=data.verified_csr_profiles||[];
+  const secondary=data.secondary_csr_profiles||[];
   const national=data.relevant_csr_companies||data.other_national_companies||[];
   const leads=data.unverified_research_leads||[];
   results.replaceChildren();renderCoverage(data);
   if($("fdLocalCount"))$("fdLocalCount").textContent=local.length+"/25";
   if(localHost){if(!local.length)localHost.append(node("div","fd-empty","No local business passed both public donation / CSR activity and local-footprint evidence checks in this run. Local leads are not fabricated when evidence is missing."));else local.forEach(x=>localHost.append(renderCandidate(x,"local")));}
   $("fdPriorityCount").textContent=priority.length+"/40";
+  if($("fdSecondaryCount"))$("fdSecondaryCount").textContent=secondary.length+"/40";
   $("fdNationalCount").textContent=national.length+"/20";
   if($("fdLeadCount"))$("fdLeadCount").textContent=leads.length+"/20";
   if(data.overall_summary)results.append(node("div","fd-note",data.overall_summary));
   if(!priority.length)priorityHost.append(node("div","fd-empty","No company profile matched the official directory, selected CSR themes and relevant operating-footprint filters in this run."));
   else priority.forEach(x=>priorityHost.append(renderCandidate(x,"priority")));
+  if(secondaryHost){if(!secondary.length)secondaryHost.append(node("div","fd-empty","No nearby-state or national directory-only profiles were selected for this search."));else secondary.forEach(x=>secondaryHost.append(renderCandidate(x,"secondary")));}
   if(!national.length)nationalHost.append(node("div","fd-empty","No additional national company passed the public similar-theme CSR activity check in this run."));
   else national.forEach(x=>nationalHost.append(renderCandidate(x,"national")));
   if(leadHost){if(!leads.length)leadHost.append(node("div","fd-empty","No additional directory-based research leads matched this profile."));else leads.forEach(x=>leadHost.append(renderCandidate(x,"leads")));}
-  $("fdSummary").textContent=local.length+" local companies · "+priority.length+" official CSR profiles · "+national.length+" national / multi-state CSR companies · "+leads.length+" research leads · "+(data.auto_saved_count||0)+" saved";
+  $("fdSummary").textContent=local.length+" local donation / CSR leads · "+priority.length+" same-state CSR directory profiles · "+secondary.length+" secondary nearby / national profiles · "+national.length+" national activity-evidenced companies · "+leads.length+" other research leads · "+(data.auto_saved_count||0)+" records saved";
   refreshMcaCsrStatus();
   if(data.verified_past_ngo_partners&&data.verified_past_ngo_partners.length)results.append(node("div","fd-note",data.verified_past_ngo_partners.length+" profile(s) also have separately verified historical NGO-partnership evidence."));
-  if(data.selection_policy&&data.selection_policy.neighbour_fallback_used)results.append(node("div","fd-note","Nearby-state fallback was used for strict historical partnership evidence because fewer than three verified local partners qualified."));
+  if(data.selection_policy&&data.selection_policy.neighbour_fallback_used)results.append(node("div","fd-note","Fewer than three past NGO partnerships were publicly verified in "+p.state+". Nearby-state profiles are shown in the separate secondary list and are not labelled local."));
   if(data.source_errors&&data.source_errors.length)results.append(node("div","fd-caution",data.source_errors.map(x=>x.source+": "+x.error).join(" · ")));
-  if(data.history_verification_errors&&data.history_verification_errors.length)results.append(node("div","fd-caution","Historical partnership verification note: "+data.history_verification_errors.join(" · ")));
+  if(data.local_company_search&&data.local_company_search.errors&&data.local_company_search.errors.length)results.append(node("div","fd-caution","Local company news-search issues: "+data.local_company_search.errors.join(" · ")));
+  if(data.local_company_search)results.append(node("div","fd-note","Local research: "+(data.local_company_search.queries_attempted||0)+" state/district queries attempted · "+(data.local_company_search.articles_found||0)+" news results found · "+(data.local_company_search.sources_checked||0)+" article pages inspected."));
+  if(data.history_verification_errors&&data.history_verification_errors.length)results.append(node("div","fd-caution","Historical NGO-partnership check could not be completed: "+data.history_verification_errors.join(" · ")));
+  else if(!(data.verified_past_ngo_partners||[]).length)results.append(node("div","fd-note","Past NGO partnership matches: 0. The official directory profiles above are not proof of a previous grant or partnership."));
   if(data.note)results.append(node("p","fd-disclaimer",data.note));
   if(data.limitations&&data.limitations.length){const box=node("div","fd-method");box.append(node("strong","","How to interpret the evidence classes"));const ul=node("ul","");data.limitations.forEach(x=>ul.append(node("li","",x)));box.append(ul);results.append(box);}
-  message("Completed: "+local.length+" local company leads, "+priority.length+" official CSR profiles, "+national.length+" national / multi-state CSR companies and "+leads.length+" research leads. Local companies are ranked first.");
+  message("Completed: "+local.length+" local donation / CSR leads, "+priority.length+" same-state directory profiles, "+secondary.length+" nearby / national directory profiles, "+national.length+" national activity-evidenced companies and "+leads.length+" research leads. Local and same-state results are kept separate from national profiles.");
  }catch(e){results.replaceChildren(node("div","fd-error",e.message));$("fdSummary").textContent="Search failed";message(e.message,true);}
  finally{button.disabled=false;button.textContent="Find CSR Companies for My NGO";}
 }

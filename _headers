@@ -1,0 +1,6 @@
+/index.html
+  Cache-Control: no-store, no-cache, must-revalidate
+/company-discovery-client.js
+  Cache-Control: no-store, no-cache, must-revalidate
+/company-discovery-client.js*
+  Cache-Control: no-store, no-cache, must-revalidate

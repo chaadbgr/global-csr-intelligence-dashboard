@@ -233,15 +233,19 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
     <div id="fdLocalResults"><div class="fd-empty">Local / regional companies for the selected state will appear here first.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>02 · Verified CSR Profiles</h4><p>Up to 40 · Official directory profile, relevant CSR themes and operating footprint checked; past NGO partnership is shown separately only when evidenced</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>02 · Official CSR eXchange Profiles — Target State Listed</h4><p>Up to 40 · The company’s declared operating-state list includes the NGO’s selected state. This is not proof of an NGO partnership or available grant.</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
     <div id="fdPriorityResults"><div class="fd-empty">The strongest local and nearby-state relationship evidence will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>03 · National / Multi-state CSR Companies</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>03 · Nearby / National Directory Profiles — Secondary</h4><p>Up to 40 · Official profiles whose declared footprint is outside the selected state. These are not local donors.</p></div><span id="fdSecondaryCount" class="fd-group-count">0</span></div>
+    <div id="fdSecondaryResults"><div class="fd-empty">Nearby-state / national directory profiles will appear here as secondary options.</div></div>
+   </section>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>04 · National / Multi-state CSR Companies with Public Activity Evidence</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
     <div id="fdNationalResults"><div class="fd-empty">National companies with evidence of similar CSR projects will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>04 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>05 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
     <div id="fdLeadResults"><div class="fd-empty">Additional research leads will appear here when available.</div></div>
    </section>
   </div>
@@ -1136,7 +1140,7 @@ document.addEventListener("visibilitychange",()=>{
 <script src="ai-intelligence.js?v=20261203-inlineconnect" defer></script>
 <script src="private-funding-intelligence.js" defer></script>
 <script src="company-intelligence-client.js" defer></script>
-<script src="company-discovery-client.js?v=20261203-verifiedprofiles" defer></script>
+<script src="company-discovery-client.js?v=20261203-local-first-metricfix" defer></script>
   <script src="back-to-top.js" defer></script>
 
 <script>
