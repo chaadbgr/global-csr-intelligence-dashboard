@@ -195,11 +195,74 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <link rel="stylesheet" href="ai-intelligence.css">
 <link rel="stylesheet" href="private-funding-intelligence.css">
 <link rel="stylesheet" href="company-intelligence.css">
+<link rel="stylesheet" href="company-discovery.css">
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
-<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="#indiaCompanyIntelligence" style="text-decoration:none;display:inline-block">Company Intelligence</a><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
+<nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button discovery-tab-button" data-tab-target="companyDiscoveryTab" type="button">Find Companies for My NGO</button><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><button class="tab-button fd-nav" data-tab-target="findCompaniesForNgo" type="button">Find Companies for My NGO</button><a class="tab-button" href="#indiaCompanyIntelligence" style="text-decoration:none;display:inline-block">Company Intelligence</a><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
+
+<section id="companyDiscoveryTab" class="tab-panel" hidden>
+ <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first corporate and CSR prospect discovery</span></div>
+ <div class="cd-intro"><strong>You do not need to know a company name or website.</strong> Tell us where your NGO works, what it does and the funding range. The discovery engine searches public sources, ranks possible corporate partners and shows the evidence behind each result.</div>
+ <div class="cd-layout">
+  <form id="cdForm" class="pm-section cd-form">
+   <h3>NGO profile &amp; project requirements</h3>
+   <div class="cd-fields">
+    <div class="pm-field"><label for="cdNgo">NGO name (optional)</label><input id="cdNgo" maxlength="180" placeholder="Registered NGO name"></div>
+    <div class="pm-field"><label for="cdState">Operating state *</label><input id="cdState" required maxlength="100" placeholder="e.g. Arunachal Pradesh"></div>
+    <div class="pm-field"><label for="cdDistricts">Districts / locations</label><input id="cdDistricts" maxlength="500" placeholder="e.g. Papum Pare, Itanagar"></div>
+    <div class="pm-field"><label for="cdThemes">Thematic areas * (comma separated)</label><input id="cdThemes" required maxlength="400" placeholder="Education, livelihoods, health"></div>
+    <div class="pm-field"><label for="cdBudget">Funding requirement</label><select id="cdBudget"><option>Below ₹10 lakh</option><option selected>₹10–25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh–₹1 crore</option><option>Above ₹1 crore</option></select></div>
+    <div class="pm-field"><label for="cdApplicant">Applicant type</label><select id="cdApplicant"><option>Trust</option><option>Society</option><option>Section 8 Company</option><option>Other non-profit</option></select></div>
+    <div class="pm-field"><label for="cdProject">Project title / type</label><input id="cdProject" maxlength="200" placeholder="Community education and livelihood programme"></div>
+    <div class="pm-field"><label for="cdYears">NGO years of operation</label><input id="cdYears" maxlength="30" placeholder="e.g. 5 years"></div>
+    <div class="pm-field"><label for="cdCsr1">CSR-1 status</label><select id="cdCsr1"><option value="unknown">Not sure / not entered</option><option value="yes">Registered</option><option value="no">Not registered</option><option value="pending">Applied / pending</option></select></div>
+    <div class="pm-field"><label for="cd12a">12A / 12AB status</label><select id="cd12a"><option value="unknown">Not sure / not entered</option><option value="yes">Valid</option><option value="no">Not held</option><option value="pending">Pending</option></select></div>
+    <div class="pm-field"><label for="cd80g">80G status</label><select id="cd80g"><option value="unknown">Not sure / not entered</option><option value="yes">Valid</option><option value="no">Not held</option><option value="pending">Pending</option></select></div>
+    <div class="pm-field"><label for="cdFCRA">FCRA status</label><select id="cdFCRA"><option value="unknown">Not sure / not entered</option><option value="active">Active registration</option><option value="prior_permission">Project-specific prior permission</option><option value="none">No FCRA</option></select></div>
+    <div class="pm-field cd-full"><label for="cdSummary">Project summary / beneficiary details</label><textarea id="cdSummary" rows="4" maxlength="1400" placeholder="Describe your NGO's work, target beneficiaries, locations, expected outcomes and experience."></textarea></div>
+   </div>
+   <div class="cd-actions"><button id="cdSearch" class="pm-primary" type="submit">Find matching companies →</button><span id="cdStatus" class="pm-legal-note">Uses public search and source-backed analysis. No grant availability is assumed.</span></div>
+  </form>
+  <aside class="pm-section cd-method">
+   <h3>How discovery works</h3>
+   <p class="pm-help"><strong>01 · Public search</strong><br>Searches public web-indexed company CSR disclosures, annual reports, exchange filings and state industry information.</p>
+   <p class="pm-help"><strong>02 · Evidence validation</strong><br>Each candidate needs a traceable result URL and matching source text. Search results are not treated as official proof.</p>
+   <p class="pm-help"><strong>03 · NGO-fit ranking</strong><br>Ranks theme, geography and evidence fit. Scores are indicative, not predictions of funding.</p>
+   <p class="pm-help"><strong>04 · Save &amp; research</strong><br>Save a candidate to Company Intelligence, then scan its saved public sources.</p>
+   <div class="cd-caveat">MCA CSR downloads and some exchange/portal content may require CAPTCHA, login or manual access. Such data is not claimed as retrieved. The engine never invents private plans or open RFPs.</div>
+  </aside>
+ </div>
+ <div id="cdResults" class="cd-results"><div class="pm-empty">Complete the NGO profile and run a search to see evidence-backed company prospects.</div></div>
+</section>
+
+<section id="findCompaniesForNgo" class="tab-panel" hidden>
+ <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
+ <div class="fd-intro"><strong>You do not need to know a company name or website.</strong><br>Tell us where your NGO works, what it does and the funding scale it needs. The discovery engine searches public company, CSR, government and exchange sources, then ranks evidence-backed corporate prospects. Historical CSR activity is not an open grant or a funding promise.</div>
+ <div class="fd-layout">
+  <form id="fdForm" class="fd-form">
+   <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">One search covers the complete public company directory across India. Your state and districts only affect relevance ranking.</p></div>
+   <div class="fd-field"><label for="fdState">Your NGO primary operating state (optional · fit ranking only)</label><select id="fdState"><option value="">Select state / UT</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+   <div class="fd-field"><label for="fdDistrict">Districts / focus locations</label><input id="fdDistrict" placeholder="e.g. Papum Pare, Tawang"></div>
+   <div class="fd-field"><label for="fdThemes">Thematic areas (select one or more)</label><select id="fdThemes" multiple><option>Education</option><option>Healthcare</option><option>Nutrition</option><option>Women Empowerment</option><option>Child Development</option><option>Rural Development</option><option>Tribal Development</option><option>Livelihood &amp; Skill Development</option><option>Environment &amp; Climate</option><option>Water &amp; Sanitation</option><option>Agriculture</option><option>Disability Inclusion</option><option>Sports</option><option>Arts &amp; Culture</option></select><span class="fd-help">On desktop use Ctrl / Cmd to select multiple themes.</span></div>
+   <div class="fd-field"><label for="fdBudget">Approximate project funding required</label><select id="fdBudget"><option value="">Not specified</option><option>Below ₹10 lakh</option><option>₹10–25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh–₹1 crore</option><option>Above ₹1 crore</option></select></div>
+   <div class="fd-field"><label for="fdApplicant">NGO legal constitution</label><select id="fdApplicant"><option value="">Not specified</option><option>Public Charitable Trust</option><option>Registered Society</option><option>Section 8 Company</option><option>Other non-profit</option></select></div>
+   <div class="fd-field"><label for="fdReadiness">Funding readiness (optional)</label><input id="fdReadiness" placeholder="e.g. CSR-1, 12A, 80G, FCRA status"></div>
+   <div class="fd-field"><label for="fdProject">Project description / outcomes *</label><textarea id="fdProject" placeholder="Describe the problem, beneficiaries, activities, district and measurable outcomes."></textarea></div>
+   <button id="fdSearchBtn" class="pm-primary" type="submit">Find Companies for My NGO</button>
+   <button id="fdClearBtn" class="pm-secondary" type="button">Clear search</button>
+   <a href="#aiIntelligenceSuite" style="font-size:11px;color:#76dfe9">Need to connect the backend? Open AI connection ↗</a>
+   <div id="fdMessage" class="fd-message" aria-live="polite"></div>
+  </form>
+  <div class="fd-results-wrap">
+   <div class="fd-results-head"><h3>Company discovery results</h3><span id="fdSummary" class="fd-muted">No search yet</span></div>
+   <div id="fdCoverage" class="fd-coverage"></div>
+   <div id="fdResults"><div class="fd-empty">Your evidence-ranked company shortlist will appear here after you submit the NGO profile.</div></div>
+  </div>
+ </div>
+</section>
+
 <section id="fundingTab" class="tab-panel">
 <div class="sectionhead"><h2>01 / Situation overview</h2><span class="tiny" id="updated">Updated: awaiting data</span></div>
 <div class="grid stats">
@@ -458,7 +521,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
    <p class="pm-legal-note">This first CRM version stores structured application metadata and notes only, not uploaded documents. Enable individual user access, privacy and retention controls before sharing with staff or NGOs.</p>
   </section>
   <section class="pm-section cii-panel" id="indiaCompanyIntelligence">
-   <div class="pfi-heading"><div><div class="ai-module-kicker">04 / INDIA COMPANY & DECISION INTELLIGENCE</div><h3>India Local Company Intelligence</h3><p class="cii-lead">Discover corporate CSR and philanthropy signals for grassroots NGOs. The AI reads official annual reports, company CSR pages, exchange filings and public disclosures to map regional priorities, historical grants, named public decision-makers, local project locations, implementation partners and evidence-backed decision patterns. Historical partner data is not represented as an open RFP; private thoughts are not inferred.</p></div><span id="ciiStatus" class="ai-state">Connect backend to load company database</span></div>
+   <div class="pfi-heading"><div><div class="ai-module-kicker">04 / INDIA COMPANY & DECISION INTELLIGENCE</div><h3>India Local Company Intelligence</h3><p class="cii-lead">Search once across India. The system automatically reads the National CSR eXchange company and project directories, public corporate CSR / donation coverage and available disclosures, then AI-ranks likely company fits to your NGO profile. It searches all states regardless of your NGO location; the state/district fields only improve fit ranking. No company names or source URLs are required.</p></div><span id="ciiStatus" class="ai-state">Connect backend to load company database</span></div>
    <div class="pfi-card">
     <h4>Company discovery and private watchlist</h4>
     <p class="pm-help">India-first records. Size is classified as Micro / Small / Medium only when current investment and turnover evidence supports the applicable MSME criteria. Missing financial evidence remains Unknown.</p>
@@ -1088,6 +1151,7 @@ document.addEventListener("visibilitychange",()=>{
 <script src="ai-intelligence.js" defer></script>
 <script src="private-funding-intelligence.js" defer></script>
 <script src="company-intelligence-client.js" defer></script>
+<script src="company-discovery-client.js" defer></script>
   <script src="back-to-top.js" defer></script>
 
 <script>

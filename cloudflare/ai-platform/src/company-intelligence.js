@@ -181,6 +181,7 @@ export async function scheduledCompanyScan(env){
  const decisions=await autoMatchSavedProfiles(env);
  console.log(JSON.stringify({task:"india_company_intelligence_scan",at:now(),scanned:results.length,results,profiles_reassessed:decisions.length}));
 }
+
 export async function companyRoute(req,env,u){
  if(!env.DB)throw new Error("D1 database binding is missing.");
  const base="/api/funding/companies",path=u.pathname.replace(/\/+$/,"");
@@ -203,16 +204,28 @@ export async function companyRoute(req,env,u){
  if(path===base&&req.method==="POST"){
   const b=await req.json(),name=clean(b.company_name,220),url=safeUrl(b.source_url||b.website||"");
   if(!name)throw new Error("Company name is required.");
-  const id=crypto.randomUUID(),timestamp=now();
-  await env.DB.prepare("INSERT INTO companies(id,company_name,website,headquarters_city,headquarters_state,industry_sector,company_size_bucket,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)")
-   .bind(id,name,safeUrl(b.website||""),clean(b.headquarters_city,100),clean(b.headquarters_state,100),clean(b.industry_sector,160),"unknown",timestamp,timestamp).run();
-  let sourceId="";
-  if(url){
-   sourceId=crypto.randomUUID();
-   await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,priority,company_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
-    .bind(sourceId,name+" — Company intelligence source",url,"company_watchlist","public",clean(b.headquarters_state,100)||"India","Official company/annual-report/CSR source added to the private watchlist.",1,1,id,timestamp,timestamp).run();
+  const timestamp=now(),state=clean(b.headquarters_state,100);
+  const existing=await env.DB.prepare("SELECT id FROM companies WHERE lower(company_name)=lower(?) AND lower(headquarters_state)=lower(?) LIMIT 1").bind(name,state).first();
+  const id=existing?.id||crypto.randomUUID();
+  if(existing){
+   await env.DB.prepare("UPDATE companies SET website=CASE WHEN ?='' THEN website ELSE ? END,industry_sector=CASE WHEN ?='' THEN industry_sector ELSE ? END,updated_at=? WHERE id=?")
+    .bind(safeUrl(b.website||""),safeUrl(b.website||""),clean(b.industry_sector,160),clean(b.industry_sector,160),timestamp,id).run();
+  }else{
+   await env.DB.prepare("INSERT INTO companies(id,company_name,website,headquarters_city,headquarters_state,industry_sector,company_size_bucket,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)")
+    .bind(id,name,safeUrl(b.website||""),clean(b.headquarters_city,100),state,clean(b.industry_sector,160),"unknown",timestamp,timestamp).run();
   }
-  return {ok:true,company_id:id,source_id:sourceId};
+  const proposed=[...(Array.isArray(b.sources)?b.sources:[]),...(url?[{source_url:url,source_name:name+" — Company intelligence source",source_type:"company_watchlist"}]:[])];
+  const sourceIds=[];
+  for(const item of proposed.slice(0,8)){
+   const sourceUrl=safeUrl(item&&item.source_url);if(!sourceUrl)continue;
+   const duplicate=await env.DB.prepare("SELECT id FROM funding_sources WHERE source_url=?").bind(sourceUrl).first();
+   if(duplicate)continue;
+   const sourceId=crypto.randomUUID();
+   await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,priority,company_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(sourceId,clean(item.source_name,180)||name+" — public evidence source",sourceUrl,clean(item.source_type,50)||"company_watchlist","public",state||"India","Public company evidence source discovered through NGO company discovery.",1,1,id,timestamp,timestamp).run();
+   sourceIds.push(sourceId);
+  }
+  return {ok:true,company_id:id,source_id:sourceIds[0]||"",source_ids:sourceIds,source_count:sourceIds.length,already_saved:!!existing};
  }
  const m=path.match(/^\/api\/funding\/companies\/([^/]+)(?:\/(signals|scan|insights))?$/);
  if(m){

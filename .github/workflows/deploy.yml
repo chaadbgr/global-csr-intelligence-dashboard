@@ -24,6 +24,8 @@ on:
       - "private-funding-intelligence.js"
       - "private-funding-intelligence.css"
       - "company-intelligence-client.js"
+      - "company-discovery-client.js"
+      - "company-discovery.css"
       - "company-intelligence.css"
       - "cloudflare/ai-platform/migrations/**"
       - "cloudflare/ai-platform/src/**"
@@ -67,10 +69,13 @@ jobs:
           node --check ai-intelligence.js
           node --check private-funding-intelligence.js
           node --check company-intelligence-client.js
+          node --check company-discovery-client.js
           cp cloudflare/ai-platform/src/funding-intelligence.js /tmp/funding-intelligence.mjs
           node --check /tmp/funding-intelligence.mjs
           cp cloudflare/ai-platform/src/company-intelligence.js /tmp/company-intelligence.mjs
           node --check /tmp/company-intelligence.mjs
+          cp cloudflare/ai-platform/src/company-discovery.js /tmp/company-discovery.mjs
+          node --check /tmp/company-discovery.mjs
           cp cloudflare/ai-platform/src/index.js /tmp/ai-worker.mjs
           node --check /tmp/ai-worker.mjs
           node --check opportunities.js
