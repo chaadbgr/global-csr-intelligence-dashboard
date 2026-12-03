@@ -35,7 +35,7 @@
   }
 
   function hasHiddenAncestor(element) {
-    for (var node = element; node && node !== document.documentElement; node = node.parentElement) {
+    for (var node = element.parentElement; node && node !== document.documentElement; node = node.parentElement) {
       if (node.hidden) return true;
     }
     return false;
@@ -77,7 +77,7 @@
       config.siteApproved === true &&
       config.consentConfigured === true;
 
-    if (verificationOnly && !servingReady) {
+    if (verificationOnly) {
       slots.forEach(function (slot) { slot.hidden = true; });
       if (suppressed()) return;
       ensureLibrary().catch(function () {});
