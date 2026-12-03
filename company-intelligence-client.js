@@ -1,11 +1,11 @@
 (function(){
 "use strict";
-const $=id=>document.getElementById(id),API_KEY="ashrujit_ai_api_base",TOKEN_KEY="ashrujit_ai_admin_token";
+const $=id=>document.getElementById(id),API_KEY="ashrujit_ai_api_base",TOKEN_KEY="csr_user_session";
 let companies=[],selected=null,debounce=null;
 const clean=v=>String(v==null?"":v).trim();
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;}
 function base(){return clean(localStorage.getItem(API_KEY)).replace(/\/+$/,"");}
-function token(){return clean(sessionStorage.getItem(TOKEN_KEY));}
+function token(){return clean(window.CSRAuth?.token?.()||sessionStorage.getItem(TOKEN_KEY));}
 async function api(path,body,method){
  if(!base()||!token())throw new Error("Connect the AI backend first. The private Admin Token must be available in this browser session.");
  const init={method:method||(body===undefined?"GET":"POST"),headers:{Authorization:"Bearer "+token(),"Content-Type":"application/json"},cache:"no-store"};
@@ -135,7 +135,7 @@ function init(){
  $("ciiSearch").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(()=>loadCompanies().catch(e=>message(e.message,true)),250);});
  $("ciiState").addEventListener("change",()=>loadCompanies().catch(e=>message(e.message,true)));
  $("ciiSize").addEventListener("change",()=>loadCompanies().catch(e=>message(e.message,true)));
- window.addEventListener("ai-backend-connected",()=>loadCompanies().then(()=>status("Company intelligence connected")).catch(e=>message(e.message,true)));
+ window.addEventListener("csr-auth-ready",()=>loadCompanies().catch(e=>message(e.message,true)));window.addEventListener("ai-backend-connected",()=>loadCompanies().then(()=>status("Company intelligence connected")).catch(e=>message(e.message,true)));
  if(base()&&token())loadCompanies().then(()=>status("Private company intelligence connected")).catch(e=>{status("Backend connection required",true);message(e.message,true);});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();

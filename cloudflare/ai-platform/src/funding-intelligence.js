@@ -220,13 +220,14 @@ function normaliseOpportunity(raw, source, fallbackExcerpt) {
     source_url:source.source_url,
     source_name:source.source_name,
     company_id:clean(source.company_id,100),
+    owner_user_id:source.owner_user_id||null,
     source_excerpt:clean(item.evidence_excerpt,1800)||clean(fallbackExcerpt,1800),
     verification_state:states[decision],
     ai_extraction_json:json(aiMetadata)
   };
 }
 async function saveOpportunity(env, item) {
-  const fingerprint = await sha256([item.funder.toLowerCase(), item.title.toLowerCase(), item.application_url.toLowerCase()].join("|"));
+  const fingerprint = await sha256((item.owner_user_id ? item.owner_user_id+"|" : "")+[item.funder.toLowerCase(),item.title.toLowerCase(),item.application_url.toLowerCase()].join("|"));
   const old = await env.DB.prepare("SELECT id,first_seen,verification_state,internal_notes FROM funding_opportunities WHERE fingerprint=?").bind(fingerprint).first();
   const id = old ? old.id : crypto.randomUUID();
   const timestamp = now();
@@ -234,8 +235,8 @@ async function saveOpportunity(env, item) {
     id,fingerprint,title,funder,funding_type,notice_status,geography,countries_json,states_json,themes_json,
     amount_text,amount_min,amount_max,currency,published_date,deadline,applicant_types_json,eligibility_summary,
     fcra_notes,project_summary,application_route,application_url,source_url,source_name,source_excerpt,
-    company_id,verification_state,first_seen,last_seen,updated_at,internal_notes,ai_extraction_json
-  ) VALUES (${new Array(32).fill("?").join(",")})
+    company_id,owner_user_id,verification_state,first_seen,last_seen,updated_at,internal_notes,ai_extraction_json
+  ) VALUES (${new Array(33).fill("?").join(",")})
   ON CONFLICT(fingerprint) DO UPDATE SET
     title=excluded.title,funder=excluded.funder,funding_type=excluded.funding_type,notice_status=excluded.notice_status,
     geography=excluded.geography,countries_json=excluded.countries_json,states_json=excluded.states_json,
@@ -243,13 +244,13 @@ async function saveOpportunity(env, item) {
     currency=excluded.currency,published_date=excluded.published_date,deadline=excluded.deadline,
     applicant_types_json=excluded.applicant_types_json,eligibility_summary=excluded.eligibility_summary,
     fcra_notes=excluded.fcra_notes,project_summary=excluded.project_summary,application_route=excluded.application_route,
-    application_url=excluded.application_url,source_url=excluded.source_url,source_name=excluded.source_name,source_excerpt=excluded.source_excerpt,company_id=COALESCE(excluded.company_id,funding_opportunities.company_id),verification_state=excluded.verification_state,last_seen=excluded.last_seen,
+    application_url=excluded.application_url,source_url=excluded.source_url,source_name=excluded.source_name,source_excerpt=excluded.source_excerpt,company_id=COALESCE(excluded.company_id,funding_opportunities.company_id),owner_user_id=COALESCE(excluded.owner_user_id,funding_opportunities.owner_user_id),verification_state=excluded.verification_state,last_seen=excluded.last_seen,
     updated_at=excluded.updated_at,ai_extraction_json=excluded.ai_extraction_json`)
     .bind(id,fingerprint,item.title,item.funder,item.funding_type,item.notice_status,item.geography,item.countries_json,
       item.states_json,item.themes_json,item.amount_text,item.amount_min,item.amount_max,item.currency,item.published_date,
       item.deadline,item.applicant_types_json,item.eligibility_summary,item.fcra_notes,item.project_summary,
       item.application_route,item.application_url,item.source_url,item.source_name,item.source_excerpt,
-      item.company_id||null,item.verification_state,old ? old.first_seen : timestamp,timestamp,timestamp,
+      item.company_id||null,item.owner_user_id||null,item.verification_state,old ? old.first_seen : timestamp,timestamp,timestamp,
       old ? old.internal_notes : "",item.ai_extraction_json).run();
   const saved = await env.DB.prepare("SELECT id FROM funding_opportunities WHERE fingerprint=?").bind(fingerprint).first();
   const opportunityId = saved.id;
@@ -414,7 +415,7 @@ function profileFCRAValid(p) {
   return p.fcra_status === "prior" && p.prior_permission_active === "yes";
 }
 async function rankPrivateOpportunities(env, profile) {
-  const rows = await env.DB.prepare("SELECT * FROM funding_opportunities WHERE verification_state NOT IN ('ai_verified_closed','discarded') AND notice_status IN ('open','rolling','unknown') ORDER BY CASE notice_status WHEN 'open' THEN 0 WHEN 'rolling' THEN 1 ELSE 2 END,updated_at DESC LIMIT 60").all();
+  const rows = await env.DB.prepare("SELECT * FROM funding_opportunities WHERE (owner_user_id IS NULL OR owner_user_id=?) AND verification_state NOT IN ('ai_verified_closed','discarded') AND notice_status IN ('open','rolling','unknown') ORDER BY CASE notice_status WHEN 'open' THEN 0 WHEN 'rolling' THEN 1 ELSE 2 END,updated_at DESC LIMIT 60").bind(profile.owner_user_id||"__admin__").all();
   const all=rows.results||[];
   if(!all.length)return {matches:[],note:"No stored opportunities yet. Run the private source scan or capture a notice."};
   const profileText=[
@@ -549,8 +550,10 @@ async function rankPrivateOpportunities(env, profile) {
     models:{reasoning:env.TEXT_MODEL||DEFAULT_TEXT_MODEL,embeddings:env.EMBEDDING_MODEL||DEFAULT_EMBEDDING_MODEL},
     decision_policy:"Autonomous GPT-OSS high-reasoning eligibility decision. No human approval step. Unknown evidence is classified as insufficient_information."};
 }
-export async function autoMatchSavedProfiles(env) {
-  const rows=await env.DB.prepare("SELECT * FROM funding_profiles ORDER BY updated_at DESC LIMIT 8").all();
+export async function autoMatchSavedProfiles(env,userId=null) {
+  const rows=userId
+    ? await env.DB.prepare("SELECT * FROM funding_profiles WHERE owner_user_id=? ORDER BY updated_at DESC LIMIT 8").bind(userId).all()
+    : await env.DB.prepare("SELECT * FROM funding_profiles ORDER BY updated_at DESC LIMIT 8").all();
   const results=[];
   for(const profile of (rows.results||[])){
     try {
@@ -562,12 +565,12 @@ export async function autoMatchSavedProfiles(env) {
   }
   return results;
 }
-export async function fundingRoute(req, env, u) {
+export async function fundingRoute(req, env, u, userId) {
   if (!env.DB) throw new Error("D1 database binding is missing.");
   const path = u.pathname.replace(/\/+$/,"");
   const base = "/api/funding";
   if (path === base + "/sources" && req.method === "GET") {
-    const r=await env.DB.prepare("SELECT * FROM funding_sources ORDER BY active DESC,region,source_name").all();
+    const r=await env.DB.prepare("SELECT * FROM funding_sources WHERE owner_user_id IS NULL OR owner_user_id=? ORDER BY active DESC,region,source_name").bind(userId).all();
     return {sources:r.results||[]};
   }
   if (path === base + "/sources" && req.method === "POST") {
@@ -575,9 +578,9 @@ export async function fundingRoute(req, env, u) {
     if(!sourceUrl||!name)throw new Error("A source name and public HTTPS URL are required.");
     const access=["public","portal_login","manual"].includes(b.access_mode)?b.access_mode:"public";
     const item={id:crypto.randomUUID(),source_name:name,source_url:sourceUrl,source_type:clean(b.source_type,50)||"official_portal",
-      access_mode:access,region:clean(b.region,80)||"India",description:clean(b.description,500),active:access==="public"&&b.active!==false?1:0};
-    await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)")
-      .bind(item.id,item.source_name,item.source_url,item.source_type,item.access_mode,item.region,item.description,item.active,now(),now()).run();
+      access_mode:access,region:clean(b.region,80)||"India",description:clean(b.description,500),active:access==="public"&&b.active!==false?1:0,owner_user_id:userId};
+    await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,created_at,updated_at,owner_user_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(item.id,item.source_name,item.source_url,item.source_type,item.access_mode,item.region,item.description,item.active,now(),now(),userId).run();
     return {ok:true,source:item};
   }
   const sourceItem=path.match(/^\/api\/funding\/sources\/([^/]+)$/);
@@ -589,18 +592,18 @@ export async function fundingRoute(req, env, u) {
       if(b.description!==undefined){fields.push("description=?");values.push(clean(b.description,500));}
       if(b.source_name!==undefined){fields.push("source_name=?");values.push(clean(b.source_name,180));}
       if(!fields.length)throw new Error("No source fields to update.");
-      fields.push("updated_at=?");values.push(now(),id);
-      await env.DB.prepare("UPDATE funding_sources SET "+fields.join(",")+" WHERE id=?").bind(...values).run();
+      fields.push("updated_at=?");values.push(now(),id,userId);
+      await env.DB.prepare("UPDATE funding_sources SET "+fields.join(",")+" WHERE id=? AND owner_user_id=?").bind(...values).run();
       return {ok:true};
     }
     if(req.method==="DELETE"){
-      await env.DB.prepare("DELETE FROM funding_sources WHERE id=?").bind(id).run();
+      await env.DB.prepare("DELETE FROM funding_sources WHERE id=? AND (owner_user_id=? OR (?='__admin__' AND owner_user_id IS NULL))").bind(id,userId,userId).run();
       return {ok:true};
     }
   }
   if(path===base+"/scan"&&req.method==="POST"){
     const b=await req.json().catch(()=>({})),limit=Math.min(8,Math.max(1,Number(b.limit)||5));
-    let query="SELECT * FROM funding_sources WHERE active=1 AND access_mode='public' AND company_id IS NULL",params=[];
+    let query="SELECT * FROM funding_sources WHERE active=1 AND access_mode='public' AND company_id IS NULL AND (owner_user_id IS NULL OR owner_user_id=?)",params=[userId];
     if(b.source_id){query+=" AND id=?";params.push(clean(b.source_id,80));}
     query+=" ORDER BY CASE WHEN last_checked IS NULL THEN 0 ELSE 1 END,last_checked ASC LIMIT ?";
     params.push(limit);
@@ -614,7 +617,7 @@ export async function fundingRoute(req, env, u) {
         results.push({source:source.source_name,status:"error",error:clean(e.message,300)});
       }
     }
-    const automatedDecisions=await autoMatchSavedProfiles(env);
+    const automatedDecisions=await autoMatchSavedProfiles(env,userId);
     return {ok:true,scanned:results.length,results,automated_profile_decisions:automatedDecisions};
   }
   if(path===base+"/capture"&&req.method==="POST"){
@@ -627,13 +630,13 @@ export async function fundingRoute(req, env, u) {
     }
     if(!sourceText||sourceText.length<30)throw new Error("Paste at least 30 characters of notice text, or provide a public HTML page URL.");
     const effectiveUrl=sourceUrl;
-    const result=await extractAndSave(env,{source_name:name,source_url:effectiveUrl},sourceText,links,true);
-    const automatedDecisions=await autoMatchSavedProfiles(env);
+    const result=await extractAndSave(env,{source_name:name,source_url:effectiveUrl,owner_user_id:userId},sourceText,links,true);
+    const automatedDecisions=await autoMatchSavedProfiles(env,userId);
     return {ok:true,...result,automated_profile_decisions:automatedDecisions,note:"AI classified notice status and automatically reassessed saved NGO profiles. Any insufficient_information verdict is stored as an AI decision, not a request for human approval."};
   }
   if(path===base+"/opportunities"&&req.method==="GET"){
     const q=clean(u.searchParams.get("q"),120),status=clean(u.searchParams.get("status"),30),type=clean(u.searchParams.get("type"),40),verification=clean(u.searchParams.get("verification"),40);
-    const where=[],values=[];
+    const where=["(owner_user_id IS NULL OR owner_user_id=?)"],values=[userId];
     if(q){where.push("(title LIKE ? OR funder LIKE ? OR geography LIKE ? OR project_summary LIKE ?)");for(let i=0;i<4;i++)values.push("%"+q+"%");}
     if(status){where.push("notice_status=?");values.push(status);}
     if(type){where.push("funding_type=?");values.push(type);}
@@ -647,11 +650,13 @@ export async function fundingRoute(req, env, u) {
   const versionRoute=path.match(/^\/api\/funding\/opportunities\/([^/]+)\/versions$/);
   if(versionRoute&&req.method==="GET"){
     const id=decodeURIComponent(versionRoute[1]);
-    const r=await env.DB.prepare("SELECT id,content_hash,source_excerpt,ai_extraction_json,captured_at FROM funding_opportunity_versions WHERE opportunity_id=? ORDER BY captured_at DESC LIMIT 40").bind(id).all();
+    const owned=await env.DB.prepare("SELECT id FROM funding_opportunities WHERE id=? AND (owner_user_id IS NULL OR owner_user_id=?)").bind(id,userId).first();if(!owned)throw new Error("Opportunity not found.");const r=await env.DB.prepare("SELECT id,content_hash,source_excerpt,ai_extraction_json,captured_at FROM funding_opportunity_versions WHERE opportunity_id=? ORDER BY captured_at DESC LIMIT 40").bind(id).all();
     return {versions:r.results||[]};
   }  const opportunity=path.match(/^\/api\/funding\/opportunities\/([^/]+)$/);
   if(opportunity&&req.method==="PATCH"){
     const id=decodeURIComponent(opportunity[1]),b=await req.json();
+    const owned=await env.DB.prepare("SELECT id FROM funding_opportunities WHERE id=? AND owner_user_id=?").bind(id,userId).first();
+    if(!owned)throw new Error("Only your private captured opportunities can be edited.");
     const sets=[],vals=[];
     const allowedStatus=["open","closed","rolling","unknown"];
     const allowedVerification=["needs_review","primary_source_checked","confirmed_active","expired","discarded"];
@@ -659,13 +664,13 @@ export async function fundingRoute(req, env, u) {
     if(b.internal_notes!==undefined){sets.push("internal_notes=?");vals.push(clean(b.internal_notes,3000));}
     if(!sets.length)throw new Error("No opportunity fields to update.");
     sets.push("updated_at=?");vals.push(now(),id);
-    await env.DB.prepare("UPDATE funding_opportunities SET "+sets.join(",")+" WHERE id=?").bind(...vals).run();
+    await env.DB.prepare("UPDATE funding_opportunities SET "+sets.join(",")+" WHERE id=? AND owner_user_id=?").bind(...vals,userId).run();
     await env.DB.prepare("INSERT INTO funding_events(id,opportunity_id,event_type,message,created_at) VALUES(?,?,?,?,?)")
       .bind(crypto.randomUUID(),id,"manual_review","Manual status or verification update.",now()).run();
     return {ok:true};
   }
   if(path===base+"/profiles"&&req.method==="GET"){
-    const r=await env.DB.prepare("SELECT * FROM funding_profiles ORDER BY updated_at DESC").all();
+    const r=await env.DB.prepare("SELECT * FROM funding_profiles WHERE owner_user_id=? ORDER BY updated_at DESC").bind(userId).all();
     return {profiles:(r.results||[]).map(parseProfile)};
   }
   if(path===base+"/profiles"&&req.method==="POST"){
@@ -674,40 +679,40 @@ export async function fundingRoute(req, env, u) {
       id,profile_name,org_name,project_title,project_summary,themes_json,beneficiaries_json,countries_json,
       states_json,districts_json,funding_scope,budget_min,budget_max,currency,applicant_type,fcra_status,
       fcra_expiry,prior_permission_active,registration_type,registration_date,csr1_status,twelve_a_status,
-      eighty_g_status,darpan_status,audited_years,past_project_experience,organisation_documents_summary,created_at,updated_at
-    ) VALUES(${new Array(29).fill("?").join(",")})`)
+      eighty_g_status,darpan_status,audited_years,past_project_experience,organisation_documents_summary,created_at,updated_at,owner_user_id
+    ) VALUES(${new Array(30).fill("?").join(",")})`)
       .bind(id,p.profile_name,p.org_name,p.project_title,p.project_summary,p.themes_json,p.beneficiaries_json,
         p.countries_json,p.states_json,p.districts_json,p.funding_scope,p.budget_min,p.budget_max,p.currency,
         p.applicant_type,p.fcra_status,p.fcra_expiry,p.prior_permission_active,p.registration_type,
         p.registration_date,p.csr1_status,p.twelve_a_status,p.eighty_g_status,p.darpan_status,
-        p.audited_years,p.past_project_experience,p.organisation_documents_summary,timestamp,timestamp).run();
-    const saved=await env.DB.prepare("SELECT * FROM funding_profiles WHERE id=?").bind(id).first();
+        p.audited_years,p.past_project_experience,p.organisation_documents_summary,timestamp,timestamp,userId).run();
+    const saved=await env.DB.prepare("SELECT * FROM funding_profiles WHERE id=? AND owner_user_id=?").bind(id,userId).first();
     let automatic_decisions=null;
     try{automatic_decisions=await rankPrivateOpportunities(env,saved);}catch(error){automatic_decisions={error:clean(error.message,240)};}
     return {ok:true,profile:parseProfile(saved),automatic_decisions};
   }
   const profileDelete=path.match(/^\/api\/funding\/profiles\/([^/]+)$/);
   if(profileDelete&&req.method==="DELETE"){
-    await env.DB.prepare("DELETE FROM funding_profile_matches WHERE profile_id=?").bind(decodeURIComponent(profileDelete[1])).run();
-    await env.DB.prepare("DELETE FROM funding_profiles WHERE id=?").bind(decodeURIComponent(profileDelete[1])).run();
+    await env.DB.prepare("DELETE FROM funding_profile_matches WHERE profile_id=? AND profile_id IN (SELECT id FROM funding_profiles WHERE id=? AND owner_user_id=?)").bind(decodeURIComponent(profileDelete[1]),decodeURIComponent(profileDelete[1]),userId).run();
+    await env.DB.prepare("DELETE FROM funding_profiles WHERE id=? AND owner_user_id=?").bind(decodeURIComponent(profileDelete[1]),userId).run();
     return {ok:true};
   }
   if(path===base+"/matches"&&req.method==="GET"){
     const id=clean(u.searchParams.get("profile_id"),80);
     if(!id)throw new Error("Profile ID is required.");
-    const r=await env.DB.prepare("SELECT m.*,o.title,o.funder,o.notice_status,o.verification_state,o.deadline,o.source_url,o.application_url,o.geography FROM funding_profile_matches m JOIN funding_opportunities o ON o.id=m.opportunity_id WHERE m.profile_id=? ORDER BY m.match_score DESC,m.decision_timestamp DESC LIMIT 200").bind(id).all();
+    const r=await env.DB.prepare("SELECT m.*,o.title,o.funder,o.notice_status,o.verification_state,o.deadline,o.source_url,o.application_url,o.geography FROM funding_profile_matches m JOIN funding_opportunities o ON o.id=m.opportunity_id WHERE m.profile_id=? AND m.profile_id IN (SELECT id FROM funding_profiles WHERE id=? AND owner_user_id=?) ORDER BY m.match_score DESC,m.decision_timestamp DESC LIMIT 200").bind(id,id,userId).all();
     return {matches:r.results||[],count:(r.results||[]).length};
   }  if(path===base+"/match"&&req.method==="POST"){
     const b=await req.json(),id=clean(b.profile_id,80);
     if(!id)throw new Error("Select a saved NGO profile.");
-    const profile=await env.DB.prepare("SELECT * FROM funding_profiles WHERE id=?").bind(id).first();
+    const profile=await env.DB.prepare("SELECT * FROM funding_profiles WHERE id=? AND owner_user_id=?").bind(id,userId).first();
     if(!profile)throw new Error("Saved NGO profile not found.");
     return await rankPrivateOpportunities(env,profile);
   }
   if(path===base+"/events"&&req.method==="GET"){
     const id=clean(u.searchParams.get("opportunity_id"),80);
     if(!id)throw new Error("Opportunity ID is required.");
-    const r=await env.DB.prepare("SELECT * FROM funding_events WHERE opportunity_id=? ORDER BY created_at DESC LIMIT 100").bind(id).all();
+    const owned=await env.DB.prepare("SELECT id FROM funding_opportunities WHERE id=? AND (owner_user_id IS NULL OR owner_user_id=?)").bind(id,userId).first();if(!owned)throw new Error("Opportunity not found.");const r=await env.DB.prepare("SELECT * FROM funding_events WHERE opportunity_id=? ORDER BY created_at DESC LIMIT 100").bind(id).all();
     return {events:r.results||[]};
   }
   return null;

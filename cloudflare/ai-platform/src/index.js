@@ -1,6 +1,7 @@
 import { companyRoute, scheduledCompanyScan } from "./company-intelligence.js";
 import { fundingRoute, scheduledFundingScan } from "./funding-intelligence.js";
 import { discoverCompanies, saveDiscoveredCompany } from "./company-discovery.js";
+import { authRoute, authenticate, cleanupAuthState } from "./auth.js";
 const DEFAULT_TEXT_MODEL="@cf/openai/gpt-oss-120b";
 const DEFAULT_EMBEDDING_MODEL="@cf/baai/bge-m3";
 const STATUSES=new Set(["lead","assessment","matched","drafting","submitted","clarification","approved","rejected","on_hold","disbursed"]);
@@ -59,14 +60,14 @@ async function matches(req,env){
 }
 function cleanCrm(input){const out={};Object.keys(FIELDS).forEach(k=>{if(input[k]!==undefined)out[k]=text(input[k],FIELDS[k]);});if(input.requested_amount!==undefined)out.requested_amount=input.requested_amount===null?null:Number(input.requested_amount);return out;}
 function validateCrm(input,partial){const v=cleanCrm(input||{});if(v.status&&!STATUSES.has(v.status))throw new Error("Unknown CRM status.");if(v.source_url&&!url(v.source_url))throw new Error("Source URL must use HTTP or HTTPS.");if(v.requested_amount!==undefined&&v.requested_amount!==null&&(!Number.isFinite(v.requested_amount)||v.requested_amount<0))throw new Error("Requested amount must be zero or more.");if(!partial&&(!v.org_name||!v.project_title||!v.funder))throw new Error("Organisation, project and funder are required.");["deadline","next_action_date"].forEach(k=>{if(v[k]&&!/^\d{4}-\d{2}-\d{2}$/.test(v[k]))throw new Error(k+" must be YYYY-MM-DD.");});return v;}
-async function crm(req,env,u){
+async function crm(req,env,u,userId){
  if(!env.DB)throw new Error("D1 database binding is missing.");const path=u.pathname.replace(/\/+$/,""),base="/api/crm/applications";
- if(path===base&&req.method==="GET"){const q=await env.DB.prepare("SELECT * FROM applications ORDER BY updated_at DESC LIMIT 250").all();return {applications:q.results||[]};}
- if(path===base&&req.method==="POST"){const v=validateCrm(await body(req),false),id=crypto.randomUUID(),now=new Date().toISOString();await env.DB.prepare("INSERT INTO applications(id,org_name,project_title,funder,opportunity_title,status,requested_amount,currency,deadline,source_url,next_action,next_action_date,notes,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,v.org_name,v.project_title,v.funder,v.opportunity_title||"",v.status||"lead",v.requested_amount===undefined?null:v.requested_amount,v.currency||"INR",v.deadline||null,v.source_url||"",v.next_action||"",v.next_action_date||null,v.notes||"",now,now).run();return {ok:true,id};}
+ if(path===base&&req.method==="GET"){const q=await env.DB.prepare("SELECT * FROM applications WHERE owner_user_id=? ORDER BY updated_at DESC LIMIT 250").bind(userId).all();return {applications:q.results||[]};}
+ if(path===base&&req.method==="POST"){const v=validateCrm(await body(req),false),id=crypto.randomUUID(),now=new Date().toISOString();await env.DB.prepare("INSERT INTO applications(id,org_name,project_title,funder,opportunity_title,status,requested_amount,currency,deadline,source_url,next_action,next_action_date,notes,created_at,updated_at,owner_user_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,v.org_name,v.project_title,v.funder,v.opportunity_title||"",v.status||"lead",v.requested_amount===undefined?null:v.requested_amount,v.currency||"INR",v.deadline||null,v.source_url||"",v.next_action||"",v.next_action_date||null,v.notes||"",now,now,userId).run();return {ok:true,id};}
  const activity=path.match(/^\/api\/crm\/applications\/([^/]+)\/activity$/);
- if(activity){const id=decodeURIComponent(activity[1]);if(req.method==="GET"){const q=await env.DB.prepare("SELECT * FROM application_activity WHERE application_id=? ORDER BY created_at DESC LIMIT 100").bind(id).all();return {activities:q.results||[]};}if(req.method==="POST"){const b=await body(req),msg=text(b.message,1500);if(!msg)throw new Error("Activity message required.");const aid=crypto.randomUUID();await env.DB.prepare("INSERT INTO application_activity(id,application_id,activity_type,message,created_at) VALUES(?,?,?,?,?)").bind(aid,id,text(b.activity_type,40)||"note",msg,new Date().toISOString()).run();return {ok:true,id:aid};}}
+ if(activity){const id=decodeURIComponent(activity[1]);if(req.method==="GET"){const q=await env.DB.prepare("SELECT aa.* FROM application_activity aa JOIN applications a ON a.id=aa.application_id WHERE aa.application_id=? AND a.owner_user_id=? ORDER BY aa.created_at DESC LIMIT 100").bind(id,userId).all();return {activities:q.results||[]};}if(req.method==="POST"){const owned=await env.DB.prepare("SELECT id FROM applications WHERE id=? AND owner_user_id=?").bind(id,userId).first();if(!owned)throw new Error("Application not found.");const b=await body(req),msg=text(b.message,1500);if(!msg)throw new Error("Activity message required.");const aid=crypto.randomUUID();await env.DB.prepare("INSERT INTO application_activity(id,application_id,activity_type,message,created_at) VALUES(?,?,?,?,?)").bind(aid,id,text(b.activity_type,40)||"note",msg,new Date().toISOString()).run();return {ok:true,id:aid};}}
  const item=path.match(/^\/api\/crm\/applications\/([^/]+)$/);
- if(item){const id=decodeURIComponent(item[1]);if(req.method==="PATCH"){const v=validateCrm(await body(req),true),entries=Object.entries(v);if(!entries.length)throw new Error("No update fields supplied.");const sql="UPDATE applications SET "+entries.map(x=>x[0]+"=?").concat(["updated_at=?"]).join(",")+" WHERE id=?",values=entries.map(x=>x[1]).concat([new Date().toISOString(),id]);await env.DB.prepare(sql).bind.apply(null,values).run();return {ok:true};}if(req.method==="DELETE"){await env.DB.prepare("DELETE FROM application_activity WHERE application_id=?").bind(id).run();await env.DB.prepare("DELETE FROM applications WHERE id=?").bind(id).run();return {ok:true};}}
+ if(item){const id=decodeURIComponent(item[1]);if(req.method==="PATCH"){const v=validateCrm(await body(req),true),entries=Object.entries(v);if(!entries.length)throw new Error("No update fields supplied.");const sql="UPDATE applications SET "+entries.map(x=>x[0]+"=?").concat(["updated_at=?"]).join(",")+" WHERE id=? AND owner_user_id=?",values=entries.map(x=>x[1]).concat([new Date().toISOString(),id,userId]);await env.DB.prepare(sql).bind.apply(null,values).run();return {ok:true};}if(req.method==="DELETE"){await env.DB.prepare("DELETE FROM application_activity WHERE application_id IN (SELECT id FROM applications WHERE id=? AND owner_user_id=?)").bind(id,userId).run();await env.DB.prepare("DELETE FROM applications WHERE id=? AND owner_user_id=?").bind(id,userId).run();return {ok:true};}}
  return null;
 }
 
@@ -105,10 +106,49 @@ async function getMcaCsrDataStatus(env){
  return {ok:true,source_url:MCA_CSR_DATA_URL,latest_snapshot:latest||null,history:checks.results||[],monitor_cadence:"Hourly portal snapshot check",data_scope:"Publicly disclosed company-wise and project-wise CSR activity data as exposed by the MCA CSR Data portal. This date does not represent a real-time feed of individual CSR-2 submissions."};
 }
 
-export default {async scheduled(controller,env,ctx){const job=Promise.all([scheduledFundingScan(env),scheduledCompanyScan(env),monitorMcaCsrData(env)]);if(ctx&&ctx.waitUntil)ctx.waitUntil(job);else await job;},async fetch(req,env){
- const u=new URL(req.url);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors(req,env)});
- if(u.pathname==="/api/health"&&req.method==="GET")return send(req,env,{ok:true,version:"0.1.0",database_ready:!!env.DB,ai_ready:!!env.AI,admin_configured:!!(env.APP_ADMIN_TOKEN&&env.APP_ADMIN_TOKEN.length>=32),text_model:env.TEXT_MODEL||DEFAULT_TEXT_MODEL,embedding_model:env.EMBEDDING_MODEL||DEFAULT_EMBEDDING_MODEL},200);
- if(!u.pathname.startsWith("/api/"))return send(req,env,{error:"Not found"},404);
- if(!await auth(req,env))return send(req,env,{error:"Unauthorised. Check APP_ADMIN_TOKEN."},401);
- try{if(u.pathname==="/api/funding/csr-filings/check"&&req.method==="POST"){await monitorMcaCsrData(env);return send(req,env,await getMcaCsrDataStatus(env),200);}if(u.pathname==="/api/funding/csr-filings/status"&&req.method==="GET")return send(req,env,await getMcaCsrDataStatus(env),200);if(u.pathname==="/api/funding/discover-companies"&&req.method==="POST")return send(req,env,await discoverCompanies(req,env),200);if(u.pathname==="/api/funding/discovery-save"&&req.method==="POST")return send(req,env,await saveDiscoveredCompany(req,env),200);if(u.pathname.startsWith("/api/funding/companies")){const v=await companyRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname.startsWith("/api/funding/")){const v=await fundingRoute(req,env,u);if(v!==null)return send(req,env,v,200);}if(u.pathname==="/api/ai/thematic"&&req.method==="POST")return send(req,env,await thematic(req,env),200);if(u.pathname==="/api/ai/spending"&&req.method==="POST")return send(req,env,await spending(req,env),200);if(u.pathname==="/api/ai/match"&&req.method==="POST")return send(req,env,await matches(req,env),200);if(u.pathname.startsWith("/api/crm/")){const v=await crm(req,env,u);if(v!==null)return send(req,env,v,200);}return send(req,env,{error:"API route not found"},404);}catch(e){return send(req,env,{error:text(e&&e.message||"Request failed",500)},400);}
-}};
+export default {
+ async scheduled(controller,env,ctx){
+  const job=Promise.all([scheduledFundingScan(env),scheduledCompanyScan(env),monitorMcaCsrData(env),cleanupAuthState(env)]);
+  if(ctx&&ctx.waitUntil)ctx.waitUntil(job);else await job;
+ },
+ async fetch(req,env){
+  const u=new URL(req.url);
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors(req,env)});
+  if(u.pathname==="/api/health"&&req.method==="GET"){
+   return send(req,env,{ok:true,version:"0.2.0",database_ready:!!env.DB,ai_ready:!!env.AI,
+    admin_configured:!!(env.APP_ADMIN_TOKEN&&env.APP_ADMIN_TOKEN.length>=32),
+    auth_ready:!!(env.DB&&env.AUTH_OTP_PEPPER),text_model:env.TEXT_MODEL||DEFAULT_TEXT_MODEL,
+    embedding_model:env.EMBEDDING_MODEL||DEFAULT_EMBEDDING_MODEL},200);
+  }
+  if(!u.pathname.startsWith("/api/"))return send(req,env,{error:"Not found"},404);
+  if(u.pathname.startsWith("/api/auth/")){
+   try{
+    const result=await authRoute(req,env,u);
+    if(result!==null)return send(req,env,result,200);
+   }catch(e){return send(req,env,{error:text(e&&e.message||"Authentication request failed",500)},e.statusCode||400);}
+  }
+  const identity=await authenticate(req,env);
+  if(!identity)return send(req,env,{error:"Registration or login is required to use this feature."},401);
+  try{
+   if(u.pathname==="/api/funding/csr-filings/check"&&req.method==="POST"){
+    await monitorMcaCsrData(env);return send(req,env,await getMcaCsrDataStatus(env),200);
+   }
+   if(u.pathname==="/api/funding/csr-filings/status"&&req.method==="GET")return send(req,env,await getMcaCsrDataStatus(env),200);
+   if(u.pathname==="/api/funding/discover-companies"&&req.method==="POST")return send(req,env,await discoverCompanies(req,env),200);
+   if(u.pathname==="/api/funding/discovery-save"&&req.method==="POST")return send(req,env,await saveDiscoveredCompany(req,env),200);
+   if(u.pathname.startsWith("/api/funding/companies")){
+    const v=await companyRoute(req,env,u,identity.id);if(v!==null)return send(req,env,v,200);
+   }
+   if(u.pathname.startsWith("/api/funding/")){
+    const v=await fundingRoute(req,env,u,identity.id);if(v!==null)return send(req,env,v,200);
+   }
+   if(u.pathname==="/api/ai/thematic"&&req.method==="POST")return send(req,env,await thematic(req,env),200);
+   if(u.pathname==="/api/ai/spending"&&req.method==="POST")return send(req,env,await spending(req,env),200);
+   if(u.pathname==="/api/ai/match"&&req.method==="POST")return send(req,env,await matches(req,env),200);
+   if(u.pathname.startsWith("/api/crm/")){
+    const v=await crm(req,env,u,identity.id);if(v!==null)return send(req,env,v,200);
+   }
+   return send(req,env,{error:"API route not found"},404);
+  }catch(e){return send(req,env,{error:text(e&&e.message||"Request failed",500)},e.statusCode||400);}
+ }
+};

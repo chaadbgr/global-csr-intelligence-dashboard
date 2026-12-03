@@ -206,9 +206,9 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 <section id="findCompaniesForNgo" class="tab-panel" hidden>
  <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
- <div class="fd-intro"><strong>Local / regional companies are ranked first across every Indian state.</strong><br>Search results prioritise businesses with public donation / CSR activity and a separately evidenced local headquarters, factory, plant or regional business footprint. National / multi-state companies appear afterwards. A donation article is not automatically a CSR-2 filing or an open grant.</div>
+ <div class="fd-intro"><strong>More local prospects, with transparent evidence classes.</strong><br>Search for local businesses, public CSR / donation activity in the target state, official CSR eXchange profiles and national companies separately. A company with a project in the state is not labelled a local business unless its local business base is evidenced. A donation article is not automatically a CSR-2 filing or an open grant.</div>
   <div class="fd-intro" style="margin-top:10px"><strong>MCA CSR filings monitor:</strong> the official MCA Corporate Data Management portal publishes company-wise and project-wise CSR data by financial year, state, district and development sector. The dashboard checks the portal snapshot hourly. <span id="fdMcaSnapshot">Connect the secure backend to view the latest observed MCA CSR data snapshot.</span> <a href="https://mcacdm.nic.in/csr-data" target="_blank" rel="noopener noreferrer">Open MCA CSR Data Portal</a>. Individual CSR-2 filing events are not exposed as a real-time API feed.</div>
-  <section class="fd-connect-panel"><div class="fd-connect-copy"><h3>Secure backend connection</h3><p>Enter the private Worker admin credential (not your Cloudflare account API token). It will stay only in this browser tab session.</p></div><div class="fd-connect-controls"><input id="fdAdminToken" type="password" autocomplete="off" placeholder="Private Worker admin credential" aria-label="Private Worker admin credential"><button id="fdConnectBtn" class="pm-primary" type="button">Connect backend</button><button id="fdClearTokenBtn" class="pm-secondary" type="button">Clear session</button></div><div id="fdConnectStatus" class="fd-connect-status" role="status" aria-live="polite">Connection not verified in this tab.</div></section>
+  <section class="fd-connect-panel"><div class="fd-connect-copy"><h3>Member access</h3><p>Register or log in with your email address and Indian mobile number. Both OTP checks are required before company research and private tools can be used.</p></div><div class="fd-connect-controls"><button id="fdConnectBtn" class="pm-primary" type="button">Register / Login</button><button id="fdClearTokenBtn" class="pm-secondary" type="button" style="display:none">Logout</button></div><div id="fdConnectStatus" class="fd-connect-status" role="status" aria-live="polite">Preview mode · registration required to use dashboard tools.</div></section>
 <div class="fd-layout">
   <form id="fdForm" class="fd-form">
    <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">The state sets the priority geography. Official profile matches, public CSR activity and incomplete research leads are shown separately.</p></div>
@@ -233,19 +233,27 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
     <div id="fdLocalResults"><div class="fd-empty">Local / regional companies for the selected state will appear here first.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>02 · Local / Regional CSR eXchange Profiles</h4><p>Up to 40 · The company is listed for the NGO’s state and is not classified as a pan-India / national-footprint profile. This is not proof of a past NGO partnership or available grant.</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>02 · Local Business Prospects — CSR History Not Yet Verified</h4><p>Up to 35 · Local office, factory, shop or operating-unit evidence found; no confirmed CSR / donation history in this search</p></div><span id="fdLocalBusinessCount" class="fd-group-count">0</span></div>
+    <div id="fdLocalBusinessResults"><div class="fd-empty">Local businesses with public evidence of an in-state base but no verified CSR history will appear here as outreach prospects, not confirmed donors.</div></div>
+   </section>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>03 · Companies with CSR / Donation Activity in the Target State</h4><p>Up to 35 · Public evidence places a project or contribution in the selected state, but company headquarters / factory / local base is not verified</p></div><span id="fdStateActivityCount" class="fd-group-count">0</span></div>
+    <div id="fdStateActivityResults"><div class="fd-empty">Companies with public CSR / donation activity in the target state will appear here, even when their local business base is not yet known.</div></div>
+   </section>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>04 · Local / Regional CSR eXchange Profiles</h4><p>Up to 40 · The company is listed for the NGO’s state and is not classified as a pan-India / national-footprint profile. This is not proof of a past NGO partnership or available grant.</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
     <div id="fdPriorityResults"><div class="fd-empty">The strongest local and nearby-state relationship evidence will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>03 · Nearby / National Directory Profiles — Secondary</h4><p>Up to 40 · Official profiles whose declared footprint is outside the selected state. These are not local donors.</p></div><span id="fdSecondaryCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>05 · Nearby / National Directory Profiles — Secondary</h4><p>Up to 40 · Official profiles whose declared footprint is outside the selected state. These are not local donors.</p></div><span id="fdSecondaryCount" class="fd-group-count">0</span></div>
     <div id="fdSecondaryResults"><div class="fd-empty">Nearby-state / national directory profiles will appear here as secondary options.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>04 · National / Multi-state CSR Companies with Public Activity Evidence</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>06 · National / Multi-state CSR Companies with Public Activity Evidence</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
     <div id="fdNationalResults"><div class="fd-empty">National companies with evidence of similar CSR projects will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>05 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>07 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
     <div id="fdLeadResults"><div class="fd-empty">Additional research leads will appear here when available.</div></div>
    </section>
   </div>
@@ -480,10 +488,9 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
   <div class="sectionhead"><h2>18 / AI Intelligence Layer</h2><span class="tiny">Multilingual machine-learning analysis · source-grounded reasoning</span></div>
   <div class="pm-intro"><strong>AI-assisted CSR intelligence, connected to the current datasets.</strong><br>AI analyses funding themes, corporate spend signals and proposal fit. Statutory eligibility and FCRA remain governed by deterministic screening rules—not AI guesses.</div>
   <section class="pm-section ai-config">
-   <div class="ai-config-head"><div><h3>Secure AI connection</h3><p class="pm-help">The production Cloudflare Worker URL is prefilled. Enter the private Worker secret APP_ADMIN_TOKEN (not your Cloudflare API token). Connect and run discovery in this same browser tab; the token stays in this tab session only.</p></div><span id="aiConnectionStatus" class="ai-state">Backend not connected</span></div>
-   <div class="ai-config-grid"><div class="pm-field"><label for="aiApiBase">Cloudflare Worker API URL</label><input id="aiApiBase" type="url" value="https://ashrujit-csr-intelligence-api.chaadbonik.workers.dev" placeholder="https://your-worker.workers.dev"></div><div class="pm-field"><label for="aiAdminToken">Private admin token</label><input id="aiAdminToken" type="password" autocomplete="off"></div></div>
-   <div class="pm-actions" style="margin-top:10px"><button type="button" class="pm-primary" id="aiConnectBtn">Connect &amp; check backend</button><button type="button" class="pm-secondary" id="aiClearTokenBtn">Clear session token</button><span id="aiConfigHelp" class="pm-legal-note">No AI request is sent until you connect.</span></div>
-  </section>
+    <div class="ai-config-head"><div><h3>Member access &amp; secure connection</h3><p class="pm-help">All analysis, CRM, company intelligence and private funding features require an active account with both email and mobile OTP verification. Register or log in to continue.</p></div><span id="aiConnectionStatus" class="ai-state">Preview mode · sign in required</span></div>
+    <div class="pm-actions" style="margin-top:10px"><button type="button" class="pm-primary" id="aiConnectBtn">Register / Login</button><button type="button" class="pm-secondary" id="aiClearTokenBtn" style="display:none">Logout</button><span id="aiConfigHelp" class="pm-legal-note">Feature descriptions and public previews remain visible without an account.</span></div>
+   </section>
   <div class="ai-module-grid">
    <article class="pm-section ai-module"><div class="ai-module-kicker">01 · THEMATIC INTELLIGENCE</div><h3>AI thematic priorities</h3><p class="pm-help">Analyse the NGO concept against MCA sector allocations, company spend signals, funder priorities and dated source-linked opportunities.</p><button class="pm-primary" type="button" id="aiThematicBtn">Analyse thematic priorities</button></article>
    <article class="pm-section ai-module"><div class="ai-module-kicker">02 · SPENDING INTELLIGENCE</div><h3>Corporate spending analysis</h3><p class="pm-help">Interpret sector allocation, company-level reported spend and country indicators without combining incompatible measures.</p><button class="pm-primary" type="button" id="aiSpendingBtn">Analyse spending patterns</button></article>
@@ -1136,11 +1143,12 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 </script>
+<script src="auth-ui.js?v=20261203-authgate" defer></script>
 <script src="proposal-mapping.js" defer></script>
 <script src="ai-intelligence.js?v=20261203-inlineconnect" defer></script>
 <script src="private-funding-intelligence.js" defer></script>
 <script src="company-intelligence-client.js" defer></script>
-<script src="company-discovery-client.js?v=20261203-local-first-metricfix" defer></script>
+<script src="company-discovery-client.js?v=20261203-local-prospect-auth-deploy" defer></script>
   <script src="back-to-top.js" defer></script>
 
 <script>

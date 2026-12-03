@@ -160,7 +160,7 @@ async function scanCompanySource(env,source){
  const links=(page.links||[]).concat(details.map(x=>({title:x.title,url:x.url}))).slice(0,50);
  const hash=await digest(text);
  if(source.last_hash&&source.last_hash===hash){await env.DB.prepare("UPDATE funding_sources SET last_checked=?,last_status=?,updated_at=? WHERE id=?").bind(now(),"unchanged",now(),source.id).run();return {source:source.source_name,status:"unchanged",company_id:source.company_id};}
- const rfp=await extractAndSave(env,{source_name:source.source_name,source_url:page.finalUrl,company_id:source.company_id},text,links,false);
+ const rfp=await extractAndSave(env,{source_name:source.source_name,source_url:page.finalUrl,company_id:source.company_id,owner_user_id:source.owner_user_id||null},text,links,false);
  const intel=await saveCompanyIntelligence(env,source,text,details);
  await env.DB.prepare("UPDATE funding_sources SET last_checked=?,last_hash=?,last_status=?,updated_at=? WHERE id=?")
   .bind(now(),hash,rfp.saved_count?"company_and_rfp_signals_found":"company_intelligence_updated",now(),source.id).run();
@@ -182,7 +182,7 @@ export async function scheduledCompanyScan(env){
  console.log(JSON.stringify({task:"india_company_intelligence_scan",at:now(),scanned:results.length,results,profiles_reassessed:decisions.length}));
 }
 
-export async function companyRoute(req,env,u){
+export async function companyRoute(req,env,u,userId){
  if(!env.DB)throw new Error("D1 database binding is missing.");
  const base="/api/funding/companies",path=u.pathname.replace(/\/+$/,"");
  if(path===base&&req.method==="GET"){
@@ -196,7 +196,7 @@ export async function companyRoute(req,env,u){
   for(const c of rows.results||[]){
    const intel=await env.DB.prepare("SELECT * FROM company_decision_insights WHERE company_id=?").bind(c.id).first();
    const sig=await env.DB.prepare("SELECT COUNT(*) AS n FROM company_signals WHERE company_id=?").bind(c.id).first();
-   const sources=await env.DB.prepare("SELECT id,source_name,source_url,source_type,last_checked,last_status,active FROM funding_sources WHERE company_id=? ORDER BY priority,last_checked").bind(c.id).all();
+   const sources=await env.DB.prepare("SELECT id,source_name,source_url,source_type,last_checked,last_status,active FROM funding_sources WHERE company_id=? AND (owner_user_id IS NULL OR owner_user_id=?) ORDER BY priority,last_checked").bind(c.id,userId).all();
    list.push({...c,signal_count:Number(sig?.n||0),decision_insights:intel||null,sources:sources.results||[]});
   }
   return {companies:list,count:list.length};
@@ -218,7 +218,7 @@ export async function companyRoute(req,env,u){
   const sourceIds=[];
   for(const item of proposed.slice(0,8)){
    const sourceUrl=safeUrl(item&&item.source_url);if(!sourceUrl)continue;
-   const duplicate=await env.DB.prepare("SELECT id FROM funding_sources WHERE source_url=?").bind(sourceUrl).first();
+   const duplicate=await env.DB.prepare("SELECT id FROM funding_sources WHERE source_url=? AND (owner_user_id IS NULL OR owner_user_id=?)").bind(sourceUrl,userId).first();
    if(duplicate)continue;
    const sourceId=crypto.randomUUID();
    await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,priority,company_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
@@ -241,21 +241,21 @@ export async function companyRoute(req,env,u){
    return {insights:x||null};
   }
   if(action==="scan"&&req.method==="POST"){
-   const r=await env.DB.prepare("SELECT * FROM funding_sources WHERE company_id=? AND active=1 AND access_mode='public' ORDER BY priority ASC,last_checked ASC LIMIT 4").bind(id).all();
+   const r=await env.DB.prepare("SELECT * FROM funding_sources WHERE company_id=? AND active=1 AND access_mode='public' AND (owner_user_id IS NULL OR owner_user_id=?) ORDER BY priority ASC,last_checked ASC LIMIT 4").bind(id,userId).all();
    const results=[];
    for(const source of r.results||[]){
     try{results.push(await scanCompanySource(env,source));}
     catch(e){results.push({source:source.source_name,error:clean(e.message,240)});}
    }
-   const decisions=await autoMatchSavedProfiles(env);
+   const decisions=await autoMatchSavedProfiles(env,userId);
    return {ok:true,scanned:results.length,results,automated_profile_decisions:decisions};
   }
   if(action==="detail"&&req.method==="GET"){
    const [intel,signals,sources,opps]=await Promise.all([
     env.DB.prepare("SELECT * FROM company_decision_insights WHERE company_id=?").bind(id).first(),
     env.DB.prepare("SELECT * FROM company_signals WHERE company_id=? ORDER BY signal_date DESC,last_seen DESC LIMIT 80").bind(id).all(),
-    env.DB.prepare("SELECT * FROM funding_sources WHERE company_id=? ORDER BY priority,last_checked").bind(id).all(),
-    env.DB.prepare("SELECT * FROM funding_opportunities WHERE company_id=? ORDER BY updated_at DESC LIMIT 50").bind(id).all()
+    env.DB.prepare("SELECT * FROM funding_sources WHERE company_id=? AND (owner_user_id IS NULL OR owner_user_id=?) ORDER BY priority,last_checked").bind(id,userId).all(),
+    env.DB.prepare("SELECT * FROM funding_opportunities WHERE company_id=? AND (owner_user_id IS NULL OR owner_user_id=?) ORDER BY updated_at DESC LIMIT 50").bind(id,userId).all()
    ]);
    return {company,insights:intel||null,signals:signals.results||[],sources:sources.results||[],opportunities:opps.results||[]};
   }

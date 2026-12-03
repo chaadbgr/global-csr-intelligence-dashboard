@@ -4,3 +4,7 @@
   Cache-Control: no-store, no-cache, must-revalidate
 /company-discovery-client.js*
   Cache-Control: no-store, no-cache, must-revalidate
+/auth-ui.js
+  Cache-Control: no-store, no-cache, must-revalidate
+/auth-ui.js*
+  Cache-Control: no-store, no-cache, must-revalidate

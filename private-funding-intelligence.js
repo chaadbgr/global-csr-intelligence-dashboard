@@ -1,12 +1,12 @@
 (function(){
 "use strict";
-const $=id=>document.getElementById(id),API_KEY="ashrujit_ai_api_base",TOKEN_KEY="ashrujit_ai_admin_token";
+const $=id=>document.getElementById(id),API_KEY="ashrujit_ai_api_base",TOKEN_KEY="csr_user_session";
 let sources=[],profiles=[],opportunities=[];
 const clean=v=>String(v==null?"":v).trim();
 const split=v=>clean(v).split(/[;,|\n]/).map(x=>x.trim()).filter(Boolean);
 function el(t,c,s){const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=String(s);return n;}
 function base(){return clean(localStorage.getItem(API_KEY)).replace(/\/+$/,"");}
-function token(){return clean(sessionStorage.getItem(TOKEN_KEY));}
+function token(){return clean(window.CSRAuth?.token?.()||sessionStorage.getItem(TOKEN_KEY));}
 async function api(path,body,method){
  if(!base()||!token())throw new Error("Connect the AI backend first. The private token must be in this browser session.");
  const init={method:method||(body===undefined?"GET":"POST"),headers:{Authorization:"Bearer "+token(),"Content-Type":"application/json"},cache:"no-store"};
@@ -181,7 +181,7 @@ function init(){
  $("pfiVerificationFilter").addEventListener("change",renderOpportunities);
  $("pfiProfileSelect").addEventListener("change",()=>loadMatches().catch(e=>message(e.message,true)));
  $("pfiMatchBtn")?.addEventListener("click",runMatch);
- window.addEventListener("ai-backend-connected",refreshAll);
+ window.addEventListener("csr-auth-ready",refreshAll);window.addEventListener("ai-backend-connected",refreshAll);
  if(base()&&token())refreshAll();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
