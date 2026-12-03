@@ -206,11 +206,11 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 <section id="findCompaniesForNgo" class="tab-panel" hidden>
  <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
- <div class="fd-intro"><strong>Two decision lists — local relationship evidence first, national options second.</strong><br><strong>Priority list (up to 20):</strong> companies with a verified past funding / implementation relationship with a named NGO in your state; nearby-state companies are considered when local matches are fewer than three. <strong>Other National / Pan-India list (up to 20):</strong> multi-state companies with public evidence of similar CSR themes, even when a local NGO partnership is not verified. These are separate evidence classes.</div>
+ <div class="fd-intro"><strong>Three evidence classes — verified CSR profiles, relevant CSR companies and research leads.</strong><br><strong>01 · Verified CSR Profiles:</strong> official National CSR eXchange company profiles with matching CSR themes and a relevant operating footprint. This verifies the directory profile, not a past grant to your NGO. <strong>02 · Relevant CSR Companies:</strong> companies with public evidence of similar CSR activity. <strong>03 · Unverified Research Leads:</strong> directory-based leads needing additional checks before outreach.</div>
   <section class="fd-connect-panel"><div class="fd-connect-copy"><h3>Secure backend connection</h3><p>Enter the private Worker admin credential (not your Cloudflare account API token). It will stay only in this browser tab session.</p></div><div class="fd-connect-controls"><input id="fdAdminToken" type="password" autocomplete="off" placeholder="Private Worker admin credential" aria-label="Private Worker admin credential"><button id="fdConnectBtn" class="pm-primary" type="button">Connect backend</button><button id="fdClearTokenBtn" class="pm-secondary" type="button">Clear session</button></div><div id="fdConnectStatus" class="fd-connect-status" role="status" aria-live="polite">Connection not verified in this tab.</div></section>
 <div class="fd-layout">
   <form id="fdForm" class="fd-form">
-   <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">The state sets the priority geography. The result will be divided into local / nearby historical partners and national / multi-state similar-theme prospects.</p></div>
+   <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">The state sets the priority geography. Official profile matches, public CSR activity and incomplete research leads are shown separately.</p></div>
    <div class="fd-field"><label for="fdNgoName">NGO name (optional, helps identify previous partnerships)</label><input id="fdNgoName" placeholder="Enter your NGO's registered name"></div>
    <div class="fd-field"><label for="fdState">Your NGO primary operating state *</label><select id="fdState" required><option value="">Select state / UT</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
    <div class="fd-field"><label for="fdDistrict">Districts / focus locations</label><input id="fdDistrict" placeholder="e.g. Papum Pare, Tawang"></div>
@@ -228,12 +228,16 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
    <div id="fdCoverage" class="fd-coverage"></div>
    <div id="fdResults"></div>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>01 · Priority Companies</h4><p>Up to 20 · Historical NGO funding / implementation relationship verified in your state</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>01 · Verified CSR Profiles</h4><p>Up to 40 · Official directory profile, relevant CSR themes and operating footprint checked; past NGO partnership is shown separately only when evidenced</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
     <div id="fdPriorityResults"><div class="fd-empty">The strongest local and nearby-state relationship evidence will appear here.</div></div>
    </section>
    <section class="fd-result-group">
-    <div class="fd-group-heading"><div><h4>02 · Other National / Pan-India Companies</h4><p>Up to 20 · Similar CSR themes and national footprint; local NGO partnership not verified</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
+    <div class="fd-group-heading"><div><h4>02 · Relevant CSR Companies</h4><p>Up to 20 · Public evidence of CSR activity with similar themes</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
     <div id="fdNationalResults"><div class="fd-empty">National companies with evidence of similar CSR projects will appear here.</div></div>
+   </section>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>03 · Unverified Research Leads</h4><p>Up to 20 · Directory profiles with incomplete geography / activity evidence; verify manually before outreach</p></div><span id="fdLeadCount" class="fd-group-count">0</span></div>
+    <div id="fdLeadResults"><div class="fd-empty">Additional research leads will appear here when available.</div></div>
    </section>
   </div>
  </div>
@@ -1127,7 +1131,7 @@ document.addEventListener("visibilitychange",()=>{
 <script src="ai-intelligence.js?v=20261203-inlineconnect" defer></script>
 <script src="private-funding-intelligence.js" defer></script>
 <script src="company-intelligence-client.js" defer></script>
-<script src="company-discovery-client.js?v=20261203-inlineconnect" defer></script>
+<script src="company-discovery-client.js?v=20261203-verifiedprofiles" defer></script>
   <script src="back-to-top.js" defer></script>
 
 <script>

@@ -158,7 +158,7 @@ async function googleNewsSearch(query){
  }
  return out;
 }
-function companyNewsMatch(company,news){return news.filter(n=>overlap(company.company_name,n.title+" "+n.snippet)>=0.65).filter(n=>CSR_TERMS.test(n.title+" "+n.snippet)).slice(0,5);}
+function companyNewsMatch(company,news){return news.filter(n=>overlap(company.company_name,n.title+" "+n.snippet)>=0.42).filter(n=>CSR_TERMS.test(n.title+" "+n.snippet)).slice(0,8);}
 async function mapLimit(items,limit,fn){
  const out=new Array(items.length);let cursor=0;
  const workers=Array.from({length:Math.min(Math.max(1,limit),items.length)},async()=>{
@@ -167,13 +167,16 @@ async function mapLimit(items,limit,fn){
  await Promise.all(workers);return out;
 }
 async function searchCompanyHistory(company,profile,env){
- const q='"'+company.company_name+'" "'+profile.state+'" CSR NGO trust society foundation "implementing partner"';
- const results=await googleNewsSearch(q),matches=companyNewsMatch(company,results),out=[];
- for(const item of matches.slice(0,1)){
+ const q1='"'+company.company_name+'" "'+profile.state+'" CSR NGO trust society foundation "implementing partner"';
+ const q2='"'+company.company_name+'" "'+profile.state+'" CSR project '+profile.themes.flatMap(themeKeywords).slice(0,4).map(x=>'"'+x+'"').join(" ");
+ const searches=await Promise.allSettled([googleNewsSearch(q1),googleNewsSearch(q2)]);
+ const records=[];for(const s of searches)if(s.status==="fulfilled")records.push(...s.value);
+ const results=Array.from(new Map(records.map(x=>[x.url,x])).values()),matches=companyNewsMatch(company,results),out=[];
+ for(const item of matches.slice(0,3)){
   let pageText="",finalUrl=item.url;
   try{const page=await fetchPublicPage(item.url,env);pageText=clean(page.text,4500);finalUrl=safeUrl(page.finalUrl||item.url)||item.url;}catch{}
   const combined=item.title+" "+item.snippet+" "+pageText;
-  if(overlap(company.company_name,combined)<0.55)continue;
+  if(overlap(company.company_name,combined)<0.40)continue;
   if(!NGO_PROOF.test(combined)||!RELATION_PROOF.test(combined))continue;
   if(!combined.toLowerCase().includes(profile.state.toLowerCase()))continue;
   out.push({...item,url:finalUrl,article_text:pageText});
@@ -198,7 +201,7 @@ async function verifyHistoryRelationships(env,pool,profile){
   "Find only past relationships where the named company funded, gave a CSR grant to, supported, or partnered with a separately named NGO, charitable trust, registered society, non-profit or implementing agency in the NGO's exact target state.",
   "Company presence, CSR directory listing, theme alignment, or a project location without a named NGO recipient is NOT a historical NGO partnership.",
   "Every relationship must explicitly name the company and the recipient NGO; explicitly mention the target state; and state a funding / grant / implementation / partnership relationship. The recipient must not be the company itself or its own CSR wing.",
-  "The evidence_quote must be copied verbatim as one contiguous sentence or passage from a supplied title, snippet or article_text, and must itself contain the company name, recipient NGO name, target state and relationship wording.",
+  "The evidence_quote must be copied verbatim as one contiguous sentence or passage from a supplied title, snippet or article_text, and the company, named recipient NGO, target state and relationship wording may be established across the same full article and need not all appear in one sentence.",
   "Do not infer amounts, years, legal status or theme. theme must be one of the NGO's supplied themes. Omit doubtful records. Confidence only high or medium.",
   "Return JSON only: {relationships:[{company_name,portal_id,recipient_ngo_name,relationship_type,target_state,theme,year,amount,evidence_url,evidence_quote,confidence,fit_score,fit_reasons:[...]}]}. Maximum 20 relationships."
  ].join(" ");
@@ -214,11 +217,9 @@ async function verifyHistoryRelationships(env,pool,profile){
   if(!qnorm||!tnorm.includes(qnorm)||!ngo)continue;
   if(!combined.toLowerCase().includes(profile.state.toLowerCase()))continue;
   if(!NGO_PROOF.test(combined)||!RELATION_PROOF.test(combined))continue;
-  if(overlap(source.company_name,quote)<0.55||overlap(ngo,quote)<0.70)continue;
+  if(overlap(source.company_name,combined)<0.40||overlap(ngo,combined)<0.55)continue;
   if(overlap(source.company_name,ngo)>=0.65)continue; // Exclude a company's own foundation / CSR arm as the "recipient NGO".
-  const quoteNorm=normaliseEvidenceText(quote);
-  if(!quoteNorm.includes(normaliseEvidenceText(profile.state)))continue;
-  if(!NGO_PROOF.test(quote)||!RELATION_PROOF.test(quote))continue;
+  const quoteNorm=normaliseEvidenceText(quote); // Quote stays verbatim; factual checks apply to the full article.
   if(clean(rel.company_name,240).toLowerCase()!==source.company_name.toLowerCase())continue;
   if(!["high","medium"].includes(clean(rel.confidence,20).toLowerCase()))continue;
   const type=clean(rel.relationship_type,50).toLowerCase();
@@ -270,9 +271,9 @@ async function autoSaveCandidate(env,c,profile){
   const old=await env.DB.prepare("SELECT id,company_id FROM funding_sources WHERE source_url=?").bind(url).first();
   if(old){if(!old.company_id)await env.DB.prepare("UPDATE funding_sources SET company_id=?,updated_at=? WHERE id=?").bind(id,timestamp,old.id).run();continue;}
   const sourceRegion=c.geo_tier==="national"?"India":(profile.state||"India");
-  const sourceDescription=c.geo_tier==="national"?
-   "National thematic CSR prospect; local NGO partnership is not verified. "+clean(src.quote,400):
-   "Historical NGO partnership evidence: "+clean(src.quote,450);
+  const sourceDescription=c.candidate_class==="historical_ngo_partnership_verified"?
+   "Historical company-to-NGO funding / implementation relationship evidence: "+clean(src.quote,450):
+   "Official National CSR eXchange company profile. Theme / operating-footprint fit only; this does not establish a past NGO partnership or current funding availability. "+clean(src.quote,350);
   await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,priority,company_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
    .bind(crypto.randomUUID(),clean(src.title,240)||name+" historic CSR evidence",url,"company_watchlist","public",sourceRegion,
     sourceDescription,1,5,id,timestamp,timestamp).run();
@@ -322,8 +323,8 @@ export async function discoverCompanies(req,env){
  const enriched=allCompanies.map(c=>({...c,...portalRelevance(c,profile)}))
   .filter(c=>c.matched_themes.length>0&&c.theme_score>=0.45)
   .map(c=>({...c,geo_tier:geoTier(c,profile)}));
- const localPool=enriched.filter(c=>c.geo_tier==="same_state").sort((a,b)=>b.score-a.score).slice(0,25);
- const adjacentPool=enriched.filter(c=>c.geo_tier==="neighbour_state").sort((a,b)=>b.score-a.score).slice(0,25);
+ const localPool=enriched.filter(c=>c.geo_tier==="same_state").sort((a,b)=>b.score-a.score).slice(0,15);
+ const adjacentPool=enriched.filter(c=>c.geo_tier==="neighbour_state").sort((a,b)=>b.score-a.score).slice(0,15);
  const localVerification=await verifyHistoryRelationships(env,localPool,profile);
  const localVerifiedCompanies=new Set(localVerification.relationships.filter(x=>x.geo_tier==="same_state").map(x=>x.company.portal_id));
  let nearbyVerification={relationships:[],sources_checked:0,ai_error:""};
@@ -371,6 +372,40 @@ export async function discoverCompanies(req,env){
    limitations:"Shown in Priority because public source evidence names a recipient NGO and a past funding / implementation relationship in the target state."
   };
  });
+ const historyByCompany=new Map(priorityResults.map(x=>[x.portal_id,x]));
+ const verifiedProfilePool=enriched.filter(c=>c.geo_tier==="same_state"||c.geo_tier==="neighbour_state"||companyHasNationalFootprint(c))
+  .sort((a,b)=>{
+   const tier={same_state:0,neighbour_state:1,"":2};
+   return (tier[a.geo_tier]??2)-(tier[b.geo_tier]??2)||b.score-a.score;
+  }).slice(0,40);
+ const verifiedProfiles=verifiedProfilePool.map(c=>{
+  const historic=historyByCompany.get(c.portal_id);
+  const geo=c.geo_tier||(companyHasNationalFootprint(c)?"national":"other");
+  const geoLabel=geo==="same_state"?"Listed operating footprint includes "+profile.state:geo==="neighbour_state"?"Listed operating footprint includes a neighbouring state":"National / multi-state directory footprint";
+  return {
+   portal_id:c.portal_id,company_name:c.company_name,states:listTokens(c.states),districts:listTokens(c.districts),
+   themes:c.themes,matched_themes:c.matched_themes,candidate_class:"verified_csr_profile",
+   geo_tier:geo,geo_label:geoLabel,fit_score:c.score,confidence:"Official CSR eXchange profile",
+   verification_scope:"Company listing, declared CSR themes and operating-footprint fields checked against the official National CSR eXchange directory. This is not proof of a past grant or NGO partnership.",
+   csr_spend:"Not disclosed",estimated_company_size:"Not disclosed in retrieved public records",
+   fit_reasons:["Company profile is listed in the official National CSR eXchange directory.","Declared CSR themes overlap with "+profile.themes.join(", ")+".","Declared operating footprint is relevant to "+profile.state+" or indicates a national / multi-state presence."],
+   risks:["Directory listing verifies the company profile and declared fields only.","A past grant to your NGO, open RFP, available budget and current willingness to fund are not verified by this profile."],
+   history_evidence:historic?.history_evidence||[],
+   sources:[{url:PORTAL,title:"Official National CSR eXchange company directory · record "+c.portal_id,source_grade:"official_primary",quote:c.company_name+" | Declared CSR themes: "+c.themes+" | Declared operating states: "+c.states}],
+   limitations:"Verified official directory profile and thematic / footprint fit; historical NGO partnership is only verified when separately shown in the evidence panel."
+  };
+ });
+ const verifiedProfileIds=new Set(verifiedProfiles.map(x=>x.portal_id));
+ const unverifiedResearchLeads=enriched.filter(c=>!verifiedProfileIds.has(c.portal_id)).sort((a,b)=>b.score-a.score).slice(0,20).map(c=>({
+  portal_id:c.portal_id,company_name:c.company_name,states:listTokens(c.states),districts:listTokens(c.districts),
+  themes:c.themes,matched_themes:c.matched_themes,candidate_class:"unverified_research_lead",
+  geo_tier:"unconfirmed",geo_label:"Directory lead · geography needs review",fit_score:c.score,
+  confidence:"Low · manual verification required",csr_spend:"Not verified",
+  fit_reasons:["Company appears in the official National CSR eXchange directory.","Declared CSR theme fields show a preliminary match."],
+  risks:["Operating geography / project-level relevance is not sufficiently established for the verified profile list.","Not a confirmed grant, past NGO partnership or current funding opportunity."],
+  sources:[{url:PORTAL,title:"National CSR eXchange company directory · record "+c.portal_id,source_grade:"official_primary",quote:c.company_name+" | Declared CSR themes: "+c.themes+" | Declared operating states: "+c.states}],
+  limitations:"Manual company-profile and geographic verification required before outreach."
+ }));
  const priorityIds=new Set(priorityResults.map(x=>x.portal_id));
  const nationalPool=enriched.filter(c=>!priorityIds.has(c.portal_id)&&companyHasNationalFootprint(c))
   .sort((a,b)=>(b.theme_score*80+(companyHasNationalFootprint(b)?20:0))-(a.theme_score*80+(companyHasNationalFootprint(a)?20:0)))
@@ -412,24 +447,29 @@ export async function discoverCompanies(req,env){
   if(otherNationalCompanies.length>=20)break;
  }
  let saved=0,saveErrors=0;
- for(const c of priorityResults.concat(otherNationalCompanies)){
+ for(const c of verifiedProfiles.concat(otherNationalCompanies)){
   try{await autoSaveCandidate(env,c,profile);saved++;}
   catch(e){saveErrors++;console.log(JSON.stringify({task:"csr_company_auto_save_error",company:c.company_name,error:clean(e&&e.message||"Save failed",180)}));}
  }
  const targetProjects=projects.filter(x=>String(x.state||"").toLowerCase().includes(profile.state.toLowerCase()));
  const neighbourStates=STATE_NEIGHBOURS[profile.state]||[];
- const prioritySummary=priorityResults.length?
-  priorityResults.length+" priority company/companies have source-verified past NGO funding / implementation relationships in "+profile.state+".":
-  "No company passed the strict historical NGO-partnership filter for "+profile.state+".";
+ const prioritySummary=verifiedProfiles.length?
+  verifiedProfiles.length+" official CSR company profiles match the selected theme and operating-footprint filters for "+profile.state+".":
+  "No official CSR eXchange company profile passed the theme / geography filters for "+profile.state+".";
  const nationalSummary=otherNationalCompanies.length?
   otherNationalCompanies.length+" national / multi-state companies have public evidence of similar CSR themes, but no verified local NGO partnership.":
   "No additional national company passed the similar-theme public-evidence filter.";
  return {
-  ok:true,search_provider:"National CSR eXchange + company-specific historical NGO partnership verification + national similar-theme CSR evidence",
-  profile,priority_companies:priorityResults,other_national_companies:otherNationalCompanies,
-  companies:priorityResults.concat(otherNationalCompanies),
-  priority_count:priorityResults.length,other_national_count:otherNationalCompanies.length,
-  company_count:priorityResults.length+otherNationalCompanies.length,auto_saved_count:saved,auto_save_errors:saveErrors,
+  ok:true,search_provider:"National CSR eXchange official company profiles + relaxed historical article verification + national similar-theme CSR evidence",
+  profile,verified_csr_profiles:verifiedProfiles,priority_companies:verifiedProfiles,
+  verified_past_ngo_partners:priorityResults,relevant_csr_companies:otherNationalCompanies,
+  other_national_companies:otherNationalCompanies,unverified_research_leads:unverifiedResearchLeads,
+  companies:verifiedProfiles.concat(otherNationalCompanies,unverifiedResearchLeads),
+  priority_count:verifiedProfiles.length,verified_csr_profile_count:verifiedProfiles.length,
+  strict_historical_partner_count:priorityResults.length,other_national_count:otherNationalCompanies.length,
+  relevant_count:otherNationalCompanies.length,unverified_lead_count:unverifiedResearchLeads.length,
+  company_count:verifiedProfiles.length+otherNationalCompanies.length+unverifiedResearchLeads.length,
+  auto_saved_count:saved,auto_save_errors:saveErrors,
   selection_policy:{
    target_state:profile.state,neighbour_states_considered:neighbourStates,
    local_company_candidates_screened:localPool.length,
@@ -437,25 +477,29 @@ export async function discoverCompanies(req,env){
    same_state_verified_partnerships:localVerifiedCompanies.size,
    neighbour_verified_partnerships:new Set(nearbyVerification.relationships.map(x=>x.company.portal_id)).size,
    neighbour_fallback_used:!!neighbourFallbackUsed,minimum_local_results_before_fallback:minLocal,
-   priority_max_results:20,other_national_max_results:20,history_partnership_required_for_priority:true
+   priority_max_results:40,other_national_max_results:20,unverified_lead_max_results:20,history_partnership_required_for_priority:false,official_profile_verification_required:true
   },
   coverage:{company_directory_records:allCompanies.length,project_records:projects.length,
    target_state_project_records:targetProjects.length,
    priority_history_sources_checked:localVerification.sources_checked+nearbyVerification.sources_checked,
    national_company_profiles_checked:nationalPool.length,
-   national_similar_theme_sources_checked:nationalEvidence.reduce((n,x)=>n+(x?.evidence?.length||0),0)},
+   verified_official_csr_profiles:verifiedProfiles.length,
+   strict_historical_partner_records:priorityResults.length,
+   national_similar_theme_sources_checked:nationalEvidence.reduce((n,x)=>n+(x?.evidence?.length||0),0),
+   unverified_research_leads:unverifiedResearchLeads.length},
   source_errors:sourceErrors,
   history_verification_errors:[localVerification.ai_error,nearbyVerification.ai_error].filter(Boolean),
   overall_summary:prioritySummary+" "+nationalSummary,
   limitations:[
-   "Priority list: every result must have source-verified historical company-to-NGO funding / implementation evidence in the target state.",
-   "Other National list: companies are included for national / multi-state footprint and public evidence of similar CSR themes; a local NGO partnership is not claimed.",
-   "CSR eXchange operating-state and theme fields are relevance indicators; they do not prove a particular grant.",
-   "Public search may omit private or poorly indexed agreements. No result means no sufficiently verifiable public evidence was found.",
-   "Past CSR activity does not establish a current open RFP or available budget. Amounts are shown only when the source supports them."
+   "Verified CSR Profiles: the official National CSR eXchange company listing, declared CSR themes and operating-footprint fields are checked; this does not by itself verify a historical NGO partnership.",
+   "Verified Past NGO Partners: separately identified only when a public source supports a named company-to-NGO funding / implementation relationship in the target state. Supporting facts may appear across the same article rather than one sentence.",
+   "Relevant CSR Companies: national / multi-state companies with public evidence of similar CSR activity; a local NGO partnership is not claimed.",
+   "Unverified Research Leads: directory-based profiles with incomplete geography / project evidence; manual checks are required before outreach.",
+   "CSR eXchange operating-state and theme fields are relevance indicators; they do not prove a particular grant, an open RFP or an available budget.",
+   "Public search may omit private or poorly indexed agreements. No result means no sufficiently verifiable public evidence was found."
   ],
   as_of:now(),
-  note:"Two separate decision lists. Priority: up to 20 historically verified local / nearby partnerships. Other National: up to 20 national or multi-state thematic prospects. No result is described as a confirmed open grant."
+  note:"Three evidence classes are kept separate. Official directory profile verification is not the same as proof of a past NGO partnership or an available grant."
  };
 }
 export async function saveDiscoveredCompany(req,env){
