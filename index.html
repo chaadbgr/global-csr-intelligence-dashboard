@@ -196,9 +196,13 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <link rel="stylesheet" href="private-funding-intelligence.css">
 <link rel="stylesheet" href="company-intelligence.css">
 
+<link rel="stylesheet" href="adsense.css">
+<script src="adsense-config.js" defer></script>
+<script src="adsense.js" defer></script>
 </head>
 <body>
 <header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
+<div class="adsense-slot adsense-slot--banner" data-adsense-slot="dashboardTop" data-adsense-audience="public-and-member" role="complementary" aria-label="Advertisement" hidden></div>
 <main>
 <nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button" data-tab-target="findCompaniesForNgo" type="button">Find Companies for My NGO</button><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="#indiaCompanyIntelligence" style="text-decoration:none;display:inline-block">Company Intelligence</a><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
 
@@ -273,6 +277,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="noticeClass"><option value="">All notice classes</option><option value="Public Notice">Public Notices</option><option value="Grant Notice">Official federal Grant Notices</option><option value="UN partnership opportunity">UN partnership opportunities</option><option value="Multilateral funding opportunity">Multilateral funding opportunities</option><option value="Regional civil-society grant call">Regional civil-society calls</option><option value="Country-specific UN civil-society grant call">Country-specific UN grant calls</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public Notice search index</option><option value="Grants.gov">Grants.gov official API</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
+<div class="adsense-slot adsense-slot--infeed" data-adsense-slot="dashboardInFeed" data-adsense-audience="public-and-member" role="complementary" aria-label="Advertisement" hidden></div>
 <div class="grid cols" style="margin-top:14px">
 <div class="panel"><div class="sectionhead" style="margin-top:0"><h2>03 / Funding stage distribution</h2><span class="tiny">Current dataset</span></div><div id="bars"><div class="empty">Awaiting imported records</div></div></div>
 <div class="panel"><div class="sectionhead" style="margin-top:0"><h2>04 / Deadline radar</h2><span class="tiny">Upcoming dates</span></div><div id="deadlines"><div class="empty">No deadlines loaded</div></div></div>
@@ -1187,4 +1192,5 @@ document.addEventListener("visibilitychange",()=>{
 })();
 </script>
 
+<div class="adsense-legal-links"><a href="privacy.html">Privacy &amp; advertising</a></div>
 </body></html>
