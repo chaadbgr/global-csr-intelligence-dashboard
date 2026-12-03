@@ -32,6 +32,7 @@ async function refreshMcaCsrStatus(){
  const host=$("fdMcaSnapshot");if(!host)return;
  if(!token()){host.textContent="Connect the secure backend to view the latest observed MCA CSR data snapshot.";return;}
  try{
+  await api("/api/funding/csr-filings/check",{});
   const data=await getApi("/api/funding/csr-filings/status"),latest=data.latest_snapshot;
   if(!latest){host.textContent="MCA portal monitoring is enabled; waiting for the first hourly snapshot check.";return;}
   const checked=latest.last_checked?new Date(latest.last_checked).toLocaleString("en-IN"):"not yet recorded";

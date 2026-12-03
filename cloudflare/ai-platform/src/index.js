@@ -74,6 +74,9 @@ const MCA_CSR_DATA_URL="https://mcacdm.nic.in/csr-data";
 function snapshotDate(label){const v=String(label||"").replace(/(\d)(st|nd|rd|th)\b/ig,"$1").trim(),t=Date.parse(v);return Number.isFinite(t)?new Date(t).toISOString().slice(0,10):text(v,80);}
 async function monitorMcaCsrData(env){
  if(!env.DB)return;
+ const recent=await env.DB.prepare("SELECT last_checked FROM mca_csr_portal_snapshots ORDER BY last_checked DESC LIMIT 1").first();
+ const recentMs=Date.parse(recent?.last_checked||"");
+ if(Number.isFinite(recentMs)&&Date.now()-recentMs<10*60*1000)return;
  try{
   const response=await fetch(MCA_CSR_DATA_URL,{headers:{"Accept":"text/html","User-Agent":"Mozilla/5.0 (compatible; AshrujitCSRIntelligence/1.0; +https://ashrujitadvisory.services)"},signal:AbortSignal.timeout(18000)});
   if(!response.ok)throw new Error("MCA CSR data portal returned HTTP "+response.status+".");
@@ -86,7 +89,14 @@ async function monitorMcaCsrData(env){
   const sql="INSERT INTO mca_csr_portal_snapshots(id,snapshot_as_of,as_of_label,financial_year,source_url,status,first_seen,last_seen,last_checked) VALUES(?,?,?,?,?,'available',?,?,?) ON CONFLICT(snapshot_as_of,financial_year) DO UPDATE SET as_of_label=excluded.as_of_label,status='available',last_seen=excluded.last_seen,last_checked=excluded.last_checked";
   await env.DB.prepare(sql).bind(crypto.randomUUID(),asOf,label,fy,MCA_CSR_DATA_URL,stamp,stamp,stamp).run();
   if(changed)console.log(JSON.stringify({task:"mca_csr_portal_snapshot_check",status:"new_snapshot_observed",snapshot_as_of:asOf,financial_year:fy,at:stamp}));
- }catch(e){console.log(JSON.stringify({task:"mca_csr_portal_snapshot_check",status:"error",error:text(e&&e.message||"Monitor failed",220),at:new Date().toISOString()}));}
+ }catch(e){
+  const stamp=new Date().toISOString(),message=text(e&&e.message||"Monitor failed",220),day=stamp.slice(0,10);
+  try{
+   const sql="INSERT INTO mca_csr_portal_snapshots(id,snapshot_as_of,as_of_label,financial_year,source_url,status,first_seen,last_seen,last_checked) VALUES(?,?,?,?,?,'error',?,?,?) ON CONFLICT(snapshot_as_of,financial_year) DO UPDATE SET status='error',last_seen=excluded.last_seen,last_checked=excluded.last_checked";
+   await env.DB.prepare(sql).bind(crypto.randomUUID(),"error-"+day,"","error",MCA_CSR_DATA_URL,stamp,stamp,stamp).run();
+  }catch{}
+  console.log(JSON.stringify({task:"mca_csr_portal_snapshot_check",status:"error",error:message,at:stamp}));
+ }
 }
 async function getMcaCsrDataStatus(env){
  if(!env.DB)throw new Error("D1 database binding is missing.");
