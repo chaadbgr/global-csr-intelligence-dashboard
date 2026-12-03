@@ -5,7 +5,7 @@ const DEFAULT_TEXT_MODEL="@cf/openai/gpt-oss-120b";
 const DEFAULT_EMBEDDING_MODEL="@cf/baai/bge-m3";
 const STATUSES=new Set(["lead","assessment","matched","drafting","submitted","clarification","approved","rejected","on_hold","disbursed"]);
 const FIELDS={org_name:180,project_title:220,funder:180,opportunity_title:240,status:24,currency:8,deadline:10,source_url:1500,next_action:240,next_action_date:10,notes:5000};
-function origins(env){return String(env.ALLOWED_ORIGINS||"https://ashrujitadvisory.services,https://www.ashrujitadvisory.services").split(",").map(x=>x.trim()).filter(Boolean);}
+function origins(env){return String(env.ALLOWED_ORIGINS||"https://ashrujitadvisory.services,https://www.ashrujitadvisory.services,https://chaadbgr.github.io").split(",").map(x=>x.trim()).filter(Boolean);}
 function cors(req,env){const h={"Access-Control-Allow-Methods":"GET,POST,PATCH,DELETE,OPTIONS","Access-Control-Allow-Headers":"Content-Type,Authorization","Access-Control-Max-Age":"86400","Vary":"Origin"},o=req.headers.get("Origin")||"";if(o&&origins(env).includes(o))h["Access-Control-Allow-Origin"]=o;return h;}
 function send(req,env,data,code){return new Response(JSON.stringify(data),{status:code||200,headers:Object.assign({"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"},cors(req,env))});}
 function text(v,n){return v==null?"":String(v).trim().slice(0,n||1000);}
