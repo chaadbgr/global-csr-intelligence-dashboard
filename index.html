@@ -239,18 +239,19 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 <section id="findCompaniesForNgo" class="tab-panel" hidden>
  <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
- <div class="fd-intro"><strong>You do not need to know a company name or website.</strong><br>Tell us where your NGO works, what it does and the funding scale it needs. The discovery engine searches public company, CSR, government and exchange sources, then ranks evidence-backed corporate prospects. Historical CSR activity is not an open grant or a funding promise.</div>
+ <div class="fd-intro"><strong>Two decision lists — local relationship evidence first, national options second.</strong><br><strong>Priority list (up to 20):</strong> companies with a verified past funding / implementation relationship with a named NGO in your state; nearby-state companies are considered when local matches are fewer than three. <strong>Other National / Pan-India list (up to 20):</strong> multi-state companies with public evidence of similar CSR themes, even when a local NGO partnership is not verified. These are separate evidence classes.</div>
  <div class="fd-layout">
   <form id="fdForm" class="fd-form">
-   <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">One search covers the complete public company directory across India. Your state and districts only affect relevance ranking.</p></div>
-   <div class="fd-field"><label for="fdState">Your NGO primary operating state (optional · fit ranking only)</label><select id="fdState"><option value="">Select state / UT</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+   <div><h3 style="margin:0 0 5px">Your NGO and project profile</h3><p class="fd-help" style="margin:0">The state sets the priority geography. The result will be divided into local / nearby historical partners and national / multi-state similar-theme prospects.</p></div>
+   <div class="fd-field"><label for="fdNgoName">NGO name (optional, helps identify previous partnerships)</label><input id="fdNgoName" placeholder="Enter your NGO's registered name"></div>
+   <div class="fd-field"><label for="fdState">Your NGO primary operating state *</label><select id="fdState" required><option value="">Select state / UT</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
    <div class="fd-field"><label for="fdDistrict">Districts / focus locations</label><input id="fdDistrict" placeholder="e.g. Papum Pare, Tawang"></div>
    <div class="fd-field"><label for="fdThemes">Thematic areas (select one or more)</label><select id="fdThemes" multiple><option>Education</option><option>Healthcare</option><option>Nutrition</option><option>Women Empowerment</option><option>Child Development</option><option>Rural Development</option><option>Tribal Development</option><option>Livelihood &amp; Skill Development</option><option>Environment &amp; Climate</option><option>Water &amp; Sanitation</option><option>Agriculture</option><option>Disability Inclusion</option><option>Sports</option><option>Arts &amp; Culture</option></select><span class="fd-help">On desktop use Ctrl / Cmd to select multiple themes.</span></div>
    <div class="fd-field"><label for="fdBudget">Approximate project funding required</label><select id="fdBudget"><option value="">Not specified</option><option>Below ₹10 lakh</option><option>₹10–25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh–₹1 crore</option><option>Above ₹1 crore</option></select></div>
    <div class="fd-field"><label for="fdApplicant">NGO legal constitution</label><select id="fdApplicant"><option value="">Not specified</option><option>Public Charitable Trust</option><option>Registered Society</option><option>Section 8 Company</option><option>Other non-profit</option></select></div>
    <div class="fd-field"><label for="fdReadiness">Funding readiness (optional)</label><input id="fdReadiness" placeholder="e.g. CSR-1, 12A, 80G, FCRA status"></div>
    <div class="fd-field"><label for="fdProject">Project description / outcomes *</label><textarea id="fdProject" placeholder="Describe the problem, beneficiaries, activities, district and measurable outcomes."></textarea></div>
-   <button id="fdSearchBtn" class="pm-primary" type="submit">Find Companies for My NGO</button>
+   <button id="fdSearchBtn" class="pm-primary" type="submit">Find CSR Companies for My NGO</button>
    <button id="fdClearBtn" class="pm-secondary" type="button">Clear search</button>
    <a href="#aiIntelligenceSuite" style="font-size:11px;color:#76dfe9">Need to connect the backend? Open AI connection ↗</a>
    <div id="fdMessage" class="fd-message" aria-live="polite"></div>
@@ -258,7 +259,15 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
   <div class="fd-results-wrap">
    <div class="fd-results-head"><h3>Company discovery results</h3><span id="fdSummary" class="fd-muted">No search yet</span></div>
    <div id="fdCoverage" class="fd-coverage"></div>
-   <div id="fdResults"><div class="fd-empty">Your evidence-ranked company shortlist will appear here after you submit the NGO profile.</div></div>
+   <div id="fdResults"></div>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>01 · Priority Companies</h4><p>Up to 20 · Historical NGO funding / implementation relationship verified in your state</p></div><span id="fdPriorityCount" class="fd-group-count">0</span></div>
+    <div id="fdPriorityResults"><div class="fd-empty">The strongest local and nearby-state relationship evidence will appear here.</div></div>
+   </section>
+   <section class="fd-result-group">
+    <div class="fd-group-heading"><div><h4>02 · Other National / Pan-India Companies</h4><p>Up to 20 · Similar CSR themes and national footprint; local NGO partnership not verified</p></div><span id="fdNationalCount" class="fd-group-count">0</span></div>
+    <div id="fdNationalResults"><div class="fd-empty">National companies with evidence of similar CSR projects will appear here.</div></div>
+   </section>
   </div>
  </div>
 </section>

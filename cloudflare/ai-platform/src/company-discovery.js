@@ -1,24 +1,58 @@
-import { useGpt, safeUrl, consumeFundingQuota } from "./funding-intelligence.js";
+import { useGpt, safeUrl, consumeFundingQuota, fetchPublicPage } from "./funding-intelligence.js";
 
 const clean=(v,n=1000)=>String(v==null?"":v).trim().slice(0,n);
 const arr=(v,n=12)=>Array.isArray(v)?v.map(x=>clean(x,200)).filter(Boolean).slice(0,n):[];
 const now=()=>new Date().toISOString();
 const PORTAL="https://csrxchange.gov.in/";
 const PORTAL_SEARCH=PORTAL+"Login/search_data_home";
-const NEWS="https://news.google.com/rss/search?q=";
-const CSR_TERMS=/\bcsr\b|corporate social responsibility|section\s*135|donat(?:e|ion|ions)|philanthrop|foundation|ngo|non.?profit|community development|social impact|implementing partner|annual report|sustainability report/i;
 const STOP=new Set(["limited","private","company","companies","corporation","corporate","industries","industry","india","group","the","and","for","with","ltd","pvt","inc","plc","foundation","trust","of","in"]);
+const CSR_TERMS=/\bcsr\b|corporate social responsibility|section\s*135|donat(?:e|ion|ions)|philanthrop|foundation|ngo|non.?profit|community development|social impact|implementing partner|annual report|sustainability report/i;
+const NGO_PROOF=/\b(ngo|non.?profit|not.for.profit|implementing agency|implementing partner|charitable trust|charitable society|trust|society|foundation|voluntary organi[sz]ation|self.help.group)\b/i;
+const RELATION_PROOF=/\b(fund(?:ed|ing)?|grant(?:ed)?|support(?:ed|s)?|partner(?:ed|ship|s)?|implement(?:ed|ing)|donat(?:ed|ion)|csr project|csr initiative|worked with|in collaboration with)\b/i;
+const PROJECT_ACTION=/\b(project|programme|program|initiative|grant|funding|implementation|implementing partner|beneficiar(?:y|ies)|community intervention)\b/i;
+const STATE_NEIGHBOURS={
+ "Andhra Pradesh":["Telangana","Karnataka","Tamil Nadu","Odisha","Chhattisgarh"],
+ "Arunachal Pradesh":["Assam","Nagaland"],
+ "Assam":["Arunachal Pradesh","Nagaland","Manipur","Meghalaya","Tripura","Mizoram","West Bengal"],
+ "Bihar":["Uttar Pradesh","Jharkhand","West Bengal"],
+ "Chhattisgarh":["Madhya Pradesh","Maharashtra","Telangana","Andhra Pradesh","Odisha","Jharkhand","Uttar Pradesh"],
+ "Goa":["Maharashtra","Karnataka"],
+ "Gujarat":["Rajasthan","Madhya Pradesh","Maharashtra","Dadra and Nagar Haveli and Daman and Diu"],
+ "Haryana":["Punjab","Himachal Pradesh","Uttarakhand","Uttar Pradesh","Rajasthan","Delhi","Chandigarh"],
+ "Himachal Pradesh":["Jammu and Kashmir","Ladakh","Punjab","Haryana","Uttarakhand"],
+ "Jharkhand":["Bihar","Uttar Pradesh","Chhattisgarh","Odisha","West Bengal"],
+ "Karnataka":["Goa","Maharashtra","Telangana","Andhra Pradesh","Tamil Nadu","Kerala"],
+ "Kerala":["Karnataka","Tamil Nadu","Lakshadweep"],
+ "Madhya Pradesh":["Rajasthan","Uttar Pradesh","Chhattisgarh","Maharashtra","Gujarat"],
+ "Maharashtra":["Gujarat","Madhya Pradesh","Chhattisgarh","Telangana","Karnataka","Goa","Dadra and Nagar Haveli and Daman and Diu"],
+ "Manipur":["Nagaland","Assam","Mizoram"],
+ "Meghalaya":["Assam"],
+ "Mizoram":["Assam","Manipur","Tripura"],
+ "Nagaland":["Arunachal Pradesh","Assam","Manipur"],
+ "Odisha":["West Bengal","Jharkhand","Chhattisgarh","Andhra Pradesh"],
+ "Punjab":["Jammu and Kashmir","Himachal Pradesh","Haryana","Rajasthan","Chandigarh"],
+ "Rajasthan":["Punjab","Haryana","Uttar Pradesh","Madhya Pradesh","Gujarat","Delhi"],
+ "Sikkim":["West Bengal"],
+ "Tamil Nadu":["Andhra Pradesh","Karnataka","Kerala","Puducherry"],
+ "Telangana":["Maharashtra","Chhattisgarh","Andhra Pradesh","Karnataka"],
+ "Tripura":["Assam","Mizoram"],
+ "Uttar Pradesh":["Uttarakhand","Himachal Pradesh","Haryana","Delhi","Rajasthan","Madhya Pradesh","Chhattisgarh","Jharkhand","Bihar"],
+ "Uttarakhand":["Himachal Pradesh","Uttar Pradesh","Haryana"],
+ "West Bengal":["Sikkim","Assam","Bihar","Jharkhand","Odisha"],
+ "Delhi":["Haryana","Uttar Pradesh"],
+ "Jammu and Kashmir":["Ladakh","Himachal Pradesh","Punjab"],
+ "Ladakh":["Jammu and Kashmir","Himachal Pradesh"],
+ "Chandigarh":["Punjab","Haryana"],
+ "Puducherry":["Tamil Nadu","Andhra Pradesh"],
+ "Dadra and Nagar Haveli and Daman and Diu":["Gujarat","Maharashtra"],
+ "Lakshadweep":["Kerala"]
+};
 
-function tokens(v){
- return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").split(/\s+/).filter(x=>x.length>2&&!STOP.has(x));
-}
+function tokens(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").split(/\s+/).filter(x=>x.length>2&&!STOP.has(x));}
 function norm(v){return tokens(v).join(" ");}
-function overlap(name,text){
- const a=tokens(name),b=new Set(tokens(text));
- if(!a.length)return 0;
- return a.filter(x=>b.has(x)).length/a.length;
-}
+function overlap(name,text){const a=tokens(name),b=new Set(tokens(text));if(!a.length)return 0;return a.filter(x=>b.has(x)).length/a.length;}
 function listTokens(v){return String(v||"").split(/[,;|]/).map(x=>x.trim()).filter(Boolean);}
+function normaliseEvidenceText(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();}
 function decodeXml(v){
  return String(v||"").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1")
   .replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
@@ -26,13 +60,8 @@ function decodeXml(v){
   .replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
   .replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(parseInt(d,10))).trim();
 }
-function xmlField(item,name){
- const re=new RegExp("<"+name+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+name+">","i");
- const m=String(item||"").match(re);return m?decodeXml(m[1]):"";
-}
-function discoverPubDate(v){
- const t=Date.parse(decodeXml(v));return Number.isFinite(t)?new Date(t).toISOString():"";
-}
+function xmlField(item,name){const re=new RegExp("<"+name+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+name+">","i");const m=String(item||"").match(re);return m?decodeXml(m[1]):"";}
+function discoverPubDate(v){const t=Date.parse(decodeXml(v));return Number.isFinite(t)?new Date(t).toISOString():"";}
 function host(v){try{return new URL(v).hostname.toLowerCase().replace(/^www\./,"");}catch{return "";}}
 function sourceGrade(url){
  const h=host(url);
@@ -53,76 +82,67 @@ function themeKeywords(theme){
  return tokens(theme);
 }
 function normaliseProfile(b){
- const state=clean(b.state,100),districts=arr(b.districts||listTokens(b.district),12);
- const themes=arr(b.themes,10);
+ const state=clean(b.state,100),districts=arr(b.districts||listTokens(b.district),12),themes=arr(b.themes,10);
+ if(!state)throw new Error("Select the NGO's primary operating state.");
  if(!themes.length)throw new Error("Select at least one NGO programme theme.");
+ if(!clean(b.project_summary,1600))throw new Error("Add a short project description to verify thematic fit.");
  return {
-  ngo_name:clean(b.ngo_name,180),state,districts,themes,
-  budget:clean(b.budget,80),project_type:clean(b.project_type,200),
-  project_summary:clean(b.project_summary,1600),legal_form:clean(b.legal_form||b.applicant_type,80),
-  csr1:clean(b.csr1,30),twelve_a:clean(b.twelve_a,30),eighty_g:clean(b.eighty_g,30),
-  fcra:clean(b.fcra,40),years_active:clean(b.years_active,30),applicant_type:clean(b.applicant_type,80)
+  ngo_name:clean(b.ngo_name,180),state,districts,themes,budget:clean(b.budget,80),
+  project_type:clean(b.project_type,200),project_summary:clean(b.project_summary,1600),
+  legal_form:clean(b.legal_form||b.applicant_type,80),csr1:clean(b.csr1,30),
+  twelve_a:clean(b.twelve_a,30),eighty_g:clean(b.eighty_g,30),fcra:clean(b.fcra,40),
+  years_active:clean(b.years_active,30),applicant_type:clean(b.applicant_type,80)
  };
 }
 async function fetchPortalDirectory(type){
- const form=new URLSearchParams({
-  state_selected:"",district_selected:"",dev_selected:"",sub_dev_selected:"",
-  data_type:type,ci_csrf_token:""
- });
- const response=await fetch(PORTAL_SEARCH,{
-  method:"POST",headers:{
-   "Accept":"application/json, text/javascript, */*; q=0.01",
-   "Content-Type":"application/x-www-form-urlencoded; charset=UTF-8",
-   "Origin":"https://csrxchange.gov.in","Referer":PORTAL,
-   "X-Requested-With":"XMLHttpRequest",
-   "User-Agent":"Mozilla/5.0 (compatible; AshrujitCSRIntelligence/1.0; +https://ashrujitadvisory.services)"
-  },body:form.toString(),signal:AbortSignal.timeout(30000)
- });
+ const form=new URLSearchParams({state_selected:"",district_selected:"",dev_selected:"",sub_dev_selected:"",data_type:type,ci_csrf_token:""});
+ const response=await fetch(PORTAL_SEARCH,{method:"POST",headers:{
+  "Accept":"application/json, text/javascript, */*; q=0.01",
+  "Content-Type":"application/x-www-form-urlencoded; charset=UTF-8",
+  "Origin":"https://csrxchange.gov.in","Referer":PORTAL,"X-Requested-With":"XMLHttpRequest",
+  "User-Agent":"Mozilla/5.0 (compatible; AshrujitCSRIntelligence/1.0; +https://ashrujitadvisory.services)"
+ },body:form.toString(),signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw new Error("National CSR eXchange "+type+" search returned HTTP "+response.status+".");
- const raw=await response.text();
- if(raw.length>12000000)throw new Error("National CSR eXchange response exceeded the 12 MB safety limit.");
+ const raw=await response.text();if(raw.length>12000000)throw new Error("National CSR eXchange response exceeded the 12 MB safety limit.");
  let data;try{data=JSON.parse(raw);}catch{throw new Error("National CSR eXchange returned a non-JSON / access-restricted response.");}
  if(!Array.isArray(data))throw new Error("National CSR eXchange returned an unexpected "+type+" format.");
  return data;
 }
-function normalisePortalCompany(row){
- return {
-  portal_id:clean(row.id,40),company_name:clean(row.name,240),
-  themes:clean(row.dev,900),sub_themes:clean(row.sub_dev,1500),
-  states:clean(row.state,1200),districts:clean(row.district,1800)
- };
-}
+function normalisePortalCompany(row){return {portal_id:clean(row.id,40),company_name:clean(row.name,240),themes:clean(row.dev,900),sub_themes:clean(row.sub_dev,1500),states:clean(row.state,1200),districts:clean(row.district,1800)};}
 function portalRelevance(c,p){
- const themeTerms=p.themes.flatMap(themeKeywords);
- const text=(c.themes+" "+c.sub_themes).toLowerCase();
+ const themeTerms=p.themes.flatMap(themeKeywords),text=(c.themes+" "+c.sub_themes).toLowerCase();
  const matchedThemes=p.themes.filter(t=>themeKeywords(t).some(k=>text.includes(k.toLowerCase())));
- const stateList=listTokens(c.states).map(x=>x.toLowerCase());
- const ngoState=p.state.toLowerCase();
- const geo=ngoState?(stateList.includes(ngoState)?1:stateList.includes("all")?0.72:stateList.length?0.12:0.3):0.45;
- const districts=p.districts.map(x=>x.toLowerCase());
- const districtList=listTokens(c.districts).map(x=>x.toLowerCase());
- const districtMatch=districts.length&&districtList.length?districts.some(x=>districtList.some(y=>y.includes(x)||x.includes(y))):false;
+ const stateList=listTokens(c.states).map(x=>x.toLowerCase()),ngoState=p.state.toLowerCase();
+ const geo=stateList.includes(ngoState)?1:0;
+ const districts=p.districts.map(x=>x.toLowerCase()),districtList=listTokens(c.districts).map(x=>x.toLowerCase());
+ const districtMatch=!!(districts.length&&districtList.length&&districts.some(x=>districtList.some(y=>y.includes(x)||x.includes(y))));
  const themeRatio=matchedThemes.length/Math.max(1,p.themes.length);
  const keywordHits=themeTerms.filter(k=>text.includes(k.toLowerCase())).length;
  const themeScore=Math.min(1,themeRatio*0.75+Math.min(1,keywordHits/Math.max(1,p.themes.length*2))*0.25);
- const geoScore=Math.min(1,geo+(districtMatch?0.18:0));
- return {matched_themes:matchedThemes,geo_score:geoScore,theme_score:themeScore,
-  score:Math.round(themeScore*65+geoScore*35),state_list:stateList,district_match:!!districtMatch};
+ const score=Math.round(themeScore*75+(geo?20:0)+(districtMatch?5:0));
+ return {matched_themes:matchedThemes,theme_score:themeScore,score,district_match:districtMatch,state_list:stateList};
+}
+function geoTier(company,profile){
+ const states=listTokens(company.states).map(x=>x.trim().toLowerCase()),target=profile.state.trim().toLowerCase();
+ if(states.includes(target))return "same_state";
+ const nearby=(STATE_NEIGHBOURS[profile.state]||[]).map(x=>x.toLowerCase());
+ if(states.some(x=>nearby.includes(x)))return "neighbour_state";
+ return "";
 }
 function aggregateProjectLandscape(projects){
  const states={},themes={},status={};
  for(const r of projects){
-  const st=listTokens(r.state),dev=clean(r.dev,500),sub=clean(r.sub_dev,800),stateNames=st.length?st:["Not disclosed"];
-  stateNames.forEach(s=>{states[s]=(states[s]||0)+1;});
+  const sts=listTokens(r.state),dev=clean(r.dev,500),sub=clean(r.sub_dev,800);
+  (sts.length?sts:["Not disclosed"]).forEach(s=>{states[s]=(states[s]||0)+1;});
   listTokens(dev+";"+sub).forEach(t=>{const k=t.trim();if(k)themes[k]=(themes[k]||0)+1;});
-  const s=clean(r.status,40)||"Unspecified";status[s]=(status[s]||0)+1;
+  const st=clean(r.status,40)||"Unspecified";status[st]=(status[st]||0)+1;
  }
  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,35).map(([name,count])=>({name,count}));
  return {top_states:top(states),top_themes:top(themes),project_status:status,total_project_records:projects.length};
 }
 async function googleNewsSearch(query){
- const endpoint=NEWS+encodeURIComponent(query)+"&hl=en-IN&gl=IN&ceid=IN:en";
- const response=await fetch(endpoint,{headers:{"Accept":"application/rss+xml,application/xml,text/xml","User-Agent":"Mozilla/5.0 (compatible; AshrujitCSRIntelligence/1.0; +https://ashrujitadvisory.services)"},signal:AbortSignal.timeout(18000)});
+ const endpoint="https://news.google.com/rss/search?q="+encodeURIComponent(query)+"&hl=en-IN&gl=IN&ceid=IN:en";
+ const response=await fetch(endpoint,{headers:{"Accept":"application/rss+xml,application/xml,text/xml","User-Agent":"Mozilla/5.0 (compatible; AshrujitCSRIntelligence/1.0; +https://ashrujitadvisory.services)"},signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw new Error("Google News search returned HTTP "+response.status+".");
  const xml=await response.text();if(xml.length>900000)throw new Error("Google News response exceeded the safety limit.");
  const out=[],re=/<item\b[^>]*>([\s\S]*?)<\/item>/gi;let m;
@@ -134,14 +154,94 @@ async function googleNewsSearch(query){
   const sourceUrl=sourceUrlMatch?safeUrl(decodeXml(sourceUrlMatch[1])):"";
   const snippet=decodeXml(desc).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
   if(!title||!url||!CSR_TERMS.test(title+" "+snippet))continue;
-  out.push({title:clean(title,300),url,source_name:clean(sourceName,140),
-   source_url:sourceUrl,snippet:clean(snippet,900),published_at:discoverPubDate(xmlField(block,"pubDate"))});
+  out.push({title:clean(title,300),url,source_name:clean(sourceName,140),source_url:sourceUrl,snippet:clean(snippet,900),published_at:discoverPubDate(xmlField(block,"pubDate"))});
  }
  return out;
 }
-function companyNewsMatch(company,news){
- return news.filter(n=>overlap(company.company_name,n.title+" "+n.snippet)>=0.65)
-  .filter(n=>CSR_TERMS.test(n.title+" "+n.snippet)).slice(0,4);
+function companyNewsMatch(company,news){return news.filter(n=>overlap(company.company_name,n.title+" "+n.snippet)>=0.65).filter(n=>CSR_TERMS.test(n.title+" "+n.snippet)).slice(0,5);}
+async function mapLimit(items,limit,fn){
+ const out=new Array(items.length);let cursor=0;
+ const workers=Array.from({length:Math.min(Math.max(1,limit),items.length)},async()=>{
+  while(true){const i=cursor++;if(i>=items.length)break;try{out[i]=await fn(items[i],i);}catch(e){out[i]={error:clean(e&&e.message||"Task failed",220)};}}
+ });
+ await Promise.all(workers);return out;
+}
+async function searchCompanyHistory(company,profile,env){
+ const q='"'+company.company_name+'" "'+profile.state+'" CSR NGO trust society foundation "implementing partner"';
+ const results=await googleNewsSearch(q),matches=companyNewsMatch(company,results),out=[];
+ for(const item of matches.slice(0,1)){
+  let pageText="",finalUrl=item.url;
+  try{const page=await fetchPublicPage(item.url,env);pageText=clean(page.text,4500);finalUrl=safeUrl(page.finalUrl||item.url)||item.url;}catch{}
+  const combined=item.title+" "+item.snippet+" "+pageText;
+  if(overlap(company.company_name,combined)<0.55)continue;
+  if(!NGO_PROOF.test(combined)||!RELATION_PROOF.test(combined))continue;
+  if(!combined.toLowerCase().includes(profile.state.toLowerCase()))continue;
+  out.push({...item,url:finalUrl,article_text:pageText});
+ }
+ return out;
+}
+async function verifyHistoryRelationships(env,pool,profile){
+ if(!pool.length)return {relationships:[],sources_checked:0,ai_error:""};
+ const searched=await mapLimit(pool,8,async company=>({company,news:await searchCompanyHistory(company,profile,env)}));
+ const sources=[];
+ for(const item of searched){
+  if(!item||item.error||!item.company)continue;
+  for(const n of (item.news||[]))sources.push({
+   company_name:item.company.company_name,portal_id:item.company.portal_id,geo_tier:item.company.geo_tier,
+   url:n.url,title:n.title,publisher:n.source_name,published_at:n.published_at,
+   snippet:n.snippet,article_text:clean(n.article_text,4500)
+  });
+ }
+ if(!sources.length)return {relationships:[],sources_checked:0,ai_error:"No public article passed the company, NGO-type and target-state source pre-filter."};
+ const prompt=[
+  "You verify historical Indian CSR funding and NGO implementation partnerships using only the supplied source records.",
+  "Find only past relationships where the named company funded, gave a CSR grant to, supported, or partnered with a separately named NGO, charitable trust, registered society, non-profit or implementing agency in the NGO's exact target state.",
+  "Company presence, CSR directory listing, theme alignment, or a project location without a named NGO recipient is NOT a historical NGO partnership.",
+  "Every relationship must explicitly name the company and the recipient NGO; explicitly mention the target state; and state a funding / grant / implementation / partnership relationship. The recipient must not be the company itself or its own CSR wing.",
+  "The evidence_quote must be copied verbatim as one contiguous sentence or passage from a supplied title, snippet or article_text, and must itself contain the company name, recipient NGO name, target state and relationship wording.",
+  "Do not infer amounts, years, legal status or theme. theme must be one of the NGO's supplied themes. Omit doubtful records. Confidence only high or medium.",
+  "Return JSON only: {relationships:[{company_name,portal_id,recipient_ngo_name,relationship_type,target_state,theme,year,amount,evidence_url,evidence_quote,confidence,fit_score,fit_reasons:[...]}]}. Maximum 18 relationships."
+ ].join(" ");
+ let ai={relationships:[]},aiError="";
+ try{ai=await useGpt(env,prompt,{ngo_profile:profile,history_sources:sources},2400);}
+ catch(e){aiError=clean(e&&e.message||"AI evidence verification could not be parsed.",260);}
+ const byUrl=new Map(sources.map(x=>[x.url,x])),valid=[];
+ for(const rel of (Array.isArray(ai.relationships)?ai.relationships:[]).slice(0,25)){
+  const source=byUrl.get(safeUrl(rel.evidence_url));if(!source)continue;
+  const quote=clean(rel.evidence_quote,700),ngo=clean(rel.recipient_ngo_name,240);
+  const combined=source.title+" "+source.snippet+" "+source.article_text;
+  const qnorm=normaliseEvidenceText(quote),tnorm=normaliseEvidenceText(combined);
+  if(!qnorm||!tnorm.includes(qnorm)||!ngo)continue;
+  if(!combined.toLowerCase().includes(profile.state.toLowerCase()))continue;
+  if(!NGO_PROOF.test(combined)||!RELATION_PROOF.test(combined))continue;
+  if(overlap(source.company_name,quote)<0.55||overlap(ngo,quote)<0.70)continue;
+  if(overlap(source.company_name,ngo)>=0.65)continue; // Exclude a company's own foundation / CSR arm as the "recipient NGO".
+  const quoteNorm=normaliseEvidenceText(quote);
+  if(!quoteNorm.includes(normaliseEvidenceText(profile.state)))continue;
+  if(!NGO_PROOF.test(quote)||!RELATION_PROOF.test(quote))continue;
+  if(clean(rel.company_name,240).toLowerCase()!==source.company_name.toLowerCase())continue;
+  if(!["high","medium"].includes(clean(rel.confidence,20).toLowerCase()))continue;
+  const type=clean(rel.relationship_type,50).toLowerCase();
+  if(!["funded","csr grant","implementation partnership","ngo partnership"].includes(type))continue;
+  const company=pool.find(x=>x.portal_id===source.portal_id);if(!company)continue;
+  const theme=profile.themes.find(t=>normaliseEvidenceText(t)===normaliseEvidenceText(rel.theme))
+   ||company.matched_themes.find(t=>normaliseEvidenceText(t)===normaliseEvidenceText(rel.theme))
+   ||company.matched_themes[0];
+  if(!theme)continue;
+  const sameNgo=profile.ngo_name?overlap(profile.ngo_name,ngo)>=0.70:false;
+  const aiScore=Math.max(0,Math.min(100,Math.round(Number(rel.fit_score)||company.score)));
+  valid.push({
+   company,recipient_ngo_name:ngo,relationship_type:type,target_state:profile.state,theme,
+   year:(()=>{const y=clean(rel.year,20);return y&&quote.includes(y)?y:(source.published_at?source.published_at.slice(0,4):"");})(),
+   amount:(()=>{const a=clean(rel.amount,80);return a&&quoteNorm.includes(normaliseEvidenceText(a))?a:"";})(),evidence_url:source.url,
+   evidence_title:source.title,evidence_quote:quote,published_at:source.published_at,
+   confidence:clean(rel.confidence,20)==="high"?"high":"medium",same_ngo:sameNgo,
+   fit_score:Math.round(company.score*0.65+aiScore*0.35),fit_reasons:arr(rel.fit_reasons,5),geo_tier:source.geo_tier
+  });
+ }
+ const unique=new Map();
+ for(const r of valid){const k=r.company.portal_id+"|"+normaliseEvidenceText(r.recipient_ngo_name);if(!unique.has(k)||unique.get(k).fit_score<r.fit_score)unique.set(k,r);}
+ return {relationships:Array.from(unique.values()),sources_checked:sources.length,ai_error:aiError};
 }
 async function autoSaveCandidate(env,c,profile){
  const name=clean(c.company_name,240),state=clean(c.headquarters_state,100);
@@ -152,7 +252,9 @@ async function autoSaveCandidate(env,c,profile){
  const sourceRefs=sourceUrls.concat(c.portal_id?[PORTAL]:[]);
  const pattern={discovery_class:c.candidate_class,fit_score:c.fit_score,confidence:c.confidence,
   discovered_at:timestamp,portal_id:c.portal_id||"",ngo_fit_reasons:c.fit_reasons||[],
-  limitations:c.limitations||"Historical CSR activity is not proof of current available funding."};
+  geography_tier:c.geo_tier||"",target_ngo_state:profile.state,
+  historical_ngo_partnerships:c.history_evidence||[],
+  limitations:c.limitations||"Historical partnership evidence is not proof of current available funding."};
  if(!existing){
   await env.DB.prepare("INSERT INTO companies(id,company_name,website,headquarters_city,headquarters_state,industry_sector,company_size_bucket,public_priorities_json,geographic_focus_json,source_refs_json,decision_pattern_json,last_scan_status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
    .bind(id,name,safeUrl(c.website||""),clean(c.headquarters_city,100),state,clean(c.industry_sector,160),"unknown",
@@ -163,197 +265,199 @@ async function autoSaveCandidate(env,c,profile){
    .bind(JSON.stringify(Array.from(new Set(sourceRefs))),JSON.stringify(pattern),timestamp,id).run();
  }
  let sourceCount=0;
- for(const src of (c.sources||[]).slice(0,2)){
+ for(const src of (c.sources||[]).slice(0,3)){
   const url=safeUrl(src.url);if(!url||url===PORTAL)continue;
   const old=await env.DB.prepare("SELECT id,company_id FROM funding_sources WHERE source_url=?").bind(url).first();
   if(old){if(!old.company_id)await env.DB.prepare("UPDATE funding_sources SET company_id=?,updated_at=? WHERE id=?").bind(id,timestamp,old.id).run();continue;}
+  const sourceRegion=c.geo_tier==="national"?"India":(profile.state||"India");
+  const sourceDescription=c.geo_tier==="national"?
+   "National thematic CSR prospect; local NGO partnership is not verified. "+clean(src.quote,400):
+   "Historical NGO partnership evidence: "+clean(src.quote,450);
   await env.DB.prepare("INSERT INTO funding_sources(id,source_name,source_url,source_type,access_mode,region,description,active,priority,company_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
-   .bind(crypto.randomUUID(),clean(src.title,240)||name+" public CSR coverage",url,"company_watchlist","public",state||"India",
-    "Automatically discovered public evidence. "+clean(src.quote,450),1,5,id,timestamp,timestamp).run();
+   .bind(crypto.randomUUID(),clean(src.title,240)||name+" historic CSR evidence",url,"company_watchlist","public",sourceRegion,
+    sourceDescription,1,5,id,timestamp,timestamp).run();
   sourceCount++;
  }
  return {id,already_saved:!!existing,source_count_added:sourceCount};
 }
-
+function companyHasNationalFootprint(company){
+ const states=listTokens(company.states).map(x=>x.toLowerCase());
+ return states.includes("all")||new Set(states).size>=4;
+}
+function matchingThemes(text,profile){
+ const lower=String(text||"").toLowerCase();
+ return profile.themes.filter(theme=>themeKeywords(theme).some(k=>lower.includes(k.toLowerCase())));
+}
+async function searchNationalSimilarProjectEvidence(company,profile,env){
+ const terms=profile.themes.flatMap(themeKeywords).slice(0,8);
+ const q='"'+company.company_name+'" CSR ('+terms.map(x=>'"'+x+'"').join(" OR ")+') India project';
+ const results=await googleNewsSearch(q),matches=companyNewsMatch(company,results),out=[];
+ for(const item of matches.slice(0,1)){
+  let pageText="",finalUrl=item.url;
+  try{const page=await fetchPublicPage(item.url,env);pageText=clean(page.text,4000);finalUrl=safeUrl(page.finalUrl||item.url)||item.url;}catch{}
+  const combined=item.title+" "+item.snippet+" "+pageText;
+  const themes=matchingThemes(combined,profile);
+  if(!themes.length||!CSR_TERMS.test(combined)||!PROJECT_ACTION.test(combined))continue;
+  const lines=pageText.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+  const excerpt=lines.find(x=>CSR_TERMS.test(x)&&matchingThemes(x,profile).length)||"";
+  const quote=clean(excerpt||item.title+" — "+item.snippet,900);
+  if(!quote)continue;
+  out.push({title:item.title,url:finalUrl,publisher:item.source_name,published_at:item.published_at,
+   quote,theme:themes[0],source_grade:"secondary",evidence_level:excerpt?"article_text":"headline_and_snippet"});
+  if(out.length>=2)break;
+ }
+ return out;
+}
 export async function discoverCompanies(req,env){
  if(!env.DB||!env.AI)throw new Error("D1 and Workers AI bindings are required.");
  const profile=normaliseProfile(await req.json());
  await consumeFundingQuota(env,"company_discovery",30);
- const tasks=[
-  fetchPortalDirectory("Company").then(x=>({key:"companies",data:x})),
-  fetchPortalDirectory("project").then(x=>({key:"projects",data:x}))
- ];
- const newsQueries=[
-  '"CSR" India company NGO partnership donation foundation',
-  'India corporate social responsibility CSR projects NGOs annual report',
-  'Indian companies philanthropy donation NGO grant corporate foundation',
-  'India listed company CSR expenditure implementing partner FY 2024 2025',
-  profile.themes.join(" ")+' India corporate CSR NGO project foundation donation'
- ];
- for(const query of newsQueries)tasks.push(googleNewsSearch(query).then(x=>({key:"news",query,data:x})));
- const settled=await Promise.allSettled(tasks);
- const byKey={companies:[],projects:[],news:[]},sourceErrors=[];
- settled.forEach((r,i)=>{
-  if(r.status==="fulfilled"){
-   const x=r.value;if(x.key==="news")byKey.news.push(...x.data.map(y=>({...y,query:x.query})));
-   else byKey[x.key]=x.data;
-  }else sourceErrors.push({source:i<2?(i===0?"National CSR eXchange company directory":"National CSR eXchange project directory"):"Google News RSS",error:clean(r.reason?.message||"Source unavailable",260)});
+ const settled=await Promise.allSettled([fetchPortalDirectory("Company"),fetchPortalDirectory("project")]);
+ const companiesRaw=settled[0].status==="fulfilled"?settled[0].value:[];
+ const projects=settled[1].status==="fulfilled"?settled[1].value:[];
+ const sourceErrors=[];
+ settled.forEach((r,i)=>{if(r.status==="rejected")sourceErrors.push({source:i===0?"National CSR eXchange company directory":"National CSR eXchange project directory",error:clean(r.reason&&r.reason.message||"Source unavailable",220)});});
+ if(!companiesRaw.length)throw new Error("National CSR eXchange company directory is unavailable. "+(sourceErrors[0]?.error||""));
+ const allCompanies=Array.from(new Map(companiesRaw.map(normalisePortalCompany).filter(x=>x.company_name&&x.portal_id&&!/^(company|companies|corporate)$/i.test(x.company_name)).map(x=>[norm(x.company_name),x])).values());
+ const enriched=allCompanies.map(c=>({...c,...portalRelevance(c,profile)}))
+  .filter(c=>c.matched_themes.length>0&&c.theme_score>=0.45)
+  .map(c=>({...c,geo_tier:geoTier(c,profile)}));
+ const localPool=enriched.filter(c=>c.geo_tier==="same_state").sort((a,b)=>b.score-a.score).slice(0,25);
+ const adjacentPool=enriched.filter(c=>c.geo_tier==="neighbour_state").sort((a,b)=>b.score-a.score).slice(0,25);
+ const localVerification=await verifyHistoryRelationships(env,localPool,profile);
+ const localVerifiedCompanies=new Set(localVerification.relationships.filter(x=>x.geo_tier==="same_state").map(x=>x.company.portal_id));
+ let nearbyVerification={relationships:[],sources_checked:0,ai_error:""};
+ const minLocal=3,neighbourFallbackUsed=localVerifiedCompanies.size<minLocal&&adjacentPool.length>0;
+ if(neighbourFallbackUsed)nearbyVerification=await verifyHistoryRelationships(env,adjacentPool,profile);
+ const priorityRelations=localVerification.relationships.concat(nearbyVerification.relationships);
+ priorityRelations.sort((a,b)=>{
+  if(a.geo_tier!==b.geo_tier)return a.geo_tier==="same_state"?-1:1;
+  if(a.same_ngo!==b.same_ngo)return a.same_ngo?-1:1;
+  return b.fit_score-a.fit_score||String(b.published_at||"").localeCompare(String(a.published_at||""));
  });
- if(!byKey.companies.length&&!byKey.news.length)throw new Error("Neither National CSR eXchange nor public news search could be reached. "+(sourceErrors[0]?.error||""));
- const companies=byKey.companies.map(normalisePortalCompany).filter(x=>x.company_name&&x.portal_id&&!/^(company|companies|corporate|implementation agencies)$/i.test(x.company_name));
- const dedup=new Map();companies.forEach(x=>{const k=norm(x.company_name);if(!dedup.has(k))dedup.set(k,x);});
- const allCompanies=Array.from(dedup.values());
- const projectContext=aggregateProjectLandscape(byKey.projects);
- const enriched=allCompanies.map(c=>{
-  const fit=portalRelevance(c,profile),news=companyNewsMatch(c,byKey.news);
-  const corroboration=news.some(n=>CSR_TERMS.test(n.title+" "+n.snippet));
-  return {...c,...fit,news,corroboration,
-   candidate_class:corroboration?"csr_activity_publicly_reported":"csr_exchange_directory_listed"};
- }).sort((a,b)=>((b.score+(b.corroboration?12:0))-(a.score+(a.corroboration?12:0))));
- const top=enriched.slice(0,75);
- const newsOnly=byKey.news.filter(n=>!top.some(c=>companyNewsMatch(c,[n]).length)).slice(0,30);
- const payload={
-  ngo_profile:profile,
-  national_coverage:{company_directory_records:allCompanies.length,project_records:byKey.projects.length,
-   unique_companies:allCompanies.length,news_search_results:byKey.news.length},
-  company_candidates:top.map(c=>({portal_id:c.portal_id,company_name:c.company_name,themes:c.themes,sub_themes:c.sub_themes,
-   states:c.states,districts:c.districts,matched_themes:c.matched_themes,preliminary_fit_score:c.score,
-   matched_news:c.news.map(n=>({title:n.title,url:n.url,publisher:n.source_name,published_at:n.published_at,snippet:n.snippet}))})),
-  project_landscape_context:projectContext,
-  additional_news:newsOnly.map(n=>({title:n.title,url:n.url,publisher:n.source_name,published_at:n.published_at,snippet:n.snippet}))
- };
- const prompt=[
-  "You are the national CSR and corporate philanthropy intelligence engine for Indian NGOs.",
-  "This is a SINGLE PAN-INDIA search. Company directory entries were fetched for all India, not filtered to the NGO's state. The NGO geography is only a fit-ranking signal.",
-  "The government CSR eXchange public Company directory and Project directory are structured primary-source inputs. Project records are aggregated context only; do not attribute a project to a named company unless an explicitly matching company/news source supports that link.",
-  "A company appearing in the eXchange directory means only that it is listed there. It does NOT prove a current open grant, available balance, statutory Section 135 applicability, or amount spent.",
-  "A company is a publicly reported CSR/donor only when a matching news result explicitly documents its CSR activity, donation, grant or NGO partnership. Otherwise classify it as csr_exchange_directory_listed or potential_corporate_philanthropy_prospect. Do not fabricate companies, amounts, turnover, net worth, size, named contact, annual expenditure or funding routes.",
-  "No private thoughts or internal decisions. No open RFP claims based on historical news. Only use exact portal_id values supplied and exact URLs from supplied news. Company name must match the portal directory company_name exactly for portal candidates. Include only candidates from supplied company_candidates; do not make up external companies.",
-  "Rank by thematic fit, geography fit and evidence quality. Report size as unknown unless the supplied sources explicitly establish it. CSR project counts by state/theme are background only and must not be attributed to a company.",
-  "Return JSON only: {overall_summary, candidates:[{portal_id,company_name,candidate_class,fit_score,confidence,industry_sector,headquarters_state,fit_reasons:[...],risks:[...],estimated_company_size,csr_spend,financial_year,matched_news_urls:[...]}], external_candidates:[{company_name,candidate_class,fit_score,confidence,fit_reasons:[...],risks:[...],matched_news_urls:[...]}]}. Include up to 35 portal candidates and up to 15 external_candidates. External names must be explicitly present in the additional_news title/snippet; provide only exact additional_news URLs. Use candidate_class values csr_activity_publicly_reported, csr_exchange_directory_listed, potential_corporate_philanthropy_prospect. If no evidence, confidence low and explain unknowns."
- ].join(" ");
- await consumeFundingQuota(env,"company_discovery_ai",30);
- let ai={candidates:[],external_candidates:[],overall_summary:""};
- let aiFallback=false,aiFallbackReason="";
- try{
-  // Keep structured generation small enough to avoid output truncation.
-  const compactPayload={
-   ngo_profile:profile,
-   national_coverage:payload.national_coverage,
-   company_candidates:payload.company_candidates.slice(0,60),
-   project_landscape_context:payload.project_landscape_context,
-   additional_news:payload.additional_news.slice(0,18)
+ const priorityCompanies=[],prioritySeen=new Set();
+ for(const rel of priorityRelations){
+  if(prioritySeen.has(rel.company.portal_id))continue;
+  prioritySeen.add(rel.company.portal_id);
+  priorityCompanies.push(rel);
+  if(priorityCompanies.length>=20)break;
+ }
+ const priorityResults=priorityCompanies.map(rel=>{
+  const c=rel.company,history={
+   recipient_ngo_name:rel.recipient_ngo_name,relationship_type:rel.relationship_type,
+   target_state:rel.target_state,theme:rel.theme,year:rel.year,amount:rel.amount,
+   evidence_url:rel.evidence_url,evidence_title:rel.evidence_title,
+   evidence_quote:rel.evidence_quote,published_at:rel.published_at,
+   confidence:rel.confidence,same_ngo:rel.same_ngo
   };
-  ai=await useGpt(env,prompt,compactPayload,3000);
-  if(!ai||typeof ai!=="object"||Array.isArray(ai))throw new Error("AI output was not a JSON object.");
- }catch(error){
-  // A malformed model response must never discard the real source-backed directory results.
-  aiFallback=true;
-  aiFallbackReason=clean(error&&error.message||"AI ranking output could not be parsed.",300);
-  ai={candidates:[],external_candidates:[],overall_summary:"The AI response could not be parsed reliably in this run. Showing the deterministic, source-backed Pan-India relevance ranking instead."};
- }
- const portalById=new Map(top.map(x=>[x.portal_id,x]));
- const newsByUrl=new Map(byKey.news.map(x=>[x.url,x]));
- const candidates=[];
- for(const c of (Array.isArray(ai.candidates)?ai.candidates:[]).slice(0,50)){
-  const row=portalById.get(clean(c.portal_id,40));if(!row)continue;
-  if(clean(c.company_name,240).toLowerCase()!==row.company_name.toLowerCase())continue;
-  const urls=arr(c.matched_news_urls,5).filter(u=>newsByUrl.has(u)&&companyNewsMatch(row,[newsByUrl.get(u)]).length);
-  const matchedNews=urls.map(u=>newsByUrl.get(u));
-  const directoryOnly=!matchedNews.length;
-  let cls=directoryOnly?"csr_exchange_directory_listed":"csr_activity_publicly_reported";
-  const aiScore=Math.max(0,Math.min(100,Math.round(Number(c.fit_score)||row.score)));
-  const score=Math.round(row.score*0.65+aiScore*0.35);
-  const matchedText=matchedNews.map(n=>n.title+" "+n.snippet).join(" ");
-  const spendCandidate=clean(c.csr_spend,100);
-  const spendVerified=spendCandidate&&matchedText.includes(spendCandidate);
-  candidates.push({
-   portal_id:row.portal_id,company_name:row.company_name,industry_sector:"",
-   headquarters_state:"",
-   states:listTokens(row.states),districts:listTokens(row.districts),themes:row.themes,
-   candidate_class:cls,fit_score:score,confidence:directoryOnly?"medium":"low",
-   estimated_company_size:"Not disclosed in retrieved public records",
-   csr_spend:spendVerified?spendCandidate:"Not disclosed in retrieved public source snippets",
-   financial_year:spendVerified?clean(c.financial_year,30):"",
-   fit_reasons:arr(c.fit_reasons,6),risks:arr(c.risks,6),
-   sources:[{url:PORTAL,title:"National CSR eXchange public company directory · record "+row.portal_id,
-     source_grade:"official_primary",quote:row.company_name+" | Themes: "+row.themes+" | States: "+row.states+" | Districts: "+row.districts}]
-     .concat(matchedNews.map(n=>({url:n.url,title:n.title,source_grade:"secondary",
-      quote:n.title+" — "+n.snippet,source_name:n.source_name,published_at:n.published_at}))),
-   news:matchedNews.map(n=>({title:n.title,url:n.url,publisher:n.source_name,published_at:n.published_at,snippet:n.snippet})),
-   limitations:directoryOnly?"Listed in public CSR eXchange directory; no company-specific spend or current donation was verified in this search.":"Historical/public CSR coverage, not proof of available funding or an open RFP."
+  const geoLabel=rel.geo_tier==="same_state"?"Company operating in NGO's state":"Nearby-state company with a past NGO relationship in the NGO's state";
+  return {
+   portal_id:c.portal_id,company_name:c.company_name,states:listTokens(c.states),districts:listTokens(c.districts),
+   themes:c.themes,matched_themes:c.matched_themes,
+   candidate_class:"historical_ngo_partnership_verified",geo_tier:rel.geo_tier,
+   geo_label:geoLabel,fit_score:rel.fit_score,confidence:rel.confidence,
+   estimated_company_size:"Not disclosed in retrieved public records",csr_spend:rel.amount||"Not disclosed",
+   financial_year:rel.year,fit_reasons:rel.fit_reasons.concat([
+    "Past "+rel.relationship_type+" with "+rel.recipient_ngo_name+" in "+profile.state+" is supported by the linked source.",
+    "Company CSR themes overlap with "+rel.theme+"."
+   ]).slice(0,6),
+   risks:["Historical partnership is not a current grant call or assurance of new funding."],
+   history_evidence:[history],sources:[
+    {url:PORTAL,title:"National CSR eXchange company directory · record "+c.portal_id,
+     source_grade:"official_primary",quote:c.company_name+" | Themes: "+c.themes+" | Operating states: "+c.states},
+    {url:rel.evidence_url,title:rel.evidence_title||"Historical NGO partnership evidence",
+     source_grade:"secondary",quote:rel.evidence_quote,source_name:rel.company_name,published_at:rel.published_at}
+   ],
+   limitations:"Shown in Priority because public source evidence names a recipient NGO and a past funding / implementation relationship in the target state."
+  };
+ });
+ const priorityIds=new Set(priorityResults.map(x=>x.portal_id));
+ const nationalPool=enriched.filter(c=>!priorityIds.has(c.portal_id)&&companyHasNationalFootprint(c))
+  .sort((a,b)=>(b.theme_score*80+(companyHasNationalFootprint(b)?20:0))-(a.theme_score*80+(companyHasNationalFootprint(a)?20:0)))
+  .slice(0,24);
+ const nationalEvidence=await mapLimit(nationalPool,8,async company=>({
+  company,evidence:await searchNationalSimilarProjectEvidence(company,profile,env)
+ }));
+ const otherNationalCompanies=[];
+ const nationalSeen=new Set(priorityIds);
+ for(const item of nationalEvidence){
+  if(!item||item.error||!item.company||!item.evidence?.length)continue;
+  const c=item.company;if(nationalSeen.has(c.portal_id))continue;
+  nationalSeen.add(c.portal_id);
+  const evidence=item.evidence[0];
+  otherNationalCompanies.push({
+   portal_id:c.portal_id,company_name:c.company_name,states:listTokens(c.states),
+   themes:c.themes,matched_themes:c.matched_themes,
+   candidate_class:"national_similar_theme_csr_evidence",
+   geo_tier:"national",geo_label:"National / multi-state CSR footprint",
+   fit_score:Math.round(c.theme_score*85+15),confidence:evidence.evidence_level==="article_text"?"medium":"low",
+   estimated_company_size:"Not verified from sources retrieved",csr_spend:"Not disclosed",
+   fit_reasons:[
+    "CSR eXchange lists this company across multiple states or with all-India coverage.",
+    "Public source reports CSR activity related to "+evidence.theme+".",
+    "The activity may be relevant to a similar project in "+profile.state+"; a local NGO partnership is not verified."
+   ],
+   risks:[
+    "No verified historical partnership with an NGO in "+profile.state+" was found in this search.",
+    "This is a thematic prospect, not evidence of an open grant or willingness to fund your NGO."
+   ],
+   similar_project_evidence:item.evidence,
+   sources:[
+    {url:PORTAL,title:"National CSR eXchange company directory · record "+c.portal_id,
+     source_grade:"official_primary",quote:c.company_name+" | Themes: "+c.themes+" | Operating states: "+c.states},
+    ...item.evidence.map(e=>({url:e.url,title:e.title,source_grade:"secondary",quote:e.quote,source_name:e.publisher,published_at:e.published_at}))
+   ],
+   limitations:"National thematic prospect only. Past similar CSR activity is not proof of local NGO eligibility, local preference or current funding availability."
   });
+  if(otherNationalCompanies.length>=20)break;
  }
- if(aiFallback||(!candidates.length&&top.length)){
-  for(const row of top.slice(0,25)){
-   const matchedNews=row.news||[];
-   const directoryOnly=!matchedNews.length;
-   candidates.push({
-    portal_id:row.portal_id,company_name:row.company_name,industry_sector:"",
-    headquarters_state:"",states:listTokens(row.states),districts:listTokens(row.districts),
-    themes:row.themes,candidate_class:directoryOnly?"csr_exchange_directory_listed":"csr_activity_publicly_reported",
-    fit_score:row.score,confidence:row.score>=65?"medium":"low",
-    estimated_company_size:"Not disclosed in retrieved public records",
-    csr_spend:"Not disclosed in retrieved public records",financial_year:"",
-    fit_reasons:[
-     row.matched_themes.length?"CSR eXchange record lists matching programme themes: "+row.matched_themes.join(", "):"Directory record is available; theme match is limited.",
-     row.geo_score>=0.65?"Company directory geography overlaps the NGO's target geography.":"Geographic match is weaker or not disclosed."
-    ],
-    risks:["Directory listing is not proof of current grant availability or statutory CSR applicability."],
-    sources:[{url:PORTAL,title:"National CSR eXchange public company directory · record "+row.portal_id,
-     source_grade:"official_primary",quote:row.company_name+" | Themes: "+row.themes+" | States: "+row.states+" | Districts: "+row.districts}]
-     .concat(matchedNews.map(n=>({url:n.url,title:n.title,source_grade:"secondary",quote:n.title+" — "+n.snippet,source_name:n.source_name,published_at:n.published_at}))),
-    news:matchedNews,
-    limitations:"Evidence-backed directory lead; financial data and current funding status were not verified."
-   });
-  }
- }
- const externalNewsByUrl=new Map(newsOnly.map(x=>[x.url,x]));
- for(const c of (Array.isArray(ai.external_candidates)?ai.external_candidates:[]).slice(0,15)){
-  const name=clean(c.company_name,240);if(!name)continue;
-  const urls=arr(c.matched_news_urls,5).filter(u=>externalNewsByUrl.has(u));
-  const matched=urls.map(u=>externalNewsByUrl.get(u)).filter(n=>overlap(name,n.title+" "+n.snippet)>=0.65&&CSR_TERMS.test(n.title+" "+n.snippet));
-  if(!matched.length)continue;
-  const cls="csr_activity_publicly_reported";
-  candidates.push({portal_id:"",company_name:name,industry_sector:"",headquarters_state:"",
-   states:[],districts:[],themes:"",candidate_class:cls,
-   fit_score:Math.min(74,Math.max(0,Math.round(Number(c.fit_score)||35))),
-   confidence:"low",estimated_company_size:"Not disclosed in retrieved public records",
-   csr_spend:"Not disclosed in retrieved public source snippets",financial_year:"",
-   fit_reasons:arr(c.fit_reasons,6),risks:arr(c.risks,6),
-   sources:matched.map(n=>({url:n.url,title:n.title,source_grade:"secondary",quote:n.title+" — "+n.snippet,source_name:n.source_name,published_at:n.published_at})),
-   news:matched.map(n=>({title:n.title,url:n.url,publisher:n.source_name,published_at:n.published_at,snippet:n.snippet})),
-   limitations:"Identified from public news coverage; legal CSR eligibility, company size, project availability and current funding route were not verified."
-  });
- }
- const ranked=Array.from(new Map(candidates.map(x=>[x.company_name.toLowerCase(),x])).values())
-  .sort((a,b)=>b.fit_score-a.fit_score).slice(0,35);
  let saved=0,saveErrors=0;
- for(const c of ranked){
+ for(const c of priorityResults.concat(otherNationalCompanies)){
   try{await autoSaveCandidate(env,c,profile);saved++;}
-  catch(e){saveErrors++;console.log(JSON.stringify({task:"csr_company_auto_save_error",company:c.company_name,error:clean(e.message,200)}));}
+  catch(e){saveErrors++;console.log(JSON.stringify({task:"csr_company_auto_save_error",company:c.company_name,error:clean(e&&e.message||"Save failed",180)}));}
  }
- const statesCovered=new Set(allCompanies.flatMap(x=>listTokens(x.states))).size;
+ const targetProjects=projects.filter(x=>String(x.state||"").toLowerCase().includes(profile.state.toLowerCase()));
+ const neighbourStates=STATE_NEIGHBOURS[profile.state]||[];
+ const prioritySummary=priorityResults.length?
+  priorityResults.length+" priority company/companies have source-verified past NGO funding / implementation relationships in "+profile.state+".":
+  "No company passed the strict historical NGO-partnership filter for "+profile.state+".";
+ const nationalSummary=otherNationalCompanies.length?
+  otherNationalCompanies.length+" national / multi-state companies have public evidence of similar CSR themes, but no verified local NGO partnership.":
+  "No additional national company passed the similar-theme public-evidence filter.";
  return {
-  ok:true,search_provider:"National CSR eXchange + Google News RSS + Workers AI",
-  profile,companies:ranked,company_count:ranked.length,auto_saved_count:saved,auto_save_errors:saveErrors,
-  coverage:{company_directory_records:allCompanies.length,project_records:byKey.projects.length,
-   unique_company_names:allCompanies.length,news_results:byKey.news.length,states_and_regions_represented:statesCovered,
-   project_landscape:projectContext},
+  ok:true,search_provider:"National CSR eXchange + company-specific historical NGO partnership verification + national similar-theme CSR evidence",
+  profile,priority_companies:priorityResults,other_national_companies:otherNationalCompanies,
+  companies:priorityResults.concat(otherNationalCompanies),
+  priority_count:priorityResults.length,other_national_count:otherNationalCompanies.length,
+  company_count:priorityResults.length+otherNationalCompanies.length,auto_saved_count:saved,auto_save_errors:saveErrors,
+  selection_policy:{
+   target_state:profile.state,neighbour_states_considered:neighbourStates,
+   local_company_candidates_screened:localPool.length,
+   neighbour_company_candidates_screened:neighbourFallbackUsed?adjacentPool.length:0,
+   same_state_verified_partnerships:localVerifiedCompanies.size,
+   neighbour_verified_partnerships:new Set(nearbyVerification.relationships.map(x=>x.company.portal_id)).size,
+   neighbour_fallback_used:!!neighbourFallbackUsed,minimum_local_results_before_fallback:minLocal,
+   priority_max_results:20,other_national_max_results:20,history_partnership_required_for_priority:true
+  },
+  coverage:{company_directory_records:allCompanies.length,project_records:projects.length,
+   target_state_project_records:targetProjects.length,
+   priority_history_sources_checked:localVerification.sources_checked+nearbyVerification.sources_checked,
+   national_company_profiles_checked:nationalPool.length,
+   national_similar_theme_sources_checked:nationalEvidence.reduce((n,x)=>n+(x?.evidence?.length||0),0)},
   source_errors:sourceErrors,
-  ai_fallback:aiFallback,ai_fallback_reason:aiFallbackReason,
-  overall_summary:clean(ai.overall_summary,1400),
+  history_verification_errors:[localVerification.ai_error,nearbyVerification.ai_error].filter(Boolean),
+  overall_summary:prioritySummary+" "+nationalSummary,
   limitations:[
-   "CSR eXchange directory listing does not prove a company has a current grant, available budget or statutory CSR eligibility.",
-   "The public directory response does not supply company turnover, net worth or CSR spend; company size and spend remain unknown unless a separate source discloses them.",
-   "The project directory is used only for state/theme context; project records are not attributed to a company without explicit company-level evidence.",
-   "MCA bulk exports may require CAPTCHA and are not bypassed. News feeds and disclosures do not constitute a complete universe of every Indian donor."
+   "Priority list: every result must have source-verified historical company-to-NGO funding / implementation evidence in the target state.",
+   "Other National list: companies are included for national / multi-state footprint and public evidence of similar CSR themes; a local NGO partnership is not claimed.",
+   "CSR eXchange operating-state and theme fields are relevance indicators; they do not prove a particular grant.",
+   "Public search may omit private or poorly indexed agreements. No result means no sufficiently verifiable public evidence was found.",
+   "Past CSR activity does not establish a current open RFP or available budget. Amounts are shown only when the source supports them."
   ],
   as_of:now(),
-  note:aiFallback?"One search covered the complete public CSR eXchange company and project directories across India. The AI response had a formatting issue, so a deterministic source-backed relevance ranking was used and results were still saved.":"One search covered the complete public CSR eXchange company and project directories across India. Candidates were AI-ranked and automatically saved to the private company database."
+  note:"Two separate decision lists. Priority: up to 20 historically verified local / nearby partnerships. Other National: up to 20 national or multi-state thematic prospects. No result is described as a confirmed open grant."
  };
 }
-
 export async function saveDiscoveredCompany(req,env){
  if(!env.DB)throw new Error("D1 database binding is missing.");
  const b=await req.json(),name=clean(b.company_name,240);
@@ -361,6 +465,6 @@ export async function saveDiscoveredCompany(req,env){
  const sources=Array.isArray(b.sources)?b.sources.slice(0,6):[];
  const safeSources=sources.map(s=>({url:safeUrl(s.url),title:clean(s.title,240),quote:clean(s.quote,900)})).filter(s=>s.url);
  if(!safeSources.length)throw new Error("At least one validated public source is required.");
- const result=await autoSaveCandidate(env,{...b,company_name:name,sources:safeSources},{state:clean(b.headquarters_state,100)});
+ const result=await autoSaveCandidate(env,{...b,company_name:name,sources:safeSources},{state:clean(b.headquarters_state,100),ngo_name:clean(b.ngo_name,180)});
  return {ok:true,company_id:result.id,already_saved:result.already_saved,source_count_added:result.source_count_added};
 }
