@@ -6,6 +6,8 @@ account_id = "30c62cfd21d3199246df64563a207cb4"
 
 [vars]
 ALLOWED_ORIGINS = "https://ashrujitadvisory.services,https://www.ashrujitadvisory.services,https://chaadbgr.github.io"
+# Public OAuth client ID; this is not a secret.
+GOOGLE_CLIENT_ID = "868685864751-uihlkk3q35lgkkkvmgpu8noou348gvi3.apps.googleusercontent.com"
 TEXT_MODEL = "@cf/openai/gpt-oss-120b"
 EMBEDDING_MODEL = "@cf/baai/bge-m3"
 
