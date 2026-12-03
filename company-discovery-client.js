@@ -1,8 +1,8 @@
 (function(){
 "use strict";
-const API_KEY="ashrujit_ai_api_base",TOKEN_KEY="ashrujit_ai_admin_token";
+const DEFAULT_API_BASE="https://ashrujit-csr-intelligence-api.chaadbonik.workers.dev",API_KEY="ashrujit_ai_api_base",TOKEN_KEY="ashrujit_ai_admin_token";
 const $=id=>document.getElementById(id),clean=v=>String(v==null?"":v).trim();
-function base(){return clean(localStorage.getItem(API_KEY)).replace(/\/+$/,"");}
+function base(){return clean(localStorage.getItem(API_KEY)||DEFAULT_API_BASE).replace(/\/+$/,"");}
 function token(){return clean(sessionStorage.getItem(TOKEN_KEY));}
 function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;}
 function message(text,error){const n=$("fdMessage");if(n){n.textContent=text;n.className="fd-message"+(error?" error":"");}}
@@ -80,7 +80,8 @@ function renderCandidate(c,group){
 }
 async function runSearch(event){
  event.preventDefault();
- if(!base()||!token()){message("Backend not connected. Open the AI Intelligence Layer and connect the Cloudflare Worker first.",true);return;}
+ if(!base()){message("Cloudflare Worker URL is not configured. Check the AI Intelligence Layer connection settings.",true);return;}
+ if(!token()){message("Private admin session missing in this browser tab. Open AI Intelligence Layer in THIS SAME TAB, enter the Worker APP_ADMIN_TOKEN (not your Cloudflare API token), and click Connect & check backend. Then return to this search. Do not open a second tab: the admin token is tab-specific.",true);return;}
  const p=profile();if(!p.state){message("Select your NGO's primary operating state.",true);return;}
  if(!p.themes.length){message("Please select at least one NGO programme theme.",true);return;}
  if(!p.project_summary){message("Add a short description of your NGO project and intended outcomes.",true);return;}
@@ -117,8 +118,8 @@ function init(){
  if(!$("findCompaniesForNgo"))return;
  $("fdForm").addEventListener("submit",runSearch);
  $("fdClearBtn").addEventListener("click",()=>{$("fdForm").reset();$("fdResults").replaceChildren();$("fdCoverage").replaceChildren();$("fdSummary").textContent="No search yet";message("NGO profile fields cleared.");});
- if(!base()||!token())message("Connect the AI backend in the AI Intelligence Layer to start automated nationwide discovery.",true);
- else message("Backend connected. One search returns two lists: locally proven past NGO partners and national similar-theme CSR prospects.");
+ if(!token())message("Worker URL is configured. This tab needs a private admin session: connect in AI Intelligence Layer using APP_ADMIN_TOKEN, then return to this search.",true);
+ else message("Admin session token found in this tab. Confirm connection in AI Intelligence Layer before searching.");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
