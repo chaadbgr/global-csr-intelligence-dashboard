@@ -465,9 +465,9 @@ export async function discoverCompanies(req,env){
  let localEvidence={companies:[],sources_checked:0,articles_found:0,errors:[]};
  try{localEvidence=await localEvidencePromise;}catch(e){localEvidence.errors=[clean(e&&e.message||"Local company search failed",200)];}
  const localCompanyResults=localEvidence.companies||[];
- const verifiedProfilePool=enriched.filter(c=>c.geo_tier==="same_state")
+ const verifiedProfilePool=enriched.filter(c=>c.geo_tier==="same_state"&&!companyHasNationalFootprint(c))
   .sort((a,b)=>b.score-a.score).slice(0,40);
- const secondaryDirectoryPool=enriched.filter(c=>c.geo_tier==="neighbour_state"||companyHasNationalFootprint(c))
+ const secondaryDirectoryPool=enriched.filter(c=>c.geo_tier!=="same_state"&&(c.geo_tier==="neighbour_state"||companyHasNationalFootprint(c)))
   .sort((a,b)=>{
    const tier={neighbour_state:0,"":1};
    return (tier[a.geo_tier]??1)-(tier[b.geo_tier]??1)||b.score-a.score;
