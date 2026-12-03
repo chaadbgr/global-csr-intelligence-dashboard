@@ -26,6 +26,13 @@ on:
       - "company-intelligence-client.js"
       - "company-discovery-client.js"
       - "auth-ui.js"
+      - "adsense-config.js"
+      - "adsense.js"
+      - "adsense.css"
+      - "ads.txt"
+      - "CNAME"
+      - "privacy.html"
+      - "ADSENSE_SETUP.md"
       - "_headers"
       - "company-discovery.css"
       - "company-intelligence.css"
@@ -73,6 +80,8 @@ jobs:
           node --check company-intelligence-client.js
           node --check company-discovery-client.js
           node --check auth-ui.js
+          node --check adsense-config.js
+          node --check adsense.js
           cp cloudflare/ai-platform/src/auth.js /tmp/ai-auth.mjs
           node --check /tmp/ai-auth.mjs
           cp cloudflare/ai-platform/src/funding-intelligence.js /tmp/funding-intelligence.mjs
@@ -87,7 +96,7 @@ jobs:
           node --check back-to-top.js
           python3 - <<'PY'
           from pathlib import Path
-          for page in ("about.html", "contact.html", "thank-you.html"):
+          for page in ("about.html", "contact.html", "thank-you.html", "privacy.html"):
               if not Path(page).is_file():
                   raise SystemExit(f"Required page missing: {page}")
           contact = Path("contact.html").read_text(encoding="utf-8")
