@@ -21,6 +21,96 @@ function phoneValue(v){
 }
 function otp(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%1000000).padStart(6,"0");}
 function randomToken(){const a=new Uint8Array(32);crypto.getRandomValues(a);return hex(a);}
+let googleKeyCache={expiresAt:0,keys:[]};
+function base64UrlBytes(value){
+  const raw=String(value||"").replace(/-/g,"+").replace(/_/g,"/");
+  const binary=atob(raw+"=".repeat((4-raw.length%4)%4));
+  return Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+}
+function decodeJwtSegment(value){return JSON.parse(new TextDecoder().decode(base64UrlBytes(value)));}
+async function googleSigningKeys(force=false){
+  if(!force&&googleKeyCache.keys.length&&googleKeyCache.expiresAt>Date.now())return googleKeyCache.keys;
+  const response=await fetch("https://www.googleapis.com/oauth2/v3/certs",{signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw fail("Google sign-in could not be verified right now. Please try again.",503);
+  const data=await response.json(),keys=Array.isArray(data.keys)?data.keys:[];
+  if(!keys.length)throw fail("Google sign-in could not be verified right now. Please try again.",503);
+  const cacheControl=response.headers.get("Cache-Control")||"",match=cacheControl.match(/max-age=(\\d+)/i);
+  const ttl=Math.max(60,Math.min(86400,Number(match&&match[1]||300)));
+  googleKeyCache={keys,expiresAt:Date.now()+ttl*1000};
+  return keys;
+}
+async function verifyGoogleCredential(env,credential,expectedNonce){
+  const token=clean(credential,12000),parts=token.split(".");
+  if(parts.length!==3)throw fail("Google sign-in response is invalid.",401);
+  let header,claims;
+  try{header=decodeJwtSegment(parts[0]);claims=decodeJwtSegment(parts[1]);}catch{throw fail("Google sign-in response is invalid.",401);}
+  if(header.alg!=="RS256"||!header.kid)throw fail("Google sign-in response is invalid.",401);
+  let signingKeys=await googleSigningKeys(false),jwk=signingKeys.find(key=>key.kid===header.kid&&key.kty==="RSA");
+  if(!jwk){signingKeys=await googleSigningKeys(true);jwk=signingKeys.find(key=>key.kid===header.kid&&key.kty==="RSA");}
+  if(!jwk)throw fail("Google sign-in response is invalid.",401);
+  let verified=false;
+  try{
+    const publicKey=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+    verified=await crypto.subtle.verify({name:"RSASSA-PKCS1-v1_5"},publicKey,base64UrlBytes(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
+  }catch{verified=false;}
+  if(!verified)throw fail("Google sign-in response is invalid.",401);
+  const aud=Array.isArray(claims.aud)?claims.aud:[claims.aud],stamp=Math.floor(Date.now()/1000);
+  if(!aud.includes(String(env.GOOGLE_CLIENT_ID||""))||!["accounts.google.com","https://accounts.google.com"].includes(claims.iss)||!Number.isFinite(Number(claims.exp))||Number(claims.exp)<=stamp||!Number.isFinite(Number(claims.iat))||Number(claims.iat)>stamp+60||!constantEqual(claims.nonce,expectedNonce))
+    throw fail("Google sign-in expired or could not be verified. Please try again.",401);
+  const email=emailValue(claims.email);
+  if(!claims.sub||!email||!(claims.email_verified===true||claims.email_verified==="true"))throw fail("Google did not confirm this email address.",401);
+  return {sub:clean(claims.sub,255),email,name:clean(claims.name,200)};
+}
+async function googleNonce(req,env){
+  if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
+  await parseBody(req);
+  const ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
+  await throttle(env,"google-nonce-ip:"+ip,20,900);
+  const nonce=randomToken(),created=now(),expires=new Date(Date.now()+15*60*1000).toISOString();
+  await env.DB.prepare("DELETE FROM google_auth_challenges WHERE expires_at<? OR consumed_at IS NOT NULL").bind(created).run();
+  await env.DB.prepare("INSERT INTO google_auth_challenges(nonce_hash,created_at,expires_at,consumed_at) VALUES(?,?,?,NULL)").bind(await sha("google-nonce:"+nonce),created,expires).run();
+  return {ok:true,nonce,expires_in:900};
+}
+async function googleLogin(req,env){
+  if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
+  const body=await parseBody(req),stamp=now(),ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
+  await throttle(env,"google-login-ip:"+ip,30,900);
+  const claims=await verifyGoogleCredential(env,body.credential,body.nonce);
+  await throttle(env,"google-login-sub:"+claims.sub,20,900);
+  const nonceHash=await sha("google-nonce:"+claims.nonce);
+  const nonceRow=await env.DB.prepare("SELECT nonce_hash FROM google_auth_challenges WHERE nonce_hash=? AND consumed_at IS NULL AND expires_at>?").bind(nonceHash,stamp).first();
+  if(!nonceRow)throw fail("This Google sign-in attempt expired. Please try again.",401);
+  const consumed=await env.DB.prepare("UPDATE google_auth_challenges SET consumed_at=? WHERE nonce_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stamp,nonceHash,stamp).run();
+  if(Number(consumed?.meta?.changes)!==1)throw fail("This Google sign-in attempt expired. Please try again.",401);
+  const linked=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.email_verified_at,u.phone_verified_at,u.status FROM google_auth_links g JOIN app_users u ON u.id=g.user_id WHERE g.google_sub=? LIMIT 1").bind(claims.sub).first();
+  if(linked){
+    if(linked.status!=="active")throw fail("This account is not active. Please contact the administrator.",403);
+    return await newSession(env,linked,"google");
+  }
+  const legacy=await env.DB.prepare("SELECT id,email,phone,email_verified_at,phone_verified_at,status FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
+  if(legacy){
+    if(legacy.status!=="active"||!legacy.email_verified_at)throw fail("This email is linked to an inactive account. Please contact the administrator.",403);
+    try{await env.DB.prepare("INSERT INTO google_auth_links(google_sub,user_id,created_at) VALUES(?,?,?)").bind(claims.sub,legacy.id,stamp).run();}
+    catch{throw fail("This Google account could not be linked. Please contact the administrator.",409);}
+    return await newSession(env,legacy,"google");
+  }
+  const prior=await env.DB.prepare("SELECT id,sub,email,name,status FROM google_users WHERE sub=? LIMIT 1").bind(claims.sub).first();
+  if(prior){
+    if(prior.status!=="active")throw fail("This account is not active. Please contact the administrator.",403);
+    const emailOwner=await env.DB.prepare("SELECT id FROM google_users WHERE email=? AND id<>? LIMIT 1").bind(claims.email,prior.id).first();
+    const otpOwner=await env.DB.prepare("SELECT id FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
+    if(emailOwner||otpOwner)throw fail("This email already belongs to another dashboard account. Please contact the administrator.",409);
+    await env.DB.prepare("UPDATE google_users SET email=?,name=?,last_login_at=? WHERE id=?").bind(claims.email,claims.name,stamp,prior.id).run();
+    return await newGoogleSession(env,{id:prior.id,email:claims.email});
+  }
+  const emailOwner=await env.DB.prepare("SELECT id FROM google_users WHERE email=? LIMIT 1").bind(claims.email).first();
+  if(emailOwner)throw fail("This email already belongs to another Google account. Please contact the administrator.",409);
+  const user={id:crypto.randomUUID(),sub:claims.sub,email:claims.email,name:claims.name};
+  try{await env.DB.prepare("INSERT INTO google_users(id,sub,email,name,status,created_at,last_login_at) VALUES(?,?,?,?, 'active',?,?)").bind(user.id,user.sub,user.email,user.name,stamp,stamp).run();}
+  catch{throw fail("This dashboard account could not be created. Please try again or contact the administrator.",409);}
+  return await newGoogleSession(env,user);
+}
+
 async function parseBody(req){const s=await req.text();if(s.length>12000)throw fail("Request body is too large.");try{return JSON.parse(s);}catch{throw fail("Request must contain valid JSON.");}}
 async function sendEmailOtp(env,email,code){
   if(!env.RESEND_API_KEY||!env.AUTH_EMAIL_FROM)throw fail("Email OTP delivery is not configured yet. Please contact the administrator.",503);
@@ -71,11 +161,17 @@ async function startChallenge(req,env,purpose){
   catch(error){await env.DB.prepare("DELETE FROM auth_challenges WHERE id=?").bind(id).run();throw error;}
   return {ok:true,challenge_id:id,expires_in:600,message:"Separate verification codes have been sent to your email and mobile number."};
 }
-async function newSession(env,user){
+async function newSession(env,user,provider="otp"){
   const token=randomToken(),hash=await sha(token),created=now(),expires=new Date(Date.now()+7*24*60*60*1000).toISOString();
   await env.DB.prepare("INSERT INTO app_sessions(token_hash,user_id,created_at,expires_at,revoked_at,last_seen_at) VALUES(?,?,?,?,NULL,?)").bind(hash,user.id,created,expires,created).run();
   await env.DB.prepare("UPDATE app_users SET last_login_at=? WHERE id=?").bind(created,user.id).run();
-  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,phone:"+"+user.phone,email_verified:true,phone_verified:true}};
+  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,phone:user.phone?"+"+user.phone:null,email_verified:true,phone_verified:!!user.phone,provider}};
+}
+async function newGoogleSession(env,user){
+  const token=randomToken(),hash=await sha(token),created=now(),expires=new Date(Date.now()+7*24*60*60*1000).toISOString();
+  await env.DB.prepare("INSERT INTO google_sessions(token_hash,user_id,created_at,expires_at,revoked_at,last_seen_at) VALUES(?,?,?,?,NULL,?)").bind(hash,user.id,created,expires,created).run();
+  await env.DB.prepare("UPDATE google_users SET last_login_at=? WHERE id=?").bind(created,user.id).run();
+  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,phone:null,email_verified:true,phone_verified:false,provider:"google"}};
 }
 async function verifyChallenge(req,env,purpose){
   const b=await parseBody(req),id=clean(b.challenge_id,80),email=emailValue(b.email),phone=phoneValue(b.phone);
@@ -104,24 +200,34 @@ export async function cleanupAuthState(env){
   if(!env.DB)return;
   const expiry=now();
   await env.DB.prepare("DELETE FROM auth_challenges WHERE expires_at<? OR consumed_at IS NOT NULL").bind(expiry).run();
+  await env.DB.prepare("DELETE FROM google_auth_challenges WHERE expires_at<? OR consumed_at IS NOT NULL").bind(expiry).run();
+  await env.DB.prepare("DELETE FROM google_sessions WHERE expires_at<? OR revoked_at IS NOT NULL").bind(expiry).run();
   await env.DB.prepare("DELETE FROM auth_rate_limits WHERE window_start<?").bind(Math.floor(Date.now()/1000)-86400).run();
 }
 export async function authenticate(req,env){
   const bearer=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"").trim();
   const admin=String(env.APP_ADMIN_TOKEN||"");
-  if(admin.length>=32&&bearer.length>=32&&constantEqual(admin,bearer))return {id:"__admin__",email:"Admin account",isAdmin:true};
+  if(admin.length>=32&&bearer.length>=32&&constantEqual(admin,bearer))return {id:"__admin__",email:"Admin account",isAdmin:true,provider:"admin"};
   if(!bearer||!env.DB)return null;
   const tokenHash=await sha(bearer),stamp=now();
   const row=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.status FROM app_sessions s JOIN app_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1").bind(tokenHash,stamp).first();
-  if(!row)return null;
-  await env.DB.prepare("UPDATE app_sessions SET last_seen_at=? WHERE token_hash=?").bind(stamp,tokenHash).run();
-  return {id:row.id,email:row.email,phone:row.phone,isAdmin:false};
+  if(row){
+    await env.DB.prepare("UPDATE app_sessions SET last_seen_at=? WHERE token_hash=?").bind(stamp,tokenHash).run();
+    return {id:row.id,email:row.email,phone:row.phone,isAdmin:false,provider:"otp"};
+  }
+  const google=await env.DB.prepare("SELECT u.id,u.email,u.status FROM google_sessions s JOIN google_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1").bind(tokenHash,stamp).first();
+  if(!google)return null;
+  await env.DB.prepare("UPDATE google_sessions SET last_seen_at=? WHERE token_hash=?").bind(stamp,tokenHash).run();
+  return {id:google.id,email:google.email,phone:null,isAdmin:false,provider:"google"};
 }
 export async function authRoute(req,env,u){
   const p=u.pathname.replace(/\/+$/,"");
   if(p==="/api/auth/config"&&req.method==="GET"){
-    return {ok:true,email_otp_configured:!!(env.RESEND_API_KEY&&env.AUTH_EMAIL_FROM),sms_otp_configured:!!(env.MSG91_AUTH_KEY&&env.MSG91_TEMPLATE_ID),registration_enabled:!!(env.RESEND_API_KEY&&env.AUTH_EMAIL_FROM&&env.MSG91_AUTH_KEY&&env.MSG91_TEMPLATE_ID&&env.AUTH_OTP_PEPPER)};
+    const emailReady=!!(env.RESEND_API_KEY&&env.AUTH_EMAIL_FROM),smsReady=!!(env.MSG91_AUTH_KEY&&env.MSG91_TEMPLATE_ID),otpReady=!!(emailReady&&smsReady&&env.AUTH_OTP_PEPPER),googleReady=!!(env.DB&&env.AUTH_OTP_PEPPER&&env.GOOGLE_CLIENT_ID);
+    return {ok:true,email_otp_configured:emailReady,sms_otp_configured:smsReady,google_login_enabled:googleReady,google_client_id:googleReady?String(env.GOOGLE_CLIENT_ID):"",registration_enabled:otpReady||googleReady};
   }
+  if(p==="/api/auth/google/nonce"&&req.method==="POST")return await googleNonce(req,env);
+  if(p==="/api/auth/google"&&req.method==="POST")return await googleLogin(req,env);
   if(p==="/api/auth/register/request"&&req.method==="POST")return await startChallenge(req,env,"register");
   if(p==="/api/auth/login/request"&&req.method==="POST")return await startChallenge(req,env,"login");
   if(p==="/api/auth/register/verify"&&req.method==="POST")return await verifyChallenge(req,env,"register");
@@ -129,11 +235,11 @@ export async function authRoute(req,env,u){
   if(p==="/api/auth/me"&&req.method==="GET"){
     const identity=await authenticate(req,env);
     if(!identity)throw fail("Sign in to continue.",401);
-    return {ok:true,user:{id:identity.id,email:identity.email,is_admin:!!identity.isAdmin}};
+    return {ok:true,user:{id:identity.id,email:identity.email,is_admin:!!identity.isAdmin,provider:identity.provider||"admin"}};
   }
   if(p==="/api/auth/logout"&&req.method==="POST"){
     const bearer=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"").trim();
-    if(bearer){const hash=await sha(bearer);await env.DB.prepare("UPDATE app_sessions SET revoked_at=? WHERE token_hash=? AND revoked_at IS NULL").bind(now(),hash).run();}
+    if(bearer){const hash=await sha(bearer);await env.DB.prepare("UPDATE app_sessions SET revoked_at=? WHERE token_hash=? AND revoked_at IS NULL").bind(now(),hash).run();await env.DB.prepare("UPDATE google_sessions SET revoked_at=? WHERE token_hash=? AND revoked_at IS NULL").bind(now(),hash).run();}
     return {ok:true};
   }
   return null;
