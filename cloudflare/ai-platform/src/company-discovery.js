@@ -210,7 +210,7 @@ export async function discoverCompanies(req,env){
   return {...c,...fit,news,corroboration,
    candidate_class:corroboration?"csr_activity_publicly_reported":"csr_exchange_directory_listed"};
  }).sort((a,b)=>((b.score+(b.corroboration?12:0))-(a.score+(a.corroboration?12:0))));
- const top=enriched.slice(0,120);
+ const top=enriched.slice(0,75);
  const newsOnly=byKey.news.filter(n=>!top.some(c=>companyNewsMatch(c,[n]).length)).slice(0,30);
  const payload={
   ngo_profile:profile,
@@ -233,7 +233,25 @@ export async function discoverCompanies(req,env){
   "Return JSON only: {overall_summary, candidates:[{portal_id,company_name,candidate_class,fit_score,confidence,industry_sector,headquarters_state,fit_reasons:[...],risks:[...],estimated_company_size,csr_spend,financial_year,matched_news_urls:[...]}], external_candidates:[{company_name,candidate_class,fit_score,confidence,fit_reasons:[...],risks:[...],matched_news_urls:[...]}]}. Include up to 35 portal candidates and up to 15 external_candidates. External names must be explicitly present in the additional_news title/snippet; provide only exact additional_news URLs. Use candidate_class values csr_activity_publicly_reported, csr_exchange_directory_listed, potential_corporate_philanthropy_prospect. If no evidence, confidence low and explain unknowns."
  ].join(" ");
  await consumeFundingQuota(env,"company_discovery_ai",30);
- const ai=await useGpt(env,prompt,payload,5600);
+ let ai={candidates:[],external_candidates:[],overall_summary:""};
+ let aiFallback=false,aiFallbackReason="";
+ try{
+  // Keep structured generation small enough to avoid output truncation.
+  const compactPayload={
+   ngo_profile:profile,
+   national_coverage:payload.national_coverage,
+   company_candidates:payload.company_candidates.slice(0,60),
+   project_landscape_context:payload.project_landscape_context,
+   additional_news:payload.additional_news.slice(0,18)
+  };
+  ai=await useGpt(env,prompt,compactPayload,3000);
+  if(!ai||typeof ai!=="object"||Array.isArray(ai))throw new Error("AI output was not a JSON object.");
+ }catch(error){
+  // A malformed model response must never discard the real source-backed directory results.
+  aiFallback=true;
+  aiFallbackReason=clean(error&&error.message||"AI ranking output could not be parsed.",300);
+  ai={candidates:[],external_candidates:[],overall_summary:"The AI response could not be parsed reliably in this run. Showing the deterministic, source-backed Pan-India relevance ranking instead."};
+ }
  const portalById=new Map(top.map(x=>[x.portal_id,x]));
  const newsByUrl=new Map(byKey.news.map(x=>[x.url,x]));
  const candidates=[];
@@ -265,6 +283,30 @@ export async function discoverCompanies(req,env){
    news:matchedNews.map(n=>({title:n.title,url:n.url,publisher:n.source_name,published_at:n.published_at,snippet:n.snippet})),
    limitations:directoryOnly?"Listed in public CSR eXchange directory; no company-specific spend or current donation was verified in this search.":"Historical/public CSR coverage, not proof of available funding or an open RFP."
   });
+ }
+ if(aiFallback||(!candidates.length&&top.length)){
+  for(const row of top.slice(0,25)){
+   const matchedNews=row.news||[];
+   const directoryOnly=!matchedNews.length;
+   candidates.push({
+    portal_id:row.portal_id,company_name:row.company_name,industry_sector:"",
+    headquarters_state:"",states:listTokens(row.states),districts:listTokens(row.districts),
+    themes:row.themes,candidate_class:directoryOnly?"csr_exchange_directory_listed":"csr_activity_publicly_reported",
+    fit_score:row.score,confidence:row.score>=65?"medium":"low",
+    estimated_company_size:"Not disclosed in retrieved public records",
+    csr_spend:"Not disclosed in retrieved public records",financial_year:"",
+    fit_reasons:[
+     row.matched_themes.length?"CSR eXchange record lists matching programme themes: "+row.matched_themes.join(", "):"Directory record is available; theme match is limited.",
+     row.geo_score>=0.65?"Company directory geography overlaps the NGO's target geography.":"Geographic match is weaker or not disclosed."
+    ],
+    risks:["Directory listing is not proof of current grant availability or statutory CSR applicability."],
+    sources:[{url:PORTAL,title:"National CSR eXchange public company directory · record "+row.portal_id,
+     source_grade:"official_primary",quote:row.company_name+" | Themes: "+row.themes+" | States: "+row.states+" | Districts: "+row.districts}]
+     .concat(matchedNews.map(n=>({url:n.url,title:n.title,source_grade:"secondary",quote:n.title+" — "+n.snippet,source_name:n.source_name,published_at:n.published_at}))),
+    news:matchedNews,
+    limitations:"Evidence-backed directory lead; financial data and current funding status were not verified."
+   });
+  }
  }
  const externalNewsByUrl=new Map(newsOnly.map(x=>[x.url,x]));
  for(const c of (Array.isArray(ai.external_candidates)?ai.external_candidates:[]).slice(0,15)){
@@ -299,6 +341,7 @@ export async function discoverCompanies(req,env){
    unique_company_names:allCompanies.length,news_results:byKey.news.length,states_and_regions_represented:statesCovered,
    project_landscape:projectContext},
   source_errors:sourceErrors,
+  ai_fallback:aiFallback,ai_fallback_reason:aiFallbackReason,
   overall_summary:clean(ai.overall_summary,1400),
   limitations:[
    "CSR eXchange directory listing does not prove a company has a current grant, available budget or statutory CSR eligibility.",
@@ -307,7 +350,7 @@ export async function discoverCompanies(req,env){
    "MCA bulk exports may require CAPTCHA and are not bypassed. News feeds and disclosures do not constitute a complete universe of every Indian donor."
   ],
   as_of:now(),
-  note:"One search covered the complete public CSR eXchange company directory and project directory across India. Candidates were AI-ranked and automatically saved to the private company database."
+  note:aiFallback?"One search covered the complete public CSR eXchange company and project directories across India. The AI response had a formatting issue, so a deterministic source-backed relevance ranking was used and results were still saved.":"One search covered the complete public CSR eXchange company and project directories across India. Candidates were AI-ranked and automatically saved to the private company database."
  };
 }
 
