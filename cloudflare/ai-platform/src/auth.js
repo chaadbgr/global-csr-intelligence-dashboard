@@ -12,13 +12,18 @@ async function hmac(env,value){
 function constantEqual(a,b){a=String(a||"");b=String(b||"");let d=a.length^b.length,n=Math.max(a.length,b.length);for(let i=0;i<n;i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0;}
 function emailValue(v){const x=clean(v,254).toLowerCase();return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)?x:"";}
 function phoneValue(v){
-  let x=String(v||"").replace(/[^\d+]/g,"");
-  if(x.startsWith("+"))x=x.slice(1);
-  if(x.startsWith("0"))x=x.slice(1);
-  if(x.length===10)x="91"+x;
-  if(x.length===12&&x.startsWith("91")&&/^[6-9]\d{9}$/.test(x.slice(2)))return x;
-  return "";
+  const raw=String(v||"").trim(),hasPlus=raw.startsWith("+");
+  let x=raw.replace(/\D/g,"");
+  if(!hasPlus&&x.startsWith("0"))x=x.replace(/^0+/,"");
+  if(!hasPlus&&x.length===10)x="91"+x;
+  return x.length>=8&&x.length<=15?x:"";
 }
+function profileValue(b){
+  const p={full_name:clean(b.full_name,160),phone:phoneValue(b.phone),city:clean(b.city,120),state:clean(b.state,120),country:clean(b.country,120)};
+  if(p.full_name.length<2||!p.phone||!p.city||!p.state||!p.country)throw fail("Full name, mobile number, city, state, and country are required for registration.");
+  return p;
+}
+function profileComplete(user){return !!(user&&clean(user.full_name,160).length>=2&&phoneValue(user.phone)&&clean(user.city,120)&&clean(user.state,120)&&clean(user.country,120));}
 function otp(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%1000000).padStart(6,"0");}
 function randomToken(){const a=new Uint8Array(32);crypto.getRandomValues(a);return hex(a);}
 let googleKeyCache={expiresAt:0,keys:[]};
@@ -77,43 +82,92 @@ async function googleNonce(req,env){
   await env.DB.prepare("INSERT INTO google_auth_challenges(nonce_hash,created_at,expires_at,consumed_at) VALUES(?,?,?,NULL)").bind(await sha("google-nonce:"+nonce),created,expires).run();
   return {ok:true,nonce,expires_in:900};
 }
-async function googleLogin(req,env){
+async function verifiedGoogleRequest(req,env,body){
   if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
   assertGoogleOrigin(req);
-  const body=await parseBody(req),stamp=now(),ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
-  await throttle(env,"google-login-ip:"+ip,30,900);
+  const stamp=now(),ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
+  await throttle(env,"google-auth-ip:"+ip,30,900);
   const claims=await verifyGoogleCredential(env,body.credential,body.nonce);
-  await throttle(env,"google-login-sub:"+claims.sub,20,900);
+  await throttle(env,"google-auth-sub:"+claims.sub,20,900);
   const nonceHash=await sha("google-nonce:"+claims.nonce);
   const nonceRow=await env.DB.prepare("SELECT nonce_hash FROM google_auth_challenges WHERE nonce_hash=? AND consumed_at IS NULL AND expires_at>?").bind(nonceHash,stamp).first();
   if(!nonceRow)throw fail("This Google sign-in attempt expired. Please try again.",401);
   const consumed=await env.DB.prepare("UPDATE google_auth_challenges SET consumed_at=? WHERE nonce_hash=? AND consumed_at IS NULL AND expires_at>?").bind(stamp,nonceHash,stamp).run();
   if(Number(consumed?.meta?.changes)!==1)throw fail("This Google sign-in attempt expired. Please try again.",401);
-  const linked=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.email_verified_at,u.phone_verified_at,u.status FROM google_auth_links g JOIN app_users u ON u.id=g.user_id WHERE g.google_sub=? LIMIT 1").bind(claims.sub).first();
+  return {claims,stamp};
+}
+async function phoneUsedByAnotherUser(env,phone,googleUserId){
+  const google=await env.DB.prepare("SELECT id FROM google_users WHERE phone=? AND id<>? LIMIT 1").bind(phone,googleUserId||"").first();
+  if(google)return true;
+  const app=await env.DB.prepare("SELECT id FROM app_users WHERE phone=? LIMIT 1").bind(phone).first();
+  return !!app;
+}
+async function googleLogin(req,env){
+  const body=await parseBody(req),{claims,stamp}=await verifiedGoogleRequest(req,env,body);
+  const linked=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.full_name,u.city,u.state,u.country,u.email_verified_at,u.phone_verified_at,u.status FROM google_auth_links g JOIN app_users u ON u.id=g.user_id WHERE g.google_sub=? LIMIT 1").bind(claims.sub).first();
   if(linked){
     if(linked.status!=="active")throw fail("This account is not active. Please contact the administrator.",403);
     return await newSession(env,linked,"google");
   }
-  const legacy=await env.DB.prepare("SELECT id,email,phone,email_verified_at,phone_verified_at,status FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
+  const legacy=await env.DB.prepare("SELECT id,email,phone,full_name,city,state,country,email_verified_at,phone_verified_at,status FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
   if(legacy){
     if(legacy.status!=="active"||!legacy.email_verified_at)throw fail("This email is linked to an inactive account. Please contact the administrator.",403);
     try{await env.DB.prepare("INSERT INTO google_auth_links(google_sub,user_id,created_at) VALUES(?,?,?)").bind(claims.sub,legacy.id,stamp).run();}
     catch{throw fail("This Google account could not be linked. Please contact the administrator.",409);}
     return await newSession(env,legacy,"google");
   }
-  const prior=await env.DB.prepare("SELECT id,sub,email,name,status FROM google_users WHERE sub=? LIMIT 1").bind(claims.sub).first();
+  const prior=await env.DB.prepare("SELECT id,sub,email,name,full_name,phone,city,state,country,status FROM google_users WHERE sub=? LIMIT 1").bind(claims.sub).first();
   if(prior){
     if(prior.status!=="active")throw fail("This account is not active. Please contact the administrator.",403);
     const emailOwner=await env.DB.prepare("SELECT id FROM google_users WHERE email=? AND id<>? LIMIT 1").bind(claims.email,prior.id).first();
     const otpOwner=await env.DB.prepare("SELECT id FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
     if(emailOwner||otpOwner)throw fail("This email already belongs to another dashboard account. Please contact the administrator.",409);
+    if(!profileComplete(prior))throw fail("Registration is incomplete. Choose Register and provide the required profile details before signing in.",403);
     await env.DB.prepare("UPDATE google_users SET email=?,name=?,last_login_at=? WHERE id=?").bind(claims.email,claims.name,stamp,prior.id).run();
-    return await newGoogleSession(env,{id:prior.id,email:claims.email});
+    return await newGoogleSession(env,{...prior,email:claims.email,name:claims.name});
   }
   const emailOwner=await env.DB.prepare("SELECT id FROM google_users WHERE email=? LIMIT 1").bind(claims.email).first();
   if(emailOwner)throw fail("This email already belongs to another Google account. Please contact the administrator.",409);
-  const user={id:crypto.randomUUID(),sub:claims.sub,email:claims.email,name:claims.name};
-  try{await env.DB.prepare("INSERT INTO google_users(id,sub,email,name,status,created_at,last_login_at) VALUES(?,?,?,?, 'active',?,?)").bind(user.id,user.sub,user.email,user.name,stamp,stamp).run();}
+  throw fail("No registration was found. Choose Register and complete the required details before using Google Login.",403);
+}
+async function googleRegister(req,env){
+  const body=await parseBody(req),profile=profileValue(body),{claims,stamp}=await verifiedGoogleRequest(req,env,body);
+  const linked=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.full_name,u.city,u.state,u.country,u.email_verified_at,u.phone_verified_at,u.status FROM google_auth_links g JOIN app_users u ON u.id=g.user_id WHERE g.google_sub=? LIMIT 1").bind(claims.sub).first();
+  if(linked){
+    if(linked.status!=="active"||!linked.email_verified_at)throw fail("This account is not active. Please contact the administrator.",403);
+    if(profileComplete(linked))throw fail("This account is already registered. Choose Login to continue.",409);
+    if(phoneValue(linked.phone)!==profile.phone)throw fail("Use the mobile number already registered to this account.",409);
+    await env.DB.prepare("UPDATE app_users SET full_name=?,city=?,state=?,country=? WHERE id=?").bind(profile.full_name,profile.city,profile.state,profile.country,linked.id).run();
+    return await newSession(env,{...linked,...profile},"google");
+  }
+  const legacy=await env.DB.prepare("SELECT id,email,phone,full_name,city,state,country,email_verified_at,phone_verified_at,status FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
+  if(legacy){
+    if(legacy.status!=="active"||!legacy.email_verified_at||!legacy.phone_verified_at)throw fail("This email is already registered but cannot be linked to Google. Please contact the administrator.",403);
+    if(profileComplete(legacy))throw fail("This account is already registered. Choose Login to continue.",409);
+    if(phoneValue(legacy.phone)!==profile.phone)throw fail("Use the mobile number already registered to this account.",409);
+    await env.DB.prepare("UPDATE app_users SET full_name=?,city=?,state=?,country=? WHERE id=?").bind(profile.full_name,profile.city,profile.state,profile.country,legacy.id).run();
+    try{await env.DB.prepare("INSERT INTO google_auth_links(google_sub,user_id,created_at) VALUES(?,?,?)").bind(claims.sub,legacy.id,stamp).run();}
+    catch{throw fail("This Google account could not be linked. Please contact the administrator.",409);}
+    return await newSession(env,{...legacy,...profile},"google");
+  }
+  const prior=await env.DB.prepare("SELECT id,sub,email,name,full_name,phone,city,state,country,status FROM google_users WHERE sub=? LIMIT 1").bind(claims.sub).first();
+  if(prior){
+    if(prior.status!=="active")throw fail("This account is not active. Please contact the administrator.",403);
+    const emailOwner=await env.DB.prepare("SELECT id FROM google_users WHERE email=? AND id<>? LIMIT 1").bind(claims.email,prior.id).first();
+    const otpOwner=await env.DB.prepare("SELECT id FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
+    if(emailOwner||otpOwner)throw fail("This email already belongs to another dashboard account. Please contact the administrator.",409);
+    if(profileComplete(prior))throw fail("This account is already registered. Choose Login to continue.",409);
+    if(await phoneUsedByAnotherUser(env,profile.phone,prior.id))throw fail("This mobile number is already registered to another account.",409);
+    await env.DB.prepare("UPDATE google_users SET email=?,name=?,full_name=?,phone=?,city=?,state=?,country=?,last_login_at=? WHERE id=?").bind(claims.email,claims.name,profile.full_name,profile.phone,profile.city,profile.state,profile.country,stamp,prior.id).run();
+    return await newGoogleSession(env,{...prior,email:claims.email,name:claims.name,...profile});
+  }
+  const emailOwner=await env.DB.prepare("SELECT id FROM google_users WHERE email=? LIMIT 1").bind(claims.email).first();
+  if(emailOwner)throw fail("This email already belongs to another Google account. Please contact the administrator.",409);
+  const otpOwner=await env.DB.prepare("SELECT id FROM app_users WHERE email=? LIMIT 1").bind(claims.email).first();
+  if(otpOwner)throw fail("This email already has an account. Choose Login instead of registering again.",409);
+  if(await phoneUsedByAnotherUser(env,profile.phone,""))throw fail("This mobile number is already registered to another account.",409);
+  const user={id:crypto.randomUUID(),sub:claims.sub,email:claims.email,name:claims.name,...profile};
+  try{await env.DB.prepare("INSERT INTO google_users(id,sub,email,name,full_name,phone,city,state,country,status,created_at,last_login_at) VALUES(?,?,?,?,?,?,?,?,?, 'active',?,?)").bind(user.id,user.sub,user.email,user.name,user.full_name,user.phone,user.city,user.state,user.country,stamp,stamp).run();}
   catch{throw fail("This dashboard account could not be created. Please try again or contact the administrator.",409);}
   return await newGoogleSession(env,user);
 }
@@ -144,8 +198,8 @@ async function startChallenge(req,env,purpose){
   if(!env.DB)throw fail("Authentication database is unavailable.",503);
   if(!env.RESEND_API_KEY||!env.AUTH_EMAIL_FROM||!env.MSG91_AUTH_KEY||!env.MSG91_TEMPLATE_ID||!env.AUTH_OTP_PEPPER)
     throw fail("OTP delivery is not fully configured. Email and SMS provider credentials are required before registration can be activated.",503);
-  const b=await parseBody(req),email=emailValue(b.email),phone=phoneValue(b.phone);
-  if(!email||!phone)throw fail("Enter a valid email address and a 10-digit Indian mobile number.");
+  const b=await parseBody(req),email=emailValue(b.email),phone=phoneValue(b.phone),profile=purpose==="register"?profileValue(b):null;
+  if(!email||!phone)throw fail("Enter a valid email address and mobile number.");
   const ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
   await throttle(env,"ip:"+ip,10,900);
   await throttle(env,"email:"+email,4,900);
@@ -154,7 +208,8 @@ async function startChallenge(req,env,purpose){
   const existing=purpose==="register"
     ? await env.DB.prepare("SELECT id,status FROM app_users WHERE email=? OR phone=? LIMIT 1").bind(email,phone).first()
     : await env.DB.prepare("SELECT id,status FROM app_users WHERE email=? AND phone=? LIMIT 1").bind(email,phone).first();
-  if(purpose==="register"&&existing)throw fail("This email address or mobile number may already be registered. Please use Login or contact support.",409);
+  const existingGoogle=purpose==="register"?await env.DB.prepare("SELECT id FROM google_users WHERE email=? OR phone=? LIMIT 1").bind(email,phone).first():null;
+  if(purpose==="register"&&(existing||existingGoogle))throw fail("This email address or mobile number may already be registered. Please use Login or contact support.",409);
   if(purpose==="login"&&(!existing||existing.status!=="active")){
     return {ok:true,challenge_id:"",expires_in:600,message:"If the email and mobile number match an active account, OTP codes will be sent."};
   }
@@ -163,7 +218,7 @@ async function startChallenge(req,env,purpose){
   await env.DB.prepare("DELETE FROM auth_challenges WHERE expires_at<? OR consumed_at IS NOT NULL").bind(now()).run();
   const id=crypto.randomUUID(),emailCode=otp(),phoneCode=otp(),created=now(),expires=new Date(Date.now()+10*60*1000).toISOString();
   const emailHash=await hmac(env,id+"|"+purpose+"|email|"+emailCode),phoneHash=await hmac(env,id+"|"+purpose+"|phone|"+phoneCode);
-  await env.DB.prepare("INSERT INTO auth_challenges(id,purpose,email,phone,email_code_hash,phone_code_hash,attempts,created_at,expires_at,consumed_at) VALUES(?,?,?,?,?, ?,0,?,?,NULL)").bind(id,purpose,email,phone,emailHash,phoneHash,created,expires).run();
+  await env.DB.prepare("INSERT INTO auth_challenges(id,purpose,email,phone,full_name,city,state,country,email_code_hash,phone_code_hash,attempts,created_at,expires_at,consumed_at) VALUES(?,?,?,?,?,?,?,?,?,?,0,?,?,NULL)").bind(id,purpose,email,phone,profile?.full_name||null,profile?.city||null,profile?.state||null,profile?.country||null,emailHash,phoneHash,created,expires).run();
   try{await Promise.all([sendEmailOtp(env,email,emailCode),sendSmsOtp(env,phone,phoneCode)]);}
   catch(error){await env.DB.prepare("DELETE FROM auth_challenges WHERE id=?").bind(id).run();throw error;}
   return {ok:true,challenge_id:id,expires_in:600,message:"Separate verification codes have been sent to your email and mobile number."};
@@ -172,13 +227,13 @@ async function newSession(env,user,provider="otp"){
   const token=randomToken(),hash=await sha(token),created=now(),expires=new Date(Date.now()+7*24*60*60*1000).toISOString();
   await env.DB.prepare("INSERT INTO app_sessions(token_hash,user_id,created_at,expires_at,revoked_at,last_seen_at) VALUES(?,?,?,?,NULL,?)").bind(hash,user.id,created,expires,created).run();
   await env.DB.prepare("UPDATE app_users SET last_login_at=? WHERE id=?").bind(created,user.id).run();
-  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,phone:user.phone?"+"+user.phone:null,email_verified:true,phone_verified:!!user.phone,provider}};
+  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,full_name:user.full_name||"",phone:user.phone?"+"+user.phone:null,city:user.city||"",state:user.state||"",country:user.country||"",email_verified:true,phone_verified:!!user.phone,provider}};
 }
 async function newGoogleSession(env,user){
   const token=randomToken(),hash=await sha(token),created=now(),expires=new Date(Date.now()+7*24*60*60*1000).toISOString();
   await env.DB.prepare("INSERT INTO google_sessions(token_hash,user_id,created_at,expires_at,revoked_at,last_seen_at) VALUES(?,?,?,?,NULL,?)").bind(hash,user.id,created,expires,created).run();
   await env.DB.prepare("UPDATE google_users SET last_login_at=? WHERE id=?").bind(created,user.id).run();
-  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,phone:null,email_verified:true,phone_verified:false,provider:"google"}};
+  return {ok:true,token,expires_at:expires,user:{id:user.id,email:user.email,full_name:user.full_name||"",phone:user.phone?"+"+user.phone:null,city:user.city||"",state:user.state||"",country:user.country||"",email_verified:true,phone_verified:false,provider:"google"}};
 }
 async function verifyChallenge(req,env,purpose){
   const b=await parseBody(req),id=clean(b.challenge_id,80),email=emailValue(b.email),phone=phoneValue(b.phone);
@@ -192,12 +247,14 @@ async function verifyChallenge(req,env,purpose){
   }
   let user;
   if(purpose==="register"){
-    user={id:crypto.randomUUID(),email,phone};
+    const profile={full_name:challenge.full_name,city:challenge.city,state:challenge.state,country:challenge.country,phone};
+    if(!profileComplete(profile))throw fail("Registration details expired. Please submit the required profile information again.",401);
+    user={id:crypto.randomUUID(),email,...profile};
     try{
-      await env.DB.prepare("INSERT INTO app_users(id,email,phone,email_verified_at,phone_verified_at,status,created_at,last_login_at) VALUES(?,?,?,?,?,'active',?,?)").bind(user.id,email,phone,now(),now(),now(),now()).run();
+      await env.DB.prepare("INSERT INTO app_users(id,email,phone,full_name,city,state,country,email_verified_at,phone_verified_at,status,created_at,last_login_at) VALUES(?,?,?,?,?,?,?,?,?,'active',?,?)").bind(user.id,email,phone,profile.full_name,profile.city,profile.state,profile.country,now(),now(),now(),now()).run();
     }catch{throw fail("This email or mobile number is already registered. Please use Login.",409);}
   }else{
-    user=await env.DB.prepare("SELECT id,email,phone,status,email_verified_at,phone_verified_at FROM app_users WHERE email=? AND phone=? LIMIT 1").bind(email,phone).first();
+    user=await env.DB.prepare("SELECT id,email,phone,full_name,city,state,country,status,email_verified_at,phone_verified_at FROM app_users WHERE email=? AND phone=? LIMIT 1").bind(email,phone).first();
     if(!user||user.status!=="active"||!user.email_verified_at||!user.phone_verified_at)throw fail("The account could not be verified. Check the details or register first.",401);
   }
   await env.DB.prepare("UPDATE auth_challenges SET consumed_at=? WHERE id=?").bind(now(),id).run();
@@ -217,15 +274,16 @@ export async function authenticate(req,env){
   if(admin.length>=32&&bearer.length>=32&&constantEqual(admin,bearer))return {id:"__admin__",email:"Admin account",isAdmin:true,provider:"admin"};
   if(!bearer||!env.DB)return null;
   const tokenHash=await sha(bearer),stamp=now();
-  const row=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.status FROM app_sessions s JOIN app_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1").bind(tokenHash,stamp).first();
+  const row=await env.DB.prepare("SELECT u.id,u.email,u.phone,u.full_name,u.city,u.state,u.country,u.status FROM app_sessions s JOIN app_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1").bind(tokenHash,stamp).first();
   if(row){
     await env.DB.prepare("UPDATE app_sessions SET last_seen_at=? WHERE token_hash=?").bind(stamp,tokenHash).run();
-    return {id:row.id,email:row.email,phone:row.phone,isAdmin:false,provider:"otp"};
+    return {id:row.id,email:row.email,phone:row.phone,full_name:row.full_name,city:row.city,state:row.state,country:row.country,isAdmin:false,provider:"otp"};
   }
-  const google=await env.DB.prepare("SELECT u.id,u.email,u.status FROM google_sessions s JOIN google_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1").bind(tokenHash,stamp).first();
+  const google=await env.DB.prepare("SELECT u.id,u.email,u.full_name,u.phone,u.city,u.state,u.country,u.status FROM google_sessions s JOIN google_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1").bind(tokenHash,stamp).first();
   if(!google)return null;
   await env.DB.prepare("UPDATE google_sessions SET last_seen_at=? WHERE token_hash=?").bind(stamp,tokenHash).run();
-  return {id:google.id,email:google.email,phone:null,isAdmin:false,provider:"google"};
+  if(!profileComplete(google))return null;
+  return {id:google.id,email:google.email,phone:google.phone,full_name:google.full_name,city:google.city,state:google.state,country:google.country,isAdmin:false,provider:"google"};
 }
 export async function authRoute(req,env,u){
   const p=u.pathname.replace(/\/+$/,"");
@@ -234,7 +292,8 @@ export async function authRoute(req,env,u){
     return {ok:true,email_otp_configured:emailReady,sms_otp_configured:smsReady,google_login_enabled:googleReady,google_client_id:googleReady?String(env.GOOGLE_CLIENT_ID):"",registration_enabled:otpReady||googleReady};
   }
   if(p==="/api/auth/google/nonce"&&req.method==="POST")return await googleNonce(req,env);
-  if(p==="/api/auth/google"&&req.method==="POST")return await googleLogin(req,env);
+  if((p==="/api/auth/google/login"||p==="/api/auth/google")&&req.method==="POST")return await googleLogin(req,env);
+  if(p==="/api/auth/google/register"&&req.method==="POST")return await googleRegister(req,env);
   if(p==="/api/auth/register/request"&&req.method==="POST")return await startChallenge(req,env,"register");
   if(p==="/api/auth/login/request"&&req.method==="POST")return await startChallenge(req,env,"login");
   if(p==="/api/auth/register/verify"&&req.method==="POST")return await verifyChallenge(req,env,"register");
@@ -242,7 +301,7 @@ export async function authRoute(req,env,u){
   if(p==="/api/auth/me"&&req.method==="GET"){
     const identity=await authenticate(req,env);
     if(!identity)throw fail("Sign in to continue.",401);
-    return {ok:true,user:{id:identity.id,email:identity.email,is_admin:!!identity.isAdmin,provider:identity.provider||"admin"}};
+    return {ok:true,user:{id:identity.id,email:identity.email,full_name:identity.full_name||"",phone:identity.phone||"",city:identity.city||"",state:identity.state||"",country:identity.country||"",is_admin:!!identity.isAdmin,provider:identity.provider||"admin"}};
   }
   if(p==="/api/auth/logout"&&req.method==="POST"){
     const bearer=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"").trim();
