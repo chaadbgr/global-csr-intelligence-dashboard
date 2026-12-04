@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "about.html"
       - "contact.html"
+      - "privacy-policy.html"
+      - "terms-of-service.html"
       - "thank-you.html"
       - "back-to-top.js"
       - "opportunities.html"
@@ -87,7 +89,7 @@ jobs:
           node --check back-to-top.js
           python3 - <<'PY'
           from pathlib import Path
-          for page in ("about.html", "contact.html", "thank-you.html"):
+          for page in ("about.html", "contact.html", "thank-you.html", "privacy-policy.html", "terms-of-service.html"):
               if not Path(page).is_file():
                   raise SystemExit(f"Required page missing: {page}")
           contact = Path("contact.html").read_text(encoding="utf-8")
