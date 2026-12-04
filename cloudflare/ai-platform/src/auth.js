@@ -69,7 +69,7 @@ async function verifyGoogleCredential(env,credential,expectedNonce){
     throw fail("Google sign-in expired or could not be verified. Please try again.",401);
   const email=emailValue(claims.email);
   if(!claims.sub||!email||!(claims.email_verified===true||claims.email_verified==="true"))throw fail("Google did not confirm this email address.",401);
-  return {sub:clean(claims.sub,255),email,name:clean(claims.name,200)};
+  return {sub:clean(claims.sub,255),email,name:clean(claims.name,200),nonce:claims.nonce};
 }
 async function googleNonce(req,env){
   if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
