@@ -77,10 +77,10 @@ async function googleNonce(req,env){
   await parseBody(req);
   const ip=clean(req.headers.get("CF-Connecting-IP"),80)||"unknown";
   await throttle(env,"google-nonce-ip:"+ip,20,900);
-  const nonce=randomToken(),created=now(),expires=new Date(Date.now()+15*60*1000).toISOString();
+  const nonce=randomToken(),created=now(),expires=new Date(Date.now()+30*60*1000).toISOString();
   await env.DB.prepare("DELETE FROM google_auth_challenges WHERE expires_at<? OR consumed_at IS NOT NULL").bind(created).run();
   await env.DB.prepare("INSERT INTO google_auth_challenges(nonce_hash,created_at,expires_at,consumed_at) VALUES(?,?,?,NULL)").bind(await sha("google-nonce:"+nonce),created,expires).run();
-  return {ok:true,nonce,expires_in:900};
+  return {ok:true,nonce,expires_in:1800};
 }
 async function verifiedGoogleRequest(req,env,body){
   if(!env.DB||!env.AUTH_OTP_PEPPER||!env.GOOGLE_CLIENT_ID)throw fail("Google sign-in is not configured yet. Please contact the administrator.",503);
