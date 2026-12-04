@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const API="https://ashrujit-csr-intelligence-api.chaadbonik.workers.dev",KEY="csr_user_session";
-let cfg={registration_enabled:false,google_login_enabled:false},challengeId="",mode="register",stage="identity",busy=false,user=null,googleReady=false,googleNonceValue="";
+let cfg={registration_enabled:false,google_login_enabled:false},challengeId="",mode="register",stage="identity",busy=false,user=null,googleReady=false,googleNonceValue="",googleNonceMode="",googleNonceIssuedAt=0,googleSubmitting=false,googleLoadPromise=null,googleLoadingMode="",googleScriptPromise=null;
 const $=id=>document.getElementById(id),token=()=>sessionStorage.getItem(KEY)||sessionStorage.getItem("ashrujit_ai_admin_token")||"";
 function node(tag,attrs,html){const n=document.createElement(tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));if(html)n.innerHTML=html;return n;}
 function api(path,body,method,auth){
@@ -28,7 +28,7 @@ function profileReady(){
 }
 function syncGoogleRegistrationButton(){
  const b=$("csrGoogleButton");
- if(b)b.hidden=!!(cfg.google_login_enabled&&mode==="register"&&!profileReady());
+ if(b)b.hidden=!!(!googleReady||googleSubmitting||cfg.google_login_enabled&&mode==="register"&&!profileReady());
 }
 function refreshBar(){
  const status=$("csrAuthStatus"),open=$("csrAuthOpen"),logout=$("csrAuthLogout");
@@ -52,8 +52,9 @@ function open(nextMode){
  $("csrAuthMain").hidden=useGoogle;$("csrAuthVerify").hidden=true;$("csrAuthBack").hidden=true;
  if(useGoogle){
    $("csrGoogleInstructions").textContent=isRegister?"Enter all five required details, then continue with Google to complete registration.":"Google Login works only for an account that has already completed registration.";
-   syncGoogleRegistrationButton();
-   msg(googleReady?(isRegister?"Complete all required details, then select Continue with Google to register.":"Select Google Login. New members must register first."):"Preparing secure Google sign-in…");
+   googleReady=false;googleNonceValue="";googleNonceMode="";googleNonceIssuedAt=0;syncGoogleRegistrationButton();
+   msg("Preparing secure Google sign-in…");
+   loadGoogleSignIn(mode,true).catch(e=>{if(mode===(isRegister?"register":"login")&&$("csrAuthOverlay").classList.contains("open"))msg(e.message||"Google sign-in could not load. Please refresh the page.","error");});
    return;
  }
  $("csrAuthMain").textContent="Send both OTP codes";
@@ -94,40 +95,80 @@ async function logout(){
  const t=token();if(t){try{await api("/api/auth/logout",{},"POST",true);}catch{}}
  sessionStorage.removeItem(KEY);sessionStorage.removeItem("ashrujit_ai_admin_token");user=null;refreshBar();
 }
-async function handleGoogleCredential(response){
- if(!response||!response.credential){msg("Google did not return a sign-in credential. Please try again.","error");return;}
- if(mode==="register"&&!profileReady()){msg("Enter all required profile details before registering with Google.","error");return;}
+async function handleGoogleCredential(response,nonceForRequest,modeForRequest){
+ if(googleSubmitting)return;
+ if(modeForRequest!==mode||!$("csrAuthOverlay").classList.contains("open"))return;
+ if(!nonceForRequest||nonceForRequest!==googleNonceValue||modeForRequest!==googleNonceMode){
+  msg("This Google button is out of date. Preparing a fresh secure button…","error");
+  try{await loadGoogleSignIn(mode,true);}catch(e){msg(e.message||"Google sign-in could not load. Please try again.","error");}
+  return;
+ }
+ if(!response||!response.credential){
+  msg("Google did not return a sign-in credential. Preparing a fresh button…","error");
+  try{await loadGoogleSignIn(modeForRequest,true);}catch(e){msg(e.message||"Google sign-in could not load. Please try again.","error");}
+  return;
+ }
+ if(modeForRequest==="register"&&!profileReady()){msg("Enter all required profile details before registering with Google.","error");return;}
+ googleSubmitting=true;googleReady=false;googleNonceValue="";syncGoogleRegistrationButton();
  try{
   msg("Verifying your Google account…");
-  const body={credential:response.credential,nonce:googleNonceValue};
-  const route=mode==="register"?"/api/auth/google/register":"/api/auth/google/login";
-  if(mode==="register")Object.assign(body,profileFields());
+  const body={credential:response.credential,nonce:nonceForRequest};
+  const route=modeForRequest==="register"?"/api/auth/google/register":"/api/auth/google/login";
+  if(modeForRequest==="register")Object.assign(body,profileFields());
   const d=await api(route,body,"POST",false);
   if(!d.token||!d.user)throw new Error("The server did not return an authenticated session.");
   sessionStorage.setItem(KEY,d.token);user=d.user;close();refreshBar();
   window.dispatchEvent(new CustomEvent("csr-auth-ready",{detail:{user:user}}));window.dispatchEvent(new Event("ai-backend-connected"));
  }catch(e){
-  msg(e.message||"Google sign-in failed. Please try again.","error");
-  try{await loadGoogleSignIn();}catch{}
+  const reason=e.message||"Google sign-in failed. Please try again.";
+  try{
+   await loadGoogleSignIn(modeForRequest,true);
+   msg(reason+" A fresh Google button is ready. Click it again to continue.","error");
+  }catch(refreshError){
+   msg(reason+" Refresh the page and try Google Login again.", "error");
+  }
+ }finally{
+  googleSubmitting=false;syncGoogleRegistrationButton();
  }
 }
-async function loadGoogleSignIn(){
- if(!cfg.google_login_enabled||!cfg.google_client_id)return;
- if(!(window.google&&window.google.accounts&&window.google.accounts.id)){
-  await new Promise((resolve,reject)=>{
-   const script=document.createElement("script");script.src="https://accounts.google.com/gsi/client";script.async=true;script.defer=true;
-   script.onload=()=>resolve();script.onerror=()=>reject(new Error("Google sign-in could not load. Check your connection and refresh the page."));
-   document.head.append(script);
-  });
+async function loadGoogleSignIn(requestedMode,forceRefresh){
+ const signInMode=requestedMode||mode;
+ if(!cfg.google_login_enabled||!cfg.google_client_id||!$("csrGoogleButton"))return;
+ if(signInMode!==mode||!$("csrAuthOverlay").classList.contains("open"))return;
+ if(googleLoadPromise){
+  if(googleLoadingMode===signInMode)return googleLoadPromise;
+  await googleLoadPromise.catch(()=>{});
+  if(signInMode!==mode||!$("csrAuthOverlay").classList.contains("open"))return;
  }
- if(!window.google||!window.google.accounts||!window.google.accounts.id)throw new Error("Google sign-in could not load. Please refresh the page.");
- const nonceResponse=await api("/api/auth/google/nonce",{},"POST",false);
- if(!nonceResponse.nonce)throw new Error("Secure Google sign-in could not start. Please refresh the page.");
- googleNonceValue=nonceResponse.nonce;
- window.google.accounts.id.initialize({client_id:cfg.google_client_id,nonce:googleNonceValue,callback:handleGoogleCredential,auto_select:false});
- const target=$("csrGoogleButton");target.textContent="";
- window.google.accounts.id.renderButton(target,{type:"standard",theme:"outline",size:"large",text:mode==="register"?"continue_with":"signin_with",shape:"rectangular",width:320});
- googleReady=true;syncGoogleRegistrationButton();
+ if(!forceRefresh&&googleReady&&googleNonceMode===signInMode&&Date.now()-googleNonceIssuedAt<5*60*1000)return;
+ googleReady=false;syncGoogleRegistrationButton();
+ googleLoadingMode=signInMode;
+ const pending=(async()=>{
+  if(!(window.google&&window.google.accounts&&window.google.accounts.id)){
+   if(!googleScriptPromise){
+    const scriptPromise=new Promise((resolve,reject)=>{
+     const script=document.createElement("script");script.src="https://accounts.google.com/gsi/client";script.async=true;script.defer=true;
+     script.onload=()=>resolve();script.onerror=()=>reject(new Error("Google sign-in could not load. Check your connection and refresh the page."));
+     document.head.append(script);
+    });
+    googleScriptPromise=scriptPromise;
+   }
+   try{await googleScriptPromise;}finally{googleScriptPromise=null;}
+  }
+  if(!window.google||!window.google.accounts||!window.google.accounts.id)throw new Error("Google sign-in could not load. Please refresh the page.");
+  if(signInMode!==mode||!$("csrAuthOverlay").classList.contains("open"))return;
+  const nonceResponse=await api("/api/auth/google/nonce",{},"POST",false);
+  if(!nonceResponse.nonce)throw new Error("Secure Google sign-in could not start. Please refresh the page.");
+  if(signInMode!==mode||!$("csrAuthOverlay").classList.contains("open"))return;
+  const nonce=nonceResponse.nonce;
+  googleNonceValue=nonce;googleNonceMode=signInMode;googleNonceIssuedAt=Date.now();
+  window.google.accounts.id.initialize({client_id:cfg.google_client_id,nonce:nonce,callback:response=>handleGoogleCredential(response,nonce,signInMode),auto_select:false});
+  const target=$("csrGoogleButton");target.textContent="";
+  window.google.accounts.id.renderButton(target,{type:"standard",theme:"outline",size:"large",text:signInMode==="register"?"continue_with":"signin_with",shape:"rectangular",width:320});
+  googleReady=true;syncGoogleRegistrationButton();
+ })();
+ googleLoadPromise=pending;
+ try{await pending;}finally{if(googleLoadPromise===pending){googleLoadPromise=null;googleLoadingMode="";}}
 }
 function gate(){
  const allowed=target=>!!(target.closest("#csrAuthOverlay")||target.closest("#csrAuthTop")||target.closest("[data-tab-target]")||target.closest("a"));
@@ -153,12 +194,12 @@ async function init(){
  $("csrAuthOpen").addEventListener("click",()=>open("register"));$("csrAuthLogout").addEventListener("click",logout);
  $("csrAuthClose").addEventListener("click",close);$("csrAuthRegister").addEventListener("click",()=>open("register"));
  $("csrAuthLogin").addEventListener("click",()=>open("login"));
- ["csrAuthFullName","csrAuthProfilePhone","csrAuthCity","csrAuthState","csrAuthCountry"].forEach(id=>$(id).addEventListener("input",syncGoogleRegistrationButton));
+ ["csrAuthFullName","csrAuthProfilePhone","csrAuthCity","csrAuthState","csrAuthCountry"].forEach(id=>$(id).addEventListener("input",()=>{syncGoogleRegistrationButton();if(mode==="register"&&profileReady()&&googleReady&&Date.now()-googleNonceIssuedAt>=5*60*1000){msg("Refreshing your secure Google button…");loadGoogleSignIn("register",true).catch(e=>msg(e.message||"Google sign-in could not load.","error"));}}));
  $("csrAuthMain").addEventListener("click",()=>stage==="identity"?requestCodes():verifyCodes());
  $("csrAuthBack").addEventListener("click",()=>{stage="identity";challengeId="";$("csrAuthIdentity").hidden=false;$("csrAuthVerify").hidden=true;$("csrAuthBack").hidden=true;$("csrAuthMain").textContent="Send both OTP codes";msg("Update your email or mobile details before requesting new codes.");});
  $("csrAuthOverlay").addEventListener("click",e=>{if(e.target===$("csrAuthOverlay"))close();});gate();
  try{cfg=await api("/api/auth/config",undefined,"GET",false);}catch{cfg={registration_enabled:false,google_login_enabled:false};}
- if(cfg.google_login_enabled)loadGoogleSignIn().catch(e=>msg(e.message||"Google sign-in could not load.","error"));
+ if(cfg.google_login_enabled&&$("csrAuthOverlay").classList.contains("open"))open(mode);
  const t=token();if(t){try{const d=await api("/api/auth/me",undefined,"GET",true);user=d.user;}catch{sessionStorage.removeItem(KEY);user=null;}}
  refreshBar();$("csrAuthMain").disabled=!cfg.registration_enabled;
 }
