@@ -26,9 +26,13 @@ function profileReady(){
  const p=profileFields(),digits=p.phone.replace(/\D/g,"");
  return p.full_name.length>=2&&digits.length>=8&&digits.length<=15&&!!p.city&&!!p.state&&!!p.country;
 }
+function profileFilled(){
+ const p=profileFields();
+ return !!p.full_name&&!!p.phone&&!!p.city&&!!p.state&&!!p.country;
+}
 function syncGoogleRegistrationButton(){
  const b=$("csrGoogleButton");
- if(b)b.hidden=!!(!googleReady||googleSubmitting||cfg.google_login_enabled&&mode==="register"&&!profileReady());
+ if(b)b.hidden=!!(!googleReady||googleSubmitting||cfg.google_login_enabled&&mode==="register"&&!profileFilled());
 }
 function refreshBar(){
  const status=$("csrAuthStatus"),open=$("csrAuthOpen"),logout=$("csrAuthLogout");
@@ -51,7 +55,7 @@ function open(nextMode){
  ["csrAuthFullName","csrAuthProfilePhone","csrAuthCity","csrAuthState","csrAuthCountry"].forEach(id=>$(id).required=isRegister);
  $("csrAuthMain").hidden=useGoogle;$("csrAuthVerify").hidden=true;$("csrAuthBack").hidden=true;
  if(useGoogle){
-   $("csrGoogleInstructions").textContent=isRegister?"Enter all five required details, then continue with Google to complete registration.":"Google Login works only for an account that has already completed registration.";
+   $("csrGoogleInstructions").textContent=isRegister?"Enter all five required details. Mobile number must contain 8–15 digits. Then continue with Google.":"Google Login works only for an account that has already completed registration.";
    googleReady=false;googleNonceValue="";googleNonceMode="";googleNonceIssuedAt=0;syncGoogleRegistrationButton();
    msg("Preparing secure Google sign-in…");
    loadGoogleSignIn(mode,true).catch(e=>{if(mode===(isRegister?"register":"login")&&$("csrAuthOverlay").classList.contains("open"))msg(e.message||"Google sign-in could not load. Please refresh the page.","error");});
@@ -108,7 +112,7 @@ async function handleGoogleCredential(response,nonceForRequest,modeForRequest){
   try{await loadGoogleSignIn(modeForRequest,true);}catch(e){msg(e.message||"Google sign-in could not load. Please try again.","error");}
   return;
  }
- if(modeForRequest==="register"&&!profileReady()){msg("Enter all required profile details before registering with Google.","error");return;}
+ if(modeForRequest==="register"&&!profileReady()){msg("Use a full name, mobile number with 8–15 digits, city, state, and country before registering with Google.","error");return;}
  googleSubmitting=true;googleReady=false;googleNonceValue="";syncGoogleRegistrationButton();
  try{
   msg("Verifying your Google account…");
@@ -165,7 +169,7 @@ async function loadGoogleSignIn(requestedMode,forceRefresh){
   window.google.accounts.id.initialize({client_id:cfg.google_client_id,nonce:nonce,callback:response=>handleGoogleCredential(response,nonce,signInMode),auto_select:false});
   const target=$("csrGoogleButton");target.textContent="";
   window.google.accounts.id.renderButton(target,{type:"standard",theme:"outline",size:"large",text:signInMode==="register"?"continue_with":"signin_with",shape:"rectangular",width:320});
-  googleReady=true;syncGoogleRegistrationButton();
+  googleReady=true;syncGoogleRegistrationButton();msg(signInMode==="register"?"Google sign-in is ready. Complete the required details and continue.":"Google Login is ready. Continue with your registered account.");
  })();
  googleLoadPromise=pending;
  try{await pending;}finally{if(googleLoadPromise===pending){googleLoadPromise=null;googleLoadingMode="";}}
