@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "favicon.svg"
       - "about.html"
       - "contact.html"
       - "privacy-policy.html"
