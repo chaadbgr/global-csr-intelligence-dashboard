@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T17:46:40+00:00",
-  "generated_at_ist": "2026-12-05T23:16:40+05:30",
+  "generated_at_utc": "2026-12-05T19:01:41+00:00",
+  "generated_at_ist": "2026-12-06T00:31:41+05:30",
   "overall_status": "degraded",
-  "run_id": "47549638910",
-  "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/47549638910",
+  "run_id": "47556978425",
+  "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/47556978425",
   "sections": [
     {
       "id": "funding_intelligence",
       "name": "Funding Intelligence",
       "status": "fresh",
-      "updated_at": "2026-12-05T23:15:21+05:30",
-      "records": 1115,
+      "updated_at": "2026-12-06T00:30:23+05:30",
+      "records": 1116,
       "searches": {
         "succeeded": 193,
         "configured": 193
@@ -24,7 +24,7 @@
       "status": "source_checked",
       "data_as_of": "2026-11-30",
       "sources_checked": 17,
-      "last_source_check": "2026-12-05T23:15:22+05:30",
+      "last_source_check": "2026-12-06T00:30:23+05:30",
       "note": "Latest curated numeric snapshot; official source URLs are checked hourly. New values are not guessed from arbitrary pages."
     },
     {
@@ -34,7 +34,7 @@
       "india_period": "FY 2024–25",
       "global_period": "2020–2023 cumulative",
       "sources_checked": 2,
-      "last_source_check": "2026-12-05T23:15:22+05:30",
+      "last_source_check": "2026-12-06T00:30:23+05:30",
       "note": "Latest reported periods are preserved; publisher changes are flagged for verification."
     },
     {
@@ -44,7 +44,7 @@
       "last_reviewed": "2026-12-01",
       "channel_count": 44,
       "source_urls_checked": 85,
-      "last_source_check": "2026-12-05T23:15:22+05:30",
+      "last_source_check": "2026-12-06T00:30:23+05:30",
       "note": "Official routes are monitored hourly; intake, eligibility and call status remain subject to the funder's current instructions."
     },
     {
@@ -55,20 +55,20 @@
         "data.json",
         "proposal_channels.json"
       ],
-      "updated_at": "2026-12-05T23:15:21+05:30",
+      "updated_at": "2026-12-06T00:30:23+05:30",
       "note": "Matching is calculated in the browser from the latest funding records, channel directory and the NGO profile entered in that session."
     },
     {
       "id": "opportunity_radar",
       "name": "Opportunity Radar",
       "status": "fresh",
-      "updated_at": "2026-12-05T23:15:09+05:30",
-      "records": 205,
+      "updated_at": "2026-12-06T00:30:10+05:30",
+      "records": 206,
       "note": "Generated from the same hourly discovery records; eligibility is not assumed."
     }
   ],
   "source_monitor": {
-    "checked_at_ist": "2026-12-05T23:15:22+05:30",
+    "checked_at_ist": "2026-12-06T00:30:23+05:30",
     "total": 104,
     "reachable": 82,
     "changed_review_required": 12,
