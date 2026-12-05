@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android Apps
 on:
   workflow_dispatch:
   push:
@@ -21,13 +21,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build installable debug APK
+      - name: Build mobile and Android TV APKs
         working-directory: android
-        run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+        run: gradle --no-daemon assembleMobileDebug assembleTvDebug
+      - name: Upload mobile APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ashrujit-CSR-Intelligence-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Ashrujit-CSR-Intelligence-Mobile-APK
+          path: android/app/build/outputs/apk/mobile/debug/app-mobile-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Android TV APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ashrujit-CSR-Intelligence-TV-APK
+          path: android/app/build/outputs/apk/tv/debug/app-tv-debug.apk
           if-no-files-found: error
           retention-days: 30
