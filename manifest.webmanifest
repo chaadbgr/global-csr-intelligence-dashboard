@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Ashrujit CSR Intelligence",
+  "short_name": "CSR Intelligence",
+  "description": "Global CSR funding intelligence and impact research dashboard by Ashrujit Advisory Services.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#050b14",
+  "theme_color": "#07111f",
+  "icons": [
+    {"src": "/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/icons/app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}
