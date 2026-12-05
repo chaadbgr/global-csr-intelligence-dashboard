@@ -6,6 +6,9 @@ on:
     paths:
       - "index.html"
       - "favicon.svg"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "icons/**"
       - "about.html"
       - "contact.html"
       - "privacy-policy.html"
