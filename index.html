@@ -191,15 +191,20 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 @media(max-width:760px){.refresh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Metallic architectural brand identity */
+.mark{width:48px;height:48px;min-width:48px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:grid;place-items:center;padding:0;color:inherit}
+.mark img{display:block;width:100%;height:100%;object-fit:contain}
 </style>
 <link rel="stylesheet" href="proposal-mapping.css">
 <link rel="stylesheet" href="ai-intelligence.css">
 <link rel="stylesheet" href="private-funding-intelligence.css">
 <link rel="stylesheet" href="company-intelligence.css">
 
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="theme-color" content="#050b14">
 </head>
 <body>
-<header><div class="brand"><div class="mark">◎</div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
+<header><div class="brand"><div class="mark"><img src="assets/brand-mark.svg" alt="Ashrujit Advisory symbol"></div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
 <nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button" data-tab-target="findCompaniesForNgo" type="button">Find Companies for My NGO</button><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="#indiaCompanyIntelligence" style="text-decoration:none;display:inline-block">Company Intelligence</a><a class="tab-button" href="opportunities.html" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="about.html" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="contact.html" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
 
