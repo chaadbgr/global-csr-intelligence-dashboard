@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T23:45:13+00:00",
-  "generated_at_ist": "2026-12-06T05:15:13+05:30",
+  "generated_at_utc": "2026-12-06T01:00:12+00:00",
+  "generated_at_ist": "2026-12-06T06:30:12+05:30",
   "automation": {
     "workflow": "Hourly CSR intelligence refresh",
-    "run_id": "47584075510",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/47584075510",
+    "run_id": "47590749224",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/47590749224",
     "frequency": "Hourly best-effort GitHub Actions schedule",
     "feeds_configured": 193,
     "feeds_succeeded": 193,
@@ -48,8 +48,8 @@
       "source_publication": "Wisevoter",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLUh0NGwtSHpXSWxDMHoyWnJDdGx2ME9tbkg3Z2YweWpjeWF4NkljQlNOV3A4YjhDTlpoZGNmVG1yV2hmRm5BWDlYanZHVU5xS1NCd1F5N1lGVWNhUXRtY3BsREdmNHhVclZkaUZ4aWVEc0lUdDNlQUtsUnY2ZGdWM3k1WktWLTlZb2VVdVVEVExNcHJlaHNoVEVjajhHS21TY3dJ?oc=5",
       "publication_date": "2026-12-04T19:47:35+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate foundation\" grants nonprofit funding"
     },
     {
@@ -78,8 +78,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1oWkJna3FaQWhmdEVFOV9fWGhodE1QSFpQYmpvblFOeUdzYll0dklxUGpPNjdCcjBOTWxMems2MThjYmhMY3p3WmE2ZV9ndndyLUtR?oc=5",
       "publication_date": "2026-12-04T06:31:32+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -108,8 +108,8 @@
       "source_publication": "The Financial Express",
       "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQel9NanBtRVF1bDE3ZFhERGp3aDdBUUVLZjVhc1I1TmpCbktIdEZ5WkhrTzlDMTFnSzVlak5fa2VnY2tqRm5WNHlSN3dSYS1kMVRKTFZqNVZzb0VDOGxIdi1oeEV0a2dadE5BbGhtc2d3RVM4aXE1VGZwbTlTaUE5Wk5hZDNHZVVBNXdoeXRZRW56U0VuQy1ib0ZFdC1BVlVCM2ZIUGIzdVBiYW43SlhhbFBMYlY0cF9yajRhelZUS05qdFlSZlBUdGZiTkx6QdIB1AFBVV95cUxQblZjZjFCdUpFSmJnWURwSHFubGVOM0p3YmV6N3hYSlJFa3JtS3NaLW1PMkY1OEtzVVR4Yy1jUlBhV2xtOUcxSGhmOVl0Zmp1SmV0OFpFRXVtVWtfcGFmRVd5cVZpVmFKVjlvOFlMZjZ1SkIyRHVBRDhjeWstTS1XOWRxS0FCUVYxMDZKVkJxMlRfek1GSDhIR0tIdlVEVnFNN19ZOWxzY1Fsc1QwN1NPNGZRRjZpY1lHOFQzS05mUEdNaF9MSy0zZThYOHlrUVFxT0JDYg?oc=5",
       "publication_date": "2026-12-03T15:09:43+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate social responsibility\" India NGO funding"
     },
     {
@@ -138,8 +138,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxONXpQVHNkT0R2MTVwaDBUVzVVSDhTNWwyTm9IbHVFNTVNRHIwQWhMS2Q1cEtFazg1TFRyVmVNTUxNWWFTcEp2U3RlUWFGczBiYWpQMFphWU8wbnoyY0hTQkVJZTJoMEFEbVBid2ZlLTRSNjFEZGlnQ2ZWWnpHNXdvZ2JzZVZSdDR3cjVxRy13RDkyTEt6UVVqMkJGSHRFWE9reE5YWWpXbmdiVWJ2V0RWc1ZqLVl2QXlDWWdBRm9reTBGeTdPWVJ5bzRpYnpuRVk0UzZUWTBJZHY0NlpNM3UwcXJ2VTdMSzl4eG1LOXdvVE5vb3J5M2xuZW4yX0VvRjUwa19pZml4azNmbkE5aTE0N1l5SzdKdUg2WC1LQUF3TGtOMUxjaS1HU0VhNHY0MW8tRjdrVm4zUGVVdWFxR1hCUzU2aHJWX2kzc05BSEdqZVc?oc=5",
       "publication_date": "2026-12-02T21:48:03+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -168,8 +168,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOemJjWXNKbjl5RS04a2dDel9zZHl4eEFpQ0xUY2c1SGUtVHBGWW02b2V2RzFyTjFqN0R0Y3dhSjBYOGNjWUtQQU83akI3am12bFRkYlk5NGl0YWlqa2VTazlnTkJjbU5KRlJycURLZmNsQ1BWcElfY1ZEVm1PcHhjZmRPX3RSRW1WQWRwUTh4STJZRlJuNktzc2lzTG5ObWg4MmNuTnpxeVYxSkhFM3fSAbMBQVVfeXFMT3VtbXZPc3A2a0tBVFJqMm1kVnNBcElRM241bEFPY0lDTU9mblRWWmh4U0hMVjNIN1JESTB6Zm9kTk9rQTZhSEFYcENYMGxnMDBiOFhiTjYwR0NLRVI0MHByb21MbVYxVk92X3dyWXl6enhiR0k3THQ4UzJxa1VTUTIzV0tFT1dwSkpvV19FaEc3OXNUUnVtei1COHdCUV9HSUZRU0xjMVBRVG5lRlNvNXFKQUk?oc=5",
       "publication_date": "2026-12-02T15:54:41+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -198,8 +198,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQeUlXWUFicXp4RG9FaDZIOGtTbVh2VTZtZWthLU9PN2dVOXhRTmppTUV1UXVLcWZOTjFpaExlTTBIVVNSLVdKNHZLV3BDeWtxeVZYNGtqc282a0RtOUtPS29QVVNXWEZpUWVaZEJ2SVl0TndhVGM2SWRBYy1Wam9SbHFtSl9oUUhLRFYtaGl0S3RTdU12QjJtbENLSlZBTzZOcUpPYTZpdUpoMG9uZHAydG9xQkx3dzdRSXfSAboBQVVfeXFMUHlJV1lBYnF6eERvRWg2SDhrU21YdlU2bWVrYS1PTzdnVTl4UU5qaU1FdVF1S3FmTk4xaWhMZU0wSFVTUi1XSjR2S1dwQ3lrcXlWWDRranNvNmtEbTlLT0tvUFVTV1hGaVFlWmRCdklZdE53YVRjNklkQWMtVmpvUmxxbUpfaFFIS0RWLWhpdEt0U3VNdkIybWxDS0pWQU82TnFKT2E2aXVKaDBvbmRwMnRvcUJMd3c3UUl3?oc=5",
       "publication_date": "2026-12-02T14:24:39+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "India NGO grant CSR proposal call for applications December 2026"
     },
     {
@@ -228,8 +228,8 @@
       "source_publication": "UN Women Asia and the Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOU19ZSjRESkFpZWZwUGlXSXJYb2JYaV9LLXdrVVVRa0NGcF9LWXlhRUtMRm8xZFd6dzJ6aUdHQ0pjeGZ3UDhwVVdXS2RGeVNpNVVjUmRmSlJSV1dFRDF1LU1GMjZFeGYzTEpjTFNXQmdtR0l3QnNqMU1SVGhlQXFXVjVianlaY3lKamljanJwM0F3RVQzTkk4b2hxcGNEbkVZSVlpMndZNVJDMVkxcEw4blJIbTEyVS1KdEVkUC1QUkFOQmNVaDZaR0JoemRFdnBoa0hTdDBBTkRrMnlqbjYzRjNrSW4yaHY5Ync2dEpXbnRaaGtYbnhEM0xyc25jNFo2T1F6MmJycXBLRENjVHo4REZ3?oc=5",
       "publication_date": "2026-11-30T22:30:37+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -258,8 +258,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWjE0M0VSNlJFczdaOXBfU0dhUU10WW9jY01OWnoyd01Za1E3cVpNVDFSVUM0akRBcTd6S2xyMG5mTXVEeWZvNXNFNGpOOXd1Z0ExTjZUMVAzVTl6VGdsa3NlQk5taFVmcmN4R25DM05MLWN0T3BscDBKUnI0MndzNU5jLUx5YlgtNHlKVVRSMGtBcTBxYVFYQXVPeThlNUZIZWhNUzNqalEwb0RvX0RYZlAwTGJaTi05U0xOX3Baajl4RlhRY0h4UVc2TEROYlVLMXJv?oc=5",
       "publication_date": "2026-11-30T17:30:04+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -288,8 +288,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBVc3lCTUo1UFRPQmNCZTNIZXFtLVZiN3lUbXV6QWtMUnZNOEI0Wi0zbFRnRThiYm1qYTVTRm9qN1pvMVhtZl91eDhKN2IydjNuT0Jz?oc=5",
       "publication_date": "2026-11-30T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -318,8 +318,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObzhYRTJUdVRFSzh3c041bjVvTzRaUkdLOFliR1M1Yl9ZUXJZN1BhbU11RGxJdGZ5V0ZRNUxJanVvdWttVkZYNllqTWt3UXNuZVdGdEIzN09HWFptOUNqNnhFQko0RFV6VnQwRnhkLUdpOGhPVUJZaHVhOGh4TjRkNG9TUHhHSW5tNEZ1emVWSXJGZUVJN0JQZHZuSFVJT2xUUV9RbWM4Y9IBrAFBVV95cUxPd0dNZVMtWURfMHpLa2tra3lRYlY0MXRkbk9sVFl3V2NkSmwwTzBrbHFRZUI5dTVIejEwcnZMa2RPSEtpNzVaVXhFa190RkUzbzBpLU1YUjhLT0tkbmd2cTg1U0NzWG9fYk9jRmZKOXRtQ01MX29xMmJvUXpRQ2tjdGxod1B6VmhJX1dLNWVHdEIzYVhvYk0tRzZ5OTJqV0pUMGNkM2NnMWc5UFhx?oc=5",
       "publication_date": "2026-11-30T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -348,8 +348,8 @@
       "source_publication": "UN Women Europe and Central Asia",
       "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVWtBU2gySTFzQ2ZWaDFnMzBnSkRqNmtMVzVpSU1OejZtZ0dnbVZ3MXpvMV9VMVRwUVRwSWFRZG9CMzRUSHBKbHFnZGItNUZVdTZLSHR6anBZLUExZEJici1EcXUtV2kzUWFiWjVZVld2N0VlNHYySFJLV0dXOERoT3d0S2ptNmZwUnc?oc=5",
       "publication_date": "2026-11-30T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -378,8 +378,8 @@
       "source_publication": "The Times of India",
       "source_url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxNNlctQVJkbUZ0Q1JURXM0R1dZQjg3UEl1a3pWeEVJVUZUcjFlWFlUSFdQMmlIaEhSVTE0cmM5WnMwbTNvcUp6dlFVZW0ySXNWVHdoUWJhVG9aWnpIRTdRSVJqRFliSUs5LXp1VHZfMVNtOFpjRnBlemd0S1Z2UDN6SjMtdWVMMVEzTTREaVJlcHE2am04VGtWS0tTX2RhY3kwamRkc05VZFRybGRoN2VzeFl0NkxIZG1rM2dhSjE5b05kX3JFRmQ5UmluREtkS0pNVFZRX3FwLXQwY2MzV2ZiNHNJaUFFb3FXLVR1bWhrblRVTmxubFNtUDg1Y1JTd2JaaFlTV2psdmtJR21EeFJqZGNic3ZJY1pvNXN4aFNHSE94b1U1aGVYM2owY2VJZzZnb0RWQzBOdFhQd1RVM1l2Y01IV3R6WG53WEluYWZlVC1hZWtyY1ZpakVR0gHfAkFVX3lxTE5tbl9MYm80TGhwMm9Kckx5VldRem9MbjNQclk1d3dRaUdkNldPeW51Z1lpdUhqdkJmZFgxTEd5cjFKY0Utd2Vqb3hkblBtT21Xc05NbXJJUEpOVWN3aUd0Y09ndXhJeHJuV0VDSVM3WV9EM2ZmWkNzMU5EUkJGU0xwejFCREtKZ0lYdHNiSnBidDNXY0M2ZVBhbG4tVnVwOWRrVk5pS1dlSUszWlpQWlFZN3BEMVNXOWZhaDhUOFctUGExTnlSNTZfbmRSdXIyYlEzMFNJYmszZHVOeHBGb1ExbWVkbUkzMHZBVmFadXFsUG5OdDAwREQ3WTlmTFY5MmxVVVVXeVNMcV9QRC1Ca2c5alFaRGFMZGtlaE5ud3RtY0lIaVM1YXBRVWZIYm92VHpvMEdNWHdLTmhkcThDMUJrV0tEZi1qMHVfVDVmT0xvSmxEXzBURTZXZlhuQnAybw?oc=5",
       "publication_date": "2026-11-30T13:26:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"charity gala\" India fundraising dinner donor event 2026"
     },
     {
@@ -408,8 +408,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQNHpwZU56TktlY2s3b19maG5HZnVpbTVNZ1N3cEhLczF6S2NTWmhhX1FxVGU1NzZ3cHBubjduSkNFNF9uSVdSYkdjcXFQNFpSWGJidEhsZ0hGaWNfQVJIeXpCNlhqbnU5RXpwNnpNTmlITDhCWVRyLXNrSXdhQkw1cTBmRDBrX2RjTGQtVTlZaVV4aHA0bXd0TmJhMlBHX3ZsYTNiTVVhY1dKT04tdkV4SU5QQUg5X3NHTVNmU0p6WnNhTEVyQ256aTBETC1tbUkwWFNxU0Y0dDlIQQ?oc=5",
       "publication_date": "2026-11-30T07:30:22+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -438,8 +438,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBKZEFPcjlsVExzQlh4VUFlcXdxb3V4YlBUSjM2T292cDAxZTZkaEFnTms2M3VrQU1vcDJXVmpyTWFqWC1UZXJaQ2pVUXYzNmdoTkFV?oc=5",
       "publication_date": "2026-11-29T21:20:38+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -468,8 +468,8 @@
       "source_publication": "UN Women Asia and the Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNVVdSSjVRbjRQOE1mdlRPWWNjYnlnUG5ucnYyc1pvMG1LQmFXQW55RFRBby1rcjEtdDZXMHpJUTVqSWpmNDViY1B2MU5wOEVTd2haSF9UdmNqTTU0ZXEzR1FPdlFJaTJISkRpQy1xa0xzS0k1anpDdHlBN0cxWkJHSWtnaVJyZTBmNXNsSzU2VTVmVFVsR1ViaU83UU9EODI3VHlHTng3LXBUN3RqSGxWcUJYdVBfbUhJdnV0czNVNVFrX1h1VzRyWUtISWZqSmlBbDdEbF9lMlRTaUZEd3BiVVNEa2pkcW1wRW5RQnNoVDJWeURZOTMtNXJn?oc=5",
       "publication_date": "2026-11-28T17:01:56+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -498,8 +498,8 @@
       "source_publication": "Global South Opportunities",
       "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBoVXkwR1ZjOExQdXQ5VjVNNmZmM2Y2SFBDOUJkejNiS1BjdDJpODF3d2tiS3pCYkRtQTBkYVZLZXF0R2E2bTdmaE1Pb29SSFdTaW1wRVZsU3NqZUktbVJkWTM4WVAwUlF1V25xbGlFQQ?oc=5",
       "publication_date": "2026-11-28T12:46:25+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"family foundation\" India NGO grant call applications 2026"
     },
     {
@@ -528,8 +528,8 @@
       "source_publication": "Yes Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9vaXoxcmoyb1ZPOW1haUlQamhXcllteldlVWdCRGtVSWV2VVRQV0hNQzdvNW55Wm9VRHZjQmNwVzZTZF9OUFJILW5EUERkWURpTHl5VmVvOWZXWVBrR3pBR3RtZXptclVMT0JIYzROQVN1Zw?oc=5",
       "publication_date": "2026-11-28T01:47:53+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)"
     },
     {
@@ -558,8 +558,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTmM3MExUU0t4S0VuTDQzMDlrZWhVcFJUa3l3SlAyMmhDVU9XZ2xPM2tVQ21IOThKY0E5N25NWFZWNDBpUmdDc3UtcWMwRWF3cDNaUVBmbmhwcGpHTVlGZ1FoUmR6bHlQZnhlcmMzSDhUX1ZUc1kwSkZZZ3c3RVFLcUFHeUpVRW1WV1drbmJyZmN1RnNUVWtRX0hTWkhUZ9IBowFBVV95cUxNNEFrNzA1Um0xSnhkUkxSTnBEOUtYREhOMWJyekx6UlNlM29JaWtSQUVxMktTSUZ6dVpPTk1hY2xub0ljSS0yTTVKeF9ObjFlNVpuMXdwT1NxbG1VQ0o0VzhpeEstOVJKMWw1NU45RFZMTUZ4Sy1jbGl1cjkxYUxTOXpoc0RLV0NDRUhMWWlST2xraTkzMFJBXzFwLThUSkhGaGpv?oc=5",
       "publication_date": "2026-11-27T20:32:28+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -588,8 +588,8 @@
       "source_publication": "LinkedIn",
       "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdGJqQ0tmdWExblZzbXF6RXVjS2N5c2dJdHVhOXZtVmh0QlVEODhfekNqNnVIaVdUOTgzV3lnUktUNTBYUlY3MTJUQy1RYWJDWThpQ2FsM2NsTVdnTFQtbktxYzdEMTR1MTlNSjNxUTdrSUxuLUJ2QWZNb29keERyTTZjajhBaGtqeGdsVXc3bERSNWF2NWE5Q3JmQ3lIeUI2QnZaMFdFdWNVM2o5Y3h3SkxFSEQxUXJfc3VKczFWNkIzYkNvYzJuNzV3?oc=5",
       "publication_date": "2026-11-27T16:59:49+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -618,8 +618,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBFaHlJTXdiMXBJdlQ4ODJEMlFpbVJWUnhLZ3VBMlRhX3BtUHJYY19UQUN1d2hEQzZfUmNLUVB6RlV6LUIyTWtZM29lNE52bGJRQlA5X0FNWjRnUzU3SW5nOFRDbmJuTDUydUpjNW9RNVlQQQ?oc=5",
       "publication_date": "2026-11-27T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -648,8 +648,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOc1B6M3J3N191eU9lejVjTkdrcmNqWVpOSkNLN1hLdUlEX21PU3JYeEJrQjBoRk5KVGJQbWxGaXZJQU9USlZLOTFJT29lUVEtUEE3LU80R2w5RGhzRkdVMW1ya1RSY185bEZWOTQwWjl3OE9qNzdmSExpeGQwR2dJb1A3SVZiUDF3dVpMSjF3UHVLMjgxR2FVaHYwUzV4dGdHSUdOVnVqY0Q0bHRhOTA2Qjd5ZDhUUnhkaFJjZ2V1TXItbnZFUkHSAcsBQVVfeXFMUGxPd29seGwybXZseXVjMW5tQjFEaWtONXNQOVhiWlZSQXFUUHdZUDdCcHN6WVJ4VE9fYk1meVFjWXZEckJzOUtxTktKWUI3aG9GOGxibzlDcHZzcWdEbnNfOUJGVjdWSHJ3eVVtMXNsMFJ2aXBvaDJnbGNvZGtzTGxQUHhLLV9ZWF8zaWdQcWtBMnlpMEtuZDE2MVFIbEFBakFPZmhkSEVQUnZCU0k2RlM2OUpJRzhHakRRYmZHYkFHNWV2bXVxc3JndWc?oc=5",
       "publication_date": "2026-11-27T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -678,8 +678,8 @@
       "source_publication": "Yes Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zakY1bnJlaUJsTUxWZW9pWmFEUzJwSXNFR0hHeUtHZThRS2NiZF9CR2FCZDhZOHF6WDFKby1ZVjQwdnlISXdxX013YnR6Qnh4amc4WHhMT3RBQV9mOHU2QnFWVllkcElSY2NqVV9Va1c?oc=5",
       "publication_date": "2026-11-27T12:50:11+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:yesfoundation.in (RFP OR \"call for proposals\" OR NGO partner)"
     },
     {
@@ -708,8 +708,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOE1JX3pobGo4djNSZi1CWW9vT3FVaFN1NHlSWnlOQkEyZ1B1Mnc2d05kX1NqM3hKanhCSmMwcXd2REZNeTBzcXcwdVBfRVo0LXlHc3B0MktkMnhWS0hVR3YxaEZqVmp4SUF5b0hrR0pXVUM0Z3c0VmhpUTBrOGwzdnE2Wld6cHJ3VUMwajFGRzI1YUJfZmVfNHJnR1E4TlU0di1PTVVDS3NobWFGcVpDaUJUN2RHdUNNX0dZY2VwZjEzX1MtcE1r?oc=5",
       "publication_date": "2026-11-26T20:45:44+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\""
     },
     {
@@ -738,8 +738,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE90UmlSX19rbFBFQUVKUnMyRE9yUjFpdEZWR1RCX3NtOVFYeDNUTU80dlRzY1dBMVNyTGY1R0wwUmFOZFMzUng2OFVfcmQ2cmowa3U4?oc=5",
       "publication_date": "2026-11-26T18:33:32+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -768,8 +768,8 @@
       "source_publication": "Gates Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZDF3Um9lb1RvZWJGTW96X3gwWHdZWi13TldZMEdtRXhlaTFJOU9ZbTBKZ3g3dVBKakpMS3ZuZ0NrSkc5ZEZOVGVQMFhDa1ZyQ010azBIY3VUOUNFaHI4c1hWQ3F6UFZQMUNyRVI3ZWZXT1pnWnE1cWVhdl84NjQ0NHJoRTZMWFRaa3Z4TWZiT2lKLTBoUGJLTWNQNk4xVEFzbGxYQ0RTWUNhTXVtQUJXTE11Rnp4QldjUHc?oc=5",
       "publication_date": "2026-11-26T06:36:39+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:gatesfoundation.org grants request for proposals open call"
     },
     {
@@ -798,8 +798,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNRGpNU1JYYlVqTmtfRFJlYkZfdUp2dGZGTWM5dFp2b05wMTlJZlB1akRGTmw0U0YxVUszUDNadEVZc3JIQ2RJMjMxay16UTdTTzFHWjB1bzdfdkpxYUNLOE5GN2oydl9CQ21rOVgxM0FJcTFWWjlqSnNILWprLXN0eWxTREhMNnJxZGFCcElTNGtITWtjUVdPTzFOdFRLdlhGZGtqR0Jld2kyeF9rX2FfSFhiMFZ4alVndjBBUlJ3NGs5ME4wTDgzLVBBRFpiRU0?oc=5",
       "publication_date": "2026-11-26T05:45:01+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -828,8 +828,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPSWRiX2pxTGFKeS1GUzljOUNTdVZHUlZpZWtodDNQY3VKanRsd2dlSzY2UnYxTHBqNFBCMDYwTDd3NDN1QVFYTGlrd0pzejhwY2hyTUJGTGFvc0R5SFZEa0sxQ3UwYUNTbnU3M0t1YUFrTnF6T2g2NTZHQWlJWnhMVndTMlBnSmU4Q2tOUERKNS1ROV9zZXFQcC0tRXV3X003Z2l5QW91cDFib2Z6VlJDam42TzczTVUzZXFaeGEwRWl3S0ZEOFo4Z3lrWFZ2V09HelZ5bkQzaDJlUEd6RXlJai1rS3FicFgtQWd0c3h3Rk9IVk8zMndsbWtn?oc=5",
       "publication_date": "2026-11-26T03:58:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -858,8 +858,8 @@
       "source_publication": "Wisevoter",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOM3AwcVMtWDNfNF92OGdmTDRPbDF0cHZmbnc0XzZCRDB5STNlNWVfQmdhRFNpdFR3c3g3WnNRQzhZZXBhMG9QRmtiUDVOLUd1a1dTOVdpUzJyclkySTR4RmVSV0Y0WXRLVlc3enAxOEN5c3NzSzJJdUhqbVVRd0lESEpiWmVob2xfaDhJeXN3?oc=5",
       "publication_date": "2026-11-24T22:03:29+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate foundation\" grants nonprofit funding"
     },
     {
@@ -888,8 +888,8 @@
       "source_publication": "yourvalley.net",
       "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQemFfQnNjOHlFWWFmZ1V5YW8tcXk5SVRmVmZGTVpwR0hFTGRhNFFRM2lkOWU5bGVkUG5FX3hsUloycFh2N2NKWGpiWW8yblRWMlBZOXBzNFBnWVNXRVptbC1BYlp5eTEwVlhPbWRHdTJNdHhfYXRnNFhLTkN3WFZRSGhNeU5qLWVJV3dkMEFvbHVPMGE1a20weFpXa2NNZlYwUFZqY2pueC0tVDhPXzJNZktHZXhpbjA1WVN6clFVa2pQU05mRzZDeGhJMUlqczVkX1E?oc=5",
       "publication_date": "2026-11-24T21:25:46+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate foundation\" grants nonprofit funding"
     },
     {
@@ -918,8 +918,8 @@
       "source_publication": "UN Women Asia and the Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQZHZ5SFFpUi03MFJyaThpeTJzRktGUUctMFpOXzh0TnZzZzA4TE1CQ2dCemdDZGZBUkdkbjBDMTFZSzd6ZjBXM01HZ3p1ZHlpX01jbVRvN3VwRHRyQmlKdnNDWDlKV0lZWlFXOFVBZXhpdTdfS1cwTTJxZ1FWQ1M0ZGxHRXNrZ21BMnFPeTdDZlFDRy12c0hRV0lUYWU1Q2xGelIwUU5qaUFSaDR4azhZUWU4VzJVcTRmWW1FeE5hY2t2c1hIOE11bnNOcU9qenJVMVRKU1RySlhLajFVN3UzQXFWbjV1eTFzY3dzSXVDdzA?oc=5",
       "publication_date": "2026-11-23T23:43:24+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -948,8 +948,8 @@
       "source_publication": "Travel Daily News Asia-Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbWNhajdRUTFaV05HMHQ0RUdENm01UkV2S1dyQS1ydzhNeUROZVJXNGdFRkk0OFpyc0JKS2U4Rk9kR1pCTlhMZXZyQXFoSmZoZlpVSXlfYmc5Ny1sS2dBUWh5N0Z5RXBZY054b2xCQlpnSXJXcVRSb3JFSzlZQzVtbGdCM1hMZFdqN09wMm10bFd3Yy1iUk5xeQ?oc=5",
       "publication_date": "2026-11-22T22:38:10+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"charity gala\" India fundraising dinner donor event 2026"
     },
     {
@@ -978,8 +978,8 @@
       "source_publication": "LinkedIn",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdXo2VU5JOV9BLVlHUW01Q2ZMMm5wT0R3VzdUQUVQVGZ4U0Jta0RDNGNIQjdXQjhYLWpzTXB3R2F1YjVOdmpzWjRQV0x5LUxiVUEyaXhBeVJOUVNIamF3bm16VFhpZnN1Y0NrX0sweC1zTUE2eHBGRzQyMkp1WVhDWGVCTi1ReVN0S1BVM3JmOW9yNVlKN1RDb2swQlp4RVdWNEl4SGF2akNXajZuUk9RNEtmcWpEcTJCc0E?oc=5",
       "publication_date": "2026-11-22T09:33:07+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1008,8 +1008,8 @@
       "source_publication": "Wisevoter",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRER6OTlBRlBQUmpjZzBsRlVLWXU0X2RidmZHQ0tzT25Wa2NOWFZZSmRKUUYyWVgxWE4wQ2JFMUljRFVDVjVPMFRDS0t4RTdGdXB1Tm10WjJORy1HUGdKaXg4d283QVJSV1ltV3lJT0taZExBeUtCRWVockUwNU1FS292eHpuU3dSUDhsQ1hDT3NCQ3FFWm1yLTFrSm10UmY3bVNj?oc=5",
       "publication_date": "2026-11-21T17:55:47+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate foundation\" grants nonprofit funding"
     },
     {
@@ -1038,8 +1038,8 @@
       "source_publication": "Norad.no",
       "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU2xTVHNtMWNzTFBPeG5CSVhCLTREeWFJaUxQVkVrVmYycEVrcHdieWk1emhvSlNYaE0xTXlzdFZWUHRCdFhMM09qd2kxWGFzZl9rSW5IZGoxdFo5Zl9KSUJNcUxJbFdHdk5ab3ZlTl9VNi1Ddk5XQzhvbkVEUnV2S2hSNkpXLUNUTlprSWF6SWlWbW9EWlZWb1U5dE1BWEIxQUc5VF9pZ0pGcG1hR2J4R0J0ZHhBbFdOcFNvU1FwR3M0MmtLQlMtX1ROZVRicHFVUHROajFjRjlkbkk?oc=5",
       "publication_date": "2026-11-20T22:13:16+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:norad.no grants civil society call for proposals"
     },
     {
@@ -1068,8 +1068,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNblRnUHhjbDc1OUZyOFNuN2tmOFdCRGRBdWc4Zk5NdzJuWmdTdXY2VjRCU2g1QTRoMVFpT2RSUW5zWUFLSnNMSEFvbXlwSFpBcGtxVVQ0d3Y3bDJCVjhNWTZBM05IamNYclN6alJjcy1wTURRdGhCdlVkWEVONEU0X0lpRHFoOTJjVkdHOXRWU3N1OWc0bFJWelhNcGlOUWpyNER5eFhTY2xhSFl0Q25LR2w4a9IBuAFBVV95cUxNZE5wblVPczF5MW5Qb05kRFB6eGNKUGJoRUhHMTZBc1B3NlBtTnBPTy1Ielk1VE1JZmt2d3RFVVRmTjdQWmQ0T0ZiZ19OYnBmNUZaQXV1dml4N1BoTlBSNWpEMnh4RXdpejVtNnNHMXFVdXNZc0VKZnJpNklOcTR5dmFHOEZfanhuSlN1WFM0LXFFaWMydmNIZXROcU5DOU1DYTY1cVZoQzAxUXhKd2d2NFVlV1M1bmVH?oc=5",
       "publication_date": "2026-11-20T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -1098,8 +1098,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1tRjExbjNIZmJMRE5XYUUzcjl6ekExU1RadDk1em5EZDA1WS0wYUNieWFqSnhRRG83OTFrSy1weE5CQk52bWdvY21HYzFES185U0xz?oc=5",
       "publication_date": "2026-11-19T14:32:28+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1128,8 +1128,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPM2hDWmVrbzFBczR5UmdPQ3p5TFFsOGg2bnluZngyVDJEekJIRkV3VEpZakJTLWZuTDE2YXdWNlFZT292aFVxMk1JajFuVnBNQ0F5c1JVNW9SMjdLVUxHZkVVZlVOYm1TbzBBOEt5WHBWcy11Um13LTlPemRDWGNRV2lQNWJPaUZtWGxKLUtySmgxV1NxQVlRc3U2OWJrMnBCbkZCdXk5TW5zNGNzRHIwcDhHTUE4NjhTR2RqWG9IamRBT1pVeXdDSFpFTGVNSGNKMXZkNDl2RXZYaXd1R1M0?oc=5",
       "publication_date": "2026-11-19T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1158,8 +1158,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1sVVZsbTRXNThDUm1aTldtOW5JcUxoZ1ptODFFTm9YcGlnRjIzV1NPZkR5eVhZTUhIVm84NHNQRTJvVklwWURBa005ZnYzeExtTnhR?oc=5",
       "publication_date": "2026-11-18T06:47:18+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1188,8 +1188,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNUDZ6by1jOVVtVEJ3S1VKY3pmUFZJU2VBWXp2a1FMSF9jOUY4MkpPQU0xNmpSb2dNU3ZlVlg5QkFZcTl0LXdqellKM1JDZVdpOVJpNW9ScS1RblQ0c0RHMWQxMVJUa2tOdVc0X2pybEVEclRYSEI2NFJzLTI0NkxzOGVKV09JT0xJRENQQ1JYRkdzUGpzdWYwZW1RcGduSVo1VEJfejNfbnBEVUVnRFpCa3RWZE1yaEZnaFg3VFlNaDUya3VPbng1OUp4T2FFZFE0THFfajl5TDlWcDhiMjVNV2RJYw?oc=5",
       "publication_date": "2026-11-17T20:30:09+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1218,8 +1218,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9mRUxJQnBpaWZCMFFRT0I5SFJVU2syWVNhdWhCTVZUalVZV1RxV1J3RkNKWXZSRERKMlhDNGNycU9IS3poQTBPV3BRdUdrY1cybFdr?oc=5",
       "publication_date": "2026-11-17T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1248,8 +1248,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOOGlJRHRJdF9henRBRVAxY0FOX205ajNsb1F1ZkFQWkM5VmhpMDN1aEhMTm1pYkhMZ2hKdkY5aEpfTktxUFVYZUsxMzRCTHdDMC1tLUVrR2pIMWpjWndGR0JGa1B2bVJvNlZfNFYyaTBaaVB2MVNVX1UwRWpaYnhaWkllTk9Bc2J0cF8tdXZKZFFKdG91d0VwWF9rcllRSTM1N1diRVJkT2E0bDJhelhFekhwaThyLThFOU1idkZvdzl3ZHVGdTFBT0Fkb2xtV3BXbWhiZk5DellsbDA?oc=5",
       "publication_date": "2026-11-17T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1278,8 +1278,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONldsenVUdnU2N2V1OWIwTGxpMVpXV2Q3dWo3eENPNEtvbVh6Q3lqWUdCR0JEOGJCX1gyRk9WTVBxbk12UFVmUmpOdjdKd2trRW9lTnI4SnE3Vk92eHlzNHB0ZTZrSEpNcGNNNm1QRXg5R0pvb0FtODNfVzZpbkpORkt4ZVVhRE5zamJZazBJN0hFQzAtRGJvX3VZNDhOZHVVMzZsaDFOamFxU3h10gGyAUFVX3lxTE4zS05QYVNYY2V0X3h0WGx0WUVmQ01lak5HTmZ0clRNaGQ4ZWd6SnVFaE1GZmxPdzRuSkRWUjlDdUdjbkdwR1JwTUdxOUJoNDc5NWlhTC1sYTR0TGlkZTVwRmx6Z2c2R1M1S3BXVTJjTFlyb19zMHpNSk5MRnMxUVQyNFAwcHRid29sM3lRdzdha1hrSWtOZHJLZm9lTUVoLU5NTFY1Z0dzc0YyRGtzM3RRbnc?oc=5",
       "publication_date": "2026-11-17T11:20:57+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -1308,8 +1308,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPU1g5cWl5RFVqQnp5dllzdjhUbDFuRUsxOWZSbFJ6bHFhb3hvUU55N0pNRTBFZlhUa3RWS25XQjFEU1VQckR0OFl5dkNpY2JPN1BHMWdEYmRRN3ZqYVVFbHhMTEtyUFZuM3lCaXotUTZXaFdYaW9TaGZHR3VTRjgxQnI4SUl2eHNTLTQ4ekxrakZILUZmNzFvZm41ZHlxYWV3SlhtNWdsbFozQVBCRGgwdHkxSDFha3JDNlk1cUREaUJyNXN4bGY3S2o0VmtUT19FV0JhOS1razZ5VGxFaHZLUnJ0c1UtQQ?oc=5",
       "publication_date": "2026-11-17T02:26:25+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1338,8 +1338,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1GUGR2MmN5U3NEZ1VfeHNSemdpZU5UbG1DTUo5YTZtOGlYNUVPUV9WRTdPQzRZYm1rek9HaGVKV2pCTUZfNi1PRkF0YURTYUVzdWZN?oc=5",
       "publication_date": "2026-11-16T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1368,8 +1368,8 @@
       "source_publication": "Internationale Klimaschutzinitiative (IKI)",
       "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaHphNHgwempDaXlUZl9mTlJDaXl4UlRCanYxeUFnVnV3VUpydHNUSGdXQkFJNXhCLXRRaEx0TUhTOE0yRzNVV1ZnTnZLV3FvSmNEMFRQRW9MOVBwQV83SGRtWHd5RnRpU0FXRHV6V2dqdEtkUmp6d0VyYmhBTml3d09HaDEweVdfZkNkSWcxb0NLOG1LN21LcmxwaWgxRUdyVUgyazN5aDRfUHRYVXFEZ0lR?oc=5",
       "publication_date": "2026-11-15T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:international-climate-initiative.com funding call proposals NGO"
     },
     {
@@ -1398,8 +1398,8 @@
       "source_publication": "Gates Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONXJGUzBzZEJUeXhYaVlfSkRZcFJhVldZV293T2IyWm4zMzhyVUJTZmVTSllqUllTcEpFWE9nd1BtUl9VRElLUEJ6TF9GLVZRUmZWbnJnQlZFSG83RmdpaUpMR0I1bk9SQXFSM2xrck05VmN2ZFlLLWtKeFlDdDdLSFNtR2RvX0ZzX0JEVXgtWGVKNjEzTlp3bFZWYVk0MmhQUW0tOUE0OVJ4VnN5R1haVVpPTHczLXRZeWc?oc=5",
       "publication_date": "2026-11-15T05:15:23+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:gatesfoundation.org grants request for proposals open call"
     },
     {
@@ -1428,8 +1428,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeVd3QlBBSENiZ3ZGa2s4RlIxS2Fjc3RFcmJlQ01ackJ2Z1diRVpOY3FIUHZiOXRBU01ldHFGNDVLRDZ2NmNwS0JrSDBJbm1UMnVYcWw3eXpTcFJBQWhMTVpFOWk0b3B3T1JvcklRcHJNMS1OaXpLaFU4SXFSckV5WlpsUlVuQ1ZteFJaWlpBUVNwNTkzZGZ2UTJxS0JUMzZnZHVORGYxNGlQMERrNlRienc2VVZjZDJLZjVN0gHAAUFVX3lxTE9VWFgzUW00aC1ON0d0Z2FRRHB2M1hKQTFYVzhSYjNWeDhWODVrWllhVkNDSFdKd3B4VHlUN0ZkNUpTcWNwNVhjaWNPam56S0w3M2dKM0hENkpUSEYwZFdfWndBQlVQVTloYUQ5ekRmcXB1YTZQX2Z5dll6UUdfcTNoTWRTZS1ob2t6RXBsS3NyVlhrQTJORUV4Y2pOaU1Id09SeVZGZWVnZlZ6WE9lTTVoLXlKWUdxOXRfOGVJUlp5cQ?oc=5",
       "publication_date": "2026-11-13T15:36:18+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -1458,8 +1458,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE40OG1XcXU3MUstR0V2QVhVU1BYMTRub0xMTXdubFNYQUlpNW1Fek1iSUlUeWcxWV9Sem9JSE5jSjlvcnhjSmRiNmdMS0dhd0swWkNj?oc=5",
       "publication_date": "2026-11-13T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1488,8 +1488,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1RNVoxeE1WUmJDTmo5UDJmS2xtTXlabVVUS2N3LVVfcFpJVDBheFdMSUhqVHU2eEN2T2VkcEpjaHQ5MERjMjQ4WTFmdmM5eXRmT1dF?oc=5",
       "publication_date": "2026-11-11T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1518,8 +1518,8 @@
       "source_publication": "LinkedIn",
       "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYU0xSXRuTlhGRUt4UGpkaWlVYTFiWjhRRWNaaW1xMzlhYTJNZk42ZjgxNHZCMWp4UEY5Z2dLeG1KVVJQWTlDaVNUYWQxWGNPci00NTFDaU0xZXVQREdSb3Ftck05LV9vU1hKOS1GdjdtLXZBSE1JLVZTNktoSUFqWGJmb3lwT2k5RzdUNEUzelhkX3NfTTE5Y1F6VFZqcDdoNVNsaV9qZzNQVnFyaUVkVHdvek5aQXNsTjNz?oc=5",
       "publication_date": "2026-11-11T01:31:51+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:linkedin.com/posts (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1548,8 +1548,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5RZHJoSS1NWUREX3BmMmpMMElMRFB3UEkzTHNXVWhVcFVDSmxFS0dtNEJRRWthQW9FNjVCeWV6R2tfUlJfNEFLYmdQRXV6aXJ3U2NB?oc=5",
       "publication_date": "2026-11-10T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1578,8 +1578,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTW1RYjk5RENlc3JocjRBMDRjRTFCWnpxcmdxVTh2Nzh1c21aUDl6eDkycjFKSm50ZlhfcWVsVjFheDRzLW44ZHlhM3BtUklrVWxWVElDdEl4X1hoNjQ1bEwyXzE5SmZUU0NwLUxyV1oySWxqbTN4Sy1VSzV4LUJ4UkUzQ1VSUWhzUUNGZTI1LW9hMEdyM05BQ3BIeGVrbFJuQ2NuWGMwcnJ1NzctekNyOGtjTXdTZDM1LXJmdjRSbERlVjh3WnNQQUNTRjRqbVRkajZOQQ?oc=5",
       "publication_date": "2026-11-10T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1608,8 +1608,8 @@
       "source_publication": "Travel Daily News Asia-Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOSF9hZDE3TmItSkFSMHFkc01wajk5Nm5DUUxRUXVlMDAxNXNvRjRDdkhMTXhJVzBZSUFKX0FXbENic05mYUgyYTJvVnRZekVuUGUzMVBNNGVsYTRDakN0ckhhem9rN2hEX1RFS3FMdEc1ZUZ2MmFtTWFhbzM2TW5fRGlzdTRxUQ?oc=5",
       "publication_date": "2026-11-09T22:40:49+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"charity gala\" India fundraising dinner donor event 2026"
     },
     {
@@ -1638,8 +1638,8 @@
       "source_publication": "The Rockefeller Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPN29xMTAtNE5icWwtaENPaDczVmpvcl9SY1Q1ZlhqeHVDdldkcmJaZjJKSHQzSTlKYkFYaGVnbEp4cGhJY0VPOUcyX0tXUS16cnlkNkJNdUpBXzJhMEJjT215MnVLMVAxUEdNLTYzOHdUeVA0UnVtVGZpVElHcFNZaXZkUjBVZmd6VWhKc1UwUHhBcnFyN2ptbGMtaWhDOHFsbnZseFZvc0VLbnZ1Z0tJVXN5QTdmUzFKbDYyay11NmdlWlYybXhSRENQWEpNZXNZ?oc=5",
       "publication_date": "2026-11-09T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:rockefellerfoundation.org (grant OR \"call for proposals\" OR funding opportunity)"
     },
     {
@@ -1668,8 +1668,8 @@
       "source_publication": "European External Action Service (EEAS)",
       "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOWXlLS3N5MW83WGx0dHVFSGtuVW9DZjFFX21mSVRtN3hQemxwaVBHZTlTb0dQSkp2S0hBc0h2Z2VPWEF1RW9JcF9CY0JVdzVPZ0o1OURFZEtWQlYyNzRVRVk4MldtUHp0VVN2U0ItTGp5S19tWEhXZ0JBYmxleWswaHpTcUdaS2NZaGx4SDVyaDZma1ktTFh5NzAwRFNDQ290Q3U4dWdNSWh3NkJKWFZXQ0VVcDdfM2JwZy1VN0FLU3B2UnFXcWk3LWJMWWx1bHBpLWltTHF5cEV4d1k?oc=5",
       "publication_date": "2026-11-09T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:eeas.europa.eu \"call for proposals\" NGO grant civil society"
     },
     {
@@ -1698,8 +1698,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1qTjhhVHd4MWExc0hVSHd5WHFRMlplVzN0aFZVTnd4RHdKVmNmOFdYYU11WEJ4ZFdYblR6ZzVvSjBXb3pqbVlqWXNFUloyZVZSc0RN?oc=5",
       "publication_date": "2026-11-08T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1728,8 +1728,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YSU9oWjgtVWRwUWNGbDA2c25nLVVjSjdSTnRyNXFxdTVMb0JSSHpnQzNUS2drRVQwRlpQNXJPZ01NZnpIeGk4LWVXRU9xVFoxX29V?oc=5",
       "publication_date": "2026-11-07T00:14:02+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1758,8 +1758,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBKcTRoTTV5UGl4MkZuekFkZi1UbmNkdHVDUG9WYTNzVjliSEpFTEpuT2lHVUFWX3JqX0hnREpYYjROc1BRM20zZlN1WndPTlN2eXNN?oc=5",
       "publication_date": "2026-11-06T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -1788,8 +1788,8 @@
       "source_publication": "Asian Development Bank",
       "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRElpeXh5Vl8zcE9vMzBjbEk3UkIxbU1oV29rY091aVFzYVpiNERfNlBySnZlWmhtZ05qZVhWTlIwNmZtVUZjMG1oLWxLTWx5MUZiTGdZTFF3V2FmZkw2azExLUoyV2FDY2hKR3NTNkVocHpRdUpBaTd6SEpOazliMVN1M0Z6bUVrNnBWcTBoUGhIZ2hDSE9z?oc=5",
       "publication_date": "2026-11-05T17:31:55+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:adb.org \"call for proposals\" civil society organisation grant"
     },
     {
@@ -1818,8 +1818,8 @@
       "source_publication": "Facebook",
       "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWF9DNzZ1T3VaZS1ZUEt1Z3Bac2ZQdTdTU2hSbVltVEVnanJaY1g4YlJ6dEZGaThfdEZBLUlZWlBKeXRjdVhXeFA0NzVXbk1TSGRTOFY5S2M0Rkdkd2lTS1paOEZPRlF4SS1rcEU5UEFyelkxN1UxeVdNa2ZTdXRZQ1BzeUMxeG9mQmNGT2pNaGVlUmRJSzUyaFV3VTNzN3gyajI5YlJUQVdsaHBQaDRPN2tITzFqRXZVMXRBXzc2RDgxbG1jNFFHX0pnMy1HSGlGV1FYSUtWOXJBZ3ViR1ZR?oc=5",
       "publication_date": "2026-11-04T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:facebook.com (CSR OR NGO OR grants) (\"call for proposals\" OR RFP OR funding)"
     },
     {
@@ -1848,8 +1848,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTkNQcGR2eVF2dGo5WF9hbkczcTRqaml2MHUyXzhzdnh6cHFiSEpsRXpQVEtIazNaWllXekRBVHo2dUZPMmR3cVdLbWFndDhlQmNuOGt4MDJoQ25ZVVV3UWhnVFUzSW02ajNuYXlLNzNhei1NOUIxQzdKT2wzWm41a2poclA3SmU4bUp0SWxka015dklsNE9zUTlmQ3ItS05HM0hwM1RfVDZKME9nUVgxcWF1WV95YlZFem9SckQ2TGlrVkU?oc=5",
       "publication_date": "2026-11-04T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ec.europa.eu/info/funding-tenders/opportunities calls for proposals grants NGO"
     },
     {
@@ -1878,8 +1878,8 @@
       "source_publication": "Critical Ecosystem Partnership Fund (CEPF)",
       "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FV2xGMmNEWFFaLXNUYjFTWG84eFEwUHBLVEhwMTVDRjMwQTBKXzlaMmdxRmZBUXdBNmZ0R2dpd1hUUTJDd0FmUkxXS0N0QURuNkhDX0xfUEwtYnd6MEcxRTVKY1FfS1V2aWdPeHpZcTYxMDh3ZlRGYjdYWTVBLVE?oc=5",
       "publication_date": "2026-11-03T13:39:41+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:cepf.net Africa call for proposals grants civil society"
     },
     {
@@ -1908,8 +1908,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOX0RaVmc4azB1S0p3eURvMmpyS1JkN0R1WmREVllXWlM1bG8xMlNaUXJFOXhxSWNqRFN6SzdTSy1yZDJsVmFkTUl4Y3pMZy11UlZWcjUwUG1GLVpzLTMwTWdfcVZRY1lmVDFoci1TVmVjdkpXeHNzd0pLVV82dHM0SkRiMl8taElxVkxra0VmZU9SSGw0bzNzSkhGZlp2d3g4dmZ4aEN1aXpfSFNmWEZBX3hDcVF2NmVYeExxUTZ1TW4wXzlHUENid1Q4UFpITXgwQ2JvVm5HNDctdw?oc=5",
       "publication_date": "2026-11-03T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ifad.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -1938,8 +1938,8 @@
       "source_publication": "UNOPS",
       "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOMS0wbWwxWGxTdVZrLVRsNjF1bG1udUo3ZkxiU042VUZlOEszWUY5SjJEbXd5TEdvaHhmVm5CektWQXNEZ0ZoUS1Wbll2NlJPSGVqaGY2YjEzLTFKU0M1ZDk1SHdRcE1HSUZ4enhXU2lTa1JGM3ViOFQtcFl5MGJVeU1LcGtKVFczbzFhMnlSaVJLZ3hFTDBRenZUem5IcDF4S1puWTZVNXBRajNDdTVzem5MaGVPOTRFU0xnM1lHUnpuOGRyTU5GQ2M5QVJHNWFGSmY3TGt0eEdtemN5Ui1ZZm0zRkF1Sks4bjlzZHZB?oc=5",
       "publication_date": "2026-11-02T19:10:48+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unops.org (call for proposals OR implementing partner OR NGO)"
     },
     {
@@ -1968,8 +1968,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWnZMTTBfRjIwcl9SYl9yVDlYTm1oOVd6UGs1YnJ5Vm5Ra2NaUWpwV0g5OHRNYm96ellGYVBUMm1CbHZ6R3Bpa2gzZDNFRU42UjY4dzRRUXdFY3RXYzBjb0hDSmYzVTJHV0xTZ0U2azJNc3VZeDJyZmZ1VjZjdll6dlktYV9oTEZGa0tHMUFuenJxdk5CcTlpdjl3d2tGaXF1VFV1MGV5bkJPTlpKWXlzQUNjc0oxRXFBTktEOdIBwgFBVV95cUxPNVlCVDVXMndkSFoyaFJuNDliRDJBLVFUTDFiQTVCSXlOZXZUeUJHTnQtYVcwdE5zTkR4dm5Id0FkZElobFlPZ2xUVHJ6OWNkakplSnVYcEFVRkQtZTQzVF9uelpoOUJDU0hUamQtX0NCd2psOGo5elZxMXpNWWdsVjRBY2FSWTBqckFNSzFBNlZYaU1IU0YwRHFnVl9wX2NaZUJGSlpHNFJqbGtBNDQ0TzYxcDEwNGdPbFgzWm1MSTBtQQ?oc=5",
       "publication_date": "2026-11-02T16:53:52+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -1998,8 +1998,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPSm1ib2pDOFZoNk1MdVdSWG5uMjV6RTJGQzZGMlhDVGs0cXBjMFlpRDNuVTlscGhRQlNnSUF1TkRtNldrWjJqYjVFZHBMdXgydGIzanBBYzdvdVFjNjlzT2VybHVjYkRUUWdJS2ZlVG9Ncy1iWXd6azNrSmJwOTNLazBEWjJIdEt5Z2RMR0E2X21sMjIyZ1pZekwycC1sODZaTkdWTDFMMFpsTEdVbnB3QnhEWlpRWnlhb1FRWnJuRXRyWlFHQWZ0dWVlYkQ5SWVnako3eU5zVTlhc3dQbi1UU1pRbUlldXpGWmYxcFNSSDNJMmZENjZwUzYyQlA3ZGtVR2F1WDRlT3g2V0hOWjZrVG03QkV5S0VNTDM0dWthd2Q5MkFxREMyVg?oc=5",
       "publication_date": "2026-11-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -2028,8 +2028,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOeDBQSzA4NWF3bU5FTk84Z2tmVWxxNmlBOXRQOUdkZGI5Rlc5bkFUSjdwbHpLYzY4SEZUXzR4OUtJVThhb2xubHF5ODFtSUJ6VTdPZnpVZ1NkRjJrbmxKUHJ2Ql9GYWFVb3ZkVTRZQjZNeDlGa1NaT2FQQUFNX2xvcXNwR01LVkRWNWpRQUMyQ1RGSlFCbkxNLUZPb2Q5WWtCaUdSNVNwLXZvdTJXR2M0TXZILXNEbG9jOEtjc3dtUWFsd251bDE0Y0FDdC1aUnVpb0tVNU55MEszQVdSb19XSjNSSDNjUi1VOVROX0pFRmZBX1l3Q0dySmx4Q2E1VFVidlp3QQ?oc=5",
       "publication_date": "2026-11-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -2058,8 +2058,8 @@
       "source_publication": "Australian Government Department of Foreign Affairs and Trade",
       "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRjUxeXlNMkNieUZVOGNNcnl1eXRSdGJDVGlJRFJ0YllGQW9GSWU4SDVqTWdocmtEUm1sZDJQTFBqVVZfaGFaS09WUERoOFpzajQxeGxhd0xLdWhhVFd6by00Y1ZGUUhkYjJRUXNjZWI2MmN5ajZiOHdNRUxzZEtzNWx3QkVudmREWVNXaGI3ZWxsd2t1N0IwcDJYTW53dG0zcElfR29kWHBwcW5qejVpV3R4MjI5NnhnZUcxNVh4T1BQYk5rMERMZlRpdkJzYXRW?oc=5",
       "publication_date": "2026-10-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ausconnect.dfat.gov.au opportunities CSO grants RFP"
     },
     {
@@ -2088,8 +2088,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB1YTRFczZFNml2Z1Z0RGs3UEI4b0NhSE5JaV9nblVsdFl6ektXNnEyXzd4RUdqWEk1LVd3aTFUVHR4Z2hiUUlwWWdyMkJkLVBnRGhv?oc=5",
       "publication_date": "2026-10-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2118,8 +2118,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjNHZZZWhnMDdaU1FtTjE3RVU1dmMzSlVPSVRuRl9mdlFXQnA4WlA2dlNjU1poSXpaY0luRlBoZkZUMmpLNkZSa1NINGQ2X1dmclNV?oc=5",
       "publication_date": "2026-10-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2148,8 +2148,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE95aXFjV0d0d0Nad21VRm12LVpXZ3dPb3ozOGI0enpfRUdwZ0NVZlREbjg2Z01Ya3NRN3RTdVhxdGo4WllJSVJwNTA4NDZUaDZKUXdr?oc=5",
       "publication_date": "2026-10-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2178,8 +2178,8 @@
       "source_publication": "United Nations Development Programme",
       "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNUXZLaHhNUENSUkh4X3E4OTNKOGgtUC1jeFo0Zi1WdWFaTTNLWW00WDlJZlE2c2h3SVZsenlvbDBsLW96aGZWSmhRM0padFlBNDdOVGc2T0gwNHZCRGZ3MTA4czFFY2NsZFQ3NHJ2elozX3NWS0lsNHI0S3ZyX2RDSXJjMlhFT2FxdXJ2UWdzYTQ3M3YwUjJmdEQzVHRrZHVJSXNJZjNjcWs4dHRIMlpDY1hKTUw2NWZnMDRBMnVZYTB2eVB2YUV0dk5MTGcxUVNjM19xVkRHZ2pKc0w3M1djdFZleUNfUFNXWWFFcENYcWxOenpXMWNVNQ?oc=5",
       "publication_date": "2026-10-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:undp.org Africa grant call CSO NGO funding opportunity"
     },
     {
@@ -2208,8 +2208,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPOGtwb0UtNEVlVWlTN0cxU0E3bjNRY05PMmM3SHdTY1c3QUNrOG9lanJ5Q0g4WFh1OUUyVl9yN3FYWVRDREhRNjI4bUgxRXZrTm44YWsweF9RQ2tvOGVMOHVJWkxGS1lleWt1S0tMLTJOcmhRYXB5OWI1TWJlUk8tM2d0Zkdta3UzZDhYWGdkSjBlYUtfQnRCVjU4MllvcndKelc3Yk1CcFp4OE5HY0llMjgwLXpOQV9mYnRKOWZua054a3RZV2F1eWluOEs?oc=5",
       "publication_date": "2026-10-27T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\""
     },
     {
@@ -2238,8 +2238,8 @@
       "source_publication": "The Times of India",
       "source_url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxOQjg3RFcyQjExTndrdHVobHFvYUIwNk9KYUpZckgzTHdXTTMxSWgyWmVCNHFxbl9iWDkwNUdGSVg2a0lvTGxCTjRZdHRlcWViMUFwVGdiZFRqbEV1b0Z5dklyM3N6bEtCc1dQdTQtLXFTR1NKenRPX1A3aFB0ZlJ6SEh5ZmUwbjFJc29LRGY5TXVKOVdaWTgtX3hBNVBiSU1YcmJuQ3ppczZUX3VyaDBwa3JCMlAzTkttRXFlVWRrWmhxc1dadGY5ek53TVF6SkxmUzNJUlZaYzQyMVAxME9uQlVXTWVBR2x0UGdNQ0wzSW1iVjM5eHNrbzY1ak1LTVJ6Q0lxOWVrSFVOY3duaDhPeFNwcEh3SWZjamxJYUJGakM3azI2RlZYMkwyOUFsQ0FGemfSAbcCQVVfeXFMT1BVRG95bDE3MnVPemdsR0s2T1U4X1lKV1JsWms2MlZjODBJdEUwQ1luZlRMeEZQOVRIZFZiMTYyYkowZC1DNXdqSWxjVDRpc2JlRTd3VktmV1NXUnhlbFJzNWpDSFJiTEtpYTIyNHFOSkJvZEJTb0RmSm9uQzJPUzlOMEduNmRIMmhIUlVPOC1PTE9ORGxDY1plMkpDQUZiY0thVldoeERpNGxjdF9UWURXb0xvdXdzTldXUVpOaFJLZ3c5Q0VBZG5nelUwc0t2RXc3TG81WUNjN1JycWFuUU0xWkNVeHJHX0RmTEtUS01EMkFGSUt0Vk1Wb0YtWmF6aEYxQnE5aVkzQjcyZC1mVGNyV3FhUVh2ZmV3TlJuS0lES2FpVWxwWEZTWExHeExMbTFaOURISGs?oc=5",
       "publication_date": "2026-10-26T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"charity gala\" India fundraising dinner donor event 2026"
     },
     {
@@ -2268,8 +2268,8 @@
       "source_publication": "UNOPS Grant+",
       "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBTQnEyQlJldU1HY2YyNENoYVRRdUJnQmp5empYeG85UUVPY3VNUHRQOVNJRmdaV21MVTM3eHlsS3JPUDhCXzJGYkpNcloyeGlFN1R1d0J2aUYtSmNPbnk0Vg?oc=5",
       "publication_date": "2026-10-26T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unops.org (call for proposals OR implementing partner OR NGO)"
     },
     {
@@ -2298,8 +2298,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbXY3clljUWM4bjMtcE1ReEVrVUdfZUczT1hNTXdYWU1JTFBxYWRvX1JNcEQxOUJHck9zdVkzS0VVVXVfOU1LRFZ1R3QtNkZaOEwzZjE2STUzdEtPOVJpQnpGYk1wc2Z1SEpqSXRsQUFXS0Vib0NPaEdmeG1OY2VRYmRJOThPc1ZabGZ1bjBMVDNHNkktcWsxZk4xUDNjQdIBowFBVV95cUxNOHpHNVZNaE1ZeGF4T0RQYjJuQTJmeDVkU0N6WHMtM2xDbVVRMkFDSkJwcFRCbjB0blJ0cUlsQXZWTUFfT3cxVTkwVEJxNGY2YVp6cFd4cFQ1WDJScUlRXzN3Qkd3bzdIMXNXUF9uMF9nd045TXE0Y2I4VUlWWVVWY1NfdkNXcWRyZ3JsV0tmNGpVV291T3ZWcE42Ul9ZQ2hwajcw?oc=5",
       "publication_date": "2026-10-25T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -2328,8 +2328,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSElmaW1RbVlIR09wQy1ibzFKU2FwN2Iyc2Nhc2ZCYVdhSlpFYTVsel94YkZvY005YnNPZlI5bVVKLWx0OVNuNDRZY1NaUWRxY1dvZUluNlFmaDFpYVUwa0k2SlJDbkZUaEoxRGozdTNTZGFKNzFPWk5mZHlOclN0MUF2dm40RWg2cXI3dTlsd2ZaWFI4RjRqXzFncTdZQVJjbkY3ZW9Fekxfc2ZNc3N1UXJTbzVhcXBwT05SczRvbndld0FaYklSWGFOVdIB0AFBVV95cUxQcm9BeTRfa2J0Nmk3WUNXNEZHVWk4SFlSU2JQaWRLVzhTVlhQdWRhV0hDbEs3enZmZlZUTkFyQWQ1NTJXcGhQc3dsTzUzZ1drVnhndFg2RF8xbWhzTVhuNHRycGFXSjV2OWFqVzh0TnJIS1pJYVhrZ3IzSzNYX0ZWZTl3dnZsVWp1MDJHZ3dRX3QtY1ZOUXR0SDNNN0lRYjBNalFCZWN6NVdQd2JZRGlsVEVVWEZwOV9IY0dwRVQxbDhCTUFHbjN0X09LT2hsTzc2?oc=5",
       "publication_date": "2026-10-22T15:23:26+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -2358,8 +2358,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5kc2JjdHdBVW5lRVhNemFnZkVoQmRXV3l5UURxd1h3aHJNVjdpSGtlYkZ3VDRLcjdGZXJVRzJBUGNoS3lEenNYTVFVbktiU0NhV1A0?oc=5",
       "publication_date": "2026-10-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2388,8 +2388,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA0QlpwRFFSNVhJZ0lRYVZobUhaRldiakZtM3lnalRERXlmQ3pqRTUxZTljYURvRk9PYW9XQnl3U3Fvd0ZIRXg0ZmxQajl4dG9fNE9R?oc=5",
       "publication_date": "2026-10-20T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2418,8 +2418,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeDkwc1pZdUdLUmd2RE5EdEpJd2dYN196bFdLYThqYVpnZTR2NzVOdk1JUU1ZUGRqdm9BUlZHTjRyYjNJcVZ3SFhmSXpUV3VFempscEItVTFGN2ZZX0tTMXNxd1g3SExZSU9vTWdXR1hyMllOTlp2UTljMGhSc1hmZGwxNl9tekl0ZGJPTEcySlJTM3RYZDFTZWVac3BqZlRLdC1TbmdxONIBrAFBVV95cUxQa2w2VHF0bkI4TUFsRl9LUjFOWnVXTW9xYk5ndE9nQ1g2YUQ4NWZfTVk0WkxMZVFQYXhkOGpWbTBiMENfWDRXcDhtckZVOEhFQVJuSzdYVzEtb3N1eEJpUEE3ZVE1WnNzRU41dW5GTkotRzhWRmlURjNuVEJiNUZBQlZ3UVdZOU8xTV9XU05obllnVTFaTDk4Y2liVTE5eXBtMDY5dTJxYVhsT3l3?oc=5",
       "publication_date": "2026-10-19T12:50:16+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"India\" \"eligible countries\" international grant civil society application"
     },
     {
@@ -2448,8 +2448,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAzbXNEd0U5YlRCSGRtOUZhM3VQdUtoc3hRdmpjcGJ4N3E0TklOOTJxb1p2M3h3ejZ2NDZVenJ2THJxdTI3bmhlYmRaWjItTXU2MC1n?oc=5",
       "publication_date": "2026-10-19T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2478,8 +2478,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYVQ0RVpSaFd6T2lVWWxzcllLR2E2a3c2ZFNMSXBxYnY4ZjBLNzVwcFhtZzhzV293T1d2ZzZtTjBVYlkzVnRCZXlUXzF3bm5FQTRKUTY2VUtYT2lSY1k0OVBOUThBd19KdE92c0tQZzNJMVRvZjBfZG1UXzRyakZZdXh6WVVXWVByTHVwVlluTlpxb3ZTakhsSmY0dWVTcWNLRDRnTTdzRDnSAa4BQVVfeXFMT0pyOE1jX0tPd21sbTVDUXFlR1o0bFozOXJSY3dQeG43U2ljeUx0WWUwX2VDaGlublJNTVVOWGdzT3hCdnIxd2pIUkxSWk5TeDliWWVYV3R4WU9xc2JQY196Ml81SHZPVUExRFB2VXJ5WmxXUkFnOUNoSnpZSGtwLThFTlFiQ0pKcEtWSjJIODJZQVFaSnRfV2F6SGd5dm9jSnNmVmsybU5YODdubHJR?oc=5",
       "publication_date": "2026-10-18T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate philanthropy\" grants NGO funding"
     },
     {
@@ -2508,8 +2508,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORml1akc3RkhFYmJvZUNHR3JFMlVOY0pwSXNoNlZiajhySVltckVYS1NaTXBYemxBdGNObWVQTGRnRnY1SjZIZjNXQzNDc1RGWHlzN1ZRek56RjRpenFiZW9GVTZIa2xlUnVTSGFTa2V1aHZYbmJOejR4YWJoWG1uS1RRLVg5SWdRbEJrSW9iVlBmc0l5SGozV3VzRFo0Y2JOZUNr0gGoAUFVX3lxTFA0Wm9FLV9vdnItc0JxRDRwbnZvMWRLOGE2ZUYyZFRsNXkzMVBxTnlEV1ZyMG9XMHYyNUhLUFVnY3QtYk1UT0RZenVjd3kwaHlMVUtEQlhFUmwzcHhlMmhWLTZIeGJHbVdfeXYzaUppamYteHZfR1RCZ0VuRExrMW5mWnJlS3ZyVG44WjR4T01LcGN3VG8tNkRxNDJFbTRlOGIxcXoySWpVeQ?oc=5",
       "publication_date": "2026-10-18T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -2538,8 +2538,8 @@
       "source_publication": "Blue Action Fund",
       "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWjB0NUFQdDJ4eWxlTkxSMWVUcGNYMlIyaTQtR25ZZGVPS1lHN1dmMkN5WlNJeUNxeDZWa3BvN3l1akdIeUpHb1B1dVpQanhUMXQ3ekVTYlZSdDg2YVhmem9HenNKLTFHakJncmlTVUlIZUpJaEJ3T0NaSVFmb2lNeVB0bFJUM1JmODVaUEljaUQyR3BVQlE?oc=5",
       "publication_date": "2026-10-16T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:blueactionfund.org call for proposals grants marine conservation"
     },
     {
@@ -2568,8 +2568,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPc2FxOC14SG5QNWpOZmhZM29hVnhjc1V5ZzFoYlc2aXZxak1hTFhjT3JROGMzYkt2b0ZFVjROOHM4NmtzZlJ6ZHc4LVZoQUU1Z05fdnA1MURQdnAyQWxROFh5eTJwd1ZSd2xuR1JwS2FxTHpwZzdyMG5Sd2x0TjdfM3psazhvd3dJXzNBSUliV0stYkQ4SlN4RHJtZWNOSmgyY3F4akFwNWVtTkJuZXdSU0M5SDg4emkwUmJXcNIBwgFBVV95cUxNaTJjZjY0dFRhMFRmTUYzUGJ1LWZCVmtnUVFCdEJ5WUpJTkFSWTh2OVJPeVA4akY1Vkdyb2ZfbE91Yzhoa1BveU8tak8wdUtja2R1Q01Pb2JTREJnWXdaay12NFZRMXlKYzAzbEI4UndncElxR0Y5UDdzREZYaFJaS1FmRG1pa183N1R4TDJ3MkQwU3JYanltd0tibEtFNHhYaUVudkRTelNibVFtZEpIeW00S0FTU1dnemx3dy0xcUVCdw?oc=5",
       "publication_date": "2026-10-13T13:12:06+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -2598,8 +2598,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVU1TRXJmcGZFZVBmbXYtazQxSmJOU2ppcjM5X2hqS1kxYlpSUUhHVmx6YjBJZUVRTDZ1T1NIblhaWWZnQlhaN3l4d3gyRkU4NG1ZOHhjVkRXTmVDcS1HZDUyR3RFbncyYmc1ZG9WdjhsRmwwbTdaNkZUTDNvOGV1WWVjMS1LMXM4N1JwUlZ4bzJXM0pGWmhlRHg5MDFEaHJPUG01cTcxZ9IBrAFBVV95cUxNOUpTWjZPTmxJS3lwYnNaT0dhdVlMYXktaTcyX216aXBIZ3ZkZmt4dW1vQy1GNzJFckRYaXByT0JTd1NQR0VBZ2dnTUlTaUZMRDdPRkZBX2xqR0t3MDIyaGo2eWJYaHlBZzd2ZGJzUnpEci1vdEVYSGQ4RGFZc0FhaXFVdEJqb2pMb2xzWFl1UEprSU1odW5tLXd6QWxhZ0lzRU10Q1dlTUhSVmlS?oc=5",
       "publication_date": "2026-10-13T12:57:01+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -2628,8 +2628,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOY2xMVUt6amtJbXBETVdYc2xnU21ZWVBKR0R5Zm1uenFmOEFDUkxfYmlZUEtzbWc2VUpPbHI5STFLUmh2WXVGN0l4dWpFQmRYVkh2dU45QW5SSTBnYVhpUnFoeXZSbVZrOE9BamdncTloYm9lcXdMRDlrYnB1V01od25aSlU0Q1cxNzJVMzNEdVpJTUhvMFBhUW56WTlKdm16cHpfdHJn0gGrAUFVX3lxTE9UNXBIQUFzTjc0TDVQemhaRmI4RkFVajRIcUo4SFpUZk1XOHloV1RZQ1NNMjNpenBxakpQYk1JVC1sc2RjX2ViZHB5QWlYdkRVRkQyWFNNOS1INzBEUEZGN0lBTDloMGg5LTFDOVRiajRDd3U0QmNFSVFWejZpZGRtR3E1elo4S3RSbC1yTy1qWWdGN2pOcmZPSnZtWmthWXR5VXJTWWxGV3ptYw?oc=5",
       "publication_date": "2026-10-13T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -2658,8 +2658,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9OLTdPZGJmbHFsVXNoZWlJLWY0UkNBTXBOMGxkNGhDOW5xX21zU3BtNkxNbnhSeGc1UVBFT0JmNEZNYVh1Zmc1SFNwaHY4R2xzNGEw?oc=5",
       "publication_date": "2026-10-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2688,8 +2688,8 @@
       "source_publication": "Andrew Carnegie Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVUhQSVhrUDI2VVJLRF9UamtPWlRUSzE4UGpFV09OWDFIX2RpcExlOW50SmZhUDl4cFZTY3FMMDAwSmQxMzZ3RzNUR0dmWHJMaUVGNjJOby1jOXFGYkJoSlZhZnBTVF9pZXl5SjFFUzFfaTN5NThKZTFJTVVidlBBZElMOFdjdTl1NUl1SHJ1eUZJSDIwNDRlaGZKVFhpTWM?oc=5",
       "publication_date": "2026-10-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -2718,8 +2718,8 @@
       "source_publication": "The Asia Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbVBzWHZMVE52MkhMWFpOOTR0eU50Vkk4Y3BCZ1JSQzh6Q3BBcnhPbzVKZ1RpZDlDYV9raWdRWE9ubDZRcldCelQzeFJCeHRWaGlGdzJySTVPVTRzRDVMbi1uN1BJT3NYcTFFVUFWRzZEQ05oR2N4RFdVOHppN1NtNnc1MTNTN05hNGFQRGczZw?oc=5",
       "publication_date": "2026-10-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:asiafoundation.org grants \"call for proposals\" civil society"
     },
     {
@@ -2748,8 +2748,8 @@
       "source_publication": "CSRBOX",
       "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQc2o0STFBUU5WM1YwNDMzY1h4ZVVkbE5sRE5GZjJkUHQwZDUtSkdrdEp0Ml9qNExELUFsMGxNbDFrU1RoQmdyOFp5eHJtN2I3V3N0VWt5VlJhOHJLSHJrVGNWbGJFdFZfQVQwRE1ZSVR5SUpzX3pzMEY0Y250YV8yRC1pbEI?oc=5",
       "publication_date": "2026-10-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:csrbox.org India CSR RFP NGO funding call 2026"
     },
     {
@@ -2778,8 +2778,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE94VEdkWUtHZ0dyc09MYjVZSjJ4U3dTZWZZMnBFQWROeWlkdlpYWHAtZ3AxLVpIZEVUMk1zLURIZEV3SEJSWHpqWHg1YU93WHZSNDk0?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2808,8 +2808,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBKZ0s5dWVfY1QxeTc4UmZrUjlONWFweTM2SG9ObWpQSXUyeE92clpmd3lVNEpieE9FQVZ2LXA2eHJubTFSQzhGcWdGb1VLdEkzb3ow?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2838,8 +2838,8 @@
       "source_publication": "ONU Mujeres – América Latina y el Caribe",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNkNqRUk1Y0h2bnFpanV5SEhQelRFdTdrSURHNFlzVjBoLTA5N0RWZ3lpbGlhVXdxTHh4ZFF2WWFpZE1EejdCMXh2RmI3UXR0Q1ltWW1ZMXdqUnY0UXJST1JneEM4QlFNcWl3UXpweU0xSzFlUkRBSWlyeGEySnFqNGlhSm4zdUZRLUtjUGZIcGhuelVLODV0ZllLcm9lOGowbzlzOWk2T3hMT2VVU2lXNjJTVQ?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org Americas \"call for proposals\" civil society"
     },
     {
@@ -2868,8 +2868,8 @@
       "source_publication": "Global South Opportunities",
       "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1VdGNiZC1PTTQ3bXZXTUZjN3B1VzlyaXZ4MEVjdzlKLVBEZUg1Qk1YcExGQ0hKS1p4SXlqcF9McU1QaWFnMkNWRk1LbTB6dExldUM3cGdFLWtIYnNpMjNkam5PbGd5MXVkTTBORnlOZw?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -2898,8 +2898,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE04YjZWMS00V3R6TWxlQ3V0eVNiTWtXU3pIZEM1bVFuWmNEZnpBeFFRZTU3SEUzYS1XY3RuZ0R4aV9KN1VJUzMwT3IzLUVFdzNweEtj?oc=5",
       "publication_date": "2026-10-08T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -2928,8 +2928,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPckhXSTZ1dm9pVzdWUkNrakttcUNCc2RPLUhQN3FqeTVzTW1OZ0dIWl9YQUVOcnNLUnhtTkxyS3V4OEN4LWlhYWJsc3FKM1lWUEJOeXE3dFpZRWdtMTdDU0xQZURrTEQ5em5TbjAwc0lQLWtHNFJ6Vm1feW1JUGxfOTBBMUkxYWxrN2xuU3FaUGhIMTJOczJYMmxzSlJsRDQ1SEZVbkdKNHlzWGpSSE9QcnpTbS1lLXdfTVFwelJHSFNiM01LQVctRQ?oc=5",
       "publication_date": "2026-10-08T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ifad.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -2958,8 +2958,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY0V0Nm5OZm9YS1BEenF2TTNQbFNjbmtLakpkencxQjNGcXEzQUpLVVJYOUdKa0lwYnJ1ZC1RaDhmUHFVNjh3aXkzZUY2SXRJWlBRQUNXZ0pPajNJRTBEejcwQi02UGJWMzRoX2Mzdks2d01KZF91QTY5V1JaZnVzSXlzeklxdkRSX0xJdDBxVVFwTTZOeDNqZkJETdIBoAFBVV95cUxOaEwxMjNxblIzODRaUWU4bExhYlk4OXQyZDdQSkZNaHctQVZVSXA5dTNRcHBZOFl2dWtma0hlWVJyOUoyb0Z4aTI2Nm04cTRBVzJQQlYzNGZfa2stZmlaRnh6SkJhbnJaaUNvTzZXTU44XzVaRDlsZmFnNjlSLUVDbXg2WHRsSzRESVoyODRVdWtwd3VxcVJ4T3ZuUkJmaVJm?oc=5",
       "publication_date": "2026-10-07T11:20:33+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "India corporate foundation grant NGO"
     },
     {
@@ -2988,8 +2988,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZ3dFYWJDMk41UGQ0WTNTYTlocF9FS1hQZmVDRnduVWZVTV81Wm1Hb3NLcWxqTnA5bmdOM0RzVU5TRXhoNTBfUHcwVXp6TS1pQzZkMHZCRDZ6QzR0VU5scTNzSFRiYjNkTEdHTDZ6Q2tpeXJrX29ZcTZ4S2Z0S0w0ZUZYblRlNmg2ZzZhb0hEbmFsRkpDWjhfNnNrQ0JtSU0zS2luR1U2X093REJhcEZ4S1RqWG9TNjVnTWdyemVlSnZZQkpSclNPOXc0em53ZUw0eVh4VF9qem3SAd4BQVVfeXFMUGRrZDZCOUxPOGRicmtpclZTTWI5VEh4TndTb3pTRW1aaUJiWUo2YWZyWmNORFpTWnlUTWdTVFRiV2JheC15OVE5TnV1V2d3dDNpLWR3VmppSkQwcmFxalZNWXF3M3ZNSmNiaHVWYWNXYkwwVWFvQkNsN2pEVDdfSUdDTkVMaGl3eFQwUFZmU05GWWFsVFVLREplMVV6SGR6TFQ3dVdxSWZlYzBIT1JRRm9UUmZucTlSZUlzZjJwcm93NHN1QnJ2NjBHbGs0MGYwbFZtRUliWC11ZW83cVlR?oc=5",
       "publication_date": "2026-10-06T16:36:09+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -3018,8 +3018,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBMOFFaVnFGcy1oRjhKRWJzVVhTY0dIeVA3dV91bXhYSlNQMEJ0ZElEY3pMNHk1ODNrR1A3OV9yTllmZHZ3SUNoY0xUTXUzaS1xem44?oc=5",
       "publication_date": "2026-10-06T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -3048,8 +3048,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQzV5TV9fRENLdmlXQzd2QU12dktvRmhwS1AxYk9SUkt6RU85Q2RzSnEzYjlISkRHb0lSM0hCOXgwQjdjN2IyV0JhRkNsSDNvb2swVURkTEN6Y1RxV01vQmhpak5MQ2s5Y1dydmxFS1NQbXVIZlFlMWhDbkdITHBvRjg4WGRJV1JDU0hka1Q1enM0TlRjOHhHcXdUbG9WSXlwUW5Qb29saTRoOUl2ME53S3FhMjRsTXJzOTU1ZnNIRVM5RERfZTFzZ3RKamhNcERRRXFkbzItNjlOQkUwTTU3djk2N2JlU2Ew0gHuAUFVX3lxTFBBTllJYTlTb2xyV3FmSWE3cTViQkNKUXFnQnJvcnFNQXhObEMzVmk4ckxZVVVIZV8wYXJEZW5qYWduUWZkZlMwN0NfVHF3a3hMeE8tVEtWdlRBLVNLM1dUMnN2bnY4V0ZjRWNNdkliV2lpZHJlUWVtcExEWTRlN29STUt6R1Z4dEJrMXpPc0x3cGk0ZGtZZThKZnc1WUt1OEY5dVNXY0x4d215c0hhLWx3SjJ2T0RrYzNEbkFIQmVocmZFazB5YkxxWVB3OGJMaTVNcDg5cDhNZWlvVlFTWVNTYjFoSjlhMUxGc2JlTGc?oc=5",
       "publication_date": "2026-10-06T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -3078,8 +3078,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMklTZWY3WUF2UkFxYmtiNEc0SEE3d1NQd2xlQ2ZZOGlubzJmWGUzSkxaU044Q0w3XzZIemZpOVYxTUQwajFfSjBJclRIa1FQbnpFTl9lYm5ldTQ5bmJoNVBwOXR2c0tjZ2VEVkhhd0FwdElTdXQ1cldNYVJRQVEzTWQ3SUFZQTk5NUpLc1JqTkdJZnlSbEdhdmp3MGYxSGo4T3BkU0VuZDDSAa4BQVVfeXFMUHZta254QzJOWTVPSXVxMDJxWmhwTzh3cFpLZFlQVkxRQWJaZVlObU5CWUFFQ01wUllYOVhqVjE0QkVzR1BNTndGeWh1Y2FFVE9LeWU2al9jNzVQcVJxM2xyS3pESjloRno5ZEFrLTVwX0owQjVLaVRmVjJybXEwTXk3cXNxWkhFaXVxR3lpdGNwbTZSUUJ5eDZOeHZnQmxDdVUwZkxvVG9ObURWcmFR?oc=5",
       "publication_date": "2026-10-06T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -3108,8 +3108,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX0dGa1M0VWtGS042dEUxOFB5ZkZ4cGFNVUw1QWJWRHJQYnhkRWFuM0hmNC1LNnJwMHV3MW8zODJDT3lGSVkyVXd6UkRGWmRQdjk1WldHMklXVEpRNlBqNXFKZTluMzhKelB1Z2cwcGZITDJvRUZ3QnFfSlMxLUhYNnd5QkViN3hrcGlmRGhsYWM1dGt4M3hEOUNVQ2J3cWPSAaQBQVVfeXFMTy1FNFk4Y3Y5NUJEOHpGd2c5TmFHV2M3c1pqWkhrSTB3NzBkUHl1cWFad2dheFlQeWdtM25mU3JSNTRleWtCZHJRVWFTM0xteFJaUlJwSW1EUURLcDhuS2EtSFNSSzlLTkVpVmFfV1ZQeFExRHd5RnZ2SElTN251Vm5OTENOemdfdExDaG5VaTFLMkJQUXFHQ0dCSnk2OEd1UTBLNHE?oc=5",
       "publication_date": "2026-10-06T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -3138,8 +3138,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTkpHOHBEdWNYVTA3TVAtV2FXN19TZFgtN1dnalVoR1dpY2ppbEg2TUIyYk1XSGZSOTZwOGhPMi15c29JSkJUX0hPVzExRVVDaGIzUFI5bEUwaXhDaTVuM1g1WGM5RjJRTGhBVWVKRGRNZG41LVJoS3dqVjJOVjZKbEdVdXlQY3RUNFpVTkFzbGJqMlliUExzNDVUUWRHYkY4RWtyX1lTaDBoY09hbDRHQy1SMNIBuAFBVV95cUxPcWRPWUVXYlhnMDh0SkVTWlVfa1RSaGtlaGlqSGpPa2h6QS1UMEpRdTc1TDNNT3hoZjFRYklHX21mVFlYc1ZLdlBIN2NiTllaYVFDZ1RBUGl5UlhWS0szRkJoNWU5YXpfR2t2MGNQa1YxTTZWMUlMcmIwWUo3cFJJenVhVzB4WThHdFAwNFVvdkl5VU5ITzhFNHE4VkcySGdtZnBJS0xjd2RiekhOamFZRDVTTXgtQnJJ?oc=5",
       "publication_date": "2026-10-05T20:39:35+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "India CSR funding NGO grant"
     },
     {
@@ -3168,8 +3168,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOa2RrZU9TTi1Oa2V2WnRDN3FvaDlIajAzZHZqeHUxRzlqVzNQVUJ6SFdIXzVNeGp6Y2ZXaU4xYUdnVi1Yc3RkT3dmVFBHRGdnWVN2MUhNUmExWlhJWE1SX2ZEQVUxUXNmU3NMUFlPWi1FcU9zYktxMjVoeTlzSHBRSHJHaV9nbGVrUVlJT3lUQ29ObExqYWlGMWVPUzFvSWppRElRRVNka3BfaS1uN1prc0FxNjTSAboBQVVfeXFMTm1HWVZXZGp3Vi0yTEp0alF3c182aHJGY0hBUmswMzkySmNxTEVUYktzM2VURksyZnNZakQxeHFZbGF6c2hYQ2pzQWRrdnI3TXgtTml1VURuRnlZSV9yMFdYVkxPeDFmYllDSl92VTFWWHowWG5fQ0J1R213U0hsOVpfSHh3M3kxS25GNi1aeWs1QVc0Z0Q3UktyZm11MEVONHRiNjVyVWhzT3p3SUs2NGFpeGJub0VHem93?oc=5",
       "publication_date": "2026-10-04T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -3198,8 +3198,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNLVphdHdBeG1vVVo0dlIwTFZ1UHR0SVlVd083S3ZqenpCcWJiWmJiOGpzMUdZZXJrRjRvUVlvMXBUaElHNmhuWkdzZGVHdEhuZUV0Ml80WmFQOGFUT0s0UkRNUG9GSU9GQnZfay1zYWE0M3lvTUxVWWhuQ3NpdzhaWXRWeGNqcTF2ZF9CM0g4NmNIa3ZfcjdrQVJyUF9OejVmOXF4ZGNwRkJ6ZXhlazFHMGI4R0FuZU5nZERWZTRBaU5FTkJOUTNwSFB6MkVvVlNOMWhreXI2R2drQXcyZUJlLXROT1dUSEdVNElJSHVLd1RDeU1EdVFhQkRmZlI2a0xyMms2LVo4TjRraUQtelUxZnhqakhNZURKangyd0Z2d1lEZTRZd0ZqS0Z3?oc=5",
       "publication_date": "2026-10-03T00:31:55+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -3228,8 +3228,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWmdMVklRaTFRdVdTRG8wTXUtckVBWDF6NFhZakI1SjlmbWVRU1FMbW9yVDVGWFU1b3lBeG9aNXRWYWhvNC1hNU1lSmUxS3BMaF9sQkI3ckdCT1l3c054WTBLY3Rnbm5LaUNsV2Z3ZG1UMkNITHRldGFOYmpJSE54RXZiZS1LdW0zUklUT2VoX2ZHOElDaDRoNUZlWVYtZ28zcGVoTWdqMWVNWTcxM2VKU3pwN25Fbk1faFM5Q050QXhXdTTSAcgBQVVfeXFMTl9TT3BiUFQ0NGF3TkZZc3k4UThvYlNZby00RWhHaFZ2YmhtVnNPTzZHMGsyRXJpZGswWm9oa2tXTUpLT2ZDUXNSNHZHZlJ2V2plc1Nvc2RqbTBRa01mM1V3SThMa0ZsdDhKV0s3dWsxVlpUUjRqUGx0N2pLR1pLQW8yaEpwUE93eV9RNm54MzBVcVF3T3ZFUDRpU1Z5MDRxSk8ydGh6UGtFQzVUTFFleVF6d2lBSTlJSEJSTkhDT0EyWFdhQkJwcFE?oc=5",
       "publication_date": "2026-10-02T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "NGO \"call for proposals\" funding foundation humanitarian climate health 2026"
     },
     {
@@ -3258,8 +3258,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOMEVXMWNReXRkbTE3NTdQMWNPSlM3QnBpNWRvbmxzOVhHcm9XQnVKOXNhdUwxWVBFcVBuMVAzd1FNUVItbk13WW5IdHFWU3hZQmgtS2ZDMkd3dm5JR3FQUHNEblN6OERuQVBDMHpsTndLeWRoUXU4TGE5UEQtZE5wd2owdmRGSldaT2dYallUb0hLcjNSWXhTOVhtOTg0elNIVDBzV0RjcW5TV3g4UXk4UEdYZlZHbmFzYkhNRWE5OXdvZlp0a1hLRlNhQU14UmJOR0FkM3dYSERVSXo3LUlWYlhUYjZ6Z2wz0gHuAUFVX3lxTE9CMDlYTkEzREs4RmNEWkZFZW9oYTU5VmpObXNIMEpDcEx5amY2YkpBRGp4Qm8zQkZXQWFLUk5wbE5iazI2cDJoV0xqVl9IZnVnOHQyOGNCeDhzekJlSWYzUW9YTmd4VVNzUEQta201N2dqNXpQRktHX1lYOXpUZnl2RFBEUGNTQlVLNlZlaXNtM01QQnRkZDE3OGVEdzVuSlgtRlZlQXQ1cWc4WHJHcFZVWnFmYkxzaU40TF8taHA2MWFFUzlXRm43cXYwS1k1RmhWekVLdE1lZjNkM0pDZm1GcFBnWTlqTHkta25ndEE?oc=5",
       "publication_date": "2026-10-02T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -3288,8 +3288,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBtV1l5UlFkUVRRX3hUZTNzelJoX1hGbDhqSFBycVVERERycHdRdWIxWUttdlIwWWFPU3hhRDFIZXRvTGplX3ZLSU9TOXE4T29kQ3p3?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -3318,8 +3318,8 @@
       "source_publication": "Utica Observer Dispatch",
       "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQjg0OEdxdkxWczdlcFhid2c4bzFUU08wLV9aeTRZVzVPekxhM2RTZVlQdnNKeHN0c29GMVFUejdWcF8wTW5sWEQ2ZkdSaXExRmRXMmpuZnlqdHFyMnhLZjY1M0hDVFVyX0FfR2wtMUF2X1VNVkd5VG9BUHVXekt1akptd2FCdWJpc24xbTZkZnJueW9MOS11cHFKUHRmUUc2VUlEU3BSM25iWXAxUVMySGdIZjhmd1ZkYW42M0RTNzQ?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate foundation\" grants nonprofit funding"
     },
     {
@@ -3348,8 +3348,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNGlUNFJOSUhtbzBKSnM2ZUtCT2RDaE52YU84Z2x0UF9YM1VaYmpyOXRMS1lsdUZwTjlsZWs3d2NPTW5IVzYzOW44QklZZkxSQVpBZTZIS2tNbkdLV1N4U3Qxc1BESHhhbXNxN0NQV0Q5TlUxMlZUY2ZtZnJKRUY2YVV6cXBCLUdwTjFtZGxPdF9PcGZhZnZXb05iemc1MTlsWFpPTE9Ya0otQ29OMXhTb21wakRmdDRCTWl1M0pRWjFCblJ0cXIzTQ?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\""
     },
     {
@@ -3378,8 +3378,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcnhkV25hR3NGMC0xM1Fzc3dZNXBVWlJESUhkLTlxNEU2XzBVRi1QSTZNZExYQVdNMVMya0o3MXJtYjFhR21TQXBFWWZfcVZXOW5WVGlaUDd5cUZJT2xKLTU5VVozeHJ5WmZvNzFIYWtGY3V5OFVXOEx0UTlBdlFFTXFkeUh1RUFwR280MzFMZkNtNXNWTE9sVUpUdE1henhUZm1Eb3FUSk1aMFU0RDY0VHpQakhqVkt1QVF5cWc2QnVURUFWeXdOMmk0Zm16a2xzUXM4bG1lZm10d25zaVdDQm1WNTBmUdIB6wFBVV95cUxPbGI2SkZkX0VIQkFsZUpRbDhUWm0wVmY3NzZHYW8zdmozOGJYUktKOGhVeUhDYVNNaVllQm52U3NVTlJjSU1xNXJjSGJQXzdFb3dsQmlwU01FVTFsR1pKTVBjdE9WMW1iMHdHRUhTb1htY3NQMTdUblZqbHVIUDVRaEl4YXpvWW1PYk1YdzNfbUJmYmt6UnMybE5ITEE0VEZzV3MzWENleFg2V0d3RnZ1cEUxN2dycHZRRzM2VVpBOGhXbFZORG1LWFR2TG5ud0FHVzJIM3lFUFB2WFBaeUJHRV9Fb3BpdGx4MnZB?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -3408,8 +3408,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObVFMcjZvUVFMeG9VY0VHeHBPdzg4TWNoSHJWemMxYk9KdGw0UDc5ZE03aVpKTko2ZzVodjE1NW9POTNkMTV1SnlfWERuTnYwRUtXR1N6R1c4MjVyOUdPcGhhM0FNb1Vvd3RMekZINzh0cXJmbTBMTnFqY2dpSXpWeG13YlBBd9IBiwFBVV95cUxQTHZUc0s3alZIeHN2TW1SY3F4bC1WZW5wd0ZERW92aGNIenBnQl9NTFgzdzRGb01ueU9lMW50UlpVNjBwOEZ0WkxMUGtuT0gxcWZfYmVPSG51cnEyUHI1c0VVNFMzalZhb3pfNndMdFRHY1BhakxiV2VJZ05SbTZLaWZ5cHdSeW02ZjlN?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -3438,8 +3438,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNc0lHZHJOdEhzbzJMVF8tWUN0QWdQUFZUZ0ZkSzc2bnFHR2E1Wnk1T2NZeGx0TU9IY2xIczR6aW9lWWI4NF8zc0NfVUlwSXByRGo0bHMtQ3RHOHdKaW1WVWNhM0FGcENiSlNjNE9jeHVQVE5TU0VBRTJQN3NLNFlVWVhRTXozWUNFdTRPNFpSMUo0c3lNWHctWW0wVjRZUTQ3ZWpJTDl6MlRfT3c5LXZHdGNBdUtWdjA5RmFfZlppSS1ReWN0UWcwSGtHQlhfUHB2anBKQ9IB2gFBVV95cUxORlFFdDZQNVFNR2F2dURQYlh0V1lIbklSY0dWem15V3NCQ0cxbEVOZ2ZTeFFyN2N4UXNkeXc2RS1HR2Jvb2JMMDhYNVQ3ajY0M2E1TXlMZm5qVDJjazg3amdqRWVNZWU0UzZrc05VRkVhMlVxMHRVWl9nSlJxenNrR1Bick9JSG1EVC1rQU5kTFZtOXNOVUphVmhTWWY4UkxtT1h6cnhEMEpxcUROa1lndjFFWi0tS2Q5MXJFSFhzM0RBcVFyMklTdHcyejVNS2hDNDdqTHNsLU9GQQ?oc=5",
       "publication_date": "2026-10-01T12:13:30+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -3468,8 +3468,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSW55cHE4V0I5QllfMXpfckNyZ0xIQVJUQ0tJVmcyTGdnZ3R0ODRDR1p2cE9NcTdRRTlpT21XV1lvWVVERGY3RHFIU2pvQmtRcTZfVlpsZHpuR2l0bTBla01Da291Y2dZMk54MXBkdXFIWEpqNF81bVZ0aWpWWHMtd0xyWFBDRFBCOUN5YURKV0FWbjh3eWVSWkVuWFk1Q0XSAaQBQVVfeXFMTTZSUkJaUW5XRFdJajhTT0k0ZXJFVVNVRzdqaVJVa21fc3ZsNzVNV0pCbGcwTHNxQkNoQld1bm9HX1dzdjdiai1ENzN2aHhJWVhod1QxLVk5TWxaZUh3R2pINUJiRzhfRmJ1QlJIOEowZ1E2b25mdnBmMDRCWU56b1J2NXphTElCdzRObEV0TVBXU0gySFg5UU5fRERRazVFOC1qX24?oc=5",
       "publication_date": "2026-10-01T11:38:17+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "India NGO grant CSR proposal call for applications December 2026"
     },
     {
@@ -3498,8 +3498,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBha3luQUZ0WExGSkc2cWQ5VVNoNUNLZGJKNUVWcC01ZE9kbzhIaGIwYXRuWVhUTDV6ajRhcFhlUmFPaUxkTFUwNGpRWW1GeVpsYTJv?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -3528,8 +3528,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOeEhaVTN6d1hYNW1xVHpiUnVFRWs3WTYwTHVhaW5xMnN0d0FsMzVaYlBOZWhrc3g4djJpWlRTYTh4X3QwMy1LUlY5eUUxZ1ZHN2UwRzVVZHhPUHU2R3dac1JzWHRDbk1fNHlpZ3MwR1cybWtoUjNldVJXTW9lU21iSldYOXM3WURBSzg4MU530gGTAUFVX3lxTE5JR3N6S3NmdkhTUmxObk1LU3VfWFJqX21UaTZQVzBldG1RU253bHhEdE4yYUxtQ0JnNFp6bi1KVmdFUC05cG5zaUNSSTljaS10ZjVGazhyVlpNOUhnWldrQkI2cFU2ODJTZUdJTHJjSXk4MnVDTnFBZloyMTBEQWh5dzJBeTByYXl3ZFgteUhUVngwWQ?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Asia Pacific NGO grants call for proposals civil society 2026"
     },
     {
@@ -3558,8 +3558,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQN0luTzlxMWctc1cxcGtBaFVpT3ljWmtnUDhTSVdReUVINlpIdWZaSGlmRVdJVWItWFdidjhKUnRKdnJjcDUxRVoxSENQMFdMTVRuU0FYMnRMRTRIdUU0TXcyWGRXeWJBM2xvZzVpcTMycHY3SE9CNjRUbVZwX3lLRW5iVEJ1TXBpTzNGVTVSLU40czZMXzY2dXQwTkpBSWZYVVVla3dER1I2cXZnSGhXZjNXQVrSAboBQVVfeXFMTkMwS0ZsREJNN2t4R1RKYkkwQ2E2MEVNNUQ5MFNMXzVlMjgyVk1hNEJjSHVPVEVBaEoteUM5eDl5Tk9DalhrNEFGTmwtcGlJbTBnQU53ajYxdUtrc0Q2Qkpqd0lRS19GNGhfRWZxNVY0RXY1aFNIOFdRY2FpbVpJNUptUVR2NUVLejhwWlVZVXl4ejVhM3pxRmdLemRvS1Z6bzlFbUs0VUNsRDRXb2RYcGt3amRrZ2tVZW1R?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -3588,8 +3588,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTzVYVnJKd3dleWs5bmwzdC1uaU1aTExZUFVWckZsc3lHbERSMER1amJkMnJGS29MQTN1VVVxXzVVMXl2MjgtQl9udlpCTW4zWmxvZXBMZGo2RlN6T3QyS1B5VW13dm5LdFQzMU1vMFd2TkgzcGdKWGRFa0ItVC1FUE1DeWFOZTBPRlhkSkNqa2VRbDZfOGlscW9kdEgyUXkyZnJyRm5XdjdJOUJsSEIwRjVqeFR3M3F40gG-AUFVX3lxTE5UTlZpeFlEMW9IVXF4ZVhaLWJ5ZnVTRnA0c1c5WWJ6VEZUaFhQaWhxMkdWa21nN0tpdG5oX0lwNjJkdWRBbi14NTdVT3JxMkhfMzhuT2hxeDduS3NKczhFNHMwaU9hSFNKcllEQlFyeHZQams5NHFIZ0tJczU3X0dfU3pQM1EyNjk4eDVLeUJELTJ3Qmo4VUJEamxOS3pjZDJURXNlZzVjTFZiYVVKMG5SUW9MaS1GRHUwQ0YwbVE?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -3618,8 +3618,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaUdKZDZPV3FTZXVXOEVLZzhZT1NHekN3dlFNUnJJcDRmaDUwTXE4R004enZfWFdyQmRVZHJ2cmtONk5zM0RCSTJOZUp2Z242Z29hTWZYQnJZQ1ItMWVEVjNSVzFEcWdXMDk1aUIxYUk3anBnU0U0VWZQLVNOWHBwdm9YaXFXZ0JYYjRGcGdLUFZxaGk2X1IzOU9RZUxwcnFCUGV4Z3d6b3VUTDVLcG9PVtIBtgFBVV95cUxOVkZBYWR0SEJLd21TSDB1NkQ4NEZ4U2p4MXRnVmhhZFJRNFNDdnpFTWM3Z2dPc0FHcHdIYnFkUl9TQVVuVG5vX0MyZkd0eVQ3bWhheDZ3UlQ0TE5JWjFuUVNScXBIay1yeDZ5VGNJdWZwc0d6LXJHM0Q3WDBadnZiU18xUFB6eE5Ja2JoazhSdERyQnoxemNGTDZwU19uN0xwbXE4V19hTG1abnVWZTdha2N5VlBqUQ?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -3648,8 +3648,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQ0JhRWdYRmxaU1V0dnUxNDZ0YjNYR1hMc0ZuTzd5dFBzYTVRbW9BSjMtWkZGM00yMHJYWXQwYWNYSjZjcVR0Z05lWEQ3SjJ0OWUtaHN0d3N2RS1ESzI0XzA1eS00TkJ3dUVMbm1yUXlWY2xWYnctb3labUQ1RGFNOEl1U1VDTXJkVmV4NTM5b195eUgx0gGaAUFVX3lxTE1JU2tYQ0ZfM2R0Q29HTzJNMU9lMW5iX20zSFhZd21faUQ2cXkycktBc1NaNEo5ZnZQN0ZRN19QaVR0Q0RFMHFHRE45Y2ljRUdlY0dfVURjLTh5Y1NMdzlvYnJTQ3hTc2dVQzJlTGJVYk1ZdmE5OVFieFJNZnVlaDNqeDBrbkNwZmlJNGc0czZsM2JxSzVpamRKOVE?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -3678,8 +3678,8 @@
       "source_publication": "Atlassian",
       "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdzduZTU4RkVPcTlvNWZWMjQxUXZLWThDaVJGbkpHSXctV2NIVnVHSnVWYWptSU5oRmtKSmhPY3BfaXFlM2dpWlJOc3B1ZDREMFc2bkNxaGRQSGxvZG9nWjFoREZyWWF1Q2lNRmlnUUVvNVZRRWszejd3UnNvSWh1MTR2ZUVxRjNzeGFPZHBBUFI4UE9MUkMxVg?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -3708,8 +3708,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTDZBa3FWcmFfTEdNQk1DZXFZbXNlR0sweWhUSEJFaW5TME1RbG8tUDlZcEJpUllBbWx3a2RPMS1JR3lHQWMtcEIwVkZIVzVJOTk0Y0NLRTNZODFLNkZkUFY5eG1pMV9wS3ZCNFR2UGE4Y2Z2bVpNWGlQVmphTVh0VGpGSWdYR3VCQ1FIQ1NBdDFaQVRvQUNiRFRKb29Ia2c3TldUamQ5d9IBrAFBVV95cUxOanVsclQwQmVSa2ZZaDVURjZLUDVxcTlLbG1Ed1FFbXlLcWZTb1cwdldWUlV3M19jM3ViQnI2SFYzRjdyTS05NnpPUFFJWW5tNjVjR0ljdm9zdGRiOWkyS1RFU0NOX3Jzcjd2NzQteEY5WGJENlZIbF91NUZZd1V5dnpDSUoyTjlmaDhPUGxqS01CWkVpU3Z0YlIzZjh5TE8yOC1nSnkzYS04MllI?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Middle East North Africa NGO grants call for proposals civil society 2026"
     },
     {
@@ -3738,8 +3738,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQV3R3cXV1dk9fa0U2OHFzYUcwQ2g4YTlOM09DRGVxMXF4R1ZyWVBKZXVhQUxUckVkTlZDTExpaWVqeWRlS25XdFp3djljNUZVZUdHa01nSjduWDZSWXdMNUpDcmJKMHlWemFsb3M0SUV3Z2kxZzFETHNPellwaGNMc1hLSzMzbGltcEJ0dUJKWEtVTEZ5ZEc0ZEMxOG5lNlE1azV1cdIBqgFBVV95cUxQOE9SOU9YUnlCWTY3MFZvUzNXd056SXk3bzBWRW92clF2OUI2Q1pMRGh5MlVETVc1cjR3cDJBbUdXMDZCNmJLMUt6eVZkZkI2RXRJbEVMeU1DTF9lTllCbzlFSW5BQ1gwenJvX0s1b0MtbnNhNXhyM2JyTmlHajFqVFdFM0oyMmt3QTV0SDQ5STB4ZE1sRlpqT3MzbzNpMVIzREt6Rkg3alFydw?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -3768,8 +3768,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTWJjNWM2ejcwV05IVW9ZYWZtcmVPV0xWQ1RFS3dYVW4wb1FXTzd2RXl0NDV5bmtHcFhiOEtQUkxUMFg4TEFFZ2Vxb2JISmNSWTZFOGpKTDBvLXUwdUd0TjVCbDhUV2QyZmIzSnlCYTU3WGNjblo0VnZhdjRtV2p5b1dKNE9LLXhQZXZ5MkhZV25DcnRRSTVEdUQ1eWZUZlJabkl2QkZNZDRoR2Eya0NGaDJPOHpPMTFJYXdV0gHAAUFVX3lxTE9hMTVQdmFEWWJNQ2U0TzRXSzJqaWJtZkR4LWRRT1Y0dkdYV3Q0YXpQUE52aFRGZ2hMTlFHZEFTV2xmcEZMeXJfeVNmQjhfM0VIODJTdVZ1NWFPUEtIZTNwSUYxZjREdGlzZVFFa1VXRjZ1Ym9kMi1XMS0zTVdmQVEydmR6ZHlpTkVYR2tuSzlSeF9VQlpONFVLanBWNlU4NlhSTGRQX3NiTHdTaGhUS2pqUi11bG0zLTBMcHdTMXJNbg?oc=5",
       "publication_date": "2026-09-28T15:52:12+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -3798,8 +3798,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVWFhY0tjQzJsV3NuRDVtUndNUmNXWG9BUTlSU3ludndqcjlIYXdOQ0s5ZS1wQmo2cndYMG83M2FzYVdhcm56eWhFTTJTV1VrMW5FSGJ5OC1JeWlEUi1yaHZvQ3B2ekdYaFZnYjNZYmJ3QTlIakZaWlhOcW1WR0dkYS1CQjY2a0haRnVNekFpSlBBZ2wwNVZoVjdGWnMtTTJQaUZMQXFjZ3pTQkJUbVFyMtIBtgFBVV95cUxNenBOYW1oMmFVSzFyTlpSSFcyekRCSWtZZXN6aGRPY1p3VEVKSVRJOGlYbjNwcGN0YjNfeTVyQTRGaUJiZnVuZFhVUUlrYUx3aUN1VkhmSDgxUmZ5MnM3eXIxa0JrSlktR3BHQlNBeExtbWkzaTZqbjFuTjF4VjhITXhONHBCbzM4d0JIcDBXNWdlQm5oenlXUEZoMVpBbWhLMWxfeVZyeG5KZXBjclAyZzhOVU9SQQ?oc=5",
       "publication_date": "2026-09-28T15:41:53+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -3828,8 +3828,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeGdtSFM1SkNUOUhGWkZkbWllekxGRUdQUWhHNzlab0F0ZV8tWUdjS3hpcHlobW9WMjJONEppSlNDMklBOWVsTG5oUzZBUTdjRHhDMnRMTjhuUTU3NXBCYTZscmhjT1FYRkdaRncwMjZzc3RFQ29PMVgyVTlvVFNsNnhUbUVEX2ZLMEI1WWtZaDF6dVdYR2hNUtIBngFBVV95cUxQVjhlWG5SQ3dtRVlTdThvZWdGM3BORkN6dXZPN2pzTzlGbUhxdkxkUGpZSUtaMjgtM2E1U1FMSmJuejE4OVJfdHNtSE9CcjNyclgwMnA4Tko1aVNTZzAtLVFhU0lacWxwckFCOWQ3M2R2TkVNRmhkSy00dndfVTk1WWR1UHZaYmExRF90RWxOU0ZONEktOUNWYjNsQWt3Zw?oc=5",
       "publication_date": "2026-09-28T15:26:06+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"India\" \"eligible countries\" international grant civil society application"
     },
     {
@@ -3858,8 +3858,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONnBCeVZhVEFYaFNYdkxPdEg2aWRybXhSZ2ttWlRZeGpnR1pJQ2prNUtQcXYwa0ZkQVZHV2JRelBzTTAzM2V5WVdJN2JtbU5LNW44RUlhX1lyclJOTlB5bE9lb2Y0UVRwdnk0WG5lNUV5MFFJZ2hMY0RjSUxTV2lGV0J5UUIxNl81SU9ocHotb1dmWnY4RGVmY19uN0llanfSAaQBQVVfeXFMUDVBWTJNbWE0QUJvSGF5ZTFiVHJMREJkYnlpYVpJeG1yMDRnQTVNdmh5bmI4VnhnaXlDNlZXeHhSeXl2bTJ0VF9xUEtCVGRFUTVFSnl2X1MwZzYyUWcyUkNCelVFUjNnUHhpVEp4Q2EwV0tSUk93X0VJV1BRLVlfT2ZhNWtUc2hlMTdzaUJ0V3N1MW1La1hnbW9WcUp1SXl3VExPWTU?oc=5",
       "publication_date": "2026-09-28T14:20:17+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -3888,8 +3888,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTmYxV0phWGplUDg0RnEwd0xPRy1VelBwREs3NkJ1TUd1Z0FKX2ZpVmxUd3UtZGhxYVg2MmVRLXE4dFF2VmY5NUpaaUNGRWJpLU5pYkN4V1gzcVkwa3lCNm0zLWtCVl9xWDB5enotMHBzMHg1ejRmRDV2MFpzWFZJZ0lGcWFXNm9VbWRmOXFxeks3V3A5N3VjdnhJMEtxem9FaV9NRHpWOXItLWljZXBRYVpOU1JvRUZacWVfd9IBwgFBVV95cUxNcldsTHpEOHQ4Y0ZCMUdhZXFUQ3N1TkNGWEh4c21meFphMEFrdFRTOXlkUjY3OUM2R0tRWWdDcWEtamU5bWNTUGNpT0FscTVHQ0ptTFVzTHNGMDVfZzVPN3FnQlU2bUFqZjlFTkphYTA2UXpycjk5akhXOWVSQWx3RXpRcGRGS2J2b2FONkdLU19fTlJTS29SaTRIVllRRDlQc3ZVdGRsY2tjWHAxcml6UUpZN08yLVU5V0tBR0lWQms3Zw?oc=5",
       "publication_date": "2026-09-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -3918,8 +3918,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5IckcweTBuN3lBUUpfdTFEcnVzWmJWTkRnYWFHWnJrMGhyNGpTN3Z1MHQyMHVBeGtBcVdwaS1odk5yeVd6d3VFbWo5NUZZdw?oc=5",
       "publication_date": "2026-09-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -3948,8 +3948,8 @@
       "source_publication": "MSME Africa",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaUwyREJBVDdtUkw3cWZKUWlZci05dDB0YS1MTnZhMHpsaTZQQmlaOW50V1NYRklkemwyTVRjd2t1Y2FwNDdnVDBqQ2VfZVF6Q1ZlUkFCS0ttLVIzZ0I0TERYUXYzbTNneWVmVjk0R2xVUlZlZ2tvZzZoZHRKQ1RCZlp1SjFlM2ZqWmdyaUdiUmVkNkVOdWltcmxHS1JfZw?oc=5",
       "publication_date": "2026-09-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -3978,8 +3978,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHRaSlFJeDJFdURFSGFfX3FjWFRjalBFdjZBWHEtX21XYURtM1JYUUJISTR1QjQwSWpYeHpfc2xhSGVDY1IxX1hDcUhIc2htWkk5c203QTJWaGxzSmZUOFRHWWsxZlk1Q21xYkxZRDRsY2JyQzFvTU5sNzIxQ3Qzak5tQkxWekc4LWJLVjdZelpqNm5FWlNkdk1pN2JwVnl6UWRBdktWSFJIQmtuZ0JRNm0xc1VXTEnSAbwBQVVfeXFMTkRMOXZENjNOWk1mMmFWQ3RabUtFR0RRbTBLakFRWWdnNnltbi11QldLOFpNQW9tTkladjRmTjBzM3ljUTYtUXl6aUdZLW1ZNklzcHRQelFlSVA0NHp3OWtLeG1zNnBnNFVwMjZSRVlSUVVHS29Oc3VlTmNQUUdnV21weFpHTkRJNXVrTUFoWmh5OXJLMldzTk5Ld1VycEl0ZVdTMzMyaTlQR0JrdWJaQllmZHNNN1dveVVZa0k?oc=5",
       "publication_date": "2026-09-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4008,8 +4008,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdGZvT3FDSzVibmw5MVJMLUtVSDgtR0Qzb3lBSlhsT01CZzVZN2pZaGVSWkFUOTZiSlBOTWdKSmtoUDNzdDIxT3Z6YXR6VnpEVlJRQW1KWnFXT3VxYmJza09UVmU5TGh5WVBJYUlrWjVrc1NkdVNUblNjMjRxMmNZVzJZaFdxcGljNDNENEFyVnIxRUtqZE5kNFhGa9IBoAFBVV95cUxOME0xb29YcVg2RUdrWlNnZUc3WnV6TUx2SGlvN0pZOU1KeDBLZ0ZET3dsMGRxZTZPMGRtZEpndm1neTh1VHZJTFVndERWVFBPS2JUY0hOWU5TbHVXOVMxd05KaDdRNDAxaWZVT0N1enJJc3M4S0xlWkl3LVVVLWpia2ZDd2E0a2dGcmtiYUgwRXZ3V29ZalJ6bm51S28tbFFY?oc=5",
       "publication_date": "2026-09-25T12:50:58+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -4038,8 +4038,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWm5rSGFMYXNIS1hOZGhBUXJXdlMyTWNqN0tYOTgzeTRETzVTd1FvNlZOVjdNTENLOXJpbHd0dURlcGQwYTlnZ3B3ZGtJeVpJMTVXMjZHRFI5d3BKb09VclpGZm1sRVFJNWhlOVVmZVB3MktlbTVVTVdIbmxvX0lwNzVucFdjenAxclMwZWxPdmxTeE9SR0pHa3NHLVRSU002bUpXWXFUamN5ZFdvXy1zY3BWN2tWalktampBWjZxdWExUmvSAcgBQVVfeXFMUEpUajc4dFpnMlUzaUh3QlY3UzFFQ1AydnNYSVFSZzdTUGVqU0dYZklJT0Jrc2RDRDRFUGdiRFpwTzN1MEhLNmlzQXF6YmtvaFhhMkVqV1BuT0V0X01SaWhocUVJaGtmakVmQXFLQVpRNERVeklOS0ROQWV5LS1hZ3hJMzFWNWVzZGNMWUlUOVRpVkh3eU5TRk5qS1lKS2ZaaHY2d0JrMGdhU3ZmdzFNT1VfYXp0TDdrbmZUSXFMQnlXY1pPSDR3d2M?oc=5",
       "publication_date": "2026-09-25T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Asia Pacific NGO grants call for proposals civil society 2026"
     },
     {
@@ -4068,8 +4068,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcXhDSEVsMFowSG1kdGppYnlZYkFVMl9PVGk0TzJrS21taWpkWlBfbnR2N2RvVVNiNFBZR3VSSFh3TDQwV0FrNVZtY2p3T2lCZmZqdnVybDRmUmlWakxQZ3ZGdUVrb2wzTFplY0xDNXoxWDlYUklscS1sa3VfZDl2anRuZHN4MUdkWXIwMU91NlJZUmNPb2lvejZua1UzQTZCRVp5dFJWT3VsMXlJRXBHb3Bta9IBuAFBVV95cUxNUThPZTVFVHZIS25YYWx1WllXYmcwV1dPaUFraTJQVEhDcHo4MUN2VEpoa2R4Y2ZhSm1MUXZYalJZTEZsTEo3X1c3aUNEUmVtaUZLOU1ubGl3QlNkZmlDRlhlYzJBNHlhN2hsX29GY3Z6d2Z2Ync0MXk5ZFRxbUxIWUNnQzB3cElIcW1qbk10VjBlUk1WbGRhb1NnTnVSNXZsTnQ0b19IV19zaVZHTW5LWjJENFZnajVu?oc=5",
       "publication_date": "2026-09-23T15:39:22+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4098,8 +4098,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxON3JNWHNkdVFycTRGX0h6WXF2TVEtT3dyRVQ0eUlRUk9mRXB1aVVmeTFqNThtTk9WVVJEYmg3UmNPS1FHNl9aYktoWTRjRGtLTGQ3d2pEVXgxVHpidWVuNFl3MkJib051eHZHbEMtN1JTXzJpeEpuZXpTckg2NUZsZENJNGlGakM1NFZwbkJYM2M5Ymc3bzh2N1ZHSlRPZjdOUVpwVkE4YlM3VGhFMHJVc1RxeVDSAboBQVVfeXFMTUREd0ZQc2JJcW4wU2g5MjNwaTJRQVkwMGJtdkRSaTBQNm5lSXVGOFE1M1JSazJVY2EzWGtVc0FMT1RBVmFPRTU5Yl9WY2lnSkFhTUFWQm41dXY5WnBIYXBTSndmOWtUcnVXLUVLU0t3eXhyQXhOWEpabEc5WjN0SlRfVlJpZ3ZBa3pNQkhIWmxibzJSTXhsbVY0eG9BV0VReVZoX2ZNY2xHLUF2Q2p5YzZqRUZ3Nzl3MU93?oc=5",
       "publication_date": "2026-09-23T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4128,8 +4128,8 @@
       "source_publication": "UN Women Asia and the Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxOMGcxSXNGLUR6RlRPLVNkNEtqNlNMdGs5QVFqTEFqbmxMbnh4X0g3YVpyaXlmWUU3U1pfN1JEQXVIeUdna3hjUUVhbTNCVVctNXlweE4xbTQ2U0FidlBKNWQ2Zl9fZUt3VVU2TERQUEFyaU1GS0gwNVkxcl9tQ3paZUh3VGNkQ2dRUFBFUUhDc3dRLVNyTnpZc3NCWkI1N28yaHk4bEJIc0VYTVpIU2dEQlVtYjV5cFc2RGx0RFJfd085UGQwZTZGeVhLZEFsMU5DVkRGNDQyYVB5X3htQnphdF85WUQxejhqQXhuQWYzNzMzamVIcTI1ZHctcGpGVW9WcXZJbzRXTW5VZDlabTNpS3JGcFdzbnhzUHY5bl9LU1BETkhlWldTVUVvQkxhcFBYYjJKMEdZMXFoT2ktQTFYTjJRS3U3QzdPYkFyM0pUZWhyYlVQVEJ4STNEVW44SXRCX0tjb0Z0UjBSUQ?oc=5",
       "publication_date": "2026-09-22T22:31:29+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -4158,8 +4158,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQaUhtYVZZQ3k3TVhmTzNqTTNqSUE1akhCVkhsVThzVG5kSWl5aUp1T2diYXlKWGZsUHFOdldyU1dMTVdGei1UU0N2ZmdSRWN2TlZwU19ocUhMTlRXcW1BbVVtdF9kbnhEb1M2eFJDeVpsVmhyRExUdW1fakkzbnFRaUI5aEpIZnl6Tms4QWVrZ3dzN19KYjRLMlk3b2wtVks1MFFjbTNuc2ZlUVVnUldnd1ZSeUsycmRYNnFxaEJVa2tzOHhWNldIMmhB0gHPAUFVX3lxTE9Gc3hVUDZxdWNWazZaWTRPUVFqdWI2T1o5Y1h1VWZMcElJdS1aUFNmUjVfdzczVmFVdjhtN2NncU9xR09UbGJTbm1uTkJoblJmLURSV01oREJGMm95UFhqT2NsNmV6cGhPczItQlFROWJFMzM1Y3FMU0JRRTdtQzl5MFc1QkR4U2xISVZ0RGRrX1ZydTZld0U5dWhqU25PX2UxTVdicEdkeGlyUUVaVTNFa0JabWI1UzJZSWtLUUY0MlFLN0l2Vmw0c3B3QmRyTQ?oc=5",
       "publication_date": "2026-09-22T13:02:33+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4188,8 +4188,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTlBxdnBkQXktbDRINFBlYkdKdWNtd2lfTTZuYlhjeXBXV2htcDF1Smc1ZWh0c1dsUnFDZGZCUXFHbFVwUzA4Q3FpZHA4UHMyRnlIbGduWHhiQ2U5aHR2Z0N2aEk1ZV9uaVl1VFZNRnlYRlM0blBkNzlCZDBxanJhd0Q2RXcyNFFrTkU3bEhVQzhVLWl6V25MN01sUVJrUXZNb2hr0gGoAUFVX3lxTFAtelBfZ0paSW1OcXkxRENBTElBNFU1YUxvQ2lFU1l1SGVndW1BcDluSGlLdFZPODFEblE0NlZzSHlSTE9IMTFqMjdhM1p3R2dveDR6emIxNlZfUDBkbHhFb3h4dllEbFZ0eDUweFFFeWc4UHdkdWtNUnRLZDNSQkNxa1l2c243Nk5UaXRCYUI5UDFYM2hQbDNNYS1XQ2tRT1k5NnZRWG90Nw?oc=5",
       "publication_date": "2026-09-22T12:47:38+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4218,8 +4218,8 @@
       "source_publication": "Global South Opportunities",
       "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBROFd2WW1JMGxEbXU4cldYbDQ0T05PeVg5c1d3dmI2R29aOWVRTVRkY3U3c3VhMTc1aldOZ282ZjVQRnZIRUdFVFdFRmowUHltTzcza1BDNTNobmJTakIzMGFKRmJfS1ZCNW9LNXVB?oc=5",
       "publication_date": "2026-09-22T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -4248,8 +4248,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORjlRLThCaVBsQ2w1ak9mejBfRmFpYWtTcDdlTUttdjcxS2E3VGFMcTg1YVl4RFVISVlLR1lkWko5SDhrU1N1am84cGM2a3pXaEZpSUpKSUpEYTRSR2xxZm10WnA4X0tvWjcxRU5iOVFvejVIV3c3RXk4SUhqMnBkOWRVLVQzUnFLdk1nNE1ObDQwaXlIT0cwX1oyeGZSSkE1NUZybmFOTTBlXy1FT3pwWtIBtgFBVV95cUxPNzNQZUpFLVNJWkZaM0FmQzV0cFhCN1QzT3ZhRlgzd0lvNDh3aWhicE1tX1Y0Y2g3VHVzbEdSeWZEbzJpQ3ZQUDZEU3ZUQXNtSHNSTm1jRmZwN0hWa1VtMmFldDBmUk1WWlVxQ0xzR2tVMzB6RlpnMWJUUmZiUlZjVFBQQnBQdVJSa2w0cnZJLXlJT0tmZ2NkWUMzNEcyT2JrdEpacnoyaHlCUG5SbDJSWUR6UEVndw?oc=5",
       "publication_date": "2026-09-21T16:06:15+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -4278,8 +4278,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOd2Z1MU12VkhHQm1fMlF6Z2hVOHBpbGxmMTgxaEZaYjlxYk5fS0JoZTBIbzBDYjdDM3hlOXBIY3Vnam1DZlVVQURDQXY1V1hOd3Z2STVVRk8xZXZYZFZXeXlSMHZpYXV5OVQ1Q3VUYldUWGt3SDNxTzNwMFMzcFpZOE1JeU1SM1Q0WmY4c3lOaHo4UTBoaVJSbHZraU11X1NBMFZRNTYxWm4wWTlNbmNuVmpDRHlMWUQ3c0x4aF91SEtFRUhHT041QVJub1FVY042S1ZHejNJbTNWQjF5eG5HcXVwTVJXamxsQmhkd0hkWE5IYUR5cnZBSFBUT2ZVTW1KMXFMc1g1QndkcFE1T2FaTA?oc=5",
       "publication_date": "2026-09-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ifad.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -4308,8 +4308,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeld5XzlLb3hHWkZmU3E5WWVFOXU0TWFaUzJEek5CQzVqaVJsYVd4eUZ3dWw0b3U0NGh5SWs2U2VqdFpsSVpYdWhsRV9BczJackhVSUZaeU1rQXluNWFPOFktdWc0cXlBdXZycnFudENqdGhKTlMzd0phUUloTGUyRV9ieHRTUDhFNWtUMmstcnBtdHhQaWdjN2pHLW10TjNoNmJUelEzUFBXMGE5UVpvSzVXeWNzZ2ZCQ1hBMjRYdkwyU1A4a3ViUdIBzgFBVV95cUxOeXpaX2JBekRGdFlfZG94QkdMbXY0MFJ3MzhsR1pUUmNiTHliRXhDX1pWTjFEVTdvazZ3SkRoeUtLNS1QQnNDRHBHbmxrVC1FelVISGFNTTg2RGwtODVqVWk3S2gxYzJxeFhwT2JZVjhHbGJkeHYxaW5nVkVDcmtqbndIaGg2Z1hwbHRoWDI5MS1vUzdzdEN0NmJ1QWFOVkw1ZF9FUENrNmNnMndMY1ZPZUIwSElhWTRjN012b1k3QzVhSVRabFAzUE5CY3FUZw?oc=5",
       "publication_date": "2026-09-20T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -4338,8 +4338,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcEE5X1VzU0s4UkhheDF5X25rRms3M1diQVpxdS1BT3RKak1UM3ZycVdRWHlhMWEwZ19CUTFDZmNZU2kwTDZJbmdiWHgtTnFXQTZRTTl5Q19EM2hhTk40VkZJOFg3VjhGVjBsWlBkVXU4anhmZTRzSVJPb2dIMV9kSVhwWTVYQVhaNzBUbHc1cUNlUFMzNUktZUJUOXJzZ29N0gGmAUFVX3lxTE9nSEtUNjdPSWFvT2o3OUpJREVJYm9KeVMwSFI2R2wyNDBTSHpVcFdEZ1Y5REc2UVdndDE1XzI4MnpWM3FvMHd3ZDNDYzNjZjVkS1Fhc3VnaU1mOXlDeW1yanQ5bUUzbDZpUDZNdENmdmdOaUdpcUJKRUNvWk10emdoYU5JdjRBaUNBdlNZZ1hwRjdyRlNQRWd2NThGSzgtYUFUOHNMTVE?oc=5",
       "publication_date": "2026-09-20T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -4368,8 +4368,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOGlxWjRkT2MxdVpJYnlsNFVfei00OGJSMUlfS0dHb2V1c053NGdsZVdxS1loOWZVZVZXY19RYUNCaWNoQ3RZa1pmYzlvX0JLbDlEd3NLSkdGQWdoUFFLNkwxaldBRWZjSHVQT3dhN3U5dzdVeHhyMWhPM2V5aGFTNlhYQ0I1b0I1cWNGcjRFMVFiMHJJdXlBbWtfWUV1UnZfcnJVRl9JNEh0d0RUeDFaWEZaS1J1Vjk1am5ZMGp3Nk5ucVZYcFM2SDJWQ1h3eVJJc0lvadIB2gFBVV95cUxQOWFRZ3JidmM3Z0pPbEhIdUJwVUIydDMyWjNjNk8yOExNNWJZMnhZMmRMWkc0ZjlGd2k1OXhGbFQxcldkcUtrMVRmV1hqZjRGWFR6dWQyRjM2bHVsY0djangzR1NvbTlrbnpadUhySXNBZVBwTnhDanBnSWJXY21IQWxfWENRNVpEZ3IwbnBGVXhfb21qTXJhV0g4WTVzazQ0cm1ZTWZ4R1o1R2ZCQUkweTNoVWo0OEZoMUppYjdBZ21xUHZ3bEVNNTJEMFNLSXJxQkJLelRBNk5PZw?oc=5",
       "publication_date": "2026-09-18T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -4398,8 +4398,8 @@
       "source_publication": "African Development Bank Group",
       "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNS0ZCTno4N3oyVlVPRGdrQm9keFBsTWpERmlPMkYyTzJUNDduT3ZZd2FKMzhRRDFTQVhmMHRmOVp4T0NDdHl4V2ZFbnN0QzBsSUliZ2x6c0FXY1kydTRBSkhmWl9NWFNNaTFHTGowSHBjWVNQaTFRYlJyMDFvQjBqcVg4amFxaTZGLXpUbFExUWR2aDJBcFhnUG8xUVB3TlhpbU9tdVFrcGd3TGxIT1pYR0hoLXFDeHJFdFRpdjF4blJ5SUh6bUhNaHBBUTRvM0FBNmdQTVFjdDFkdVlPYXRndkZLTi1va0pTR1RUa3hzM1c0WU56QmVnU0RtQjM3WmhfV1FYUEFOQ1dYeXdtNkJlNA?oc=5",
       "publication_date": "2026-09-18T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:afdb.org \"call for proposals\" civil society grants"
     },
     {
@@ -4428,8 +4428,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBYM2FzeEhlRzZwSnVuVHZ3LTQ0NE1UVV81YXZfMUU0N2ljMUk5MzdUNU1kcm80bXBZZExjRXowLTlEWksyTHFPZXY4SXp2eGVlZFdz?oc=5",
       "publication_date": "2026-09-17T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -4458,8 +4458,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUVphVzd4NkJfMWhRUjNQaGNJZVduVXBfOUNUdURUc1BHMExmUXNHdFlPQkV0c1UtbW03eUZ6N2pmOEJsWGJDMWVYaWFHS3JnTnNIMVZkTzRFQU5ENzBFOU5NS1ZoUVJ2U3ZXdlZvcGE5dTZqNXd2cm5vSlhjN2piSmlDak4zX1JmLXh0OVJPRnlFTGREaVNxeVd30gGfAUFVX3lxTFA2TEtZNmtIaUZ5UVFsbUtXRGlkYzFKVmhzTndhQnNXR0p5cUkzQ2p1MGhBVmFmSGZtWk13S093XzVoRy10Wk1TMlViN3o5YmZSbVZ1OGlYcU1ZaTJLcnFkcWFCOEFkdkUxYWI3TzFyREZYSVdKcmlCeHhtSmFuRnBUNzdsMEJBRUtZNTBiUS1sbGtaTGo3Z001dTV2MjRyUQ?oc=5",
       "publication_date": "2026-09-16T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Indian nonprofit organisation eligible international foundation grant open call"
     },
     {
@@ -4488,8 +4488,8 @@
       "source_publication": "Critical Ecosystem Partnership Fund (CEPF)",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSVdLMTdFYXdUOElwMXRRajZwOUVqNkRSRTI0S0RheWgxV0FINE5TdHVOY0JrZmJYWE9ySFNObXY1ZXIwa2hUcjJTNDJVWWZKTlpoa0VkNFFLZlpzcUI1UE10c19WcU1IM282N1E3YlUwUTRJSGdLWEFKd0c4a2twVEo4UXljLXFSOVpkdUxvQ3U5OUllZXllbW5GQVVzUQ?oc=5",
       "publication_date": "2026-09-15T21:40:57+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:cepf.net Africa call for proposals grants civil society"
     },
     {
@@ -4518,8 +4518,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOS2FLWHhlaUEwRHBHVk1FTHZvVjh1SW4zOWVHMjIxbTlUOThyd3pMQ3hENkpPRTkxSXlRWEJUT2JqUmN4cU9rYndWOXM2cWNsYU9SMFd6MHdrUUptQ2FMRndkeFpzb2Q5VG9CdmxFa1J4QWpXdmkyb0hpb0JoRzBNeTJKNkRuUUhzZk1waHg2NExpSTdvOXJYbmlJWlhQZl8xRElkaWZn0gGrAUFVX3lxTFBHVHQ2OVctb3h6SlFxM0hIX0lTZGZ1LVlDel84RjRyN0NOWDQ5SjFjc2wwM3dvTFVnQjlYNXNDcmJEeUEwSFpiYThHM0dJOUVqdDdBcng2Vldsa19wNlpzakJFZ2l1QklZRW9mWlR6TE5IZzFNQmp2ckU2eURpUDR0eTVGWGlHWmdrNkdnQlNiR19FUko2SjctVzQtZm42c1hESWJMVnZiVWszSQ?oc=5",
       "publication_date": "2026-09-15T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4548,8 +4548,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdjJWdndmVE5MZ1BoMk9YaDVabnJWSHhpU1Jacm9qOVdjSjdoT2NjZDJqLUdFYThJZ29JUGlCam9qNkRHNE53QzZKbHhDWHJ3dUE4S3ZicEdlNHM4YjNkZFh1RjVxdkVHZEw2c1NiQVhUNXVZN3NDcTRKcF9TNlI4REdFZmtiTmQ3cmEtSXdoUnI3QzVKMHFQUXpNdFZUTzJ1bUNKYnlZNzF6aEx2RXdHM05rUGRITTFvRWfSAb8BQVVfeXFMT2RzNS16eDg1SEVBYlZoLUhrUG8zMm9KTVFhTlVNRW0ycVlpU0FuN0Y3b1l6YlZpMFRzaW9sR1UwbU9QSkE0ZWUtV29fUjZkS2JQbnlkcXB0TUcxNThRSmV1RWwtM1R1RS1MZDY0ZFdvSGx4d1Jvem9hTXFsLXhFNzNUWXlpS1poeG1JUS00cXN1WFNOMTdfTlY3Q192Njd1QnJ3Qk90Y2hVbmttOE4yc1UxVExFLWlwQjl1b2V0Q3c?oc=5",
       "publication_date": "2026-09-15T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4578,8 +4578,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNR1dCT2tNa2gxcTRCYWVLZFVRQ2o3cUdDbEc0WVdOSVJwNGlwMXJjd0RMYll2RVRRcGZxaFhBNC0xX0R5SWhZQy13bVlQUFhMUVM3MWhhMVhnM3gwSUg5SHZnWmF6WXUxRHlUc2ViOUtXNEJuQ2EwVnpFTXRDclg1dFNZZHY3NE1nZGNvNVd6QkRxeTAyMXlYSXh1alJ1U1ZjVnlqbGZzalZlNlU3TDVrX080TVF1akRDdGNpRNIBwgFBVV95cUxQYWRyNmtxbmYzaUFIQktES1B2RGtxT3Y1aEU1Q2JTZVBZaE9DcTBKRW4tRTc2S1pLci1jOVZtSHN1UGd1RjhuZ3NTY1RVWWttWFlhdUt0aFV2SXF3Y2RBckI5Mjc5cmNHN3F6M0dmamt6TXRiTjZoZUdvQzlSV1c5amtVWWllTU95MGk2bzlYTUhtVlZPQnN3WVNsRWk4cVZDanoxNHlWSUpXRXpnRkM4UnBXX2Z0OHlqSnllYkU1ekFtdw?oc=5",
       "publication_date": "2026-09-15T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -4608,8 +4608,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTlBLbHhFUnF5QnhjdUVDcmVaR1BxNnM3SG1vbms4Q29NZW1HaElWak0tUmY1RFlKSGJ1ZERfdVhISmNpXy1uTGNfN0xoblVTTDlBc2JUc2lUaHpTTzduSmhmVjFEWVEwVUh3cnU5U2hyY1FtUjF1eW9rRUpZX0p5WFRCdkFKSVVmbG4wQTd3b1dFbk1fYTJxa0EzcVFyR21YVVRpQUZLdF9kcHFJUXh0N0FNem03cEJXcjhiRUEyNFREdk9u?oc=5",
       "publication_date": "2026-09-15T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ec.europa.eu/info/funding-tenders (NGO OR civil society) \"call for proposals\""
     },
     {
@@ -4638,8 +4638,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcGhzZ2NNVVAxN2JqaXNVeU5mMTJEVUd6RE4yY2laYzlDelE1djJvSjgyNDBFZU8yTC1ZZEJEcnA4ekdGRUhsTm02TEZBZVJFeDEwd1p2RzVlT0ZkQWpRaXZ4NEQ2UU11QkxidjA3VHVNaVkwaDNIVFNBSVJBSkQxbnBmSmpyem51RS1veUNWOVExN09hT1h6TGpCWU5rUFNpUDRXMVFn0gGrAUFVX3lxTE1Ldmh3WktIOVlBZDNjMEEzUWhjUTJIVW10Q2toWGlRM1pwNWtpcGtoWFJ4QnQ4N0ZUVFR5VkhJQkpFMFNuY0pxaTBQQUkxVUNBekVMQVNxVkc5Wmluazl1Nmp1NEZ3ZDNxZ1lXOFI0aGtjVnJWNWJVRVNFMk1DZVd1UEEwbjRfbldseXlXby0ycTZsU2c3c1FZV08ySGpaZHJ0MWdRZkY5NXQ1MA?oc=5",
       "publication_date": "2026-09-14T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -4668,8 +4668,8 @@
       "source_publication": "NZ Herald",
       "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPS3VxaXNDdjZCa0stM0txOU9XWEVKU2hPVjlMbE5WMkh3empNS0RfN2tKMHFYc0lvam8zYUNFQURVd2ZwdFo5MTIxWVVhdUpMR1loY2wwZWJIVGU0WHpLUVU4aGJaclpHZjZRUDlOM2pSZG13VENnZzl3MERMZzBsUWp2TXFpdUQzaTRuZGxWdnVveHkxeDJjYTdQMzB5N0wyVWlqMWNoUWxTSzc3anRzcEVsY05XRFhVQUxZY25oT25FbHA1cmg2b3llS3RuZVRDZFY4N2pTWmlNanhBZWpHSG5ZSmkwMkxQaVBpT3BQU2dzamVYM0RkUmEwZFVDNFByeVlwOFBhNEV1b0RVSXBISmtJakxYZ291T0JhTUFYclI5MTlYcjlN?oc=5",
       "publication_date": "2026-09-11T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"charity gala\" India fundraising dinner donor event 2026"
     },
     {
@@ -4698,8 +4698,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNNXJUc3NjUU5PMHR0eUdwS3laMmNpWW1CbS10LTIzTzlXNGtSeEN1eFdEQS02dmN1cnVRVTRhTWNPRHRsNmRWaVprWVUxbnJTZG5oZnZIUHZKVFVNVWdsQUk2X2dXbU5LWjlkcEV2QVh0QkhOTG5fZDNUZnAzcG5kRTc4UzFfT0Y0ckdVZmtoR2pvbi00RDFNMktB0gGfAUFVX3lxTE5zckpOSWFOM3htOGJOS19iTGlZOEd2MmZxeFFhcDZEMm9DN0VFeGJTdkpTdkV0T054eWtLTm9pVzJ4dFpBX1FmUUJTdHF4V0FsNElVQjNKV00ydTRSUWZKT0dkX1N2VFNzMHd2V3dDQkdBTmJ3ZTdHTTJTT0tWZDI1c3hqVV9xR3JYVUxkNUxJUW5FUlBteVJXdkhBcm9WUQ?oc=5",
       "publication_date": "2026-09-11T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4728,8 +4728,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON0Y1Z2ppNDd6SjV0VDZJWmdHM0dzcm9rWkRFX0t1Y0RHLUF0X1k1dlA3aVhhN1RrSEpDTjJWZjd1N0RDZ2VTcERLeWIwVXJsMFVpVVhnZUNURnhvZk5MbDhqQ3dYYUU0ajY5YmlSbFoxeXpkbzlUQVllZFFMWjlHazVBcUR3T2tSQmdqWGFiR1AyTGQtUDNSWNIBngFBVV95cUxNb2YtTW9mbVhPeHhPcnhyYWUzQy1jbFhMU2JpellJSjhFdGdqb29TN1RyWk9aWHEyemhfaFRNdEFPdjRtRTRNUFF1YmNFSmlDU0dxdEZic0d0WmN5Q215NjZadUY3bFJHcXkwZ2lRQXc2dzQ5MWlGd200NkRPdGhIa3E5ZW83Z09INlJXSmZoendXS0V4a09kZG1zM2ZZdw?oc=5",
       "publication_date": "2026-09-11T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -4758,8 +4758,8 @@
       "source_publication": "UNFPA Kenya",
       "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaWwwaUNHdlpaY2JpQjktZG85LW5wX1VGODNmQmpYQUkxLWZJUXhsSUxYZ2NneURCMi1sUl9Oa01mdlYzZHBkcVMtM2c3Wkhfa0t2dXdQQTQ5emkwUHJTN0NPMjlLMGlsX2RXbXE2NV9WeU5ESy0tUHlyLTB5M0g4ZFVXTnV6cmtjN29LbW45cjRTMlBWbXhpQ0FsdGpSZ082emVSWGFIbTNoS05XMXl2dUc2d3A1djE3TG53MzVmMWQ?oc=5",
       "publication_date": "2026-09-11T09:44:46+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unfpa.org call for proposals NGO implementing partner"
     },
     {
@@ -4788,8 +4788,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQXE1bFdxZmtaQWF4b2RVWHpQOEVjY0NFMTd6SWFZb3lvT25yY2stS1cyWHZ5RW1wRFRoUDdIcWI2eFBuOFNibVN2RTRFaUVZelZXczh0MC1KTklEdzNrZnFhOTV1ckF5Q00wckYzdGxNMGhxY3hiekxjTUw4bGYyZ2NESE9TeEhKMXJEZ2dHT3d2VmJtd0htOXNvQkpIc2I0WlVfcdIBqgFBVV95cUxNOUwyUVFxMEZqZ3RYWFVjdkJfTzJiUDZBXzkzc3p4VGNpZ0VWZjNtMnFXLUZHVWlpZlJmV2VMclNrSENmY25URUhrZ1h5eU5zZ2pmWkdVY01pSDU1ZmRJVEY4ZGMyWkhNeHl3c3VReG1WTXBHYXZybFZHR2U0X01OMk9XZTY5aUY3SHdfVU9BYk04d3JHMDlPTjJ6ZUZrTjc0YnA1RWNxV0N0UQ?oc=5",
       "publication_date": "2026-09-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -4818,8 +4818,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb1VNcUQ1aFVJX2lVNTk2b2ZzVFR5SWk2QWZkdHIzNzgtTC1OekFWNTJXbkxmS2tJc1V2bWpBdXRLRHpZamVzdzdJWWswYm5GNl96bm1UVERwc19CWkhkZGhaMTg5WWVjUy04SUZlMDE2LWcxVEoxQWc3TC1iRVlybGxybWlTMjdnR0VmMmM0QXVxZzFMQWtPMVVFcGJOamdsVkEwUWpmdTl5TGtudzNqc1ZPdnF0dzdXY2NmLXNpNmFHTEZqeU8tUEtCdWJtLWRiS0N4WlI3ajI5eVnSAeABQVVfeXFMTnlybWJ1WkltbXFoYi1QV3JXM0dTQmhIVjJ6MTdqeGUwMF9LVGUyaFZBUExWQUZIbHMxYmhRWXc1WmNKVmJtc3dfbkx4eEhPODhHVUNJOVJWNFZfLUNCTzB2b2tJaGhhYXFqYXVaUlZzbGdtM1c5TVNxakpVSGZUNHpnX3RzMEJaVDUwMDJGbGI5RE9ESkdfOGFIY3BuWl9NaDhPcGZZWGpJNThLUE9FazI2YjIwRk5YQ2lOR3lWSG9oWExVWWg5emJJOGFuU3FDNzQ0ZmNWcWRQMkw1XzM2U1M?oc=5",
       "publication_date": "2026-09-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -4848,8 +4848,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOano4aU0xbkhTcE1oVFBRUDlobDlMVlRuWHVxaWVqMkhyRjI5eUVocFJxRmdYY19ZMnU3ZEJETGYtZDNvQzJ2VEFvTWxXZ2tOdUdWQkhoR09LWTN1OHA3WnJCSml3Y19tQkotWmo0NVFtekNxYTgzVnhZa1FFdVhQUUtMUDYtT0s3MDRZRFluU3B4WkhqS3pjR3FDaXhoTk9iNWJLNEJoVG5xMnBlVC1KYlF4MU9oNm9IUTBpdzRBeEpqU0NCTVZR0gHMAUFVX3lxTE9tazd2ZEU0cVNqSnJYSEw3U25kQXdqVDhVMmpGREUybGRVTG5pYVVsRXR5ZGpTWUhYN0lOd0JUMERoTDdYSGp3SGszOTNqd2JENlNZamJVdmRwV0JuQm5zUF96WmF0aE5CdThYVlQ3YkNhdmxHV080UnUyNUQxNC1nOW1DSUp0UnZScThpOGxnM2pCUVduWVFjUURlWlhvWmhCT3ZYdGpwM2tTODZLenJ1aGJCQXFiaU1mMm8xWnZILWdOWkRmLWMtelNnbg?oc=5",
       "publication_date": "2026-09-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -4878,8 +4878,8 @@
       "source_publication": "CSRBOX",
       "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1yM1E0Qy1TNW1CUFlnUEtjRVYzekFBNXhRTW9PYVUxVFJxSmpxejVvTnFWRHI2LW9QQ1Naa0JSSW1ldmdoRnJtUVNrVzBNME84U1ZCZQ?oc=5",
       "publication_date": "2026-09-10T01:43:57+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:csrbox.org India CSR RFP NGO funding call 2026"
     },
     {
@@ -4908,8 +4908,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBuVV81UXpsTUYybnB1SU1URmdkanlWYi1GZ0JpREl2RGVwbllJa1h1QnFVcWJILTJwazNXZEdSWjI2Qm9lOTBtTDh4TnBhWXJqanYw?oc=5",
       "publication_date": "2026-09-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -4938,8 +4938,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZHZFdDZkX25sSE4wcmRfVzllSlkzRk9WTmZsenM5SXZ0UTFTT1NJX3hzbU45WnFCMjRSTS1DN3poZmlOYTl2aGNVbkdMVGVXOW1VQklmdXp2RGtETTlWZEJVd0FSaWxmV1loaXc3UWNhNnZjRk9jdnVVSXBiYzdYY1BTQXJUa0dEdTdvdmN4X0REZVltcFY5UEIyT3hkTm9p0gGmAUFVX3lxTFBfTFN2UHRfalRWLXh5SlhwT2l2LW9xeGxRb1NNRVZTd2JXNDNQQzNkLURsT01vMkI0QkozSFR4WTk4NUtLTEZ5TDQxZWlmTFNQd2hUZmJLTWgyZk5Kd2p2Q1lxRE1EOU96VDBuM1B3ZjF5b3hZSG5ndU9zX2ljYS1ic3FXSXllZC1VNVc0SzJfaDM4N2VDV1RWRnlZV3dGZ0RWMU12TEE?oc=5",
       "publication_date": "2026-09-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -4968,8 +4968,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Xc1dBQnp2R3hha3cyN3piUlp5VlN1ZW11clFUMzFmbUhIZjlzcU1QaHdVNllpUUQxdjFBWGNwQTRSOWhJUGZfSXNFaGl3N29OLVZr?oc=5",
       "publication_date": "2026-09-08T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -4998,8 +4998,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1fLWotU1lNV1VzanNkR2tPc0pxSVI3QkNVSnBBUy0yMjQ1QkJyYjcta2o3dTB2d1dHbEFqaHBCWkhJem42ZjBCdzlMdEthUmN6aG9z?oc=5",
       "publication_date": "2026-09-07T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5028,8 +5028,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUTNjWF9XOXF2QkdWenlsOHdpQXlRLTFROU1ZUFVJdDFrR25qZ1dFOUxSMVVMcWlEdWZ5S1NrcGpPX1h0N0h4QkFESFpQVTNNelpNRTVUZ0NkeWFLa2hhempKUDMwZkI3VFlBOHdGMWs3SWx2dWJvRHFWb2Q0SFU0ZDlCa05pcXFPSDZJelJRem5KVDhqYTNtNmliWmtRQzJYcUFCMklEUWd5NnEtN0pYb1U2b2w4d9IBuwFBVV95cUxQWXB3cnNXY3pKNlpwM2hTRTF4OGlneU4wcFhKem9sUmQwQkktQjhpS2NKbEJUWVNFOHNPR3ZBWnB3Z1NlcVNjdEJKTllSTmF6dFppS25BWmFGWWw4OXZvSFpEbGRWQWk3elZtMTBsX3RGSTVEQ0NybHZIeVNiU0laUzVxTktrbk5HX01SQ3JwNC1rdVcyZ1U0bmJ2Q19LSnpiZTVzSFc3U1JQcGFMUEpJUGpqNjJ3OEI1MDRR?oc=5",
       "publication_date": "2026-09-06T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -5058,8 +5058,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQnU3RS1nY3g0VnZfZmtUOVB2c1A1VjdMaEhERjk0TzM4bG1SNFBkUktsdmNtVmJqRFdfTUNsSmY5TEpuaFR5VW9MWEFxXzMzZ0NwcjB2cF9oY3NxLWxXVFozZy1kQ0F5dkNib0J3WTdPYUdwY1BRWTdETk4ydkNBV2EtTllTRlY3UldhYkNoV1VTUjF5TWtCNzlVd1o3eTVkRFNvaW1CVdIBrAFBVV95cUxQa0toVl9XbDNMSmNlMlcwYVd1bzQtem40QWxDQWdGNzJzenVLaXBtVW1Nemwtdnh2T2pxRVRwRWpkbHJWUWlCUW9kZi1VcDdabjdMc0FDQ1F1QTk1RkUzeVNNWGw2dUFTaXJ3NzV3SmE1Vi15RWxPdV9jRVc0d3loNVFGdUNDY2xjT0t0WjRwY1VhT0oxZ29zUXJJdGY5LVRla1FvdTJ1OEp0VEVn?oc=5",
       "publication_date": "2026-09-04T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "India corporate foundation grant NGO"
     },
     {
@@ -5088,8 +5088,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQOXpFTVNXOXdaNkRSMjJlMURtRlVSRkcxRzVsTHd2Q1dlOWpRTWpNb0d4bXZOSGxscFl3X1JiT3QtTXhRZjFuOWxwVXRLVXFET1c2SUx5dWFveldfZzlwbUdfWW1vLUZIaW83bXo5TVlLeXIyVHV1Wjh2anl1WDZqQWhMZExVMkdPWW41REJWbjdwcjFIdjZUZUNsdlBrdWNtUDFKaDFJOWFiUdIBrwFBVV95cUxOZU1PVUNpSTRnU2N1c09xR2ozZ09LaWxQVlBFb3R6MTR0ckZCWC1uSDNjRks4akN0Tmw0Z3RwNWItQXd3elY0SnV6WC1YbVM3aC1pTG4zYXI4OW1JYU5RamtIaTc4bURwOHVYWkpqU0R0VGxSQmlEejhoSHgycE5mS21id3RMaWRIdGJBUmhObkVVbVZxNVlSa1BpOUJhVzJBcDkyeXVhZV9kbFZnd28w?oc=5",
       "publication_date": "2026-09-04T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -5118,8 +5118,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOclBVVTY3UEpMV3Z6eC1sNWxnTE5GNWVjTTV3NVZHcWtNN29qQzhFRURGWFlJQ3VfRnU0RlBZMXktWkRxUldvSmMwNXlkZkdST3dKbkdPelhoRDNrZ0dpY2VVZHdGMXVmZmctWHd3SHhzNnZpcE5KVUhUU1MtUENaZ0p1bjlVWTdELXZtWURlbmxTQmVDcFljeDJ5R0tKcUZHbnRqNlBfMkdpQ3lf0gGyAUFVX3lxTE95RnpEYTZEdUJlVDZxTGFvcmJTcFNhUHluYXJGejlndWVOXzEzdGgtMkVBZ1ktaWY3bFBVRGx1NloydTlqQXBVNk1abnZVa2d6YjB2NzBmOGtnUzFVNnpuUzRDckxrd1lfa0VpVG9uTVI2VnZBTHloZnJuOWQ2TkJzdWpzb1UwUUQzeGxzVFIwY0IzbGNVZmJ1UUl6d1lLME9LY1p4WWZXU0ttN1dfM3Y5OXc?oc=5",
       "publication_date": "2026-09-04T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -5148,8 +5148,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVElWcXB1VzlPclhKNFdzaElIbnlpWjByNUF2WTI4RVFQSTQxMlVWWmFjS2wwZzFQWGctU3dIcUUxUnhESDNnczViQkVtMl8xQkhuTlltQzhGeEdtZjhMQVhGRGV4aHNNc2NXM1FSNWswUFROOWtHVXB6Q1ZZWFhSNTJDeTNTUW9Ca045VXN4MllNUWFZV2R1TmFyeFVFbV9IVndj0gGoAUFVX3lxTE5oZldISG9yZVQyZTVxaE95M1Q5c29WbklfWXZvTUpXSnNWeHZaLTE1bnRNN0dyeXlKbE5rbmFpNTVQZzBVdGpQOWFRdk1xXzBNZkJXMl9kRmVRQ3U2WXFaNnlDSnMydExUdDdJWFJ1VHdVYmZza3lfQlRaXzJIdm9wdFNRMmNnYXNKQU04bEdVUVo1VzhVMWRHYll2Nm9PSC10S0ZoQ05SNw?oc=5",
       "publication_date": "2026-09-04T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "India corporate foundation grant NGO"
     },
     {
@@ -5178,8 +5178,8 @@
       "source_publication": "Impakter",
       "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOG5xbS1OZWZlLWtxSlNoQXpwcFJNZ0x0ZG5KXy1WeXoybGI3TXM0SzFUZnc1OWU0cWU1YVpPN3BRdkNuZFplSTlfcTJUQXNnaF9hVHhmSE1fdnFBVGNFeXlIVEswdUN1VlVTMEkxbVJkdWpBcGRKMXJueV9WT1g0aDF5S2lzQ2pJeklF?oc=5",
       "publication_date": "2026-09-03T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"corporate philanthropy\" grants NGO funding"
     },
     {
@@ -5208,8 +5208,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUXVISGRKV290N01keVNNei1SUDdkLVNJMjU1UmhYSjJwdmtlTG5yZVU5d1FTc2t2YklSS1RSTlVocWdUcXl3VFJSS2paQmJSazRVdjNJcW5mM1ZQUnpmYmxUVmVKUVZxZF9odm5BNVU5Vmhhb2x4WXE2ZGN2a3VCZ0xQOWdFODRwYUVYN3pQSTd1VHZjNGd2bGd3eXU0YnUwbFQ1VlJINEpJdjVaMW5XS0FnQkJJQ2hwY1BCUXNoc3l1QTY2SEHSAcsBQVVfeXFMUF9QMWR5R0FOb3RIV0hqYTBxaVdmUEwwMHJaSW90NTJkTzQ1RWxSOE82am9NbGFQa0xuNkVsQ0dGNThfdDBNQTZSOGdTYVM3aVE2ZUJqR0pnX04zR2NMM1N5RTg3Rkp4ZGZ5cFVwd3VNcGxQQjhpc0U3U2laVnJZWDVyVVdsd29rUzZHQVkxVzl1bGY5QXJQWjZlNXJSanYxOU53MWtIMGhWd2RCLXYyZ3UwX3VfakZvOF9JWGVvcS1uN2hkTGtQWUo0RHM?oc=5",
       "publication_date": "2026-09-03T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -5238,8 +5238,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQc1JuV1g4TExrcHB1UFRfdUpiV1hfb0l3Ul9fcGlYV1hrVURZUnd4aEVNX1dQbUVSb196ZWFwbkR1RnZmcjJER3BlV1VRVnBtVlJHdWk3MTZKWXJ5MXEzbzNxaG9TUnFvVUpnQ25aRGNsYmFBRmdtSlZ1azdMVEc2MmJHMGZHekk5eW5ZMjEyZ25lVjZPR28wLVUtV0pxWlVxUjBCaWc3cHpiM2d0S0JfZmRJVFBSa0hXdnZaUDRyQUZyZGfSAcgBQVVfeXFMTkxKbDJNQXpWR293VFJ5RGsxS2N4UTNqRVpYTzFFeUNPTzVzNzdVZUNSV2pOSkM4eF9xMkhyVU0tdzlYcjB0MGsyX1lxOTZoNFNOYmNCMElqNklPVEF5dmktUVBwckR6NjhkMUdabll3Q1llS2RmbWZ2ZkEzckJjcF9qVXVZNFhiUmtyeVoyMGYzOGdyV0xoMWM2dEFjajkwVzVtUzA2aFVRTFV5bEx6eXNrT0Y4M2NWbjFZLXFMbER5RThaSVVYaEc?oc=5",
       "publication_date": "2026-09-01T15:22:46+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -5268,8 +5268,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU0tQenpmeGtvdXZiNl81RkNSUFRscmpRcUxCZGRrNWo0Q3RXbmNBS2d5eTlvaTJpeFRkMHlWcDdyODFGNGVRQzh0aW1YdDROVWlYNTBEU01sVHY3ZUFQdGk2ZU9QQUtNOFY3QU01U1pKRkhJRTlHUzdSNGNaNi00Q2x0UzQ4TmZmdTRpSHNMbDB6WGJ4eU40YmJYN2dCN2vSAaQBQVVfeXFMT09LLTZRU2FJOE5jbUJoLWk0ZUhxTzZyNFdqaXZ2UXdUcWZHSlU4NEZVNzNuOW5odDNYNVpubHQzamtqT2tZY1BSREN1MENFZVZiV2dvQWQ3NTlYRm9yckVLMzJ5RF8xbUZoSDNoeXl3WlBzajVxd1p0X19kbHZZMlBUbV9nb0w3RmNVYjhPMGR5YzJpMXRDZTN6eUMwUFlSRExlVU4?oc=5",
       "publication_date": "2026-09-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -5298,8 +5298,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQakcyWk9mWXFJNUhvdXZMSGVEQTZHcU5Ec0kyVm56WF9SeW5ld1hiSkp3Y1dOZTRGVzBkUzhUOGVLQ29kb253cVRDcnJ1X3owNjVWWWF5M05GM3pFeUFvM0xSekVBT2pHN3ozV2pEVlEtMXZQTlMxeXBKR2Y1R3BrWTZTcGhaeTRqZEF2ZlE2Zlk3dkNVWWZpaDBR0gGfAUFVX3lxTE5RamJ2a1AyNVBuX3N4TDd5N1U1TnF1Wi1zR3FTSzYzWFZVZEFFM0g0OWNQR3htUWhXQVdpeVZHMExrbWI1MDExTVBTSzBQN2VkSE9PWTI1NUNoVF81RlA2VkpnemttX1RQakd5R2dhd0k5RTU1bDdaZ0FGLV9YZkdNUnlSOERCM2t6VndScmFjdnVEWFNGcGxCekJqeHNJVQ?oc=5",
       "publication_date": "2026-09-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -5328,8 +5328,8 @@
       "source_publication": "EEAS",
       "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOSzVESjVzNFdxcGVEQ1l6ODM1WjZTVzNEQlBaaXp5ZlhjRTQ5dWpTQWlxTy1oaVVhcE8tUFJsb29mbk5hQzlJOFRzWDhwejJac0YwQk9jT2ttNUFpdUx5OWE3VnM2a2RYRjBFdHJTYURacVJPMmZocmxlSEhmbzQ2dGVlUjRfbjVOd1ZkVnBrcUotY29ndFBHalVRWkhrQXB2Z25RVTBMMmx3eC1PX2hpTHhUUmVqbmVvYVA2T0RpS0l0VDVrejFVLUVzRWZndW4wU2Zr?oc=5",
       "publication_date": "2026-08-31T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:eeas.europa.eu \"call for proposals\" NGO grant civil society"
     },
     {
@@ -5358,8 +5358,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONlFzUm9HeVJmSVJ2UUlETnp3dVRNVDZEVWdpSDJKMUxzU3BTTGRyS2JSNm9nenFfWnFsRkotRXpzVFJJN2JGM1c0TTJwOUhLTEdlTmxWNlk1bjhZZjUyYXkzbENuRUhCQllMZHNDU3lGRUcxZGpzQW5MdFZYazhDMjRtX0ZpcjJSaGpoZ29XVFYtcTBOM2RsOHlkTHlhUlF3TEFrQmZEVkx1NjR10gGyAUFVX3lxTE5uaWFnVS1CQjYxQmxZWWdITHNPVnFTSENfZTdQa3FBTWRWOVU5eExPV2hJTjZsQWpKM1NNQmpfT0c1UngxNlV3N3piWm1hRkM1cHN3Y01pb2NsZ3JSejNyMjZPTnd5TU96VGwzXzdpZkxvNHFJazhoSm4tUUhLLWN2cTNQbWJWMFQ2OTVfMFVzZDlGRjNsQ0wzTUNORDBiNFZ2X3N5WVQ0eFJYZXpOcjhpUnc?oc=5",
       "publication_date": "2026-08-31T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -5388,8 +5388,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNa0t2NTl2SDhpeUcyY3FXQkxmNmdDY1ZLdllnc1dLZy1iajJOS1d1OUtldFpGWmd6Ny1aYWJJcTl6NGE5TEp2ZVJQd3UtTW9UWjE2dDBSRnVHei01bm5GZzVMX2hvcWJ3N0JFZ1dNOUVOUkpRSDc0VTVZYWZPWEZEa1ZUaGc3X254MEZOWDVDZkx3VDRNNHFxOE9FeWtaVUptN1ZFQXRnN3AzTXRKNGFuVXJkVF9DQXVGUUlqMlhSaTVXMU5v0gHKAUFVX3lxTFBGX2xOMWE1Z2MwVE13M2RodkpfSkdPeDdnVDhIVDdkNlpFR0pVb1VFUU9PNFZCUkx2OGdlZldMejJfNnFBRHhOWlhubU1abExfMEpwWHdDSTZ2Y1FtdHdNNnFnWlVLa0F0UmliNm9idXhuRWdSa3F1VC12OUExSlVQSmVLZjBKYlVrbzRONHFfd2ZLMmdpN3paU2JKUUk4aUxudkVYT3Njbm5PYmJhcE5JZGVVMWoxUm5MZzItZl9Yc3BCN0s2bVJQeWc?oc=5",
       "publication_date": "2026-08-31T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "Africa NGO grants call for proposals civil society organisation 2026"
     },
     {
@@ -5418,8 +5418,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNEFHUzRGLWNzTHk4YkhIeFRIenJGRmpOcjlIcnFyN1pGS3kySmV1VDhyVW15eV90OTM5b2wweEpTd1k4Z0NLZU51cWlBMEViQUtFa2xKeHgyWVVqdnFWOW9iNHJ1YkYyZEd5RW9iYTNEZm15ZWNxR2o5Tm9IeVdGYjhmS0cxRVV3eHRVQlBzWkxpTkhNNEg2RWx5d3U1eGdGaG5LbW9vclN4SVN6dHlyTk0td2RPdUlVTV9lMmFIOUNGZ1hEVmNpdUp5QTdwNnpP0gHWAUFVX3lxTE0zd1hoYmUtX25QRlY5M0dmRzhpWGRUb1VwNzhhc05JWWZvQXkyaGVaMU5aYkhqUUFncXZfazlBNThPdWVNaVJGVFFiWVRSTEx5cVk0ZEpEU09sTnloOE1BVTlhRUd2VE54R1lhYVVKbjZlZEYyNzBEMW16bEl3WHdNdnk3cGx2d3VlYnU2ZDRFRVI2LTMtdVlpbUhjeVl2TDl0MHdYRThpUXVmSXB0V0ZuYlBZZTBnQUNvX3ZSdWtnZWZ4TmZPd2s4cDBfbDJLWjVNVFlXUmc?oc=5",
       "publication_date": "2026-08-31T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation NGO"
     },
     {
@@ -5448,8 +5448,8 @@
       "source_publication": "UN Women Europe and Central Asia",
       "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQUxtX3U0MXh6YjdWTmpnNlFBLU9adnlqdjVkcm80TkRfYXU1eHFwSTJBMFVaZmRZQWhXa1BEY043VGVyZFczdnlYeDV0RkZxdDVfWkZHNFFwU2pSdmpPUmw5X0VQd3p2VXoweVNqN1U4bW5laUtNcC1vZkVtN3NxMF9FMk1yU1Q5WDUzT09KRVpHNXpP?oc=5",
       "publication_date": "2026-08-29T05:07:52+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -5478,8 +5478,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1LX3MwWnJBUFFNOFlzeHFpaVktVHN5MDBKVzdtVThNNUNwMmdkU2R2aUhkYnM4WnJqYVYtT29jYTNNX2kwd1dneFNPcXYxcjROYmRF?oc=5",
       "publication_date": "2026-08-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5508,8 +5508,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1QTUt6dFotRjZTcVppMG1sWmI2VFFVMDBwdTdlOFNIQ3ptN2t5VzNmQ3BNX1NWc1A0Z05yNXNJY01ROHM5U2VvQnVjMlh0S0NUWkFv?oc=5",
       "publication_date": "2026-08-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5538,8 +5538,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUjhDLWlwQ2Z5SU1QT05CVFJTcGFBVzRsR1E3cDZxdVFTMk8wOFBkVXdUX2tYNWhFNTBOcGFzLVZFY1d4aGRhajV0ZS1sUXdRcnN1YnZLa0o0REtIek02RmdWYW5UYUo0bGRHMUlkSUo5b1Ezd0Y3X3FKcHRJT0RKU2UxV0dwa080THVwU0RwYXdSWnZ2N0ItSzJCQmVpR3FucUh6VkU0QTRWNFROdW43b3E5ZTBYcC1SV3hFejV6X25KY2YwTEHSAcsBQVVfeXFMTnk5bjdGcWdBTjNWTnpPSG50dTNvdXUyVGN0TE5IaUVWTGhXejJVMXdMQ21NUm00aGpiS0xqbW02RkduLXFuUEF5aV84VERlZkdDRmhELXcxV0ZmNzQ4d3JSWVE4d1I5YktkV081QzJ3MC1RWTc0aThycm5BbVJ1Yjl0bnA3amRiX0xocnJtUUZRb0hWMEhVUXp4YVRqZHN5eUIzbmMtcUdqN3NpMGlVSHBwNkxoeXZUcXdoZUJTV1BXbUZOZWJNOFdFODA?oc=5",
       "publication_date": "2026-08-27T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "NGO \"call for proposals\" funding foundation humanitarian climate health 2026"
     },
     {
@@ -5568,8 +5568,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOb19VbWlTSkduRXdRV3lKdUhtaDRIdHJNSE50RnJHb1psaXlOT2tfV09SWVBBbGJ5ZFlGd0tNZFU5QVMyN1hkOFgweTlISV9pdkc4RW5SdHFUUDFCU3dXajdxMkl0Y3dHaUpRQ1hDbUZOZFpQRUowVjg0MUxXVXpHUFNONHd4clBtX0FROUxfVUwzRWN2eGpRalI4T1lPb0pvU2szRXRWWWdtSE5qa3lmVUFoeWxVUmZwajJHaWNMYXVjTTg?oc=5",
       "publication_date": "2026-08-22T16:46:27+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ifad.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -5598,8 +5598,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5iMUpXRHFzblQ2dkM0SVVob291RUd0VmQ1TUpDNTA2QW1XWFJhTVJlM2J2R2piNlJYNTdsQk5Xc0pyY0FzWlRXa2VqaFdlc0JCdEZR?oc=5",
       "publication_date": "2026-08-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5628,8 +5628,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdUFCUUtBTGNYckMzcnZLcGxNb2dEbzMtbDVqYUpFc1FIWkp0WFAyYktpUjJMa0tkcm1GVkhNREticXF4aFJ5LTlwNi02OXl3OGMxWk9mV05zeEpXamZZT2VOaWtWNTF3MHNsV3FYTXJoUEF0cXpFbEhOblRuSms4T1VUSU5GRXoyaldMME4yWUpwUFJicWJpXzJybXR4bWUtaUhZYzIwVTczM3loamNTajZGdk5jSmlJREoxQk9Zd9IBxAFBVV95cUxQbG9vc3pER2ZqU2xIQXJmQ04teUVDOU93OS13dGhJMHBmcENybmZKbmhzQ0R5SjRmODQ5c3dpMVVSZDMxWnJnYVhiel9IT3R2X0x1ZXg4enVqbEZuMUkyV19EampwTTlDd0NHMG5Gb0lGcVZZU2dDeE94aGNXV3B6VjVCeW1aZDlTM3JKV05aUWVRQnBEbDV3YTNTQWRUQmZUTmZpRHFPb3I2blA0dFE4T1pfSWJuRXZRV2pZNFZSMUtXQ2E4?oc=5",
       "publication_date": "2026-08-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -5658,8 +5658,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQlJ0TXRIdWhfMWljRHQzS0U1MlZCMm1UZlFjUkZvZnYxb0l1MWxMZnZsdmNJbWFtUU5FcVowaXR2X3ZWWnNOcjYxcXZxdHpEczlRd3NHRkYxRGcxekJqbWdmNFdZZDV2SXBBT01jeDVfS3BGWEhnMW9XM201MFBhVmd2QWd6b1JyN2RrTUtKZGJBcmxydDh1X2h0Y0VkVHl2QXdHR2wxMHA1TnYtbGfSAbMBQVVfeXFMTzl0WlZNbXRzUl96cW9fTWY2WE9OVnhmM3Q5SS1VcjB6OUNGSU91R3pBazhNa0NhSVpIamdGaTdzYnhLdFRQbUxUOS10YVpiY3lHNGNvdVlLRi1GaDZiYnhIYWZGS3JhTmlkdTBDVVlPbGdxSW5OZklFLUhJQWhra0hCMG1VTFpENTg2LUpZcHc4dnlCSmpxNjAwQlEzNnJkdC14WXo0anNsY2FpdEtBejItb1k?oc=5",
       "publication_date": "2026-08-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -5688,8 +5688,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxOQ2YzbmtiNU5Bc3JYZ3AzZk0zbU5zeHlHT3FHSG5HRU02NXlNMjdqNFNxU1pMWWZaQ3RvOWxHYUxPYjB5emJOekJXWkFVM3QtcGx6aGxGWTNhenFRTGh4Q0Y2X0ZwZ0RiZUItMTRBcXB2MkdJR08yamI4dnpvS3plTDk2TWJEWTF0dVZ4ZjBqTmM2NjJqZWxNS0l1Q0NWQlNDOThNQWsycFduTmp6a2dhNTViWmN6Z3ZrZ0NYUl9CdF9tMnBZbFkxN1Z5RnB1NmFoLUMzd0twQkE4RHlPXzNQNDZSX1hFN1N0dzNqa0hfcElJV2V6TkFfU2ZDMmtDN1ZYNk5DYUlCYjFDUTl3ZFBBelBRRUhueFVXM0Y0LVZJeHRMeXk3cktFOTBNZDFVdGU1ejJOZ2Z4cGJzYXVsNExYVTQ1ekFqNG8?oc=5",
       "publication_date": "2026-08-20T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -5718,8 +5718,8 @@
       "source_publication": "WHO | Regional Office for Africa",
       "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZldRcGk2WXNOTEhEUGNNYkJ6TGMyaVRuQUJDeFFoQXgwYVBxclNKbUZrbEhhbndaYUo4UnEzV1ZGVzlDb2Z1T3Fqc0ZPbGJ2QXFvVlZLTDdTZkxidGdVUFJmQUxzLVdYOXN6QWx4dE9ZekEzYWl3dk1ZdFVDYWFsMnZlYWk0eFFQMU0yUExvZDd3NUE?oc=5",
       "publication_date": "2026-08-20T00:34:57+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:who.int (call for proposals OR grant OR research funding NGO)"
     },
     {
@@ -5748,8 +5748,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONE41SlZKRjd3V2ZSUTNXMkxhdEd3b2tsSE9ueG1TNl81TzhTTlJZNnZTUTF1NXFIUWIxU2FJc1RGV3UzV0owakZlUENTcUdNS2R2X2dfZjExWXpmTVoxZ1hjNVBUS01xVl9BWUJUUHlleDZxb21yTFdKTk9pblNUcEYtUFVYUEJaVlZEQUtaMEhGUWxpUnFtcHhNc3pZZ2RtYV9OckF6TmJ1MUE3anBnLS1xU2VRWjZOYlR0N1BCRjZXSVhBSHBfQms3MNIB0AFBVV95cUxQekRuak9fREtxU2FxVzhFZW1mX1NKTlY0NUQxVTA1QzYzLWFQcU0tcXM4YmZhWF9QM0NOdTVXTWtaNXM3aXNoZXVHbVlLZ0cyeWMtbXNHOEg1UWRpT2VkU3U4dktzV2NlRkR3c2E5R29qMFdDN2tmc1V2VlhtZk4tV3BtSldZc0R6UngxQ3hVTUV5VFdfQjg4RkRjT043WEdadm9BcDNoUUdRT2Z5eDVHQmlBRW1GZTZVcmdBczJmU3IzSHhtbHNNYmY5SkxSaldk?oc=5",
       "publication_date": "2026-08-19T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "WHO UNICEF UNDP grant \"call for proposals\" NGO"
     },
     {
@@ -5778,8 +5778,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBWUXhVeUlCaFRwU01xTnk5UlBTSU5FVUZlUmxVa1NtQ3Y2a2FIQ2YtZFJmbHNSRWRORnI3YmZnUXpDZHdmQVh6YV9OT1k5RzM3S3Jj?oc=5",
       "publication_date": "2026-08-16T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5808,8 +5808,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObGFrelkyd05QRWI2SzQ0VkZxc3IwM2V1UnpwT2kyYnBOZmRxTmNBdVpjOEkzRi04N2Y2dW16TEZlbVU4UWlhREJWTU1wUEZFMTR1cUZLbUVsb3pEYkUzZnZWQ244V0RvcXRxTmpSel9TOGtoci1sRk9FeXdfUlR0NVpMME9rT2VW0gGOAUFVX3lxTE5ZWUpJeU5sWTRtRWZCQi05d1NVeVYtRzB0ZFJtODNKSU9vTThEN1NCN3IxdjVrT0JYVUZHU0VJLWJ4NGJzZzRDV19LamRUQ3Yxakp4V2sxQm5tcjFYaWhtUnJyZy1BYzU4cUpFWm80TEZBeHd1WE0xT2g3ZE5fblhNU1MxbG9HZW84VzduQnc?oc=5",
       "publication_date": "2026-08-16T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -5838,8 +5838,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSEljN3hQUWx0RjVaRmlEb0JrT3lLanJ2d2ZhbzFYZHhsVXFhX1UwUUVXQ3B6S1lZdWpGSXU2ZTRjSHEwSW03VFFuZm9jS083M2FNZTg2UnhmRGE4VjhMQ2FROGdfRjg0TVZsc0tCOWl5Z3VwX1NjM1F3Wm5QSzEzbF9iTnNHVFQwM0RJcGdXUHBYOUM4eGJKX21MZ3g4RFJwNzdjNlpR0gGrAUFVX3lxTFBQQ0JyenA2djU5VU5jTTRmSFpHa1lWTDNVemlhcFFZV3NCcHRIOE9LdTlMLW1fbHhjempkRTFld0V4NlpEdTlIRUZWWnpoZFhad2hCaWg0cFhzRUJNYm5WeHJLVUhTY0c1bFNmOU1hZ0tRY2xvbVJMOTB4RHhPTFZEWkNFNnJYTG4xZFc2ZVhTbzdPcUhybWlJQU01cHZKRW5iR0l5NnFnMzZvUQ?oc=5",
       "publication_date": "2026-08-15T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "\"call for proposals\" corporate foundation India NGO"
     },
     {
@@ -5868,8 +5868,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9JQ1dJUTdPNldURmRlOF9Md3RFQkJFZGxoSEp0S19fUXNYQkpRYkpnSUlZaTl0VmMyb1RsS0dhN3NQSFFlSHA4aUxha1Y0bUROQ3FR?oc=5",
       "publication_date": "2026-08-14T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5898,8 +5898,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXREcjVLMHVYamhHcU5RMEZKUVd5bGQwVVBnWkc2OHNlbV9ZcmtST1hNUmMzRW5lcEdkM1NtUkZ0Y213eU5HRkF1c1FpQzRIUVZiVElpbnd3RGRLb1k1dlhaclZDMkRqMFZEWjJKTjYzMWJFNlA5ejZNc0hhcG9ZWFFFRFgwcFQyWGl3V2xObHhMZm81cHBvV0hQYnI1UXFzaUNyQlg3NkY1QmxtblRuYkg2LUlnekQtT2p2V1hIbjR1a3FneWdF0gHMAUFVX3lxTE9wbjl6Y055enNRZ2l3dHltS05XWDVOZmZvVmJDNFp1T2hiUGxBby1MenlJaDdXd05CUU5rWmhqTjlDZWplSFVfbXMteTNCbTZ5WU5KVDlTYzNVblptR0R6QUYzQWNqNU9OaVNQSnlwWjRiZER5NEhXbk5xNktNdEJ3RjhWYkltZXBpZkdxV0I4R25ySkJ1Sm9xQWhEaDdCakpqRXhNenZaWGRSRkdoTzZ2TGJYSTZwbnJBMWNGcm9iZTdHcDBrcUJsZkhyYQ?oc=5",
       "publication_date": "2026-08-14T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -5928,8 +5928,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10c0tXRXJMY0c4T0I5SWYyUGVLek14MllnRVJaUWxjcEdKSVEzdWJMRzJZUkM0Z05lSFBxV2JIcldFd2FfVGdDelF2dk13T1NtRm40?oc=5",
       "publication_date": "2026-08-13T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5958,8 +5958,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE54Qmw4eXFzU2hMV0FfVU13bU1fdkxmTFllR29DUks3VW5wMjczUVRSemE2RHFpczZ0Sk5vcWVnRlNoQ3h4RGR0YkhiYW9KNFRxeHlz?oc=5",
       "publication_date": "2026-08-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -5988,8 +5988,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQzBEcnc1dG1KSldTOUtqZlRvMFJSYlVoS2w5RFhyeU1TNW1ocEpOc3VYUmYycG9HeVl3RWpUT05iUVdrQlY4OTRkRjRSSC1lRlFYMXhncXNtWmdaaHRMYTZSNDV1ZF95d0o4MGdNZlFMWTRwZFplbkNPX0d2eXFkajF5VlpJdkNxUDJWT0dtWW4ydmhWRV9jdzVtSVl0andNQkZ6QTlNeC1KU2RuVjJpWk0yNWh1T3MybUJQbTNjV2g4VG9xVXVz0gHMAUFVX3lxTE5Fa3RNV1pOdmt2WXhYa1FqVk9WVGlXdGUtaHlKT0JNa3JfcjlFaHBZZ2Z0YllKaDN2Q0VneVNxYW5CLUJLUEM2WG4xeTBwSkR5WEM2R0pQc0t0Y2hqYmx4UlBiOHQ1dkJGbFVPR2xQN3FwSlJBNUNSN2lpdzh3ZVA0TmI2TGx1WExLRkxvbEwwaFk4OXBNNnVHbEV5WVBSUHhlUzJmSkZNQWpMWXBZQlpVckRNdFEzYjVXb0RZYWNaOUEtWTRBbldJQW9JcA?oc=5",
       "publication_date": "2026-08-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -6018,8 +6018,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBJWVZqem1VQVF1cHBTOF9XU3JxSGROTFZmWWk0R1RZbnpEX1NqNENXZmtTSWVEOUFwVTRYWTBHS1A2M1NzOTQwLUNxTEZ2UXA4Vkow?oc=5",
       "publication_date": "2026-08-11T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -6048,8 +6048,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9TcEtaTUdFeENqYVZVRUd3dzhoTktxLVV1UzRNTDJZbDZEdmxveUJCMTRhS2FrM0l5di1jakRiWkVrdVZ5US1zMzNRUThrcUNfWjFr?oc=5",
       "publication_date": "2026-08-11T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -6078,8 +6078,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE43WUZwdzRtdDdxTzRac2pHTENjOXhFQnl4bHpUXzAtM21Jd29CMzRDZUJmNkdXdVVIdzVpMi1MR1JKSWIwYzlVQXEwcXFCYnhqVVJV?oc=5",
       "publication_date": "2026-08-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -6108,8 +6108,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1ZbHg2Vy1CdjY4M015VFJ0YlVnVTYtcUs0cXJyUWlPMXM5R3ZDdTNPcU5Nd1NFd2dmM1pEQlFJZFFTODJsbTVBTjRRdFBORUdlbXdB?oc=5",
       "publication_date": "2026-08-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:ungm.org/Public/Notice (\"call for implementing partners\" OR \"grant support\" OR RFP)"
     },
     {
@@ -6138,8 +6138,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQSkFOUkVMdnppMVdvZk90WTJkSm5ZV2tSRnJzeEZIdHkyX3dpbTB3czBFVW8zdzFWRjM5Zm9EZTI5eFpMNm9MX2dCU1h6YjJxSTZHbEtHSHNLbERQQml3ekZXY1VUZTlFUHMzX2tDNGV6eWVRYWFudkZKMERVWW9zQjIxMWVWb2gzaWhHMG82bnZJWGFVeTg3TFNWN0hrY2s4SEFDUVFaenJMQW9rLXYtTTd6emRXSGZscFliTmM5cXdWUTIyblhJakpzblNlT2x4ZGZrRVliNURWWHMwWGJjMUV2cXVXMlo5?oc=5",
       "publication_date": "2026-08-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org (call for proposals OR NGO partner OR grant)"
     },
     {
@@ -6168,8 +6168,8 @@
       "source_publication": "United Nations Development Programme",
       "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPM2hBMVZGWUdfTkhVQUYyZWtSLWc2VkVOb1dkN1VhWndGYU1HVlNNcHJzektHTm03WnJWNDBSMUcxREhPVmUxdlRBS0E3VTd4YVFMWkZBb3pSSEpjaUFLd0JGYXQzSDJ6dmtWdVNpdjlSaTJqRWtkUThJOVlFTWtVaFhtdWJzN213U0Y4YVVnQkoxS2ZVRms1c0RRQm9aYl80c190Mg?oc=5",
       "publication_date": "2026-08-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -6198,8 +6198,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbGx1OGt3SlBmS3IyNUZFZnNFRlFLdldHSTJOcllpb2Rod0hOcFdJT3V1OUFMaDUtZm9FOVpIS0ptblBkVm5WMzhxaDdMV25jeXEtRVEtNUZ6QTVlQV9iUkNFeHdFU3R6SGQ5ZHBqc29GSm5rUy1oRGp6NFZSM3djQ0NRWmtOSk5UMEJXUC1paG5nZ1ozZTljSEZzb2wzOU9EYjV5Z2dJbknSAa4BQVVfeXFMUGJzbTgtZW1zOVpWeW1sSDdwUWRMMWZzTkhtX0ZpN0k3dHNDUGEyLVlMWGZuYm5qVVhROXZydm1kLUxfT1o4NFZHZXBWWHhVMV9iV3B3VWl4N01TSEhRT0tVQVBndXgxOVp0X2lqMk1PUkxObXdMaXlNcHZfSmtFRG1JNWNRVDZvV3JORjluSzhqOEZkTnpLTndhS1V2VTV5V1VTSjNhelNONnJKRC1B?oc=5",
       "publication_date": "2026-08-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "international NGO grant \"call for proposals\" deadline"
     },
     {
@@ -6228,8 +6228,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMijwNBVV95cUxOMmQ2Q3ZXR1E0UVRmbWtJMHlybGpjbkNESFpaeDVSU0xJM2ppNlI1Ny1lMThLZnBBWlVCR1A4ZUhqbk1laG5ZNGktN0MwZVhDWlZKQnlhWjl1Zk9OM0ltWkJ4OUhkb1BvZnktV0dfT1E2U251VEhwLU5nWGx5Q1JFVmZpWUdNdnlaSHlwdlF4MkIwb21ySXVRbVdsMHhxcUlGZDl6ZDJUUGNtbHo1aG5uaUJYVXhhVFNJaFFTaUtwRWYtYXhlTmh6LXA1eEtVdHIxdG5TcFpqaG5NMkV2SmkyRmhFVlBnZEk2b19HYjlpU2ctbXE2T3dSajROTHhXRTJGMUxDcnd1YnBuenhMRi11bXJYOVJSTzRpY2RjOE5ybjVXTTEzc0oxOXR1Z0VfSVB5Z1Q4ajJpdlBWQm5ZT1hOeW1pbGxRRV9ZTFpNMzdyYi1TVndHa0hXaE9qbXIwYWlOb0Q0SDN1WEhtUkp5REMzNmpUMF9HajNVREVpWWdtT3c5V2JqT3ZiVGRHYWxWMFE?oc=5",
       "publication_date": "2026-08-08T17:48:13+05:30",
-      "last_checked_at_utc": "2026-12-05T23:45:13+00:00",
-      "last_checked_at_ist": "2026-12-06T05:15:13+05:30",
+      "last_checked_at_utc": "2026-12-06T01:00:12+00:00",
+      "last_checked_at_ist": "2026-12-06T06:30:12+05:30",
       "discovery_query": "site:unwomen.org Africa \"call for proposals\" civil society"
     }
   ],
