@@ -217,13 +217,17 @@ def resolve_primary_source(record,directory):
             return None
     result = dict(record)
     result["programme"] = page["title"] or record.get("programme","")
+    result["purpose"] = (page["meta"].get("description") or page["meta"].get("og:description") or page["text"][:900])[:900]
+    result["primary_source_excerpt"] = page["text"][:12000]
+    result["publication_date"] = next((page["meta"].get(k) for k in ("article:published_time","datepublished","date","pubdate","publish-date","dc.date") if page["meta"].get(k)), "Not disclosed")
     result["source_url"] = page["url"]
     result["primary_source_url"] = page["url"]
     result["primary_source_name"] = ai_result.get("source_name") or official_name
+    result["funder"] = ai_result.get("source_name") or official_name or record.get("funder","Not disclosed")
     result["primary_source_verified"] = True
     result["primary_source_verified_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     result["primary_source_verification_method"] = "Cloudflare Workers AI + official-domain-and-announcement-content checks"
-    result["source_publication"] = official_name
+    result["source_publication"] = result["primary_source_name"]
     result["record_type"] = "Primary source verified"
     result["confidence"] = "High — Cloudflare Workers AI verified original publisher page"
     for key in ("feed_query","feed_region","discovery_method","discovery_source_url","discovery_source_name"):
