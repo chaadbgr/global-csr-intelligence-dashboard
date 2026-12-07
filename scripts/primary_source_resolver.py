@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Strict resolver: discovery links are transient; only verified official pages return."""
+from __future__ import annotations
+import html
+import re
+import urllib.parse
+import urllib.request
+from html.parser import HTMLParser
+from datetime import datetime, timezone
+
+USER_AGENT = "GlobalCSRIntelligenceDashboard/2.0 (primary-source verifier)"
+TIMEOUT = 14
+MAX_PAGE_BYTES = 2500000
+AGGREGATOR_HOSTS = {
+    "news.google.com", "news.googleusercontent.com", "fundsforngos.org",
+    "csrbox.org", "indiacsr.in", "ngobox.org",
+}
+STOP_WORDS = {
+    "the","and","for","with","from","call","calls","proposal","proposals",
+    "funding","grant","grants","ngo","ngos","india","2026","2027","2025",
+    "open","programme","program","application","applications","opportunity",
+    "opportunities","announcement","foundation",
+}
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self.text, self.title_parts, self.meta = [], [], [], {}
+        self.canonical, self.in_title, self.skip = "", False, 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script","style","noscript","svg"): self.skip += 1
+        if tag == "title": self.in_title = True
+        if tag == "a" and a.get("href"): self.links.append((a["href"], a.get("title","")))
+        if tag == "meta":
+            k = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
+            if k and a.get("content"): self.meta[k] = a["content"].strip()
+        if tag == "link" and "canonical" in (a.get("rel") or "").lower() and a.get("href"):
+            self.canonical = a["href"]
+    def handle_endtag(self, tag):
+        if tag in ("script","style","noscript","svg") and self.skip: self.skip -= 1
+        if tag == "title": self.in_title = False
+    def handle_data(self, data):
+        if self.skip: return
+        value = " ".join(data.split())
+        if value:
+            self.text.append(value)
+            if self.in_title: self.title_parts.append(value)
+
+def _host(url):
+    try: return (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
+    except Exception: return ""
+
+def _is_aggregator(url):
+    h = _host(url)
+    return any(h == x or h.endswith("." + x) for x in AGGREGATOR_HOSTS)
+
+def _fetch(url):
+    p = urllib.parse.urlsplit(url)
+    if p.scheme not in ("http","https") or not p.hostname or p.username or p.password: return None
+    req = urllib.request.Request(url, headers={"User-Agent":USER_AGENT,"Accept":"text/html,application/xhtml+xml,*/*;q=0.5"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
+            final = res.geturl()
+            ctype = (res.headers.get("Content-Type") or "").lower()
+            body = res.read(MAX_PAGE_BYTES)
+        if _is_aggregator(final): return None
+        if "html" not in ctype and not body.lstrip().startswith((b"<!DOCTYPE",b"<html",b"<HTML")): return None
+        parser = PageParser()
+        parser.feed(body.decode("utf-8",errors="replace"))
+        canonical = urllib.parse.urljoin(final,parser.canonical) if parser.canonical else final
+        if _is_aggregator(canonical): canonical = final
+        return {"url":canonical,"final_url":final,"title":" ".join(parser.title_parts),
+                "text":" ".join(parser.text)[:100000],"links":parser.links,"meta":parser.meta}
+    except Exception: return None
+
+def _tokens(value):
+    return {w for w in re.findall(r"[a-z0-9]+",str(value or "").lower()) if len(w)>2 and w not in STOP_WORDS}
+
+def _similarity(a,b):
+    x,y = _tokens(a),_tokens(b)
+    if not x or not y: return 0.0,0
+    n = len(x & y)
+    return n/max(1,min(len(x),len(y))),n
+
+def _domain_matches(host,domain):
+    host,domain = host.lower().rstrip("."),domain.lower().rstrip(".")
+    return bool(host and domain and (host == domain or host.endswith("."+domain)))
+
+def _directory_domains(record,directory):
+    funder = str(record.get("funder") or "").strip().lower()
+    if not funder or funder in ("not disclosed","unknown"): return set(),""
+    domains,official_name = set(),""
+    for item in directory.get("funders",[]):
+        name = str(item.get("name") or "").strip().lower()
+        if not name or not (name == funder or name in funder or funder in name): continue
+        official_name = item.get("name") or official_name
+        for key in ("application_url","secondary_url","official_url","website","source_url"):
+            value = item.get(key)
+            host = _host(value) if value else ""
+            if host and not _is_aggregator(value): domains.add(host[4:] if host.startswith("www.") else host)
+    return domains,official_name or str(record.get("funder") or "")
+
+def resolve_primary_source(record,directory):
+    """Return a record only after official-domain and page-content checks pass."""
+    discovery_url = str(record.get("source_url") or "").strip()
+    domains,official_name = _directory_domains(record,directory)
+    if not discovery_url or not domains: return None
+    article_url = discovery_url
+    if "news.google.com/rss/articles/" in discovery_url:
+        req = urllib.request.Request(discovery_url,headers={"User-Agent":USER_AGENT})
+        try:
+            with urllib.request.urlopen(req,timeout=TIMEOUT) as res: article_url = res.geturl()
+        except Exception: return None
+    article = _fetch(article_url)
+    if not article: return None
+    candidates = []
+    if any(_domain_matches(_host(article["url"]),d) for d in domains): candidates.append(article["url"])
+    for href,anchor in article["links"]:
+        url = urllib.parse.urljoin(article["final_url"],html.unescape(href))
+        if not _is_aggregator(url) and any(_domain_matches(_host(url),d) for d in domains):
+            candidates.append(url)
+    best = None
+    seen = set()
+    for url in candidates[:20]:
+        url = urllib.parse.urldefrag(url)[0]
+        if url in seen: continue
+        seen.add(url)
+        page = _fetch(url)
+        if not page or not any(_domain_matches(_host(page["url"]),d) for d in domains): continue
+        score,common = _similarity(record.get("programme",""),page["title"]+" "+page["text"][:12000])
+        if common < 2 or score < 0.30: continue
+        fs,fc = _similarity(official_name,page["title"]+" "+page["text"][:12000])
+        if official_name and fc < 1: continue
+        rank = score + min(fs,1.0)*0.25
+        if best is None or rank > best[0]: best = (rank,page)
+    if not best: return None
+    page = best[1]
+    result = dict(record)
+    result["programme"] = page["title"] or record.get("programme","")
+    result["source_url"] = page["url"]
+    result["primary_source_url"] = page["url"]
+    result["primary_source_name"] = official_name
+    result["primary_source_verified"] = True
+    result["primary_source_verified_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    result["primary_source_verification_method"] = "official-domain-and-announcement-content-match"
+    result["source_publication"] = official_name
+    result["record_type"] = "Primary source verified"
+    result["confidence"] = "Primary publisher page verified"
+    for key in ("feed_query","feed_region","discovery_method","discovery_source_url","discovery_source_name"):
+        result.pop(key,None)
+    return result
