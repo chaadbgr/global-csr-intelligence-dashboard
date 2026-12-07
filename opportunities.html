@@ -38,24 +38,24 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;display
 <main>
  <section class="hero">
   <div><span class="hero-tag">India-first · International access</span><h2>Funding, global bids and philanthropic opportunities for Indian NGOs.</h2><p>One monitored workspace for Indian CSR, international grants, UN and multilateral procurement, consortium participation, major philanthropic foundations and charity fundraising events.</p></div>
-  <div class="hero-side"><strong>How the automation works</strong><br>Hourly public-source discovery + official Grants.gov registry ingestion. Every lead retains its source and last-seen timestamp. Search-index leads are not promoted to verified open calls without primary-source and eligibility review.</div>
+  <div class="hero-side"><strong>How the automation works</strong><br>Private discovery and official-source verification + official Grants.gov registry ingestion. Only original publisher pages are displayed; aggregator links are never exposed. Source verification does not itself establish applicant eligibility.</div>
  </section>
- <div class="notice"><strong>Verification rule:</strong> An unverified lead is not an open grant. A global call is not marked eligible for an Indian NGO until the official notice confirms applicant geography and participation rules. Charity dinners and galas are events, not grants.</div>
+ <div class="notice"><strong>Verification rule:</strong> Only verified original publisher pages and official registry notices enter this feed. A verified source is not automatically an eligible grant: applicant geography and participation rules must still be checked.</div>
  <section class="kpis">
-  <div class="kpi"><div class="label">Tracked leads</div><div class="value" id="totalCount">—</div><div class="note">Discovery records</div></div>
-  <div class="kpi"><div class="label">India-focused</div><div class="value" id="indiaCount">—</div><div class="note">India CSR and NGO leads</div></div>
+  <div class="kpi"><div class="label">Verified opportunities</div><div class="value" id="totalCount">—</div><div class="note">Original-source records</div></div>
+  <div class="kpi"><div class="label">India-focused</div><div class="value" id="indiaCount">—</div><div class="note">India CSR and NGO opportunities</div></div>
   <div class="kpi"><div class="label">Global bids</div><div class="value" id="bidCount">—</div><div class="note">Lead / partner route to verify</div></div>
   <div class="kpi"><div class="label">Philanthropy</div><div class="value" id="philanthropyCount">—</div><div class="note">Major foundation leads</div></div>
   <div class="kpi"><div class="label">Verified India-eligible</div><div class="value" id="verifiedCount">0</div><div class="note">Only after primary-source review</div></div>
  </section>
  <section>
-  <div class="sectionhead"><h2>01 / Live opportunity discovery feed</h2><span class="tiny" id="feedSummary">Waiting for the first automated scan…</span></div>
+  <div class="sectionhead"><h2>01 / Live opportunity discovery feed</h2><span class="tiny" id="feedSummary">Waiting for verified original-source records…</span></div>
   <div class="filters">
    <input id="search" placeholder="Search funder, programme, theme, geography or keyword…">
    <select id="category"><option value="">All opportunity categories</option><option value="india_csr">India CSR &amp; institutional funding</option><option value="india_global_grant">Global grants for Indian NGOs</option><option value="global_grant">Other international grants</option><option value="global_bid">International bids &amp; consortium roles</option><option value="major_philanthropy">Major philanthropic foundations</option><option value="charity_event">Charity dinners &amp; fundraising galas</option></select>
    <select id="status"><option value="">All verification statuses</option><option value="potentially_open">Potentially open · verify source</option><option value="official_notice">Official registry notice · check eligibility</option><option value="needs_review">Unverified lead</option><option value="deadline_passed">Deadline may have passed</option><option value="forecast">Forecast / not yet open</option><option value="event_lead">Event lead · not a grant</option></select>
-   <select id="scope"><option value="">All geography / eligibility</option><option value="india">India-focused leads</option><option value="global">Global calls with Indian eligibility to verify</option></select>
-   <div class="wide"><input id="onlyIndiaEligible" type="checkbox"><label for="onlyIndiaEligible">Show only leads with India eligibility explicitly verified (this remains empty until primary-source verification)</label></div>
+   <select id="scope"><option value="">All geography / eligibility</option><option value="india">India-focused opportunities</option><option value="global">Global calls with Indian eligibility to verify</option></select>
+   <div class="wide"><input id="onlyIndiaEligible" type="checkbox"><label for="onlyIndiaEligible">Show only opportunities with India eligibility explicitly verified (this remains empty until primary-source verification)</label></div>
   </div>
   <div class="cards" id="opportunityCards"><div class="empty">Loading the opportunity snapshot…</div></div>
  </section>
