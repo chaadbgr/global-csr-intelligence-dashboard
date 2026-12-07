@@ -1334,6 +1334,17 @@ def main() -> int:
             try:
                 resolved = future.result()
                 if resolved:
+                    # Re-extract every public funding field from the verified
+                    # original publisher page, not from the discovery article.
+                    source_evidence = str(resolved.pop("primary_source_excerpt", "") or "")
+                    source_text = str(resolved.get("programme", "")) + " " + source_evidence
+                    resolved["theme"] = infer_theme(source_text)
+                    resolved["amount"] = extract_amount(source_text) or "Not disclosed"
+                    resolved["deadline"] = extract_deadline(source_text) or "Not disclosed"
+                    resolved["stage"] = infer_stage(source_text)
+                    resolved["country"] = infer_country(source_text)
+                    resolved["geography"] = resolved["country"] if resolved["country"] != "Not disclosed" else "Not disclosed"
+                    resolved["market_priority"] = "India-confirmed" if resolved["country"] == "India" else "Rest of world"
                     key = stable_key(resolved)
                     if key not in existing:
                         existing.add(key)
