@@ -1347,17 +1347,14 @@ def main() -> int:
                 resolver_stats["unresolved_or_deferred"] += 1
     discovered = resolved_records
 
-    # Add official federal grant registry records separately from CSR/public notices.
-    grants_gov_records, grants_gov_stats = fetch_grants_gov_opportunities(
-        existing_records_by_key, scan_seen_at_utc, scan_seen_at_ist
-    )
-    for item in grants_gov_records:
-        key = stable_key(item)
-        if key in existing:
-            continue
-        existing.add(key)
-        existing_records_by_key[key] = item
-        discovered.append(item)
+    # U.S. federal Grants.gov notices are excluded from this India-first NGO
+    # funding feed unless a separate foreign-eligibility verification workflow is built.
+    grants_gov_stats = {
+        "status": "excluded_from_public_ngo_funding_feed",
+        "records_added": 0,
+        "records_currently_retained": 0,
+        "tracked_records_total": len(records),
+    }
 
     # Do not publish a new "fresh" snapshot when most public discovery feeds failed.
     minimum_feeds_required = max(1, (len(FEEDS) + 1) // 2)
@@ -1384,7 +1381,7 @@ def main() -> int:
     peak_hourly_new_leads = max(
         previous_peak_hourly_new_leads,
         historical_peak_hourly_new_leads(all_records[:MAX_RECORDS]),
-        len(discovered),
+        resolver_stats["verified"],
     )
     data["automation"] = {
         "method": "Private discovery + primary-source-only publication",
@@ -1399,7 +1396,7 @@ def main() -> int:
         "official_grant_notices_in_dataset": grants_gov_stats["records_currently_retained"],
         "grants_gov": grants_gov_stats,
         "news_search_feeds_configured": len(FEEDS),
-        "official_grant_registry": "Grants.gov nonprofit / unrestricted eligibility API",
+        "foreign_federal_registry_policy": "Excluded unless foreign applicant eligibility is separately verified",
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "primary_source_resolution": resolver_stats,
@@ -1409,8 +1406,8 @@ def main() -> int:
              "new_items": item.get("new_items"), "error": bool(item.get("error"))}
             for item in feed_counts
         ],
-        "new_leads_added": len(discovered),
-        "last_scan_new_leads_added": len(discovered),
+        "new_leads_added": resolver_stats["verified"],
+        "last_scan_new_leads_added": resolver_stats["verified"],
         "peak_hourly_new_leads": peak_hourly_new_leads,
         "first_seen_tracking_enabled": True,
         "removed_legacy_us_federal_grant_records": removed_federal_grant_records,
@@ -1419,11 +1416,10 @@ def main() -> int:
         "verification_policy": "Only original official publisher pages verified against official domains and matching announcement content, plus official Grants.gov registry records, are published. Aggregator/search-index URLs are transient backend inputs only.",
     }
     data["data_note"] = (
-        "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. It also imports official U.S. federal Grant Notices from the unauthenticated Grants.gov REST API using nonprofit / unrestricted eligibility facets. U.S. IRS nonprofit categories are not equivalent to Indian NGO registrations; foreign applicants must verify eligibility in the complete notice. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
-        "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
-        "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Named countries and funders are extracted only when explicitly stated in the headline/snippet. "
-        "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
-        "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
+        "The hourly backend discovers funding notices and verifies candidate announcement pages against the original issuer's domain and content using Cloudflare Workers AI. Only confirmed original publisher pages are published. Search and aggregator references remain transient backend inputs. "
+        "U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. "
+        "Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. "
+        "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector."
     )
     data_tmp = DATA_FILE.with_suffix(DATA_FILE.suffix + ".tmp")
     data_tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
