@@ -1404,7 +1404,6 @@ def main() -> int:
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "primary_source_resolution": resolver_stats,
-        "primary_source_resolution": resolver_stats,
         "feed_errors_count": len(feed_errors),
         "feed_counts": [
             {"region": item.get("region"), "items_seen": item.get("items_seen"),
