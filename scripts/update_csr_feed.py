@@ -1118,14 +1118,14 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "feeds_configured": len(FEEDS),
             "feeds_succeeded": successful_feeds,
             "feed_errors_count": len(feed_errors),
-            "verification_policy": "Only original official publisher pages verified against official domains and announcement content, plus official Grants.gov registry records, are published. Aggregator/search-index references are transient backend inputs only.",
+            "verification_policy": "Only original official publisher pages verified against official domains and announcement content are published. Discovery intermediaries are transient backend inputs only.",
         },
         "counts": counts,
         "verified_open_india_eligible": 0,
         "opportunities": opportunities,
         "funders": directory.get("funders", []),
         "funder_directory_as_of": directory.get("as_of", today.isoformat()),
-        "data_note": "Only original official publisher pages and official registry records are displayed. Discovery intermediaries are excluded. Primary-source verification does not itself establish Indian NGO eligibility; check each notice's applicant rules, geography, FCRA and other statutory requirements.",
+        "data_note": "Only original official publisher pages are displayed. Discovery intermediaries are excluded. Primary-source verification does not itself establish Indian NGO eligibility; check each notice's applicant rules, geography, FCRA and other statutory requirements.",
     }
 
 
@@ -1393,10 +1393,7 @@ def main() -> int:
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
         "feeds_configured": len(FEEDS),
         "total_records_retained": len(data["records"]),
-        "official_grant_notices_in_dataset": grants_gov_stats["records_currently_retained"],
-        "grants_gov": grants_gov_stats,
         "news_search_feeds_configured": len(FEEDS),
-        "foreign_federal_registry_policy": "Excluded unless foreign applicant eligibility is separately verified",
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "primary_source_resolution": resolver_stats,
