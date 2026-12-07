@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from primary_source_resolver import resolve_primary_source
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data.json"
@@ -557,7 +558,7 @@ def refresh_existing_records(records: list[dict]) -> int:
     return updated
 
 def stable_key(record: dict) -> str:
-    url = (record.get("source_url") or "").strip()
+    url = (record.get("primary_source_url") or record.get("source_url") or "").strip()
     if url:
         return hashlib.sha256(url.encode("utf-8")).hexdigest()
     raw = "|".join([
@@ -1009,10 +1010,15 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
     opportunities = []
     seen = set()
     for record in records:
-        if not isinstance(record, dict) or record.get("record_type") not in ("Unverified lead", "Grant Notice"):
+        if not isinstance(record, dict) or record.get("record_type") != "Primary source verified":
             continue
         title = clean_text(str(record.get("programme", "")))
-        source_url = str(record.get("source_url", "")).strip()
+        source_url = str(record.get("primary_source_url") or record.get("source_url", "")).strip()
+        source_host = (urllib.parse.urlsplit(source_url).hostname or "").lower()
+        if not record.get("primary_source_verified"):
+            continue
+        if source_host in ("news.google.com", "news.googleusercontent.com", "fundsforngos.org", "www.fundsforngos.org", "csrbox.org", "www.csrbox.org"):
+            continue
         if not title or not source_url:
             continue
         category = opportunity_category(record)
@@ -1031,17 +1037,17 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
 
         stage = str(record.get("stage", "Unclear"))
         if category == "charity_event":
-            status_key, status_label = "event_lead", "Event lead · not a grant"
+            continue
         elif deadline_date and deadline_date < today:
-            status_key, status_label = "deadline_passed", "Deadline may have passed · verify"
+            status_key, status_label = "deadline_passed", "Official source verified · deadline passed"
         elif "Forecast" in stage:
-            status_key, status_label = "forecast", "Forecast · not yet open"
-        elif deadline_date and stage in ("Open RFP", "Open grant notice"):
-            status_key, status_label = "potentially_open", "Potentially open · source check required"
-        elif record.get("record_type") == "Grant Notice":
+            status_key, status_label = "forecast", "Official source verified · not yet open"
+        elif record.get("primary_source_verified"):
+            status_key, status_label = "potentially_open", "Official source verified · eligibility must be checked"
+        elif record.get("record_type") == "Official Grant Notice":
             status_key, status_label = "official_notice", "Official registry notice · foreign eligibility unconfirmed"
         else:
-            status_key, status_label = "needs_review", "Unverified lead · check original call"
+            status_key, status_label = "needs_review", "Primary source not verified"
 
         if category == "india_csr":
             india_relevance = "India-focused lead · applicant and project criteria still need checking"
@@ -1060,7 +1066,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             applicant_route = "Indian NGO lead-applicant or partner eligibility not yet confirmed"
 
         record_type = str(record.get("record_type", ""))
-        source_kind = "Official Grants.gov registry" if record_type == "Grant Notice" else "Public search-index discovery"
+        source_kind = "Official primary source"
         opportunities.append({
             "id": key[:16],
             "category": category,
@@ -1072,24 +1078,26 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "theme": str(record.get("theme", "Not classified")),
             "amount": str(record.get("amount", "Not disclosed")),
             "deadline": deadline if deadline else "Not disclosed",
-            "deadline_note": "Extracted from a headline/snippet; verify the original call" if deadline_date else "No clearly labelled deadline was extracted",
+            "deadline_note": "Deadline from official source metadata; reconfirm on the notice" if deadline_date else "No clearly labelled deadline was extracted",
             "stage": stage,
             "status_key": status_key,
             "status_label": status_label,
             "india_relevance": india_relevance,
             "applicant_route": applicant_route,
-            "eligibility_note": "Not verified from the primary source. Read the full call / tender and confirm Indian entity eligibility, project geography, FCRA and other statutory requirements.",
-            "verification_status": "Unverified discovery lead" if record_type == "Unverified lead" else "Official registry record; applicant eligibility not verified",
+            "eligibility_note": "Primary source is verified; applicant eligibility is not. Read the complete notice and confirm Indian entity eligibility, project geography, FCRA and other statutory requirements.",
+            "verification_status": "Primary source verified; applicant eligibility not verified" if record.get("primary_source_verified") else "Official registry record; applicant eligibility not verified",
+            "primary_source_verified": bool(record.get("primary_source_verified")),
+            "primary_source_name": str(record.get("primary_source_name") or record.get("funder") or "Official registry"),
+            "primary_source_url": source_url,
             "verified_open": False,
             "verified_eligible_in_india": False,
             "record_type": record_type,
             "source_kind": source_kind,
-            "source_publication": str(record.get("source_publication", "Not disclosed")),
+            "source_publication": str(record.get("primary_source_name") or record.get("funder") or "Official registry"),
             "source_url": source_url,
             "publication_date": str(record.get("publication_date", "Not disclosed")),
             "last_checked_at_utc": scan_seen_at_utc,
             "last_checked_at_ist": scan_seen_at_ist,
-            "discovery_query": str(record.get("feed_query", "")),
         })
 
     opportunities.sort(key=lambda item: (item.get("publication_date", ""), item.get("title", "")), reverse=True)
@@ -1109,15 +1117,15 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "frequency": "Hourly best-effort GitHub Actions schedule",
             "feeds_configured": len(FEEDS),
             "feeds_succeeded": successful_feeds,
-            "feed_errors": feed_errors,
-            "verification_policy": "RSS/search-index items are leads only. No record is marked open or Indian-eligible until the primary notice and eligibility are independently verified.",
+            "feed_errors_count": len(feed_errors),
+            "verification_policy": "Only original official publisher pages verified against official domains and announcement content are published. Discovery intermediaries are transient backend inputs only.",
         },
         "counts": counts,
         "verified_open_india_eligible": 0,
         "opportunities": opportunities,
         "funders": directory.get("funders", []),
         "funder_directory_as_of": directory.get("as_of", today.isoformat()),
-        "data_note": "Automated discovery is not automatic eligibility approval. Charity events are not grants; supplier tenders, grants and consortium opportunities are distinct routes.",
+        "data_note": "Only original official publisher pages are displayed. Discovery intermediaries are excluded. Primary-source verification does not itself establish Indian NGO eligibility; check each notice's applicant rules, geography, FCRA and other statutory requirements.",
     }
 
 
@@ -1148,6 +1156,27 @@ def main() -> int:
     records = data.get("records", [])
     if not isinstance(records, list):
         raise ValueError("data.json 'records' must be an array")
+
+    # Old aggregator/search-index entries are transient resolver inputs only.
+    historical_candidates = [
+        r for r in records
+        if isinstance(r, dict) and r.get("record_type") == "Unverified lead"
+    ]
+
+    def is_public_primary_record(record):
+        if not isinstance(record, dict):
+            return False
+        url = str(record.get("primary_source_url") or record.get("source_url") or "").strip()
+        host = (urllib.parse.urlsplit(url).hostname or "").lower()
+        if record.get("primary_source_verified") and url.startswith("https://") and host not in (
+            "news.google.com", "news.googleusercontent.com", "fundsforngos.org",
+            "www.fundsforngos.org", "csrbox.org", "www.csrbox.org",
+        ):
+            return True
+        return False
+
+    # data.json is a public artifact: retain only original official sources.
+    records = [r for r in records if is_public_primary_record(r)]
 
     # Expire old search-index leads so obsolete calls do not accumulate indefinitely.
     # Curated/source-verified records are preserved; historical statistical data is handled separately.
@@ -1183,7 +1212,7 @@ def main() -> int:
             if published_at and published_at < stale_cutoff:
                 expired_public_leads += 1
                 continue
-        if record.get("record_type") == "Grant Notice":
+        if record.get("record_type") == "Official Grant Notice":
             deadline = parse_grants_gov_date(str(record.get("deadline", "")))
             if deadline:
                 try:
@@ -1271,17 +1300,72 @@ def main() -> int:
             })
     feed_counts = completed
 
-    # Add official federal grant registry records separately from CSR/public notices.
-    grants_gov_records, grants_gov_stats = fetch_grants_gov_opportunities(
-        existing_records_by_key, scan_seen_at_utc, scan_seen_at_ist
-    )
-    for item in grants_gov_records:
-        key = stable_key(item)
-        if key in existing:
-            continue
-        existing.add(key)
-        existing_records_by_key[key] = item
-        discovered.append(item)
+    # Resolve each discovery article to the exact official publisher page.
+    # Unresolved items are discarded and never written to public JSON.
+    directory_path = ROOT / "funder_directory.json"
+    try:
+        resolver_directory = json.loads(directory_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        resolver_directory = {"funders": []}
+
+    raw_candidates = historical_candidates + discovered
+    unique_candidates = []
+    candidate_keys = set()
+    for candidate in raw_candidates:
+        candidate_key = stable_key(candidate)
+        if candidate_key not in candidate_keys:
+            candidate_keys.add(candidate_key)
+            unique_candidates.append(candidate)
+
+    resolution_limit = 1
+    resolver_stats = {
+        "candidates": len(unique_candidates),
+        "attempted": min(len(unique_candidates), resolution_limit),
+        "verified": 0,
+        "unresolved_or_deferred": max(0, len(unique_candidates) - resolution_limit),
+    }
+    resolved_records = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as resolver_pool:
+        futures = [
+            resolver_pool.submit(resolve_primary_source, item, resolver_directory)
+            for item in unique_candidates[:resolution_limit]
+        ]
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                resolved = future.result()
+                if resolved:
+                    # Re-extract every public funding field from the verified
+                    # original publisher page, not from the discovery article.
+                    source_evidence = str(resolved.pop("primary_source_excerpt", "") or "")
+                    source_text = str(resolved.get("programme", "")) + " " + source_evidence
+                    resolved["theme"] = infer_theme(source_text)
+                    resolved["amount"] = extract_amount(source_text) or "Not disclosed"
+                    resolved["deadline"] = extract_deadline(source_text) or "Not disclosed"
+                    resolved["stage"] = infer_stage(source_text)
+                    resolved["country"] = infer_country(source_text)
+                    resolved["geography"] = resolved["country"] if resolved["country"] != "Not disclosed" else "Not disclosed"
+                    resolved["market_priority"] = "India-confirmed" if resolved["country"] == "India" else "Rest of world"
+                    key = stable_key(resolved)
+                    if key not in existing:
+                        existing.add(key)
+                        existing_records_by_key[key] = resolved
+                        resolved_records.append(resolved)
+                    resolver_stats["verified"] += 1
+                else:
+                    resolver_stats["unresolved_or_deferred"] += 1
+            except Exception as exc:
+                feed_errors.append("Primary-source resolver: " + type(exc).__name__ + ": " + str(exc)[:160])
+                resolver_stats["unresolved_or_deferred"] += 1
+    discovered = resolved_records
+
+    # U.S. federal Grants.gov notices are excluded from this India-first NGO
+    # funding feed unless a separate foreign-eligibility verification workflow is built.
+    grants_gov_stats = {
+        "status": "excluded_from_public_ngo_funding_feed",
+        "records_added": 0,
+        "records_currently_retained": 0,
+        "tracked_records_total": len(records),
+    }
 
     # Do not publish a new "fresh" snapshot when most public discovery feeds failed.
     minimum_feeds_required = max(1, (len(FEEDS) + 1) // 2)
@@ -1292,8 +1376,8 @@ def main() -> int:
         )
 
     # Keep the newest discoveries while preserving the hand-curated starter snapshot.
-    all_records = records + discovered
-    all_records.sort(key=lambda r: r.get("publication_date", ""), reverse=True)
+    all_records = [r for r in (records + discovered) if is_public_primary_record(r)]
+    all_records.sort(key=lambda r: r.get("primary_source_verified_at") or r.get("publication_date", ""), reverse=True)
     data["records"] = all_records[:MAX_RECORDS]
     grants_gov_stats["records_currently_retained"] = sum(
         1 for r in data["records"] if isinstance(r, dict) and r.get("discovery_method") == "Official Grants.gov REST API"
@@ -1308,10 +1392,10 @@ def main() -> int:
     peak_hourly_new_leads = max(
         previous_peak_hourly_new_leads,
         historical_peak_hourly_new_leads(all_records[:MAX_RECORDS]),
-        len(discovered),
+        resolver_stats["verified"],
     )
     data["automation"] = {
-        "method": "Expanded global public search index with official-source targeting",
+        "method": "Private discovery + primary-source-only publication",
         "minimum_feeds_required_for_publish": minimum_feeds_required,
         "stale_unverified_leads_pruned": expired_public_leads,
         "expired_grant_notices_pruned": expired_grant_notices,
@@ -1320,29 +1404,30 @@ def main() -> int:
         "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
         "feeds_configured": len(FEEDS),
         "total_records_retained": len(data["records"]),
-        "official_grant_notices_in_dataset": grants_gov_stats["records_currently_retained"],
-        "grants_gov": grants_gov_stats,
         "news_search_feeds_configured": len(FEEDS),
-        "official_grant_registry": "Grants.gov nonprofit / unrestricted eligibility API",
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
-        "feed_errors": feed_errors,
-        "feed_counts": feed_counts,
-        "new_leads_added": len(discovered),
-        "last_scan_new_leads_added": len(discovered),
+        "primary_source_resolution": resolver_stats,
+        "feed_errors_count": len(feed_errors),
+        "feed_counts": [
+            {"region": item.get("region"), "items_seen": item.get("items_seen"),
+             "new_items": item.get("new_items"), "error": bool(item.get("error"))}
+            for item in feed_counts
+        ],
+        "new_leads_added": resolver_stats["verified"],
+        "last_scan_new_leads_added": resolver_stats["verified"],
         "peak_hourly_new_leads": peak_hourly_new_leads,
         "first_seen_tracking_enabled": True,
         "removed_legacy_us_federal_grant_records": removed_federal_grant_records,
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
         "existing_records_reclassified": reclassified_existing_records,
-        "verification_policy": "Public search-index results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
+        "verification_policy": "Only original official publisher pages verified against official domains and matching announcement content, plus official Grants.gov registry records, are published. Aggregator/search-index URLs are transient backend inputs only.",
     }
     data["data_note"] = (
-        "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. It also imports official U.S. federal Grant Notices from the unauthenticated Grants.gov REST API using nonprofit / unrestricted eligibility facets. U.S. IRS nonprofit categories are not equivalent to Indian NGO registrations; foreign applicants must verify eligibility in the complete notice. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
-        "Confirm each item on the funder/company/NGO/government primary source before relying on it. "
-        "Amounts, recipients, locations and funding stages are not inferred when absent or ambiguous. Named countries and funders are extracted only when explicitly stated in the headline/snippet. "
-        "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector. "
-        "Country and thematic statistical source pages are checked separately each hour; their reported figures change only when publishers release new data."
+        "The hourly backend discovers funding notices and verifies candidate announcement pages against the original issuer's domain and content using Cloudflare Workers AI. Only confirmed original publisher pages are published. Search and aggregator references remain transient backend inputs. "
+        "U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. "
+        "Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. "
+        "Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector."
     )
     data_tmp = DATA_FILE.with_suffix(DATA_FILE.suffix + ".tmp")
     data_tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
