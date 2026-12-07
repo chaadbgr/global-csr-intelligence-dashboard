@@ -188,12 +188,12 @@ def resolve_primary_source(record,directory):
         funder_domain_match = bool(funder_compact and len(funder_compact) >= 5 and funder_compact in host_compact)
         # When the directory cannot identify the funder's domain, only follow
         # explicit official/application/notice links for AI review.
-        if known_official or funder_domain_match or (not domains and action_words.search(anchor or "")):
+        if known_official or funder_domain_match or (not domains and (action_words.search(anchor or "") or len((anchor or "").strip()) > 4)):
             candidates.append(url)
             candidate_anchors[url] = anchor
     verified_candidates = []
     seen = set()
-    for url in candidates[:20]:
+    for url in candidates[:8]:
         url = urllib.parse.urldefrag(url)[0]
         if url in seen: continue
         seen.add(url)
