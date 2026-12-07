@@ -1010,13 +1010,12 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
     opportunities = []
     seen = set()
     for record in records:
-        if not isinstance(record, dict) or record.get("record_type") not in ("Primary source verified", "Official Grant Notice"):
+        if not isinstance(record, dict) or record.get("record_type") != "Primary source verified":
             continue
         title = clean_text(str(record.get("programme", "")))
         source_url = str(record.get("primary_source_url") or record.get("source_url", "")).strip()
         source_host = (urllib.parse.urlsplit(source_url).hostname or "").lower()
-        is_registry_source = record.get("record_type") == "Official Grant Notice" and source_host in ("grants.gov", "www.grants.gov")
-        if not record.get("primary_source_verified") and not is_registry_source:
+        if not record.get("primary_source_verified"):
             continue
         if source_host in ("news.google.com", "news.googleusercontent.com", "fundsforngos.org", "www.fundsforngos.org", "csrbox.org", "www.csrbox.org"):
             continue
@@ -1067,7 +1066,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             applicant_route = "Indian NGO lead-applicant or partner eligibility not yet confirmed"
 
         record_type = str(record.get("record_type", ""))
-        source_kind = "Official Grants.gov registry" if record_type == "Official Grant Notice" else "Official primary source"
+        source_kind = "Official primary source"
         opportunities.append({
             "id": key[:16],
             "category": category,
@@ -1087,7 +1086,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "applicant_route": applicant_route,
             "eligibility_note": "Primary source is verified; applicant eligibility is not. Read the complete notice and confirm Indian entity eligibility, project geography, FCRA and other statutory requirements.",
             "verification_status": "Primary source verified; applicant eligibility not verified" if record.get("primary_source_verified") else "Official registry record; applicant eligibility not verified",
-            "primary_source_verified": bool(record.get("primary_source_verified") or record_type == "Official Grant Notice"),
+            "primary_source_verified": bool(record.get("primary_source_verified")),
             "primary_source_name": str(record.get("primary_source_name") or record.get("funder") or "Official registry"),
             "primary_source_url": source_url,
             "verified_open": False,
@@ -1174,7 +1173,7 @@ def main() -> int:
             "www.fundsforngos.org", "csrbox.org", "www.csrbox.org",
         ):
             return True
-        return record.get("record_type") == "Official Grant Notice" and host in ("grants.gov", "www.grants.gov")
+        return False
 
     # data.json is a public artifact: retain only original official sources.
     records = [r for r in records if is_public_primary_record(r)]
