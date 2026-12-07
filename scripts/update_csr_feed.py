@@ -1088,17 +1088,19 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "india_relevance": india_relevance,
             "applicant_route": applicant_route,
             "eligibility_note": "Not verified from the primary source. Read the full call / tender and confirm Indian entity eligibility, project geography, FCRA and other statutory requirements.",
-            "verification_status": "Unverified discovery lead" if record_type == "Unverified lead" else "Official registry record; applicant eligibility not verified",
+            "verification_status": "Primary source verified; applicant eligibility not verified" if record.get("primary_source_verified") else "Official registry record; applicant eligibility not verified",
+            "primary_source_verified": bool(record.get("primary_source_verified") or record_type == "Grant Notice"),
+            "primary_source_name": str(record.get("primary_source_name") or record.get("funder") or "Official registry"),
+            "primary_source_url": source_url,
             "verified_open": False,
             "verified_eligible_in_india": False,
             "record_type": record_type,
             "source_kind": source_kind,
-            "source_publication": str(record.get("source_publication", "Not disclosed")),
+            "source_publication": str(record.get("primary_source_name") or record.get("funder") or "Official registry"),
             "source_url": source_url,
             "publication_date": str(record.get("publication_date", "Not disclosed")),
             "last_checked_at_utc": scan_seen_at_utc,
             "last_checked_at_ist": scan_seen_at_ist,
-            "discovery_query": str(record.get("feed_query", "")),
         })
 
     opportunities.sort(key=lambda item: (item.get("publication_date", ""), item.get("title", "")), reverse=True)
