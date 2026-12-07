@@ -1039,18 +1039,16 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
         stage = str(record.get("stage", "Unclear"))
         if category == "charity_event":
             continue
+        elif deadline_date and deadline_date < today:
+            status_key, status_label = "deadline_passed", "Official source verified · deadline passed"
+        elif "Forecast" in stage:
+            status_key, status_label = "forecast", "Official source verified · not yet open"
         elif record.get("primary_source_verified"):
             status_key, status_label = "potentially_open", "Official source verified · eligibility must be checked"
-        elif deadline_date and deadline_date < today:
-            status_key, status_label = "deadline_passed", "Deadline may have passed · verify"
-        elif "Forecast" in stage:
-            status_key, status_label = "forecast", "Forecast · not yet open"
-        elif deadline_date and stage in ("Open RFP", "Open grant notice"):
-            status_key, status_label = "potentially_open", "Potentially open · source check required"
         elif record.get("record_type") == "Official Grant Notice":
             status_key, status_label = "official_notice", "Official registry notice · foreign eligibility unconfirmed"
         else:
-            status_key, status_label = "needs_review", "Unverified lead · check original call"
+            status_key, status_label = "needs_review", "Primary source not verified"
 
         if category == "india_csr":
             india_relevance = "India-focused lead · applicant and project criteria still need checking"
