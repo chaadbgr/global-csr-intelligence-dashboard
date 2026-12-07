@@ -814,7 +814,7 @@ $("file").addEventListener("change",async e=>{
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}tick();setInterval(tick,1000);render();
 $("updated").textContent="Loading latest funding data · showing saved RFP snapshot";
 const dataUrl=new URL("data.json",window.location.href);
-fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error("The latest data file is empty or invalid");records=payload.records.filter(isPrimarySourceVerified);window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved RFP snapshot · latest feed unavailable ("+err.message+")";});
+fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records))throw new Error("The latest data file is invalid");records=payload.records.filter(isPrimarySourceVerified);window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved RFP snapshot · latest feed unavailable ("+err.message+")";});
 
 
 
