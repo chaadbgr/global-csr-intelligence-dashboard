@@ -29,7 +29,7 @@ class PrimarySourceResolverTests(unittest.TestCase):
         parser.feed('<html><head><title>Official Call</title><link rel="canonical" href="/notice"></head><body><a href="/apply">Apply</a><p>Original notice text</p></body></html>')
         self.assertEqual("Official Call", " ".join(parser.title_parts))
         self.assertEqual("/notice", parser.canonical)
-        self.assertIn(("/apply", ""), parser.links)
+        self.assertIn(("/apply", "Apply"), parser.links)
         self.assertIn("Original notice text", " ".join(parser.text))
 
 if __name__ == "__main__":
