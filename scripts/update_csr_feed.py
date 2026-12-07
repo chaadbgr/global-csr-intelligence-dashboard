@@ -1303,6 +1303,53 @@ def main() -> int:
             })
     feed_counts = completed
 
+    # Resolve each discovery article to the exact official publisher page.
+    # Unresolved items are discarded and never written to public JSON.
+    directory_path = ROOT / "funder_directory.json"
+    try:
+        resolver_directory = json.loads(directory_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        resolver_directory = {"funders": []}
+
+    raw_candidates = historical_candidates + discovered
+    unique_candidates = []
+    candidate_keys = set()
+    for candidate in raw_candidates:
+        candidate_key = stable_key(candidate)
+        if candidate_key not in candidate_keys:
+            candidate_keys.add(candidate_key)
+            unique_candidates.append(candidate)
+
+    resolution_limit = 25
+    resolver_stats = {
+        "candidates": len(unique_candidates),
+        "attempted": min(len(unique_candidates), resolution_limit),
+        "verified": 0,
+        "unresolved_or_deferred": max(0, len(unique_candidates) - resolution_limit),
+    }
+    resolved_records = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as resolver_pool:
+        futures = [
+            resolver_pool.submit(resolve_primary_source, item, resolver_directory)
+            for item in unique_candidates[:resolution_limit]
+        ]
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                resolved = future.result()
+                if resolved:
+                    key = stable_key(resolved)
+                    if key not in existing:
+                        existing.add(key)
+                        existing_records_by_key[key] = resolved
+                        resolved_records.append(resolved)
+                    resolver_stats["verified"] += 1
+                else:
+                    resolver_stats["unresolved_or_deferred"] += 1
+            except Exception as exc:
+                feed_errors.append("Primary-source resolver: " + type(exc).__name__ + ": " + str(exc)[:160])
+                resolver_stats["unresolved_or_deferred"] += 1
+    discovered = resolved_records
+
     # Add official federal grant registry records separately from CSR/public notices.
     grants_gov_records, grants_gov_stats = fetch_grants_gov_opportunities(
         existing_records_by_key, scan_seen_at_utc, scan_seen_at_ist
