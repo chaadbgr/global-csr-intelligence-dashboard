@@ -721,6 +721,7 @@ function stageForDisplay(r){
 
 function recordTag(r){
  if(isDemo(r))return '<span class="tag demo">DEMO</span>';
+ if(isPrimarySourceVerified(r))return '<span class="tag verified">OFFICIAL SOURCE VERIFIED</span>';
  if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
  if(noticeClass(r)==="Grant Notice")return '<span class="tag verified">OFFICIAL GRANT NOTICE · CHECK NOFO ELIGIBILITY</span>';
  if(marketRank(r)===1)return '<span class="tag pending">INDIA-FOCUSED SEARCH · GEOGRAPHY TO VERIFY</span>';
