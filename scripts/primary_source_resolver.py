@@ -55,7 +55,7 @@ def _is_aggregator(url):
     h = _host(url)
     return any(h == x or h.endswith("." + x) for x in AGGREGATOR_HOSTS)
 
-def _fetch(url):
+def _fetch(url, allow_aggregator=False):
     p = urllib.parse.urlsplit(url)
     if p.scheme not in ("http","https") or not p.hostname or p.username or p.password: return None
     req = urllib.request.Request(url, headers={"User-Agent":USER_AGENT,"Accept":"text/html,application/xhtml+xml,*/*;q=0.5"})
@@ -64,7 +64,7 @@ def _fetch(url):
             final = res.geturl()
             ctype = (res.headers.get("Content-Type") or "").lower()
             body = res.read(MAX_PAGE_BYTES)
-        if _is_aggregator(final): return None
+        if _is_aggregator(final) and not allow_aggregator: return None
         if "html" not in ctype and not body.lstrip().startswith((b"<!DOCTYPE",b"<html",b"<HTML")): return None
         parser = PageParser()
         parser.feed(body.decode("utf-8",errors="replace"))
@@ -105,15 +105,25 @@ def resolve_primary_source(record,directory):
     """Return a record only after official-domain and page-content checks pass."""
     discovery_url = str(record.get("source_url") or "").strip()
     domains,official_name = _directory_domains(record,directory)
-    if not discovery_url or not domains: return None
+    if not discovery_url: return None
     article_url = discovery_url
     if "news.google.com/rss/articles/" in discovery_url:
         req = urllib.request.Request(discovery_url,headers={"User-Agent":USER_AGENT})
         try:
             with urllib.request.urlopen(req,timeout=TIMEOUT) as res: article_url = res.geturl()
         except Exception: return None
-    article = _fetch(article_url)
+    article = _fetch(article_url, allow_aggregator=True)
     if not article: return None
+    if not domains:
+        compact_funder = re.sub(r"[^a-z0-9]", "", str(record.get("funder") or "").lower())
+        if len(compact_funder) >= 5:
+            for href, anchor in article["links"]:
+                linked = urllib.parse.urljoin(article["final_url"], html.unescape(href))
+                host = _host(linked)
+                compact_host = re.sub(r"[^a-z0-9]", "", host)
+                if host and not _is_aggregator(linked) and compact_funder in compact_host:
+                    domains.add(host[4:] if host.startswith("www.") else host)
+    if not domains: return None
     candidates = []
     if any(_domain_matches(_host(article["url"]),d) for d in domains): candidates.append(article["url"])
     for href,anchor in article["links"]:
