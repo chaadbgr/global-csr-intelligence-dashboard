@@ -159,13 +159,26 @@ def resolve_primary_source(record,directory):
                 compact_host = re.sub(r"[^a-z0-9]", "", host)
                 if host and not _is_aggregator(linked) and compact_funder in compact_host:
                     domains.add(host[4:] if host.startswith("www.") else host)
-    if not domains: return None
     candidates = []
-    if any(_domain_matches(_host(article["url"]),d) for d in domains): candidates.append(article["url"])
+    candidate_anchors = {}
+    if any(_domain_matches(_host(article["url"]),d) for d in domains):
+        candidates.append(article["url"])
+    action_words = re.compile(r"official|original|apply|application|notice|call|rfp|eoi|download|programme|program",re.I)
+    blocked_hosts = {"facebook.com","linkedin.com","instagram.com","youtube.com","x.com","twitter.com","bit.ly","tinyurl.com","forms.gle","drive.google.com","docs.google.com"}
     for href,anchor in article["links"]:
         url = urllib.parse.urljoin(article["final_url"],html.unescape(href))
-        if not _is_aggregator(url) and any(_domain_matches(_host(url),d) for d in domains):
+        host = _host(url)
+        if not host or _is_aggregator(url) or any(host == h or host.endswith("."+h) for h in blocked_hosts):
+            continue
+        known_official = any(_domain_matches(host,d) for d in domains)
+        funder_compact = re.sub(r"[^a-z0-9]", "", str(record.get("funder") or "").lower())
+        host_compact = re.sub(r"[^a-z0-9]", "", host)
+        funder_domain_match = bool(funder_compact and len(funder_compact) >= 5 and funder_compact in host_compact)
+        # When the directory cannot identify the funder's domain, only follow
+        # explicit official/application/notice links for AI review.
+        if known_official or funder_domain_match or (not domains and action_words.search(anchor or "")):
             candidates.append(url)
+            candidate_anchors[url] = anchor
     verified_candidates = []
     seen = set()
     for url in candidates[:20]:
@@ -173,7 +186,10 @@ def resolve_primary_source(record,directory):
         if url in seen: continue
         seen.add(url)
         page = _fetch(url)
-        if not page or not any(_domain_matches(_host(page["url"]),d) for d in domains): continue
+        if not page: continue
+        page_host = _host(page["url"])
+        known_domain = any(_domain_matches(page_host,d) for d in domains)
+        if domains and not known_domain: continue
         score,common = _similarity(record.get("programme",""),page["title"]+" "+page["text"][:12000])
         if common < 2 or score < 0.30: continue
         fs,fc = _similarity(official_name,page["title"]+" "+page["text"][:12000])
@@ -187,6 +203,12 @@ def resolve_primary_source(record,directory):
     if not ai_result: return None
     page = next((x for x in verified_candidates if x["url"] == ai_result.get("source_url")),None)
     if not page: return None
+    if not any(_domain_matches(_host(page["url"]),d) for d in domains):
+        source_name = str(ai_result.get("source_name") or "")
+        compact_name = re.sub(r"[^a-z0-9]", "", source_name.lower())
+        compact_host = re.sub(r"[^a-z0-9]", "", _host(page["url"]))
+        if not compact_name or len(compact_name) < 5 or compact_name not in compact_host:
+            return None
     result = dict(record)
     result["programme"] = page["title"] or record.get("programme","")
     result["source_url"] = page["url"]
