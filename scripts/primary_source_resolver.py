@@ -127,7 +127,11 @@ def _ai_verify(record,candidates):
             result = __import__("json").loads(response.read(200000).decode("utf-8"))
         if result.get("verified") is True and result.get("confidence") == "High":
             chosen = result.get("source_url")
-            if any(x["url"] == chosen for x in candidates):
+            def comparable(value):
+                p = urllib.parse.urlsplit(str(value or ""))
+                return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path or "/", p.query, ""))
+            if any(comparable(x["url"]) == comparable(chosen) for x in candidates):
+                result["source_url"] = next(x["url"] for x in candidates if comparable(x["url"]) == comparable(chosen))
                 return result
     except Exception:
         return None
