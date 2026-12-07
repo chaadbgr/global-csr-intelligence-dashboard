@@ -558,7 +558,7 @@ def refresh_existing_records(records: list[dict]) -> int:
     return updated
 
 def stable_key(record: dict) -> str:
-    url = (record.get("source_url") or "").strip()
+    url = (record.get("primary_source_url") or record.get("source_url") or "").strip()
     if url:
         return hashlib.sha256(url.encode("utf-8")).hexdigest()
     raw = "|".join([
