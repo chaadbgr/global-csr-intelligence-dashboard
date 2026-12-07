@@ -1,0 +1,70 @@
+name: Validate primary-source-only funding feed
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "cloudflare/ai-platform/src/**"
+      - "index.html"
+      - "opportunities.html"
+      - "opportunities.js"
+      - "data.json"
+      - "opportunities.json"
+      - ".github/workflows/primary-source-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Python syntax and resolver tests
+        run: |
+          python3 -m py_compile scripts/update_csr_feed.py scripts/primary_source_resolver.py
+          python3 -m unittest scripts/test_primary_source_resolver.py
+      - name: JavaScript syntax
+        run: |
+          node --check opportunities.js
+          cp cloudflare/ai-platform/src/index.js /tmp/primary-source-worker.mjs
+          node --check /tmp/primary-source-worker.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", source, re.S)
+          if not match:
+              raise SystemExit("Dashboard inline script not found")
+          Path("/tmp/dashboard-inline.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/dashboard-inline.js
+      - name: Public feed privacy and source checks
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          blocked = ("news.google.com", "news.googleusercontent.com", "fundsforngos.org", "csrbox.org", "indiacsr.in", "ngobox.org")
+          def host(url):
+              m = re.match(r"https?://([^/:?#]+)", str(url or ""), re.I)
+              return m.group(1).lower() if m else ""
+          data = json.loads(Path("data.json").read_text(encoding="utf-8"))
+          radar = json.loads(Path("opportunities.json").read_text(encoding="utf-8"))
+          for row in data.get("records", []):
+              url = row.get("primary_source_url") or row.get("source_url")
+              if row.get("primary_source_verified") is not True or not str(url).startswith("https://"):
+                  raise SystemExit("Public data.json contains a non-verified record")
+              h = host(url)
+              if any(h == x or h.endswith("." + x) for x in blocked):
+                  raise SystemExit("Public data.json exposes a discovery intermediary URL")
+          for row in radar.get("opportunities", []):
+              if row.get("primary_source_verified") is not True:
+                  raise SystemExit("Opportunity Radar contains a non-verified record")
+              h = host(row.get("primary_source_url") or row.get("source_url"))
+              if any(h == x or h.endswith("." + x) for x in blocked):
+                  raise SystemExit("Opportunity Radar exposes a discovery intermediary URL")
+          html = Path("index.html").read_text(encoding="utf-8")
+          if "news.google.com/rss/articles/" in html:
+              raise SystemExit("Dashboard HTML still contains aggregator fallback URLs")
+          PY
