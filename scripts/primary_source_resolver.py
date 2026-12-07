@@ -152,6 +152,12 @@ def resolve_primary_source(record,directory):
     if not article: return None
     if not domains:
         compact_funder = re.sub(r"[^a-z0-9]", "", str(record.get("funder") or "").lower())
+        article_host = _host(article["url"])
+        compact_article_host = re.sub(r"[^a-z0-9]", "", article_host)
+        if len(compact_funder) >= 5 and compact_funder in compact_article_host:
+            domains.add(article_host[4:] if article_host.startswith("www.") else article_host)
+    if not domains:
+        compact_funder = re.sub(r"[^a-z0-9]", "", str(record.get("funder") or "").lower())
         if len(compact_funder) >= 5:
             for href, anchor in article["links"]:
                 linked = urllib.parse.urljoin(article["final_url"], html.unescape(href))
