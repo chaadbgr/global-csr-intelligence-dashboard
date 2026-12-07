@@ -1317,7 +1317,7 @@ def main() -> int:
             candidate_keys.add(candidate_key)
             unique_candidates.append(candidate)
 
-    resolution_limit = 25
+    resolution_limit = 1
     resolver_stats = {
         "candidates": len(unique_candidates),
         "attempted": min(len(unique_candidates), resolution_limit),
