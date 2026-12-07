@@ -1118,8 +1118,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "frequency": "Hourly best-effort GitHub Actions schedule",
             "feeds_configured": len(FEEDS),
             "feeds_succeeded": successful_feeds,
-        "primary_source_resolution": resolver_stats,
-            "feed_errors": feed_errors,
+            "feed_errors_count": len(feed_errors),
             "verification_policy": "Only original official publisher pages verified against official domains and announcement content, plus official Grants.gov registry records, are published. Aggregator/search-index references are transient backend inputs only.",
         },
         "counts": counts,
@@ -1405,8 +1404,13 @@ def main() -> int:
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "primary_source_resolution": resolver_stats,
-        "feed_errors": feed_errors,
-        "feed_counts": feed_counts,
+        "primary_source_resolution": resolver_stats,
+        "feed_errors_count": len(feed_errors),
+        "feed_counts": [
+            {"region": item.get("region"), "items_seen": item.get("items_seen"),
+             "new_items": item.get("new_items"), "error": bool(item.get("error"))}
+            for item in feed_counts
+        ],
         "new_leads_added": len(discovered),
         "last_scan_new_leads_added": len(discovered),
         "peak_hourly_new_leads": peak_hourly_new_leads,
