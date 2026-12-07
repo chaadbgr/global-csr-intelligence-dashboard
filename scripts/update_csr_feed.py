@@ -1010,10 +1010,16 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
     opportunities = []
     seen = set()
     for record in records:
-        if not isinstance(record, dict) or record.get("record_type") not in ("Unverified lead", "Grant Notice"):
+        if not isinstance(record, dict) or record.get("record_type") not in ("Primary source verified", "Grant Notice"):
             continue
         title = clean_text(str(record.get("programme", "")))
-        source_url = str(record.get("source_url", "")).strip()
+        source_url = str(record.get("primary_source_url") or record.get("source_url", "")).strip()
+        source_host = (urllib.parse.urlsplit(source_url).hostname or "").lower()
+        is_registry_source = record.get("record_type") == "Grant Notice" and source_host in ("grants.gov", "www.grants.gov")
+        if not record.get("primary_source_verified") and not is_registry_source:
+            continue
+        if source_host in ("news.google.com", "news.googleusercontent.com", "fundsforngos.org", "www.fundsforngos.org", "csrbox.org", "www.csrbox.org"):
+            continue
         if not title or not source_url:
             continue
         category = opportunity_category(record)
@@ -1032,7 +1038,9 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
 
         stage = str(record.get("stage", "Unclear"))
         if category == "charity_event":
-            status_key, status_label = "event_lead", "Event lead · not a grant"
+            continue
+        elif record.get("primary_source_verified"):
+            status_key, status_label = "potentially_open", "Official source verified · eligibility must be checked"
         elif deadline_date and deadline_date < today:
             status_key, status_label = "deadline_passed", "Deadline may have passed · verify"
         elif "Forecast" in stage:
@@ -1061,7 +1069,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             applicant_route = "Indian NGO lead-applicant or partner eligibility not yet confirmed"
 
         record_type = str(record.get("record_type", ""))
-        source_kind = "Official Grants.gov registry" if record_type == "Grant Notice" else "Public search-index discovery"
+        source_kind = "Official Grants.gov registry" if record_type == "Grant Notice" else "Official primary source"
         opportunities.append({
             "id": key[:16],
             "category": category,
