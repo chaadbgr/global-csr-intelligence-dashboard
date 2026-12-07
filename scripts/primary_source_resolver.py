@@ -112,8 +112,8 @@ def _ai_verify(record,candidates):
         "description": record.get("purpose",""),
         "discovery_published_at": record.get("publication_date",""),
         "candidates": [
-            {"url":x["url"],"title":x["title"],"excerpt":x["text"][:6500]}
-            for x in candidates[:8]
+            {"url":x["url"],"title":x["title"],"excerpt":x["text"][:3500]}
+            for x in candidates[:4]
         ],
     }
     req = urllib.request.Request(
