@@ -27,11 +27,14 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links, self.text, self.title_parts, self.meta = [], [], [], {}
         self.canonical, self.in_title, self.skip = "", False, 0
+        self.active_link = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script","style","noscript","svg"): self.skip += 1
         if tag == "title": self.in_title = True
-        if tag == "a" and a.get("href"): self.links.append((a["href"], a.get("title","")))
+        if tag == "a" and a.get("href"):
+            self.links.append((a["href"], a.get("title","")))
+            self.active_link = len(self.links) - 1
         if tag == "meta":
             k = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
             if k and a.get("content"): self.meta[k] = a["content"].strip()
@@ -40,12 +43,16 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script","style","noscript","svg") and self.skip: self.skip -= 1
         if tag == "title": self.in_title = False
+        if tag == "a": self.active_link = None
     def handle_data(self, data):
         if self.skip: return
         value = " ".join(data.split())
         if value:
             self.text.append(value)
             if self.in_title: self.title_parts.append(value)
+            if self.active_link is not None:
+                href, label = self.links[self.active_link]
+                self.links[self.active_link] = (href, (label + " " + value).strip())
 
 def _host(url):
     try: return (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
@@ -166,7 +173,6 @@ def resolve_primary_source(record,directory):
                 if host and not _is_aggregator(linked) and compact_funder in compact_host:
                     domains.add(host[4:] if host.startswith("www.") else host)
     candidates = []
-    candidate_anchors = {}
     if any(_domain_matches(_host(article["url"]),d) for d in domains):
         candidates.append(article["url"])
     action_words = re.compile(r"official|original|apply|application|notice|call|rfp|eoi|download|programme|program",re.I)
