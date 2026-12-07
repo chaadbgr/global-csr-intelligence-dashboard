@@ -28,7 +28,7 @@ function renderFunders(rows) {
 }
 function renderAll() {
  const q=$("search").value.trim().toLowerCase(), category=$("category").value, status=$("status").value, scope=$("scope").value, only=$("onlyIndiaEligible").checked;
- const rows=snapshot.opportunities.filter(x=>(x.primary_source_verified===true||x.source_kind==="Official Grants.gov registry")).filter(x=>{
+ const rows=snapshot.opportunities.filter(x=>x.primary_source_verified===true).filter(x=>{
   const hay=[x.title,x.funder,x.summary,x.geography,x.theme,x.applicant_route,x.discovery_query].join(" ").toLowerCase();
   const india=x.category==="india_csr"||x.category==="india_global_grant"||String(x.country||"").toLowerCase()==="india";
   return (!q||hay.includes(q))&&(!category||x.category===category)&&(!status||x.status_key===status)&&(!scope||(scope==="india"&&india)||(scope==="global"&&!india))&&(!only||x.verified_eligible_in_india===true);
@@ -63,7 +63,7 @@ async function load(quiet=false) {
   snapshot=await response.json();
   if(!Array.isArray(snapshot.opportunities)) snapshot.opportunities=[];
   if(!Array.isArray(snapshot.funders)) snapshot.funders=[];
-  snapshot.opportunities=snapshot.opportunities.filter(x=>x&&((x.primary_source_verified===true)||x.source_kind==="Official Grants.gov registry"));
+  snapshot.opportunities=snapshot.opportunities.filter(x=>x&&x.primary_source_verified===true);
   renderAll();
  } catch(error) {
   console.warn("Opportunity background refresh failed:",error);
