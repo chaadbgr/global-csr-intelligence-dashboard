@@ -10,8 +10,9 @@ function fmtDateTime(value) { if(!value) return "Not recorded"; const d=new Date
 function badgeClass(key) { return key==="charity_event"||key==="event_lead"?"event":key==="potentially_open"?"open":key==="deadline_passed"?"closed":key==="official_notice"?"official":""; }
 function renderOpportunity(item) {
  const src=safeUrl(item.primary_source_url||item.source_url), cat=labels[item.category]||"Funding opportunity";
+ const themeTags=String(item.theme||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
  return '<article class="op-card"><div class="op-top"><div><div class="op-funder">'+esc(item.funder||"Funder not identified")+'</div><div class="op-title">'+esc(item.title)+'</div></div><span class="tag '+badgeClass(item.status_key)+'">'+esc(item.status_label||"Needs review")+'</span></div>'+
- '<div class="op-meta"><span class="tag">'+esc(cat)+'</span><span class="tag">'+esc(item.geography||"Geography not disclosed")+'</span><span class="tag '+(item.source_kind==="Official Grants.gov registry"?"official":"")+'">'+esc(item.source_kind||"Official primary source")+'</span></div>'+
+ '<div class="op-meta"><span class="tag">'+esc(cat)+'</span><span class="tag">'+esc(item.geography||"Geography not disclosed")+'</span>'+themeTags+'<span class="tag official">Official primary source</span></div>'+
  '<div class="op-summary">'+esc(item.summary||"See original source for details.")+'</div>'+
  '<div class="op-fields"><div class="op-field"><b>Amount</b>'+esc(item.amount||"Not disclosed")+'</div><div class="op-field"><b>Deadline</b>'+esc(item.deadline||"Not disclosed")+'<br>'+esc(item.deadline_note||"Verify official call")+'</div><div class="op-field"><b>India relevance</b>'+esc(item.india_relevance||"Not assessed")+'</div><div class="op-field"><b>Participation route</b>'+esc(item.applicant_route||"Not confirmed")+'</div></div>'+
  (item.category==="charity_event"?'<div class="op-caveat">This is an event lead, not a grant. Beneficiary / speaker / partnership access is not confirmed.</div>':"")+
