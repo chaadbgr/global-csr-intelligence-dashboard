@@ -1160,6 +1160,27 @@ def main() -> int:
     if not isinstance(records, list):
         raise ValueError("data.json 'records' must be an array")
 
+    # Old aggregator/search-index entries are transient resolver inputs only.
+    historical_candidates = [
+        r for r in records
+        if isinstance(r, dict) and r.get("record_type") == "Unverified lead"
+    ]
+
+    def is_public_primary_record(record):
+        if not isinstance(record, dict):
+            return False
+        url = str(record.get("primary_source_url") or record.get("source_url") or "").strip()
+        host = (urllib.parse.urlsplit(url).hostname or "").lower()
+        if record.get("primary_source_verified") and url.startswith("https://") and host not in (
+            "news.google.com", "news.googleusercontent.com", "fundsforngos.org",
+            "www.fundsforngos.org", "csrbox.org", "www.csrbox.org",
+        ):
+            return True
+        return record.get("record_type") == "Grant Notice" and host in ("grants.gov", "www.grants.gov")
+
+    # data.json is a public artifact: retain only original official sources.
+    records = [r for r in records if is_public_primary_record(r)]
+
     # Expire old search-index leads so obsolete calls do not accumulate indefinitely.
     # Curated/source-verified records are preserved; historical statistical data is handled separately.
     stale_cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
