@@ -1120,15 +1120,16 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "frequency": "Hourly best-effort GitHub Actions schedule",
             "feeds_configured": len(FEEDS),
             "feeds_succeeded": successful_feeds,
+        "primary_source_resolution": resolver_stats,
             "feed_errors": feed_errors,
-            "verification_policy": "RSS/search-index items are leads only. No record is marked open or Indian-eligible until the primary notice and eligibility are independently verified.",
+            "verification_policy": "Only original official publisher pages verified against official domains and announcement content, plus official Grants.gov registry records, are published. Aggregator/search-index references are transient backend inputs only.",
         },
         "counts": counts,
         "verified_open_india_eligible": 0,
         "opportunities": opportunities,
         "funders": directory.get("funders", []),
         "funder_directory_as_of": directory.get("as_of", today.isoformat()),
-        "data_note": "Automated discovery is not automatic eligibility approval. Charity events are not grants; supplier tenders, grants and consortium opportunities are distinct routes.",
+        "data_note": "Only original official publisher pages and official registry records are displayed. Discovery intermediaries are excluded. Primary-source verification does not itself establish Indian NGO eligibility; check each notice's applicant rules, geography, FCRA and other statutory requirements.",
     }
 
 
@@ -1371,8 +1372,8 @@ def main() -> int:
         )
 
     # Keep the newest discoveries while preserving the hand-curated starter snapshot.
-    all_records = records + discovered
-    all_records.sort(key=lambda r: r.get("publication_date", ""), reverse=True)
+    all_records = [r for r in (records + discovered) if is_public_primary_record(r)]
+    all_records.sort(key=lambda r: r.get("primary_source_verified_at") or r.get("publication_date", ""), reverse=True)
     data["records"] = all_records[:MAX_RECORDS]
     grants_gov_stats["records_currently_retained"] = sum(
         1 for r in data["records"] if isinstance(r, dict) and r.get("discovery_method") == "Official Grants.gov REST API"
@@ -1390,7 +1391,7 @@ def main() -> int:
         len(discovered),
     )
     data["automation"] = {
-        "method": "Expanded global public search index with official-source targeting",
+        "method": "Private discovery + primary-source-only publication",
         "minimum_feeds_required_for_publish": minimum_feeds_required,
         "stale_unverified_leads_pruned": expired_public_leads,
         "expired_grant_notices_pruned": expired_grant_notices,
@@ -1414,7 +1415,7 @@ def main() -> int:
         "removed_legacy_us_federal_grant_records": removed_federal_grant_records,
         "irrelevant_legacy_leads_pruned": removed_irrelevant_leads,
         "existing_records_reclassified": reclassified_existing_records,
-        "verification_policy": "Public search-index results are preliminary leads; verify each funding notice against the original funder, foundation, NGO or government source.",
+        "verification_policy": "Only original official publisher pages verified against official domains and matching announcement content, plus official Grants.gov registry records, are published. Aggregator/search-index URLs are transient backend inputs only.",
     }
     data["data_note"] = (
         "Automated discovery runs hourly through an expanded set of region- and funder-specific public search queries covering India, Africa, Asia-Pacific, Europe, Latin America, MENA, climate funds, UN agencies, multilateral institutions and corporate philanthropy. It also imports official U.S. federal Grant Notices from the unauthenticated Grants.gov REST API using nonprofit / unrestricted eligibility facets. U.S. IRS nonprofit categories are not equivalent to Indian NGO registrations; foreign applicants must verify eligibility in the complete notice. New-lead counts use first-seen timestamps, not original publication dates. Search-index results are preliminary leads, not verified grants. "
