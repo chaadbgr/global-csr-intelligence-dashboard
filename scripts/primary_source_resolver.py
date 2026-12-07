@@ -101,6 +101,38 @@ def _directory_domains(record,directory):
             if host and not _is_aggregator(value): domains.add(host[4:] if host.startswith("www.") else host)
     return domains,official_name or str(record.get("funder") or "")
 
+def _ai_verify(record,candidates):
+    endpoint = __import__("os").environ.get("CSR_AI_WORKER_URL","").rstrip("/")
+    token = __import__("os").environ.get("APP_ADMIN_TOKEN","")
+    if not endpoint or len(token) < 32 or not candidates:
+        return None
+    payload = {
+        "title": record.get("programme",""),
+        "funder": record.get("funder",""),
+        "description": record.get("purpose",""),
+        "discovery_published_at": record.get("publication_date",""),
+        "candidates": [
+            {"url":x["url"],"title":x["title"],"excerpt":x["text"][:6500]}
+            for x in candidates[:8]
+        ],
+    }
+    req = urllib.request.Request(
+        endpoint + "/api/internal/primary-source-verify",
+        data=__import__("json").dumps(payload).encode("utf-8"),
+        headers={"User-Agent":USER_AGENT,"Content-Type":"application/json","Authorization":"Bearer "+token},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req,timeout=35) as response:
+            result = __import__("json").loads(response.read(200000).decode("utf-8"))
+        if result.get("verified") is True and result.get("confidence") == "High":
+            chosen = result.get("source_url")
+            if any(x["url"] == chosen for x in candidates):
+                return result
+    except Exception:
+        return None
+    return None
+
 def resolve_primary_source(record,directory):
     """Return a record only after official-domain and page-content checks pass."""
     discovery_url = str(record.get("source_url") or "").strip()
@@ -130,7 +162,7 @@ def resolve_primary_source(record,directory):
         url = urllib.parse.urljoin(article["final_url"],html.unescape(href))
         if not _is_aggregator(url) and any(_domain_matches(_host(url),d) for d in domains):
             candidates.append(url)
-    best = None
+    verified_candidates = []
     seen = set()
     for url in candidates[:20]:
         url = urllib.parse.urldefrag(url)[0]
@@ -143,20 +175,25 @@ def resolve_primary_source(record,directory):
         fs,fc = _similarity(official_name,page["title"]+" "+page["text"][:12000])
         if official_name and fc < 1: continue
         rank = score + min(fs,1.0)*0.25
-        if best is None or rank > best[0]: best = (rank,page)
-    if not best: return None
-    page = best[1]
+        page["match_score"] = rank
+        verified_candidates.append(page)
+    if not verified_candidates: return None
+    verified_candidates.sort(key=lambda x:x.get("match_score",0),reverse=True)
+    ai_result = _ai_verify(record,verified_candidates)
+    if not ai_result: return None
+    page = next((x for x in verified_candidates if x["url"] == ai_result.get("source_url")),None)
+    if not page: return None
     result = dict(record)
     result["programme"] = page["title"] or record.get("programme","")
     result["source_url"] = page["url"]
     result["primary_source_url"] = page["url"]
-    result["primary_source_name"] = official_name
+    result["primary_source_name"] = ai_result.get("source_name") or official_name
     result["primary_source_verified"] = True
     result["primary_source_verified_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    result["primary_source_verification_method"] = "official-domain-and-announcement-content-match"
+    result["primary_source_verification_method"] = "Cloudflare Workers AI + official-domain-and-announcement-content checks"
     result["source_publication"] = official_name
     result["record_type"] = "Primary source verified"
-    result["confidence"] = "Primary publisher page verified"
+    result["confidence"] = "High — Cloudflare Workers AI verified original publisher page"
     for key in ("feed_query","feed_region","discovery_method","discovery_source_url","discovery_source_name"):
         result.pop(key,None)
     return result
