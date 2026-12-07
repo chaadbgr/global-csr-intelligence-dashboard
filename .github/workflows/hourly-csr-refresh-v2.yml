@@ -38,7 +38,10 @@ jobs:
       - name: Sync latest repository state before collecting
         run: git pull --rebase origin main
 
-      - name: Discover public CSR and philanthropy notices
+      - name: Discover notices and verify original publisher pages with Workers AI
+        env:
+          CSR_AI_WORKER_URL: ${{ secrets.CSR_AI_WORKER_URL }}
+          APP_ADMIN_TOKEN: ${{ secrets.APP_ADMIN_TOKEN }}
         run: |
           # Retry the full collection when a transient upstream outage prevents a valid snapshot.
           for attempt in 1 2 3; do
@@ -53,7 +56,7 @@ jobs:
 
       - name: Check country, thematic and proposal-channel source freshness
         run: |
-          python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py scripts/validate_dashboard_snapshots.py
+          python3 -m py_compile scripts/check_disbursement_sources.py scripts/update_csr_feed.py scripts/primary_source_resolver.py scripts/validate_dashboard_snapshots.py
           python3 scripts/check_disbursement_sources.py
           python3 scripts/validate_dashboard_snapshots.py
 
