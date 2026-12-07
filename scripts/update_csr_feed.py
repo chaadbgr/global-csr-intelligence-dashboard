@@ -762,8 +762,8 @@ def build_grants_gov_record(hit: dict, detail: dict, seen_utc: str, seen_ist: st
         "source_url": url,
         "confidence": "Official Grants.gov REST API metadata; verify the full NOFO, applicant restrictions and closing time before applying.",
         "record_type": "Official Grant Notice",
-        "notice_class": "Grant Notice",
-        "source_class": "Grant Notice",
+        "notice_class": "Official Grant Notice",
+        "source_class": "Official Grant Notice",
         "discovery_method": "Official Grants.gov REST API",
         "first_seen_at_utc": seen_utc,
         "first_seen_at_ist": seen_ist,
@@ -1010,12 +1010,12 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
     opportunities = []
     seen = set()
     for record in records:
-        if not isinstance(record, dict) or record.get("record_type") not in ("Primary source verified", "Grant Notice"):
+        if not isinstance(record, dict) or record.get("record_type") not in ("Primary source verified", "Official Grant Notice"):
             continue
         title = clean_text(str(record.get("programme", "")))
         source_url = str(record.get("primary_source_url") or record.get("source_url", "")).strip()
         source_host = (urllib.parse.urlsplit(source_url).hostname or "").lower()
-        is_registry_source = record.get("record_type") == "Grant Notice" and source_host in ("grants.gov", "www.grants.gov")
+        is_registry_source = record.get("record_type") == "Official Grant Notice" and source_host in ("grants.gov", "www.grants.gov")
         if not record.get("primary_source_verified") and not is_registry_source:
             continue
         if source_host in ("news.google.com", "news.googleusercontent.com", "fundsforngos.org", "www.fundsforngos.org", "csrbox.org", "www.csrbox.org"):
@@ -1047,7 +1047,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             status_key, status_label = "forecast", "Forecast · not yet open"
         elif deadline_date and stage in ("Open RFP", "Open grant notice"):
             status_key, status_label = "potentially_open", "Potentially open · source check required"
-        elif record.get("record_type") == "Grant Notice":
+        elif record.get("record_type") == "Official Grant Notice":
             status_key, status_label = "official_notice", "Official registry notice · foreign eligibility unconfirmed"
         else:
             status_key, status_label = "needs_review", "Unverified lead · check original call"
@@ -1069,7 +1069,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             applicant_route = "Indian NGO lead-applicant or partner eligibility not yet confirmed"
 
         record_type = str(record.get("record_type", ""))
-        source_kind = "Official Grants.gov registry" if record_type == "Grant Notice" else "Official primary source"
+        source_kind = "Official Grants.gov registry" if record_type == "Official Grant Notice" else "Official primary source"
         opportunities.append({
             "id": key[:16],
             "category": category,
@@ -1089,7 +1089,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "applicant_route": applicant_route,
             "eligibility_note": "Not verified from the primary source. Read the full call / tender and confirm Indian entity eligibility, project geography, FCRA and other statutory requirements.",
             "verification_status": "Primary source verified; applicant eligibility not verified" if record.get("primary_source_verified") else "Official registry record; applicant eligibility not verified",
-            "primary_source_verified": bool(record.get("primary_source_verified") or record_type == "Grant Notice"),
+            "primary_source_verified": bool(record.get("primary_source_verified") or record_type == "Official Grant Notice"),
             "primary_source_name": str(record.get("primary_source_name") or record.get("funder") or "Official registry"),
             "primary_source_url": source_url,
             "verified_open": False,
@@ -1177,7 +1177,7 @@ def main() -> int:
             "www.fundsforngos.org", "csrbox.org", "www.csrbox.org",
         ):
             return True
-        return record.get("record_type") == "Grant Notice" and host in ("grants.gov", "www.grants.gov")
+        return record.get("record_type") == "Official Grant Notice" and host in ("grants.gov", "www.grants.gov")
 
     # data.json is a public artifact: retain only original official sources.
     records = [r for r in records if is_public_primary_record(r)]
@@ -1216,7 +1216,7 @@ def main() -> int:
             if published_at and published_at < stale_cutoff:
                 expired_public_leads += 1
                 continue
-        if record.get("record_type") == "Grant Notice":
+        if record.get("record_type") == "Official Grant Notice":
             deadline = parse_grants_gov_date(str(record.get("deadline", "")))
             if deadline:
                 try:
