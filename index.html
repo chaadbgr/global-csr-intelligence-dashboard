@@ -656,7 +656,7 @@ function isPrimarySourceVerified(r){
  if(r&&r.primary_source_verified===true){
   try{const u=new URL(String(field(r,"primary_source_url","source_url")||""));return u.protocol==="https:"&&!/news\.google|fundsforngos|csrbox|indiacsr|ngobox/i.test(u.hostname)}catch{return false}
  }
- try{const u=new URL(String(field(r,"source_url")||""));return String(field(r,"record_type","type"))==="Official Grant Notice"&&u.protocol==="https:"&&/(^|\.)grants\.gov$/i.test(u.hostname)}catch{return false}
+ return false
 }
 function sourceMethod(r){return norm(field(r,"discovery_method","source_type"))}
 function noticeClass(r){return norm(field(r,"notice_class","source_class"))||"Public Notice"}
