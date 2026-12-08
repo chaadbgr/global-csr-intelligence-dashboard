@@ -38,6 +38,21 @@ jobs:
       - name: Sync latest repository state before collecting
         run: git pull --rebase origin main
 
+      - name: Validate primary-source verification configuration
+        env:
+          CSR_AI_WORKER_URL: ${{ secrets.CSR_AI_WORKER_URL }}
+          APP_ADMIN_TOKEN: ${{ secrets.APP_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$CSR_AI_WORKER_URL" ]; then
+            echo "::error::Repository secret CSR_AI_WORKER_URL is missing or empty."
+            exit 1
+          fi
+          if [ "${#APP_ADMIN_TOKEN}" -lt 32 ]; then
+            echo "::error::Repository secret APP_ADMIN_TOKEN is missing or shorter than 32 characters."
+            exit 1
+          fi
+          echo "Primary-source verification configuration is present."
+
       - name: Discover notices and verify original publisher pages with Workers AI
         env:
           CSR_AI_WORKER_URL: ${{ secrets.CSR_AI_WORKER_URL }}
