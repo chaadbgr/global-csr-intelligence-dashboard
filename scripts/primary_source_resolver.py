@@ -190,7 +190,6 @@ def resolve_primary_source(record,directory):
         # explicit official/application/notice links for AI review.
         if known_official or funder_domain_match or (not domains and (action_words.search(anchor or "") or len((anchor or "").strip()) > 4)):
             candidates.append(url)
-            candidate_anchors[url] = anchor
     verified_candidates = []
     seen = set()
     for url in candidates[:8]:
