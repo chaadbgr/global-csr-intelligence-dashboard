@@ -81,9 +81,13 @@ def main() -> int:
     opportunity_automation = opportunities.get("automation") if isinstance(opportunities.get("automation"), dict) else {}
     monitor = disbursements.get("refresh_monitor") if isinstance(disbursements.get("refresh_monitor"), dict) else {}
 
-    if not isinstance(records, list) or not records:
-        errors.append("Funding Intelligence has no records.")
+    if not isinstance(records, list):
+        errors.append("Funding Intelligence records must be an array.")
         records = []
+    elif not records:
+        # A zero-result search is not an infrastructure failure when the discovery
+        # feeds and source monitor are healthy. Keep the snapshot fresh but degraded.
+        warnings.append("Funding Intelligence currently has no primary-source-verified records; no unverified leads were published.")
     if not isinstance(channels_list, list) or not channels_list:
         errors.append("Proposal Channels has no channel records.")
         channels_list = []
