@@ -1317,18 +1317,44 @@ def main() -> int:
             candidate_keys.add(candidate_key)
             unique_candidates.append(candidate)
 
-    resolution_limit = 1
+    # Rotate through the complete candidate set so one unverified first item
+    # cannot starve every later notice on every hourly run. Keep the cursor in
+    # the public snapshot metadata; unverified candidate details remain private
+    # transient inputs and are never published as funding records.
+    unique_candidates.sort(
+        key=lambda item: 0 if (
+            str(item.get("country", "")).lower() == "india"
+            or str(item.get("search_region", item.get("feed_region", ""))).lower() == "india"
+            or str(item.get("market_priority", "")).lower().startswith("india")
+        ) else 1
+    )
+    resolution_limit = 8
+    resolver_cursor = max(0, int(previous_automation.get("resolver_cursor", 0) or 0))
+    candidate_count = len(unique_candidates)
+    start_index = resolver_cursor % candidate_count if candidate_count else 0
+    rotated_candidates = (
+        unique_candidates[start_index:] + unique_candidates[:start_index]
+        if candidate_count else []
+    )
+    candidates_to_resolve = rotated_candidates[:resolution_limit]
+    next_resolver_cursor = (
+        (start_index + len(candidates_to_resolve)) % candidate_count
+        if candidate_count else 0
+    )
     resolver_stats = {
-        "candidates": len(unique_candidates),
-        "attempted": min(len(unique_candidates), resolution_limit),
+        "candidates": candidate_count,
+        "attempted": len(candidates_to_resolve),
         "verified": 0,
-        "unresolved_or_deferred": max(0, len(unique_candidates) - resolution_limit),
+        "unresolved_or_deferred": max(0, candidate_count - len(candidates_to_resolve)),
+        "batch_size": resolution_limit,
+        "cursor_start": start_index,
+        "cursor_next": next_resolver_cursor,
     }
     resolved_records = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as resolver_pool:
         futures = [
             resolver_pool.submit(resolve_primary_source, item, resolver_directory)
-            for item in unique_candidates[:resolution_limit]
+            for item in candidates_to_resolve
         ]
         for future in concurrent.futures.as_completed(futures):
             try:
@@ -1408,6 +1434,7 @@ def main() -> int:
         "coverage_regions": ["India", "Africa", "Asia-Pacific", "Europe", "Latin America and Caribbean", "Middle East and North Africa", "Global climate/environment, UN/multilateral and corporate philanthropy"],
         "feeds_succeeded": successful_feeds,
         "primary_source_resolution": resolver_stats,
+        "resolver_cursor": next_resolver_cursor,
         "feed_errors_count": len(feed_errors),
         "feed_counts": [
             {"region": item.get("region"), "items_seen": item.get("items_seen"),
