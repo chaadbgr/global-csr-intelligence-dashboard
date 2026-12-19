@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-20T00:30:24+05:30",
+  "updated_at": "2026-12-20T01:45:22+05:30",
   "data_note": "The hourly backend discovers funding notices and verifies candidate announcement pages against the original issuer's domain and content using Cloudflare Workers AI. Only confirmed original publisher pages are published. Search and aggregator references remain transient backend inputs. U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector.",
   "records": [],
-  "last_run_at": "2026-12-20T00:30:24+05:30",
+  "last_run_at": "2026-12-20T01:45:22+05:30",
   "automation": {
     "method": "Private discovery + primary-source-only publication",
     "minimum_feeds_required_for_publish": 97,
     "stale_unverified_leads_pruned": 0,
     "expired_grant_notices_pruned": 0,
-    "run_id": "50526932958",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50526932958",
+    "run_id": "50534584848",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50534584848",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 193,
     "total_records_retained": 0,
@@ -25,15 +25,15 @@
     ],
     "feeds_succeeded": 193,
     "primary_source_resolution": {
-      "candidates": 141,
+      "candidates": 140,
       "attempted": 8,
       "verified": 0,
-      "unresolved_or_deferred": 141,
+      "unresolved_or_deferred": 140,
       "batch_size": 8,
-      "cursor_start": 104,
-      "cursor_next": 112
+      "cursor_start": 112,
+      "cursor_next": 120
     },
-    "resolver_cursor": 112,
+    "resolver_cursor": 120,
     "feed_errors_count": 0,
     "feed_counts": [
       {
@@ -140,8 +140,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 29,
-        "new_items": 29,
+        "items_seen": 32,
+        "new_items": 32,
         "error": false
       },
       {
@@ -158,32 +158,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 33,
-        "new_items": 33,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 0,
-        "new_items": 0,
+        "items_seen": 31,
+        "new_items": 31,
         "error": false
       },
       {
@@ -202,6 +178,30 @@
         "region": "Global",
         "items_seen": 1,
         "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 0,
+        "new_items": 0,
         "error": false
       },
       {
@@ -512,8 +512,8 @@
       },
       {
         "region": "Global - Africa",
-        "items_seen": 8,
-        "new_items": 4,
+        "items_seen": 9,
+        "new_items": 5,
         "error": false
       },
       {
@@ -1136,8 +1136,8 @@
       },
       {
         "region": "Global - Major philanthropy",
-        "items_seen": 3,
-        "new_items": 3,
+        "items_seen": 1,
+        "new_items": 1,
         "error": false
       },
       {
