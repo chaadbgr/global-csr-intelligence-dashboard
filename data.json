@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-19T20:00:23+05:30",
+  "updated_at": "2026-12-19T21:15:35+05:30",
   "data_note": "The hourly backend discovers funding notices and verifies candidate announcement pages against the original issuer's domain and content using Cloudflare Workers AI. Only confirmed original publisher pages are published. Search and aggregator references remain transient backend inputs. U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector.",
   "records": [],
-  "last_run_at": "2026-12-19T20:00:23+05:30",
+  "last_run_at": "2026-12-19T21:15:35+05:30",
   "automation": {
     "method": "Private discovery + primary-source-only publication",
     "minimum_feeds_required_for_publish": 97,
     "stale_unverified_leads_pruned": 0,
     "expired_grant_notices_pruned": 0,
-    "run_id": "50499117763",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50499117763",
+    "run_id": "50506676022",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50506676022",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 193,
     "total_records_retained": 0,
@@ -25,15 +25,15 @@
     ],
     "feeds_succeeded": 193,
     "primary_source_resolution": {
-      "candidates": 140,
+      "candidates": 138,
       "attempted": 8,
       "verified": 0,
-      "unresolved_or_deferred": 140,
+      "unresolved_or_deferred": 138,
       "batch_size": 8,
-      "cursor_start": 72,
-      "cursor_next": 80
+      "cursor_start": 80,
+      "cursor_next": 88
     },
-    "resolver_cursor": 80,
+    "resolver_cursor": 88,
     "feed_errors_count": 0,
     "feed_counts": [
       {
@@ -50,8 +50,8 @@
       },
       {
         "region": "India",
-        "items_seen": 3,
-        "new_items": 1,
+        "items_seen": 2,
+        "new_items": 0,
         "error": false
       },
       {
@@ -69,7 +69,7 @@
       {
         "region": "India",
         "items_seen": 2,
-        "new_items": 1,
+        "new_items": 2,
         "error": false
       },
       {
@@ -140,26 +140,26 @@
       },
       {
         "region": "Global",
-        "items_seen": 33,
+        "items_seen": 31,
+        "new_items": 31,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global",
+        "items_seen": 32,
         "new_items": 32,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global",
-        "items_seen": 30,
-        "new_items": 30,
         "error": false
       },
       {
@@ -513,7 +513,7 @@
       {
         "region": "Global - Africa",
         "items_seen": 8,
-        "new_items": 5,
+        "new_items": 4,
         "error": false
       },
       {
@@ -596,428 +596,428 @@
       },
       {
         "region": "Global - Asia Pacific",
-        "items_seen": 4,
-        "new_items": 2,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 1,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Asia Pacific",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 4,
-        "new_items": 3,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 2,
-        "new_items": 2,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 2,
-        "new_items": 2,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Europe",
-        "items_seen": 2,
-        "new_items": 2,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global - Latin America",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Middle East and North Africa",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 1,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Multilateral and thematic",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 1,
-        "new_items": 1,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 2,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Climate and environment",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Corporate philanthropy",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Corporate philanthropy",
-        "items_seen": 0,
-        "new_items": 0,
-        "error": false
-      },
-      {
-        "region": "Global - Corporate philanthropy",
         "items_seen": 3,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 1,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Asia Pacific",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 4,
         "new_items": 3,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 2,
+        "new_items": 2,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 2,
+        "new_items": 2,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Europe",
+        "items_seen": 2,
+        "new_items": 2,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Latin America",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Middle East and North Africa",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 1,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Multilateral and thematic",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 1,
+        "new_items": 1,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 2,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Climate and environment",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "items_seen": 0,
+        "new_items": 0,
+        "error": false
+      },
+      {
+        "region": "Global - Corporate philanthropy",
+        "items_seen": 2,
+        "new_items": 2,
         "error": false
       },
       {
