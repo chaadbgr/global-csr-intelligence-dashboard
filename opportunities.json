@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T21:38:03+00:00",
-  "generated_at_ist": "2026-12-20T03:08:03+05:30",
+  "generated_at_utc": "2026-12-19T23:00:15+00:00",
+  "generated_at_ist": "2026-12-20T04:30:15+05:30",
   "automation": {
     "workflow": "Hourly CSR intelligence refresh",
-    "run_id": "50542904996",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50542904996",
+    "run_id": "50550999476",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50550999476",
     "frequency": "Hourly best-effort GitHub Actions schedule",
     "feeds_configured": 193,
     "feeds_succeeded": 193,
