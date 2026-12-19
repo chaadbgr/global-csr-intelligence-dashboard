@@ -1,21 +1,16 @@
 {
-  "schema_version": 2,
-  "generated_at_utc": "2026-12-07T18:15:30+05:30",
-  "generated_at_ist": "2026-12-07T18:15:30+05:30",
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-19T04:45:14+00:00",
+  "generated_at_ist": "2026-12-19T10:15:14+05:30",
   "automation": {
     "workflow": "Hourly CSR intelligence refresh",
-    "run_id": "47823281610",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/47823281610",
+    "run_id": "50444971282",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50444971282",
     "frequency": "Hourly best-effort GitHub Actions schedule",
     "feeds_configured": 193,
     "feeds_succeeded": 193,
-    "verification_policy": "Only original funder/publisher announcement pages verified by official-domain checks and Cloudflare Workers AI are displayed. Aggregator references are not exposed.",
-    "primary_source_resolution": {
-      "candidates": 0,
-      "attempted": 0,
-      "verified": 0,
-      "unresolved_or_deferred": 0
-    }
+    "feed_errors_count": 0,
+    "verification_policy": "Only original official publisher pages verified against official domains and announcement content are published. Discovery intermediaries are transient backend inputs only."
   },
   "counts": {},
   "verified_open_india_eligible": 0,
@@ -320,5 +315,6 @@
       "country_scope": "Event-specific"
     }
   ],
-  "funder_directory_as_of": "2026-12-01"
+  "funder_directory_as_of": "2026-12-01",
+  "data_note": "Only original official publisher pages are displayed. Discovery intermediaries are excluded. Primary-source verification does not itself establish Indian NGO eligibility; check each notice's applicant rules, geography, FCRA and other statutory requirements."
 }
