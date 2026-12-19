@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-20T03:00:24+05:30",
+  "updated_at": "2026-12-20T03:08:12+05:30",
   "data_note": "The hourly backend discovers funding notices and verifies candidate announcement pages against the original issuer's domain and content using Cloudflare Workers AI. Only confirmed original publisher pages are published. Search and aggregator references remain transient backend inputs. U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector.",
   "records": [],
-  "last_run_at": "2026-12-20T03:00:24+05:30",
+  "last_run_at": "2026-12-20T03:08:12+05:30",
   "automation": {
     "method": "Private discovery + primary-source-only publication",
     "minimum_feeds_required_for_publish": 97,
     "stale_unverified_leads_pruned": 0,
     "expired_grant_notices_pruned": 0,
-    "run_id": "50542101923",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50542101923",
+    "run_id": "50542904996",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50542904996",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 193,
     "total_records_retained": 0,
@@ -25,15 +25,15 @@
     ],
     "feeds_succeeded": 193,
     "primary_source_resolution": {
-      "candidates": 134,
+      "candidates": 136,
       "attempted": 8,
       "verified": 0,
-      "unresolved_or_deferred": 134,
+      "unresolved_or_deferred": 136,
       "batch_size": 8,
-      "cursor_start": 120,
-      "cursor_next": 128
+      "cursor_start": 128,
+      "cursor_next": 0
     },
-    "resolver_cursor": 128,
+    "resolver_cursor": 0,
     "feed_errors_count": 0,
     "feed_counts": [
       {
@@ -158,8 +158,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 30,
-        "new_items": 30,
+        "items_seen": 31,
+        "new_items": 31,
         "error": false
       },
       {
@@ -416,8 +416,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 5,
-        "new_items": 5,
+        "items_seen": 6,
+        "new_items": 6,
         "error": false
       },
       {
