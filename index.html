@@ -277,7 +277,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Funding records &amp; grant notices · source classes kept separate</div></div>
 <div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny" id="indiaNote">Primary-source verified opportunities</div></div>
 <div class="panel"><div class="statlabel">Verified open opportunities</div><div class="statval blue" id="open">0</div><div class="tiny" id="openNote">Dated, currently open calls / grants · eligibility varies</div></div>
-<div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny" id="hourNote">Unique leads first detected in the last 60 minutes</div></div>
+<div class="panel"><div class="statlabel">New leads in latest scan</div><div class="statval amber" id="hour">—</div><div class="tiny" id="hourNote">New records reported by the latest automated scan</div></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
  <div class="panel"><div class="statlabel">VERIFIED</div><div class="statval green" id="verifiedCount">0</div><div class="tiny">Authoritative primary-source evidence</div></div>
@@ -776,20 +776,20 @@ function render(){
  const restOpen=currentOpen.filter(r=>marketRank(r)===2).length;
  const note=$("openNote");
  if(note)note.textContent="India: "+indiaOpen+" · Rest of world: "+restOpen;
- const now=Date.now(),hr=records.filter(r=>{const d=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc","first_seen_at_ist"));return d&&now-d>=0&&now-d<3600000}).length;
  const latestAutomation=window.fundingFeedFreshness&&window.fundingFeedFreshness.automation;
  const latestCounts=latestAutomation&&Array.isArray(latestAutomation.feed_counts)?latestAutomation.feed_counts:null;
  const latestMatches=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.items_seen)||0),0):null;
  const latestNew=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.new_items)||0),0):null;
- $("hour").textContent=hr;
+ const scanNewRaw=latestAutomation?(latestAutomation.last_scan_new_leads_added??latestAutomation.new_leads_added??latestNew):null;
+ const scanNew=scanNewRaw===null||scanNewRaw===undefined?null:Number(scanNewRaw);
+ $("hour").textContent=scanNew!==null&&Number.isFinite(scanNew)?Math.max(0,scanNew):"—";
  const hourNote=$("hourNote");
  if(hourNote){
-  if(hr)hourNote.textContent="New unique leads detected in the current 60-minute window";
-  else if(latestAutomation){
+  if(latestAutomation){
    const success=Number(latestAutomation.feeds_succeeded)||0,configured=Number(latestAutomation.feeds_configured)||0;
-   const scanNew=Number(latestAutomation.last_scan_new_leads_added??latestAutomation.new_leads_added??latestNew)||0;
-   hourNote.textContent="No first-seen records in the current 60-minute window · latest scan: "+success+"/"+configured+" queries successful · "+scanNew+" new leads"+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"");
-  }else hourNote.textContent="No first-seen records in the current 60-minute window.";
+   const newCount=scanNew!==null&&Number.isFinite(scanNew)?Math.max(0,scanNew)+" new leads":"new lead count unavailable";
+   hourNote.textContent="Latest automated scan: "+success+"/"+configured+" queries successful · "+newCount+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"");
+  }else hourNote.textContent="Automated scan count unavailable.";
  }
  const dataLabel=window.dataUpdatedAt?new Date(window.dataUpdatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not recorded";
  const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not recorded";
