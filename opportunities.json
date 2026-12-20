@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T04:11:53+00:00",
-  "generated_at_ist": "2026-12-20T09:41:53+05:30",
+  "generated_at_utc": "2026-12-20T05:30:15+00:00",
+  "generated_at_ist": "2026-12-20T11:00:15+05:30",
   "automation": {
     "workflow": "Hourly CSR intelligence refresh",
-    "run_id": "50579450548",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50579450548",
+    "run_id": "50586212766",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50586212766",
     "frequency": "Hourly best-effort GitHub Actions schedule",
     "feeds_configured": 203,
     "feeds_succeeded": 203,
     "feed_errors_count": 0,
-    "last_refresh_at_utc": "2026-12-20T04:11:53+00:00",
-    "last_refresh_at_ist": "2026-12-20T09:41:53+05:30",
+    "last_refresh_at_utc": "2026-12-20T05:30:15+00:00",
+    "last_refresh_at_ist": "2026-12-20T11:00:15+05:30",
     "verification_policy": "VERIFIED requires an authoritative primary source. SOURCE-BACKED PROSPECTS require a direct article from a recognized credible publisher. RESEARCH LEADS are unverified signals. Neither prospect level is a confirmed grant or open funding call."
   },
   "counts": {
     "india_csr": 20,
-    "global_grant": 74,
+    "global_grant": 77,
     "global_bid": 34,
     "major_philanthropy": 5,
     "india_global_grant": 3
@@ -24,12 +24,12 @@
   "verification_counts": {
     "VERIFIED": 1,
     "SOURCE-BACKED PROSPECTS": 1,
-    "RESEARCH LEADS": 134
+    "RESEARCH LEADS": 137
   },
   "newly_discovered": {
     "VERIFIED": 0,
     "SOURCE-BACKED PROSPECTS": 0,
-    "RESEARCH LEADS": 138
+    "RESEARCH LEADS": 4
   },
   "verified_open_india_eligible": 0,
   "opportunities": [
@@ -73,8 +73,8 @@
       "source_publication": "North Eastern Council",
       "source_url": "https://necouncil.gov.in/notices/notice-ngos-seeking-grants-nec",
       "publication_date": "Not disclosed",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "0c9a8e3b5380f133",
@@ -116,8 +116,8 @@
       "source_publication": "India Partner Network",
       "source_url": "https://www.indiapartnernetwork.org/event-details/mizuho-grants-challenge-sustainability",
       "publication_date": "Not disclosed",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d5ee5f3de6c87993",
@@ -154,8 +154,8 @@
       "source_publication": "MSME Africa",
       "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPSmJRcExUWTBlZDRhTkNkSHJrNzFCR0V3Q3BFQjJ2RTh2Z2VvLVRwYVk5OVJIMHpfaURWSUZUbGdiNFlTRVBTVGpWNEVrRy00a0tFc0JkTVotUFRRRVlkMmF2clM3YktFVGJWVTIxRUo1aVEzeWhoYm52NnIxM09sT0lHV0hYWGNpQ1ZaMUQ4LTc4MGxmd3BESDJHQXJnNDRQMWxqb3VTSDRxMThpUHVjd1RMOURWWG8zWHJBbUVNclBOOXVsZWdXc2xZUFVPSUs3Wk5RMVVSUTFpVW9JbkRiSmtKOTh0WGlGa1lkWTdrM2gzcnJsY0JSdQ?oc=5",
       "publication_date": "2026-12-19T11:37:56+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "89eb013ac85ac803",
@@ -192,8 +192,8 @@
       "source_publication": "UN Women Asia and the Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQb3dMN0FFQ2JfN0RiREhvUE0xWHpHc2lxUm1McmFDUnZoNksxRnZfZVdmVm5Qd2RWMWIyVnVZWEFtbGdPTGxHMG5EVkpEclhXcUl1ZVRTTEJqZ1NIY0h3U1NkV25uazhDcFp6LW9ka1FnYl9aOXg4SVRscmg5ZnRiM3MxUlZZUUIwLTZURXJ6b2ktVEJkQ0k4aWZKb0U0ZGhOYlI5SEZEYTY?oc=5",
       "publication_date": "2026-12-19T08:33:57+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "9a744c97019401f6",
@@ -230,8 +230,8 @@
       "source_publication": "Woodworking Network",
       "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNb2RnZ1RKMkFzOXQyWUM4bWxTWjRKS3hzT3huaWZreXNfOTd3UnlPYmpzQ0JjT0pqQ3YtZ2pMT3FDUS1zdE1fVEkyRmlXeE5ERUhJWHozd1RIbkZ0Wk1rWGN4U0x5eC1kcDk3cFVkRXJyb3lSSWRFZ2l6eVFoUkhwY0lvZFcwdUQwN0YyWm9aWnI4Q3NzUmppOHNLZGFXZXo3ZkVGTVBOQ2VkWUhvN3p5SEIwMlZvNTFkOEczMDZscDQ3UQ?oc=5",
       "publication_date": "2026-12-17T21:35:45+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "3748ca6ec513d9d0",
@@ -268,8 +268,8 @@
       "source_publication": "Norad.no",
       "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR2xrVmxZMDdndU9maU05ZXFkWElJbDNKTkVObi1vUEY1UVBBclFNMktmQnp1eEZrSE83TC1nUnZLZ0J1M211RnNWeVF0ZHpHdmFUckYzSVlVS2FjMldVY21NUGtJd2ozX0N2RXhwTTVxOGVYQTliOFREajMwY0YtNmFERnBaanYxUUZaMmRqX2Jnb3RwcEdkVWFOZXk?oc=5",
       "publication_date": "2026-12-16T22:45:30+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "29c4985d0085deee",
@@ -306,8 +306,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBrLWJrTzBGaWM4MlhOU0ZMaGJOSFY1bXNpcms1RFZNQ1lJQUxNRXduZ19TTzh6a1hTQmxNTlB6RTNtbE1mX0dHTEhaSzlGSWFwM2dn?oc=5",
       "publication_date": "2026-12-16T19:13:12+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "8cca9fdb9d65f857",
@@ -344,8 +344,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxONXpQVHNkT0R2MTVwaDBUVzVVSDhTNWwyTm9IbHVFNTVNRHIwQWhMS2Q1cEtFazg1TFRyVmVNTUxNWWFTcEp2U3RlUWFGczBiYWpQMFphWU8wbnoyY0hTQkVJZTJoMEFEbVBid2ZlLTRSNjFEZGlnQ2ZWWnpHNXdvZ2JzZVZSdDR3cjVxRy13RDkyTEt6UVVqMkJGSHRFWE9reE5YWWpXbmdiVWJ2V0RWc1ZqLVl2QXlDWWdBRm9reTBGeTdPWVJ5bzRpYnpuRVk0UzZUWTBJZHY0NlpNM3UwcXJ2VTdMSzl4eG1LOXdvVE5vb3J5M2xuZW4yX0VvRjUwa19pZml4azNmbkE5aTE0N1l5SzdKdUg2WC1LQUF3TGtOMUxjaS1HU0VhNHY0MW8tRjdrVm4zUGVVdWFxR1hCUzU2aHJWX2kzc05BSEdqZVc?oc=5",
       "publication_date": "2026-12-16T18:03:13+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b86fec7bbe271def",
@@ -382,8 +382,8 @@
       "source_publication": "UN Women Europe and Central Asia",
       "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUEdCdngydHd3cFA3MV9xcFl3SnMzZlU3Rm5RZl9uSTdaUURmenYxMEdtVEt5b1FaQ2RSVTg5cDBhX25ackwtRnhnbjFkRDlYaUtBbzRqa24wVXVmdjJ4d1lCNUJERmdHSlMteXBCenFLQ0JLRlBQWUZ2THFOY1dVc1lhUUtPVXN3bWc?oc=5",
       "publication_date": "2026-12-16T17:06:25+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c46fe2801414afba",
@@ -420,8 +420,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5aY29jRkJYVno4TGhDLWdvT2FPZDRtQzJmMEtNVlp0aHM4RG44VVJfX0xzVTZIRS1LWDV4SThPUDd1VEtvM2JwZUpRdzFENUhPaWU0?oc=5",
       "publication_date": "2026-12-16T13:26:30+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c80039b9163fc542",
@@ -458,8 +458,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE91QzF5WUlFVXl2bHNveTJuaWVCLW90cWZNOXh5UHIweTNRWUtCaEFEZEozQnlYdDFzVGFOTUJ6QklzMzEwSHVqWEpESVJsQkdOc0pV?oc=5",
       "publication_date": "2026-12-15T14:29:14+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ee106ee9f6f300f5",
@@ -496,8 +496,8 @@
       "source_publication": "Gates Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQczVzMFZySklOWjgzWC13MG9pdi1XRFJ0aXlfNldEZ2laLU5SaG8taWVTQVJoeDVoWmswa0w3ZXpfQ19ObE9FZXgyV1dzeG4wRDBEV24xVVJ0Njgwa0NYN1dPRzJ4WFRXSE1yVm9pa3ZrY0cxbGwzM01BRkNuRUtOMDczTy1fRnlUUGc2MWhnSG9rV2JndjRhR21oSE0zQ3Y1MWkxcnR3c0dOTkwwbnY0?oc=5",
       "publication_date": "2026-12-15T01:15:58+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "e36ed31ea1d2f7de",
@@ -534,8 +534,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcW0tTGVYNlp6dDZ0QTFtZnF5Z2VhQWQzWGJxTlktTEgtZFJ1NGM5bHRyQ0FvOUsyZEdRSEFtajh2OEFhd2hKekZkSlZ2TGdFeHl3SWJvTUphTWhZaDVSR1pNNDlCTnhxZUlNQUJOcFQwaHliaEl4My03N3pLLWdNUzg3N0lHeTgyb3JjZGZ0WFl3ZnVKSnpOWHloN0ZOLVowMTd30gGoAUFVX3lxTE8zR1FuUjBGdGJYYVlON182MmxtRVFWbWR5RTB3NFdsUWJzNzlDU1JZSXNscng1MmcwcTFYckF4SGVjTGR0X2lNOHRUOTdRcExNUWZMbmh5YmRuLVV4SmVqQ3lQRGVnMkNKdDZaUTNlWG9GTTIza3F0Rl8tSkwtR2ZpNjJnNl81UXN0c0pjRnI2Z3RZYnh4T2VyRGRZRFpGMXgzQ1pKcHFGOA?oc=5",
       "publication_date": "2026-12-14T22:36:36+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "195f232fd94879d8",
@@ -572,8 +572,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5mNm5UbDNha1BlMmh6YlM4MmFUMXlLTWZJNnBvVVdwU1hNUDRyUFFqdlZISURQQ0s1SEp6TGZlYk1mT0RTMm9xUVNWYTdNc2NfZVVV?oc=5",
       "publication_date": "2026-12-14T08:45:01+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6c775190f84b332a",
@@ -610,8 +610,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOLWVwWGNFTmc5ZXNRZnh5b3QtWnFWYk1GUmYxSWkwdFgzdEpYTHJ0SjhISElaaTlud1hqaUY1WHpQSTFPTFZ4NHU0bi1jUEI2V2ZxT3pHMnFtWEdIeTQ4LWhOUi1yQnJ2Vl95WHJnSzJDaEMxUHQycVhPVTJwZ1ZsT28zYW1OQ2w5R1BaR1hpTUs5djI2R2xoZThYZDZfN1R3VXhCWmFCeVoweXNtczlPTHpGbDJjaFVXNDBESHNWcGhfNXJUN1ZxazIxOFlUM2xiaG1QSHI2Z2c5VlprLU05WFhOQ1hYYlJVczNUbkJjaXZBNjg1OGpEX0ZOQXZaQXluMWRiMFhiWUdPMFA3SzBfRjNrTHJoUS1GRm5FNlFXM3M?oc=5",
       "publication_date": "2026-12-09T17:58:14+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b4726d657dc8e830",
@@ -648,8 +648,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5ONElvQUtOSUwzWVpCTFgza1d5RzYwSkthLWdKeTNfWlBPcGpJZ0dnWVU3enlrR0diTlAyUlVkNF9UY3k2TGlnNWs4YUFYRHdXSEhN?oc=5",
       "publication_date": "2026-12-08T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d89b7fe4f106ef24",
@@ -686,8 +686,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZktlR05KdS1wRzJ5YXFVV2VId2xScmRZNVhPMDJsRzdBVF9fWW5MLV9ia0htVURPUDBTQVB6V3FwN3F6UG5wR2JUcldCWTJGUmYzQzhZekFPaWtta1dxYjV1UjcxaS1XZXVDODNRUkFIR3NxbTZtUGZxUXJ6QlVVUmVxeWNOQXpqMzJoT1BUWUpwR3liTkhhekFLeVJVMHlIT2lPWtIBqgFBVV95cUxPbWNzcDlyUnBvQTFFRnkxeFRzODM4UzFsRllib3V1MUtUbVpDa0R1dENuazc3YXM2X2QyakRNSGNkeTFsOVdCSk9LVEVnYkdFVWhuclQ4Ym1qOGp6dGpFN29HcEoxWHliMV9QbzB0aVAyVDhPSHZMT2hhQmR1bGJKaVFUY294S0ZUSlRodkZJZjVYcWdVR3U3Zm1mS1F2OHdpeDA4VGo1ZGdZQQ?oc=5",
       "publication_date": "2026-12-08T11:42:15+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "006e67ec067d85fe",
@@ -724,8 +724,8 @@
       "source_publication": "www.coe.int",
       "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQVmtUWU5tT3l4YVVrU2NUQTg1MW15UTk4TzZzU3RRNzUxVkE5bllVcE9DRUZUclp3VnJxc1kyLW1wQ3VZTkNENDlGWWcxYjIzaVBQQ2h2Vk1PdE1tTTROMVU5dWRiQnV5MERyZjU2ZUd1MGpQNzdLbVUxXzZpNndzcGVibFV6UTRQLVhQZjhyR25JR0laN19FX0tjdUJRY2ZDd3ZmM1RuY1ZaV2FBRHUtei1Db1NSZUVFaHdoa2JmOGhxMTM1SG84LWxvdjg3c05ROUkyOWpXWG1uYXBXSU9JdVVLZkNvc21WdzVDZ01RNzdWTWtPUUdGdlk1MjlySWNPUDBqOUFSR1ZueHM?oc=5",
       "publication_date": "2026-12-07T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "bf24c9d587044738",
@@ -762,8 +762,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9pME5UNDhZM041aGNBMHp1SnU4RUJCekthdHExMDR1RXZKQjdhQ05EMng0SFZEenhuRDE1MDc3WXB3eXZHLTYwRU14S1VWWHRnRUtz?oc=5",
       "publication_date": "2026-12-07T07:36:57+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "56a8bf3be718619a",
@@ -800,8 +800,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1UekZyTkZsNi1rVjBxb0E1UWJoMG9Ybi1qaHB3ZWQ5QnBSeHJMWnhLNEJLRFlYWEtHSXhSRTBaNVVHeXNBQnNLTkNxVGpKRUpNUThZ?oc=5",
       "publication_date": "2026-12-02T04:47:47+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "3d679e27a88f9d63",
@@ -845,8 +845,8 @@
       "source_publication": "Nasscom Foundation",
       "source_url": "https://www.nasscomfoundation.org/pdf/Nasscom_Foundation_RFP_NGO_Empanelment.pdf",
       "publication_date": "2026-12-02",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "294951fc911d87dc",
@@ -883,8 +883,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTmM3MExUU0t4S0VuTDQzMDlrZWhVcFJUa3l3SlAyMmhDVU9XZ2xPM2tVQ21IOThKY0E5N25NWFZWNDBpUmdDc3UtcWMwRWF3cDNaUVBmbmhwcGpHTVlGZ1FoUmR6bHlQZnhlcmMzSDhUX1ZUc1kwSkZZZ3c3RVFLcUFHeUpVRW1WV1drbmJyZmN1RnNUVWtRX0hTWkhUZ9IBowFBVV95cUxNNEFrNzA1Um0xSnhkUkxSTnBEOUtYREhOMWJyekx6UlNlM29JaWtSQUVxMktTSUZ6dVpPTk1hY2xub0ljSS0yTTVKeF9ObjFlNVpuMXdwT1NxbG1VQ0o0VzhpeEstOVJKMWw1NU45RFZMTUZ4Sy1jbGl1cjkxYUxTOXpoc0RLV0NDRUhMWWlST2xraTkzMFJBXzFwLThUSkhGaGpv?oc=5",
       "publication_date": "2026-12-01T15:43:35+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ae294bdbff9c04e3",
@@ -921,8 +921,8 @@
       "source_publication": "UN Women Asia and the Pacific",
       "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOU19ZSjRESkFpZWZwUGlXSXJYb2JYaV9LLXdrVVVRa0NGcF9LWXlhRUtMRm8xZFd6dzJ6aUdHQ0pjeGZ3UDhwVVdXS2RGeVNpNVVjUmRmSlJSV1dFRDF1LU1GMjZFeGYzTEpjTFNXQmdtR0l3QnNqMU1SVGhlQXFXVjVianlaY3lKamljanJwM0F3RVQzTkk4b2hxcGNEbkVZSVlpMndZNVJDMVkxcEw4blJIbTEyVS1KdEVkUC1QUkFOQmNVaDZaR0JoemRFdnBoa0hTdDBBTkRrMnlqbjYzRjNrSW4yaHY5Ync2dEpXbnRaaGtYbnhEM0xyc25jNFo2T1F6MmJycXBLRENjVHo4REZ3?oc=5",
       "publication_date": "2026-11-30T22:30:37+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b0049be38d490e5d",
@@ -959,8 +959,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE4ycjd2VnRuX1JWbXlFdUJKT2xKZkx2RTdGcktMQnc0cTlpeGNVazhVTUZvV3lUREFQd1JRSmJlZEZMUVZvSVp6ekR2NEZZcXA0Q05n?oc=5",
       "publication_date": "2026-11-30T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d0378e64bec2b410",
@@ -997,8 +997,8 @@
       "source_publication": "Australian Government Department of Foreign Affairs and Trade",
       "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRjUxeXlNMkNieUZVOGNNcnl1eXRSdGJDVGlJRFJ0YllGQW9GSWU4SDVqTWdocmtEUm1sZDJQTFBqVVZfaGFaS09WUERoOFpzajQxeGxhd0xLdWhhVFd6by00Y1ZGUUhkYjJRUXNjZWI2MmN5ajZiOHdNRUxzZEtzNWx3QkVudmREWVNXaGI3ZWxsd2t1N0IwcDJYTW53dG0zcElfR29kWHBwcW5qejVpV3R4MjI5NnhnZUcxNVh4T1BQYk5rMERMZlRpdkJzYXRW?oc=5",
       "publication_date": "2026-11-30T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "946cf31f40a342e0",
@@ -1035,8 +1035,8 @@
       "source_publication": "Yes Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9vaXoxcmoyb1ZPOW1haUlQamhXcllteldlVWdCRGtVSWV2VVRQV0hNQzdvNW55Wm9VRHZjQmNwVzZTZF9OUFJILW5EUERkWURpTHl5VmVvOWZXWVBrR3pBR3RtZXptclVMT0JIYzROQVN1Zw?oc=5",
       "publication_date": "2026-11-28T01:47:53+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "698b3adbb8cef8d2",
@@ -1073,8 +1073,8 @@
       "source_publication": "Yes Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1kU29xMjBYVXItRE5qZWFaTU1NS2hBNi1TTjRadlgxX2NyVkc2UE5wTkZucFZTNlZ2NFRhR0E2Y19OZm1ibS16b3VZcm5YZTZVRnVBQmxJZkI3SUw4dGpiZ2VKUEZmTVlvMUwxaURYYjdUNmducEJvVnV3?oc=5",
       "publication_date": "2026-11-27T23:19:20+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "486e25414d7c1e3c",
@@ -1111,8 +1111,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBFaHlJTXdiMXBJdlQ4ODJEMlFpbVJWUnhLZ3VBMlRhX3BtUHJYY19UQUN1d2hEQzZfUmNLUVB6RlV6LUIyTWtZM29lNE52bGJRQlA5X0FNWjRnUzU3SW5nOFRDbmJuTDUydUpjNW9RNVlQQQ?oc=5",
       "publication_date": "2026-11-27T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "53afc26406758d97",
@@ -1149,8 +1149,8 @@
       "source_publication": "Yes Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zakY1bnJlaUJsTUxWZW9pWmFEUzJwSXNFR0hHeUtHZThRS2NiZF9CR2FCZDhZOHF6WDFKby1ZVjQwdnlISXdxX013YnR6Qnh4amc4WHhMT3RBQV9mOHU2QnFWVllkcElSY2NqVV9Va1c?oc=5",
       "publication_date": "2026-11-27T12:50:11+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "7d104d589d5610a8",
@@ -1187,8 +1187,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbUg5RHJDVC1JMVNQNVlyNk1zWU1fcHJGUXN6N3BfcER3OGJQbEVzZzM0QUlqekZwVEFyVlFjYTV0cVNfbWEwNThjTllJMXl4QkdnYXNUbTZZaVRNZ3VqWU8xZ0FXenZZNjcwNHAwWExnY0h1ZTN3NjJOLXhzaUU0R183M0tvWHdVbnQzazdFeTR2WE1DaEZTU3BNLXZha1dOWDlsdjJRam4zWmthUy01a2VyTVVscC1TRmZ6R3hSXzlhMVJf?oc=5",
       "publication_date": "2026-11-27T06:25:24+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6e90b40ba3298e63",
@@ -1225,8 +1225,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9MYUJ0MldoOFZyUGpKNzlRNFgyYm1sbnNlSXRWM2NvWmM2bGJpWUNpSDhjQ2ZOYUs2X291cjc4VnZoTUNheUVydWFGZlhEUXdNYXhB?oc=5",
       "publication_date": "2026-11-26T19:17:53+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "9b55c31841ea927c",
@@ -1263,8 +1263,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE90UmlSX19rbFBFQUVKUnMyRE9yUjFpdEZWR1RCX3NtOVFYeDNUTU80dlRzY1dBMVNyTGY1R0wwUmFOZFMzUng2OFVfcmQ2cmowa3U4?oc=5",
       "publication_date": "2026-11-26T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c38ac489795e5f1a",
@@ -1301,8 +1301,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE42dDhUdmo4X0Zxb2ZvMjBlYVVWT1paa1BJMG5raHg5dU50T3psN1pKWVU0MTJ5RzlhdEo2QmVBWXM1RTY1MzhkY1lhNE9oSThidHc0?oc=5",
       "publication_date": "2026-11-26T08:18:03+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "beb8a1b6be62b557",
@@ -1339,8 +1339,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9mRS1qT0hzSUp6dVd5NVJGQ0RrMUlUVWJIR2MzNUctajhReEJyMU5aZU9VX2Zma3FycXp5T0hMS3ZNRjJPNEFXOUlNY3UyLVF5QnAw?oc=5",
       "publication_date": "2026-11-26T01:49:37+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "96055dd74303b5b5",
@@ -1377,8 +1377,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOV2swNVJMSFhnRWVjOWYyS2xkV3I4UjEyV0dRbTZsbGVPazRrcTRMX2hzcFF3SFVIN3dNS0wzU1hKODk1aTJhRnBZN3MzSU5WSTl3eFZLbDI5YnRGVlVIVGRJVW1QX0FKbFJ0cGNXb3pKV3NCRlJZeEljTnRWQkpTSUF3ajhUeDVGWG53enVsTmNKeVF2SmJlaVJaaEUyUnlSRFN2bS0tR0pVYWZTUHpIMEFrZlh1cHBnLV94dDBONC1PYlI2RmtSUWF4ZzhSVzNrRmctUkVxN2ZvUdIB3wFBVV95cUxQMGVJWDMyREYta3VpSWhYRUNpc0Y3MmJBRDhYYi01b3RkZ0FFSUtYa2QwMThEQW5CbkpNaXl4bVlNblU2NjhBMHZiYlc2aTJDYTlsS1YxazJIbm1XVzhJaEJqMmRkTHZXN0J2aG94NDU5Z2xUYzNfMXFWYUxaWE0zZ0lGb2V5aU1vbDRKSWw2N3hGamtUTTB4YTBUR1BBb1NNQzNRNTQ2cXJCdl9pbGxvMHRuYm5SWGE4ZnkxN3pNSDktYW1BRHlhWllfS3NIV216Q25QVF9Bdk1ZaTdiRWQ0?oc=5",
       "publication_date": "2026-11-25T11:54:54+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ec5041e061e878f1",
@@ -1415,8 +1415,8 @@
       "source_publication": "yourvalley.net",
       "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQemFfQnNjOHlFWWFmZ1V5YW8tcXk5SVRmVmZGTVpwR0hFTGRhNFFRM2lkOWU5bGVkUG5FX3hsUloycFh2N2NKWGpiWW8yblRWMlBZOXBzNFBnWVNXRVptbC1BYlp5eTEwVlhPbWRHdTJNdHhfYXRnNFhLTkN3WFZRSGhNeU5qLWVJV3dkMEFvbHVPMGE1a20weFpXa2NNZlYwUFZqY2pueC0tVDhPXzJNZktHZXhpbjA1WVN6clFVa2pQU05mRzZDeGhJMUlqczVkX1E?oc=5",
       "publication_date": "2026-11-24T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6aa659fa065427f5",
@@ -1453,8 +1453,8 @@
       "source_publication": "www.yourvalley.net",
       "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYUR1MmVXNnoybUNXTGpZeTBTYUszZ2swel95SmFJb3F0MkNXbUxHaXdtRjRyTUdCdUtrR1l5S0dkbW4tZWhvQXdya190cVVJM1B2a3hhdVh2eW52cVlmNk5TcjhmbFNrSzUydkh1NklXLUo0Mkc4dUw5UFFPQTVIRS15THp6UG5MUWlLQUNvWVhOdk55Mm1aSDRZRDkwQ18zdXhmdUxVTjVfNkx5?oc=5",
       "publication_date": "2026-11-24T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "3e5b083fe9ef6ea7",
@@ -1491,8 +1491,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5KeEV0Z0l2WjhXc3o5N0VrbWg0bGlGWU5FNmtIMmtZdXpIVTVLZWJ4bE1HWXBZNEhWbzhPWWhvOWl6RU56cTNnY2J6ZjNJNlZNUHpr?oc=5",
       "publication_date": "2026-11-23T20:37:43+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "7db2426e6f4666c9",
@@ -1529,8 +1529,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBBX1BrSm0yMF9hMFpib1licTZZdnlYQ1o5bG5KQ0gzN1pSQXB6ZWNlRDdkS280RXA0c2lZcVRSNmxaa3g4cHhKXzNJX3RXeFN0dnB3?oc=5",
       "publication_date": "2026-11-23T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d279574b736216f6",
@@ -1567,8 +1567,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5hT1hjcXVEb0twc0FLTXBxd19VU3BmS3R0ZGJzZUlNc2VuRVB0bWdsVFQwNmp2ZWJybmtYQVB6R29FRDk0Y3BPOXVKbGczWF9CR05B?oc=5",
       "publication_date": "2026-11-21T10:40:54+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "07d00f6033b96e8b",
@@ -1605,8 +1605,8 @@
       "source_publication": "Norad.no",
       "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU2xTVHNtMWNzTFBPeG5CSVhCLTREeWFJaUxQVkVrVmYycEVrcHdieWk1emhvSlNYaE0xTXlzdFZWUHRCdFhMM09qd2kxWGFzZl9rSW5IZGoxdFo5Zl9KSUJNcUxJbFdHdk5ab3ZlTl9VNi1Ddk5XQzhvbkVEUnV2S2hSNkpXLUNUTlprSWF6SWlWbW9EWlZWb1U5dE1BWEIxQUc5VF9pZ0pGcG1hR2J4R0J0ZHhBbFdOcFNvU1FwR3M0MmtLQlMtX1ROZVRicHFVUHROajFjRjlkbkk?oc=5",
       "publication_date": "2026-11-20T22:13:16+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "938329bf3a761a85",
@@ -1643,8 +1643,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUmJYLXYzNWt0b1YxR2d2dGdQR0FJaDVZdUVMcGVrcVBmbGFORkRneGZuWFZXVzRiTmdieDNNeU1tNkZrSmNraU9kc0F1NTIxRHNJMmNGdTMxQ3VuWmVmZnZ6VlBHcmNZbU81bmJxU2dsdTY1Y2pzV3hzUk9oeE54U0QybUxwdXUwalV1QkZKeU0xX205dzlGMFY4amYtMFlUZ2F4NVJKU0JEc055ZkxrYV80YVZoUXNZMHFneFFCMlFMeWh2TFJMczNpR1hEaHFIQjJNSW83RURiZVJM0gHiAUFVX3lxTE54dGFSMGt3N3phc09wbW56NTdTTzFDQkRpNFY2Rk1aWXh6SEhRS3M1c2p6U2pyUVM5elNfQzExcXNzZXMyMGhpTDJYd1ZUcFhQd2R6bWp5MFdfcjY3TWVMT3B4dVJpRDA0cS15Y3R3Q0JteGQ5cldmWFF0czJzS0JiUk5PQkZDNF9pdk9qQ2ZRbW9JRHV2QnJxUmhEX3cxWVhCdHp5THJFWjBWNEs4ZzhKbXA0Qmp2a3o0RzN5NXZWR0NXX0dqdTRIWWF6ZkNXd1d5ajZzNU1nSkl2OXBTMUppbnc?oc=5",
       "publication_date": "2026-11-20T16:33:14+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6b6fa8d95f429224",
@@ -1681,8 +1681,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNblRnUHhjbDc1OUZyOFNuN2tmOFdCRGRBdWc4Zk5NdzJuWmdTdXY2VjRCU2g1QTRoMVFpT2RSUW5zWUFLSnNMSEFvbXlwSFpBcGtxVVQ0d3Y3bDJCVjhNWTZBM05IamNYclN6alJjcy1wTURRdGhCdlVkWEVONEU0X0lpRHFoOTJjVkdHOXRWU3N1OWc0bFJWelhNcGlOUWpyNER5eFhTY2xhSFl0Q25LR2w4a9IBuAFBVV95cUxNZE5wblVPczF5MW5Qb05kRFB6eGNKUGJoRUhHMTZBc1B3NlBtTnBPTy1Ielk1VE1JZmt2d3RFVVRmTjdQWmQ0T0ZiZ19OYnBmNUZaQXV1dml4N1BoTlBSNWpEMnh4RXdpejVtNnNHMXFVdXNZc0VKZnJpNklOcTR5dmFHOEZfanhuSlN1WFM0LXFFaWMydmNIZXROcU5DOU1DYTY1cVZoQzAxUXhKd2d2NFVlV1M1bmVH?oc=5",
       "publication_date": "2026-11-20T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ecb95ae3c25ea91f",
@@ -1719,8 +1719,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOXZpRUxPcU94RlZPbWRabTcxOTRUSzEzV3lsM1NNXzlncjB4cEVhTGNxQ2xmeGJJdzhyQURQcU5Wak1JSF93dzluc1N3dUFvZU5ENHpiMG94Y1BLbWRkUndnWTd3R2wtTmZveF9RWXk1MnBkY3BLd2RfTVM0VWdRdmJ0QWJUSWZjTm1SaEQ2VmJHUkpPdEc5N19uOWJJN09xZEQ3bVhVb2tYemZjZFlzU3Zic19EZnZtYzh5TTFIUmcwZ0R5MmtBZUJ30gHPAUFVX3lxTFBhMzRVOEE3aGhuVGJGZGhmOXBIT3VIM3FnZG5Hal8tY2pIbHlpUk52Z3h1RnJfOE51T09vS0tvQkJxeV96R0FDcjRtYTdTRFpoajB2dXVHTkpfOUlFTXlLQ1VPUTh0R1JDSEtJa1phV09Ua1Q3N0UtNS1wZzk4WFg1cDdMR2p2YU1IelZxYlh6U2E3NEJOMEJ4UHFzMzU4dnQ5SWlfRFA4QXZJWms5ZDNzc0o0ZFhfMElKdG9ha0xMQmRmaWpVLWpMSnhid2g4Zw?oc=5",
       "publication_date": "2026-11-19T15:04:05+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6dde873dca1f70c3",
@@ -1757,8 +1757,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1GUGR2MmN5U3NEZ1VfeHNSemdpZU5UbG1DTUo5YTZtOGlYNUVPUV9WRTdPQzRZYm1rek9HaGVKV2pCTUZfNi1PRkF0YURTYUVzdWZN?oc=5",
       "publication_date": "2026-11-16T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "55eceb78806dbcd6",
@@ -1795,8 +1795,8 @@
       "source_publication": "Internationale Klimaschutzinitiative (IKI)",
       "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaHphNHgwempDaXlUZl9mTlJDaXl4UlRCanYxeUFnVnV3VUpydHNUSGdXQkFJNXhCLXRRaEx0TUhTOE0yRzNVV1ZnTnZLV3FvSmNEMFRQRW9MOVBwQV83SGRtWHd5RnRpU0FXRHV6V2dqdEtkUmp6d0VyYmhBTml3d09HaDEweVdfZkNkSWcxb0NLOG1LN21LcmxwaWgxRUdyVUgyazN5aDRfUHRYVXFEZ0lR?oc=5",
       "publication_date": "2026-11-15T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "53351ab0b9f6dba4",
@@ -1833,8 +1833,8 @@
       "source_publication": "Gates Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONXJGUzBzZEJUeXhYaVlfSkRZcFJhVldZV293T2IyWm4zMzhyVUJTZmVTSllqUllTcEpFWE9nd1BtUl9VRElLUEJ6TF9GLVZRUmZWbnJnQlZFSG83RmdpaUpMR0I1bk9SQXFSM2xrck05VmN2ZFlLLWtKeFlDdDdLSFNtR2RvX0ZzX0JEVXgtWGVKNjEzTlp3bFZWYVk0MmhQUW0tOUE0OVJ4VnN5R1haVVpPTHczLXRZeWc?oc=5",
       "publication_date": "2026-11-15T05:15:23+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6bf3120eec8cf56d",
@@ -1871,8 +1871,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeVd3QlBBSENiZ3ZGa2s4RlIxS2Fjc3RFcmJlQ01ackJ2Z1diRVpOY3FIUHZiOXRBU01ldHFGNDVLRDZ2NmNwS0JrSDBJbm1UMnVYcWw3eXpTcFJBQWhMTVpFOWk0b3B3T1JvcklRcHJNMS1OaXpLaFU4SXFSckV5WlpsUlVuQ1ZteFJaWlpBUVNwNTkzZGZ2UTJxS0JUMzZnZHVORGYxNGlQMERrNlRienc2VVZjZDJLZjVN0gHAAUFVX3lxTE9VWFgzUW00aC1ON0d0Z2FRRHB2M1hKQTFYVzhSYjNWeDhWODVrWllhVkNDSFdKd3B4VHlUN0ZkNUpTcWNwNVhjaWNPam56S0w3M2dKM0hENkpUSEYwZFdfWndBQlVQVTloYUQ5ekRmcXB1YTZQX2Z5dll6UUdfcTNoTWRTZS1ob2t6RXBsS3NyVlhrQTJORUV4Y2pOaU1Id09SeVZGZWVnZlZ6WE9lTTVoLXlKWUdxOXRfOGVJUlp5cQ?oc=5",
       "publication_date": "2026-11-13T15:36:18+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "29556678dd6571be",
@@ -1909,8 +1909,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE40OG1XcXU3MUstR0V2QVhVU1BYMTRub0xMTXdubFNYQUlpNW1Fek1iSUlUeWcxWV9Sem9JSE5jSjlvcnhjSmRiNmdMS0dhd0swWkNj?oc=5",
       "publication_date": "2026-11-13T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b69ab2710cba8b7b",
@@ -1947,8 +1947,8 @@
       "source_publication": "rm.coe.int",
       "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wVGhDelctdm9lNUl1Q3poMUVSSDIwZVdKNjFfaTk1cVNmY3hfOTR5WHRseWtjRGJZLUM2Z3l6RHFOR19MeUFIdzhYM2xFdlFtQ3hUNnI5REpzSUl2Q0VPa09YcDIwLWliRGE1dElIVllDdjNx?oc=5",
       "publication_date": "2026-11-09T23:30:20+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "1a7df22cc45cdf06",
@@ -1985,8 +1985,8 @@
       "source_publication": "The Rockefeller Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPN29xMTAtNE5icWwtaENPaDczVmpvcl9SY1Q1ZlhqeHVDdldkcmJaZjJKSHQzSTlKYkFYaGVnbEp4cGhJY0VPOUcyX0tXUS16cnlkNkJNdUpBXzJhMEJjT215MnVLMVAxUEdNLTYzOHdUeVA0UnVtVGZpVElHcFNZaXZkUjBVZmd6VWhKc1UwUHhBcnFyN2ptbGMtaWhDOHFsbnZseFZvc0VLbnZ1Z0tJVXN5QTdmUzFKbDYyay11NmdlWlYybXhSRENQWEpNZXNZ?oc=5",
       "publication_date": "2026-11-09T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "a3126d0c5c43bbbf",
@@ -2023,8 +2023,8 @@
       "source_publication": "EEAS",
       "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNeGtYbFBoU2hxbTdHVHRsNzhUQTVtbUtTYks5RXZaalFGcHBfc0RMTjZwaTNUNHF0bnJzUEZndFQ3ekZOMUtVSUg1OVBleGVqU2Y3OGs1cTR5S2dDNHl0Y21vQ3I4UEpvUnVNQkZNc0tJZzJWYkNRNTJyNkgzUjZkQmNNLW9EcXVBeXEtdUt4VVFmUjVPZU1rUmozTnJMUVJqLVVOXzlBbVY2Q2NYbGV0NHN5cDVBQjVQQUhSUXR5RWF3aGgxSVFiMDdud0tjMjBlOWpSaFdDYnhXYmZ6UWZDNElCMA?oc=5",
       "publication_date": "2026-11-09T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ac09a13f589eb254",
@@ -2061,8 +2061,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YSU9oWjgtVWRwUWNGbDA2c25nLVVjSjdSTnRyNXFxdTVMb0JSSHpnQzNUS2drRVQwRlpQNXJPZ01NZnpIeGk4LWVXRU9xVFoxX29V?oc=5",
       "publication_date": "2026-11-06T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "31bbe11143ce280b",
@@ -2099,8 +2099,8 @@
       "source_publication": "Asian Development Bank",
       "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRElpeXh5Vl8zcE9vMzBjbEk3UkIxbU1oV29rY091aVFzYVpiNERfNlBySnZlWmhtZ05qZVhWTlIwNmZtVUZjMG1oLWxLTWx5MUZiTGdZTFF3V2FmZkw2azExLUoyV2FDY2hKR3NTNkVocHpRdUpBaTd6SEpOazliMVN1M0Z6bUVrNnBWcTBoUGhIZ2hDSE9z?oc=5",
       "publication_date": "2026-11-05T17:31:55+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "e00c8fa56bfad623",
@@ -2137,8 +2137,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbjdSd0FUbkVLeFpLOGw5SEZrcWVNVUM5QUFvWk9ULXhQV3FwS1ZuNHR3aTh0SDZELVl3b3hpOXVvUWxKYzFrb1dEWUpSZEF5a3FKZlZuejNkTHl2Mmd4WFN6VVlPb1N0b3BXNEFCZHFaU1haeUI5X1kyT0RqNGRPbVFrUDU4eWJ3d21sSlJwa0s1dXlUWEZyWW5iaXppNVdYbE1zVmdEX0FWWU9hNTVuMTJsaVBSZ9IBuwFBVV95cUxPTmllN1I1VWx5c0hySlRvaWdINlFMMlZFQlNIalRCRWVONFViUVFyWE1jUWNPb1JRV1dGbnBxRGVvWnVFNkVtNFFhODRESnBtcWpUMFRUVzFxVkVTLVBtdGlVRHhLOXhweURvLVFpa2Rra2dvcWtFOWNzRDZZanNKNDNDek44U0pnWVh4emtYVVFZbTlFMk5HWjFMTTZEbDJyeTFBSXZRcFlPM1cwRTUxR2ItNWM5UzR3TTZN?oc=5",
       "publication_date": "2026-11-05T12:07:36+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6e3d4fbbf8276ff1",
@@ -2175,8 +2175,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdWE3V0laNllHUUh4WXdPY0EybXBwSHloUjNrUDZLd2dNUy1tSUFLOUh3RXJ3a0RIOVZzUXlYTDgzUGJxSU5Kc2ZfLVMtY0FTT0tyLWoteWI3b2VpWDlKRFhpX1BJQ1kwcXIwbmg3cnZ3b0N4WUNSQUJ2UEVvYS1vOTN2TzI1cno2U01wZnZhODF5WmFRY0FKTF9pY2JxYmR4cmRaYlN3UTlIRk1TX3RsVFhfLVZZMHfSAbwBQVVfeXFMTjRhSm1fdU9xVXdiMmVWTXFYM2ZGM2xCNWpLODc0ZHFZMnBSVGZTR0VKMl9ubl9PUTB1dlRZdXMwcE9ndjgtOE51Y0tDcE9PWkRQVXo4cGpNNS1VQldUbTAtWi0yWmgxRDdKQWhsdDdxQzZUdXp5bFhxRlRoX1V0NGQwQ2J6WHJ1aVlaOHJfaEVXMVVlcXZ0ZklXR253dDY5bFRTbGFLXzdsYWt5ZXcwWEFQUFZITWZrNmp2Ukc?oc=5",
       "publication_date": "2026-11-04T09:52:31+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ece5fac82864fc47",
@@ -2213,8 +2213,8 @@
       "source_publication": "Critical Ecosystem Partnership Fund (CEPF)",
       "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FV2xGMmNEWFFaLXNUYjFTWG84eFEwUHBLVEhwMTVDRjMwQTBKXzlaMmdxRmZBUXdBNmZ0R2dpd1hUUTJDd0FmUkxXS0N0QURuNkhDX0xfUEwtYnd6MEcxRTVKY1FfS1V2aWdPeHpZcTYxMDh3ZlRGYjdYWTVBLVE?oc=5",
       "publication_date": "2026-11-03T13:39:41+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c8d7a308b84994d8",
@@ -2251,8 +2251,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOX0RaVmc4azB1S0p3eURvMmpyS1JkN0R1WmREVllXWlM1bG8xMlNaUXJFOXhxSWNqRFN6SzdTSy1yZDJsVmFkTUl4Y3pMZy11UlZWcjUwUG1GLVpzLTMwTWdfcVZRY1lmVDFoci1TVmVjdkpXeHNzd0pLVV82dHM0SkRiMl8taElxVkxra0VmZU9SSGw0bzNzSkhGZlp2d3g4dmZ4aEN1aXpfSFNmWEZBX3hDcVF2NmVYeExxUTZ1TW4wXzlHUENid1Q4UFpITXgwQ2JvVm5HNDctdw?oc=5",
       "publication_date": "2026-11-03T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "462381bb24fe7eab",
@@ -2289,8 +2289,8 @@
       "source_publication": "UNOPS",
       "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOMS0wbWwxWGxTdVZrLVRsNjF1bG1udUo3ZkxiU042VUZlOEszWUY5SjJEbXd5TEdvaHhmVm5CektWQXNEZ0ZoUS1Wbll2NlJPSGVqaGY2YjEzLTFKU0M1ZDk1SHdRcE1HSUZ4enhXU2lTa1JGM3ViOFQtcFl5MGJVeU1LcGtKVFczbzFhMnlSaVJLZ3hFTDBRenZUem5IcDF4S1puWTZVNXBRajNDdTVzem5MaGVPOTRFU0xnM1lHUnpuOGRyTU5GQ2M5QVJHNWFGSmY3TGt0eEdtemN5Ui1ZZm0zRkF1Sks4bjlzZHZB?oc=5",
       "publication_date": "2026-11-02T19:10:48+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "8eb9f145049d5468",
@@ -2327,8 +2327,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWnZMTTBfRjIwcl9SYl9yVDlYTm1oOVd6UGs1YnJ5Vm5Ra2NaUWpwV0g5OHRNYm96ellGYVBUMm1CbHZ6R3Bpa2gzZDNFRU42UjY4dzRRUXdFY3RXYzBjb0hDSmYzVTJHV0xTZ0U2azJNc3VZeDJyZmZ1VjZjdll6dlktYV9oTEZGa0tHMUFuenJxdk5CcTlpdjl3d2tGaXF1VFV1MGV5bkJPTlpKWXlzQUNjc0oxRXFBTktEOdIBwgFBVV95cUxPNVlCVDVXMndkSFoyaFJuNDliRDJBLVFUTDFiQTVCSXlOZXZUeUJHTnQtYVcwdE5zTkR4dm5Id0FkZElobFlPZ2xUVHJ6OWNkakplSnVYcEFVRkQtZTQzVF9uelpoOUJDU0hUamQtX0NCd2psOGo5elZxMXpNWWdsVjRBY2FSWTBqckFNSzFBNlZYaU1IU0YwRHFnVl9wX2NaZUJGSlpHNFJqbGtBNDQ0TzYxcDEwNGdPbFgzWm1MSTBtQQ?oc=5",
       "publication_date": "2026-11-02T16:53:52+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "eaf33ee64b307c66",
@@ -2365,8 +2365,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE43Y3BFeDZ1YVJaOWNlNG9jamdRLThuZmpLVkllMEsxS0wwOUl1cDREeG11MktWQmw4X1dPN2tjbWdLazg4cHg2ekM1QXdmUQ?oc=5",
       "publication_date": "2026-11-02T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "8086530218e71793",
@@ -2403,8 +2403,8 @@
       "source_publication": "The CSR Universe",
       "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNS0FSb1d4UmJFUy1FSGhmS1ViNmR1N2wxMklpSEhzT09iTl9JelhSTUVBLU9aS3hKNTBWUDZ6LTNlNUlMaGtXTkIwckxvNFF0UGgwV0NtenBycjFuc0pDWUV6TkNneEV2SUREMkF1RFlsb3JySFkteGo4bjZYRGpncndncGdkNU8ycEdoeG11a0xkSW1rdkcxWVNmOHVtWFJMZFB6TklkZWoxa0pXc2lhSGl4QnJ0NnhzejNKbVY3NA?oc=5",
       "publication_date": "2026-11-02T13:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "a117b9cf3c4915ba",
@@ -2441,8 +2441,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNLVphdHdBeG1vVVo0dlIwTFZ1UHR0SVlVd083S3ZqenpCcWJiWmJiOGpzMUdZZXJrRjRvUVlvMXBUaElHNmhuWkdzZGVHdEhuZUV0Ml80WmFQOGFUT0s0UkRNUG9GSU9GQnZfay1zYWE0M3lvTUxVWWhuQ3NpdzhaWXRWeGNqcTF2ZF9CM0g4NmNIa3ZfcjdrQVJyUF9OejVmOXF4ZGNwRkJ6ZXhlazFHMGI4R0FuZU5nZERWZTRBaU5FTkJOUTNwSFB6MkVvVlNOMWhreXI2R2drQXcyZUJlLXROT1dUSEdVNElJSHVLd1RDeU1EdVFhQkRmZlI2a0xyMms2LVo4TjRraUQtelUxZnhqakhNZURKangyd0Z2d1lEZTRZd0ZqS0Z3?oc=5",
       "publication_date": "2026-11-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "461938f2e5f75c31",
@@ -2479,8 +2479,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPSm1ib2pDOFZoNk1MdVdSWG5uMjV6RTJGQzZGMlhDVGs0cXBjMFlpRDNuVTlscGhRQlNnSUF1TkRtNldrWjJqYjVFZHBMdXgydGIzanBBYzdvdVFjNjlzT2VybHVjYkRUUWdJS2ZlVG9Ncy1iWXd6azNrSmJwOTNLazBEWjJIdEt5Z2RMR0E2X21sMjIyZ1pZekwycC1sODZaTkdWTDFMMFpsTEdVbnB3QnhEWlpRWnlhb1FRWnJuRXRyWlFHQWZ0dWVlYkQ5SWVnako3eU5zVTlhc3dQbi1UU1pRbUlldXpGWmYxcFNSSDNJMmZENjZwUzYyQlA3ZGtVR2F1WDRlT3g2V0hOWjZrVG03QkV5S0VNTDM0dWthd2Q5MkFxREMyVg?oc=5",
       "publication_date": "2026-11-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "0fa4fd1faa6853c5",
@@ -2517,8 +2517,8 @@
       "source_publication": "UN Women Africa",
       "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOeDBQSzA4NWF3bU5FTk84Z2tmVWxxNmlBOXRQOUdkZGI5Rlc5bkFUSjdwbHpLYzY4SEZUXzR4OUtJVThhb2xubHF5ODFtSUJ6VTdPZnpVZ1NkRjJrbmxKUHJ2Ql9GYWFVb3ZkVTRZQjZNeDlGa1NaT2FQQUFNX2xvcXNwR01LVkRWNWpRQUMyQ1RGSlFCbkxNLUZPb2Q5WWtCaUdSNVNwLXZvdTJXR2M0TXZILXNEbG9jOEtjc3dtUWFsd251bDE0Y0FDdC1aUnVpb0tVNU55MEszQVdSb19XSjNSSDNjUi1VOVROX0pFRmZBX1l3Q0dySmx4Q2E1VFVidlp3QQ?oc=5",
       "publication_date": "2026-11-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "8329e9849ff5388a",
@@ -2555,8 +2555,8 @@
       "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
       "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOEdVcVd3MzJlUURoT09uVjNlQnRoWmw5anRrQmx5VjZ4d0YzZUhVQTlMNjZmQmdibmUtV3BNbW5FbUhHVmlSZWxfeDY2NHJSOE9PTWhrQkxEcWI5MmpIQW1xa1RpTzdINXFWNm4yTHhtNkdYQmtqckhscFFYRkk4UWJXUlN2dG1wY2ZmT0wyY2tZSnpGc2ktSkZzbTdhMmk4WG9hZ0xHUnLSAa4BQVVfeXFMTjBxSTFFSmR6UGdWNm10XzU2S3NEOHR5YS1sU0dnNG13MWEwV29yTXp1d0N4Ry1aNVhHYVREN2ZsdzljZE92SXpHVlpzb1FFUmdZQ2NlTGtGeDFCY2VtbTZjWjA4WFhDZkw1NEhpYndjUWtnZVY3MDVFcXk0cFY4OGRIMmlOTWdGZzlWczBUdTJxT0o0UVpfVEM2T0RNMnpWTGlLa2VwaE9mbFVIODhn?oc=5",
       "publication_date": "2026-10-30T12:57:59+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "45a46ce1330acbbf",
@@ -2593,8 +2593,8 @@
       "source_publication": "EEAS",
       "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOVS1veUFmRFRsc1JTb2xhM0t0Yy1DMERCY3hNTXh5eEJta1ptWTJVS05NVWxPSnpzSURobUhSaDg1cTM1aFdrNTE3VEhDdmo1LW9OclphM0tjeW9YZVFLVGZ4UUNOQmpwdk4xQnFHZk5oY3JNamRxaWV5eERqemc5MkhKS1pQQ19vcUVINUF3LTIzSF91YkFURm1XbXp2OGhDUU9vQWJuSEcwU3piZGIyT1pxNVRWTC1qUEdIV05FVkJETUlGOFRKYmtBSmI2VU9WTkVQX29sOFhGRWdDRlJJengtdGZiT3VlMXJR?oc=5",
       "publication_date": "2026-10-30T12:49:30+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "1131c43708a1ce3d",
@@ -2631,8 +2631,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjNHZZZWhnMDdaU1FtTjE3RVU1dmMzSlVPSVRuRl9mdlFXQnA4WlA2dlNjU1poSXpaY0luRlBoZkZUMmpLNkZSa1NINGQ2X1dmclNV?oc=5",
       "publication_date": "2026-10-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "0dd3c96f3fd0598d",
@@ -2669,8 +2669,8 @@
       "source_publication": "ec.europa.eu",
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTkNQcGR2eVF2dGo5WF9hbkczcTRqaml2MHUyXzhzdnh6cHFiSEpsRXpQVEtIazNaWllXekRBVHo2dUZPMmR3cVdLbWFndDhlQmNuOGt4MDJoQ25ZVVV3UWhnVFUzSW02ajNuYXlLNzNhei1NOUIxQzdKT2wzWm41a2poclA3SmU4bUp0SWxka015dklsNE9zUTlmQ3ItS05HM0hwM1RfVDZKME9nUVgxcWF1WV95YlZFem9SckQ2TGlrVkU?oc=5",
       "publication_date": "2026-10-29T21:09:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d9fd371f2450b298",
@@ -2707,8 +2707,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZjRRSEctR1hxUU11bWk2dTZWdDZ4REJfdWE5QzVCb25oOXpKNlBUaFJmQ2pXdlFaNWlzTWQwTUlvYlNMZkgwU2VJZlRxdWZiVk1UejhEczk4bEduUURUaEMwWk9FRnllZWxYU3dLcFN2Y0xzVUduLVZwU01TeHFBT2xsUWhBdTJyalRydDZ0THAxUHhaSnFqMzhQUWdndFNiMEVzOS13MG1mTjhjY1hMeEREbUYtNzBUNXhxVU16MGs0SzFPaEHSAcsBQVVfeXFMTjJfNTUyNkwwWVlYWF8xTTlabXhLTkdCRTd6bHAtdkhPTjVRT3d2SkpSLWhjcFBSbE4xTXRoYjNSenBPdzBTaVRMdGxsZ2dvTU8xa2lLU0VNekdzemJobTR3TG9NUXhwdFAxNjk4WFRIVldTYTlMODV4UGNsXzRMUkxUZFV6S2RoeUx1aHhNUEV5M0xXZXVUMXZUNW9uRzJDOG1OUUcyQTB1R0hPYVpDSWhSODBHR1puaHRzZF9jTUtHX05mMGtCLU1oVE0?oc=5",
       "publication_date": "2026-10-29T14:43:51+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "fffee9a6b289f958",
@@ -2745,8 +2745,8 @@
       "source_publication": "United Nations Development Programme",
       "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNUXZLaHhNUENSUkh4X3E4OTNKOGgtUC1jeFo0Zi1WdWFaTTNLWW00WDlJZlE2c2h3SVZsenlvbDBsLW96aGZWSmhRM0padFlBNDdOVGc2T0gwNHZCRGZ3MTA4czFFY2NsZFQ3NHJ2elozX3NWS0lsNHI0S3ZyX2RDSXJjMlhFT2FxdXJ2UWdzYTQ3M3YwUjJmdEQzVHRrZHVJSXNJZjNjcWs4dHRIMlpDY1hKTUw2NWZnMDRBMnVZYTB2eVB2YUV0dk5MTGcxUVNjM19xVkRHZ2pKc0w3M1djdFZleUNfUFNXWWFFcENYcWxOenpXMWNVNQ?oc=5",
       "publication_date": "2026-10-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "757c394d052cf245",
@@ -2783,8 +2783,8 @@
       "source_publication": "UNOPS Grant+",
       "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBTQnEyQlJldU1HY2YyNENoYVRRdUJnQmp5empYeG85UUVPY3VNUHRQOVNJRmdaV21MVTM3eHlsS3JPUDhCXzJGYkpNcloyeGlFN1R1d0J2aUYtSmNPbnk0Vg?oc=5",
       "publication_date": "2026-10-28T11:36:43+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "23bceb300503a98c",
@@ -2821,8 +2821,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX3M0RnVRVHZmcEtnWjlfUEY2Y3kzT2VxaHpzZFV4Wm16T1VZZWVRcUIxYjJNZ0dBN0pXNjJmdkI5eGt1WlpDZm1JVUNISHI4ZEtvdzZ3MVN2OVBFeXBxY1pqZEFLMmxuRWZ4MlhLdTNuZHd6c19KaXdpQ0NJN2NNZlI2NzlCdktXS0VyUUN4c0hYdXJ5RWJtUUdvMGhYQzNjZGE0QkRzWFFydzdrRVNlZGQ4bXlkcTDSAbwBQVVfeXFMT2U3Rl9XUWZPQVYyOC1YUGNoOXVGYTdLak05MXM5YkdidEhVUzBmbGZ5NU1jUXMzc294c1dTSFU5eHdCeWVpY2tuT3JaNlAtXzJTY3k5NmtCRm5kcVlYME1uMGRIMmVSRjB5TWpYRmozTGo5MGdJdExDQjBMVFg2bFhDeFVicU52eGtCbUxRQjJoLUg4OGNOLVExQVlPTUlaeDd1dDJTVE5NQTYycU40VlpZMEZEeUphQzZMeWU?oc=5",
       "publication_date": "2026-10-27T13:31:58+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "9ae0b7a6d3a08eb8",
@@ -2859,8 +2859,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaW4tZERGZTU1TTE0aWVTcFFRQVdYTjRGWk9zX2g0TzZvNnBEMENIUEVYYWFIN00tNVlGQ0lTMnVDYnhfV0ZEQ3ZqOVFHWXo1a0pyM1N0dzJObFJjbmZjZGZTTFN4dWxJS1BrZUZxMDQtSzRFQUNQMHFEUVEwaFd5MXFBYU05WjZJYlFhX00zREY4WEJWbi05S3BRNXE0eHdXTEpkT0NpUFJvaFJsUG9QU1FxWlZid9IBuwFBVV95cUxPMnBPY21teUVLS0Q5T21FVUZiWWhIcXJnUkFDb0dQTlR2cTZmV05OLTQtOGNrR3hReERhc1JmSGZfQTNZa29WLXk2M2ctNkh6NGNVVDU3enB1LVUxY1Vhb1dYRlhEZ1pKaUNYdHhvUmpRNTlvNlZOa085Qi1PUUVSN0JJaW9vdThnYjhEZ042Vm10ODN2VkpnLTc0em5nTUhBRFE4YnZia09FOHNibi1leHNsV09FYldfbGM0?oc=5",
       "publication_date": "2026-10-26T12:11:54+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b090f0ab1856b772",
@@ -2897,8 +2897,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ19vemE1dTNiUGZtXzlzODVBb3drSm1QUGI5MDVHTVZHX3BCYXJremlzWDhXcFFqUlVXLXpVT1BCZHVaOXRLMFFnb1E4Uk5PRzVJSWplQ2UxTEs2X1RsempUSk02a0tzQnhIbWZ6QlJTTmxNSVBUT1c4MmZ2TU53RnFyNDQ3UF9YeTFOOHVmWHlvYmhyUEpZbFJxb9IBoAFBVV95cUxOTnUwT1NxNmNnZ182QVlZT05WdEN4ZTVxU3MtN0FPckJKbDRacVdDa1hBYWVwalZaUWF4dThHRVhySnBZbGVvLVdEUzczY056bk5YLUV4N29HX01FRTE2Z2dQQmtwYWhEci1aaHRlaGZrZU02UzJaTTBGWC1NYjhud2NGZWxTLTRCa0syZTJZQ2U3OXlkWGdqSm9zenp6cTRD?oc=5",
       "publication_date": "2026-10-23T11:40:32+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "15b7b54dfed9f380",
@@ -2935,8 +2935,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTE9iaEJLNlNfM3ZhY1RzZnpVZWl1SUtjSHBURzM4M1FpOGstME4zeEhuRFhQNzhfTl9tM0JuVk5TZ3FRanpWRmNBNGhzMGNmWEY4M3dvNnNLNGd1bjJnbWZPWEtHejNRdUROWlp1QjFVcldHS3J3MmRyTmxaa0lEUkhlLVNRY29fRko0em1QS3NqWjhSVVJn0gGcAUFVX3lxTE41bVJTaWl2WnFEa0diMlQtWmRqV1dueHkwb3lMR05vaG1KajZ3ME5iM0t5Vm5ud0NKek1QYVF5cE1MblBMcVpoLVpWRWE5RU5oSU81bllITC1HWXYzWG5xMGhfUFV2bk5QaGhFSXRXZ2RtYXVjNUIxRERsTHhPZFhZR3N1dzdPT0xURDRFc2NzUVdRZVJhWVc0Z2lYSw?oc=5",
       "publication_date": "2026-10-22T15:54:12+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "03e0c2efe167e301",
@@ -2973,8 +2973,46 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSElmaW1RbVlIR09wQy1ibzFKU2FwN2Iyc2Nhc2ZCYVdhSlpFYTVsel94YkZvY005YnNPZlI5bVVKLWx0OVNuNDRZY1NaUWRxY1dvZUluNlFmaDFpYVUwa0k2SlJDbkZUaEoxRGozdTNTZGFKNzFPWk5mZHlOclN0MUF2dm40RWg2cXI3dTlsd2ZaWFI4RjRqXzFncTdZQVJjbkY3ZW9Fekxfc2ZNc3N1UXJTbzVhcXBwT05SczRvbndld0FaYklSWGFOVdIB0AFBVV95cUxQcm9BeTRfa2J0Nmk3WUNXNEZHVWk4SFlSU2JQaWRLVzhTVlhQdWRhV0hDbEs3enZmZlZUTkFyQWQ1NTJXcGhQc3dsTzUzZ1drVnhndFg2RF8xbWhzTVhuNHRycGFXSjV2OWFqVzh0TnJIS1pJYVhrZ3IzSzNYX0ZWZTl3dnZsVWp1MDJHZ3dRX3QtY1ZOUXR0SDNNN0lRYjBNalFCZWN6NVdQd2JZRGlsVEVVWEZwOV9IY0dwRVQxbDhCTUFHbjN0X09LT2hsTzc2?oc=5",
       "publication_date": "2026-10-22T15:23:26+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
+    },
+    {
+      "id": "b13428c4d729796f",
+      "category": "global_grant",
+      "verification_level": "RESEARCH LEADS",
+      "title": "Call for Proposals: Emergency Humanitarian Response (Afghanistan) - fundsforNGOs - Grants and Resources for Sustainability",
+      "funder": "Not disclosed",
+      "summary": "Call for Proposals: Emergency Humanitarian Response (Afghanistan) fundsforNGOs - Grants and Resources for Sustainability",
+      "geography": "Afghanistan",
+      "country": "Afghanistan",
+      "theme": "Humanitarian / disaster relief",
+      "sectors": "Humanitarian / disaster relief",
+      "amount": "Not disclosed",
+      "deadline": "Not disclosed",
+      "deadline_note": "No clearly labelled deadline was extracted",
+      "stage": "Open RFP",
+      "status_key": "research_lead",
+      "status_label": "Research lead · funding opportunity not confirmed",
+      "india_relevance": "Global lead · Indian NGO eligibility must be confirmed in the official call",
+      "applicant_route": "Indian NGO lead-applicant or partner eligibility not yet confirmed",
+      "eligibility_note": "Research lead only. Verify the funder, original source, current call status and eligibility before outreach or application.",
+      "verification_status": "Research lead only; funder, call status and eligibility require investigation",
+      "primary_source_verified": false,
+      "primary_source_name": "Not disclosed",
+      "primary_source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQzQ3OXNWT3FoZ3VnN1VFTUREdDJGcUxoN1hFdXRxd1NtUm9sY25fZjhXakJQaEYtc3ZFbURKb3JhZjhLcVBQU2pBaVhWbGdtU2pmM1pYYnhsUFRIWVAteV9WdEpHMEt3OTlEbktDVVlFaTBJaXBVZ25pMlFxaTBLSDlrNWM4UVppUHNacWduVlVwQlJJUkNBUWtxQ055ZWE4ZS12dVg5ZE7SAa4BQVVfeXFMUGhvcFRMYjFQOTZ0VGV5TXNQVGV2VHRGNDRTa2REY2NmM2JETGk5U3ZMLU9tTVU0anlYeEllb19qS0J3LTd3N0xKZjdKY05rYy14Y2phYUxQdHdhMEZDS0tab25aVFZfdWlPSXV2YTJ0ajVoMS1nU2hwS2N2WXFleXJidjgxVVNfeWlTNnBFV3ZvSVV4YndJc0t2d2ZGQ2NpTHpsMk9nUWljUjh5RmtR?oc=5",
+      "source_grade": "unverified_discovery",
+      "source_excerpt": "Call for Proposals: Emergency Humanitarian Response (Afghanistan) fundsforNGOs - Grants and Resources for Sustainability",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQzQ3OXNWT3FoZ3VnN1VFTUREdDJGcUxoN1hFdXRxd1NtUm9sY25fZjhXakJQaEYtc3ZFbURKb3JhZjhLcVBQU2pBaVhWbGdtU2pmM1pYYnhsUFRIWVAteV9WdEpHMEt3OTlEbktDVVlFaTBJaXBVZ25pMlFxaTBLSDlrNWM4UVppUHNacWduVlVwQlJJUkNBUWtxQ055ZWE4ZS12dVg5ZE7SAa4BQVVfeXFMUGhvcFRMYjFQOTZ0VGV5TXNQVGV2VHRGNDRTa2REY2NmM2JETGk5U3ZMLU9tTVU0anlYeEllb19qS0J3LTd3N0xKZjdKY05rYy14Y2phYUxQdHdhMEZDS0tab25aVFZfdWlPSXV2YTJ0ajVoMS1nU2hwS2N2WXFleXJidjgxVVNfeWlTNnBFV3ZvSVV4YndJc0t2d2ZGQ2NpTHpsMk9nUWljUjh5RmtR?oc=5",
+      "source_publication_url": "https://www2.fundsforngos.org",
+      "verified_open": false,
+      "verified_eligible_in_india": false,
+      "record_type": "Unverified lead",
+      "source_kind": "Search / research lead",
+      "source_publication": "fundsforNGOs - Grants and Resources for Sustainability",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQzQ3OXNWT3FoZ3VnN1VFTUREdDJGcUxoN1hFdXRxd1NtUm9sY25fZjhXakJQaEYtc3ZFbURKb3JhZjhLcVBQU2pBaVhWbGdtU2pmM1pYYnhsUFRIWVAteV9WdEpHMEt3OTlEbktDVVlFaTBJaXBVZ25pMlFxaTBLSDlrNWM4UVppUHNacWduVlVwQlJJUkNBUWtxQ055ZWE4ZS12dVg5ZE7SAa4BQVVfeXFMUGhvcFRMYjFQOTZ0VGV5TXNQVGV2VHRGNDRTa2REY2NmM2JETGk5U3ZMLU9tTVU0anlYeEllb19qS0J3LTd3N0xKZjdKY05rYy14Y2phYUxQdHdhMEZDS0tab25aVFZfdWlPSXV2YTJ0ajVoMS1nU2hwS2N2WXFleXJidjgxVVNfeWlTNnBFV3ZvSVV4YndJc0t2d2ZGQ2NpTHpsMk9nUWljUjh5RmtR?oc=5",
+      "publication_date": "2026-10-22T12:23:43+05:30",
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "251d43f299dce2ab",
@@ -3011,8 +3049,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5kc2JjdHdBVW5lRVhNemFnZkVoQmRXV3l5UURxd1h3aHJNVjdpSGtlYkZ3VDRLcjdGZXJVRzJBUGNoS3lEenNYTVFVbktiU0NhV1A0?oc=5",
       "publication_date": "2026-10-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "590e32f573fa697f",
@@ -3049,8 +3087,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA0QlpwRFFSNVhJZ0lRYVZobUhaRldiakZtM3lnalRERXlmQ3pqRTUxZTljYURvRk9PYW9XQnl3U3Fvd0ZIRXg0ZmxQajl4dG9fNE9R?oc=5",
       "publication_date": "2026-10-20T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "e8aade37e58c99b7",
@@ -3087,8 +3125,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeDkwc1pZdUdLUmd2RE5EdEpJd2dYN196bFdLYThqYVpnZTR2NzVOdk1JUU1ZUGRqdm9BUlZHTjRyYjNJcVZ3SFhmSXpUV3VFempscEItVTFGN2ZZX0tTMXNxd1g3SExZSU9vTWdXR1hyMllOTlp2UTljMGhSc1hmZGwxNl9tekl0ZGJPTEcySlJTM3RYZDFTZWVac3BqZlRLdC1TbmdxONIBrAFBVV95cUxQa2w2VHF0bkI4TUFsRl9LUjFOWnVXTW9xYk5ndE9nQ1g2YUQ4NWZfTVk0WkxMZVFQYXhkOGpWbTBiMENfWDRXcDhtckZVOEhFQVJuSzdYVzEtb3N1eEJpUEE3ZVE1WnNzRU41dW5GTkotRzhWRmlURjNuVEJiNUZBQlZ3UVdZOU8xTV9XU05obllnVTFaTDk4Y2liVTE5eXBtMDY5dTJxYVhsT3l3?oc=5",
       "publication_date": "2026-10-19T12:50:16+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "f871ba20dad340cb",
@@ -3125,8 +3163,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAzbXNEd0U5YlRCSGRtOUZhM3VQdUtoc3hRdmpjcGJ4N3E0TklOOTJxb1p2M3h3ejZ2NDZVenJ2THJxdTI3bmhlYmRaWjItTXU2MC1n?oc=5",
       "publication_date": "2026-10-19T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "e6c9c40c849ee052",
@@ -3163,8 +3201,8 @@
       "source_publication": "Blue Action Fund",
       "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWjB0NUFQdDJ4eWxlTkxSMWVUcGNYMlIyaTQtR25ZZGVPS1lHN1dmMkN5WlNJeUNxeDZWa3BvN3l1akdIeUpHb1B1dVpQanhUMXQ3ekVTYlZSdDg2YVhmem9HenNKLTFHakJncmlTVUlIZUpJaEJ3T0NaSVFmb2lNeVB0bFJUM1JmODVaUEljaUQyR3BVQlE?oc=5",
       "publication_date": "2026-10-16T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "120a7a1a6eecaa6a",
@@ -3201,8 +3239,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPa1YwSDFrc2RmT1dOdV9vYzJtbThza184MFhoeDNoWTB4bjJrakI5MHhMeFM4ZExTOThpdGRFZms2dFFjVzEzbDRDQVRkSkR3Q3ZXcnhlRlU2UXRpbWh5OVpCM2xBUnYyTTB2aWRUWnZMSlRQNm96VUtnbDM5aFJNaDZtVTZoV2lWcmE2Zi1yWTMxb1JnYnFubVNNS3BnaHVmS29FeUsxcmVLNUVqXzFMV3Q0LWthdDRheHpoYkVwdmRCZ1Q2NVN5d2s3eGFhN2JzdHfSAdcBQVVfeXFMTV9ZcnA3bmtuVmp5ZE56cjFKb01PUExGdm10UjZ4RGdKNElSbkM1b0ZneUpOblZ0dHZkX2VyemVvaGp2U0RITDY0YkNCUjdWNVF2aDNvRk5DMUtKSWVmRWNhRm5aaVlEby1oWnVCZlBSaXJIaWQzaDdOLUZNSXRJSE5wWEEyNE0xdlpPVDBSTm5sNWd2ZGZMdGVLUGxYT2NsVEhsaHZYZU9hdkxHSzl1VUpNU0FpNDNYWllOUXdCT3pISURtLXRDU1hUclZpQUF0c21PaldmN2s?oc=5",
       "publication_date": "2026-10-15T11:58:16+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "45fb0e0e62f82ac1",
@@ -3239,8 +3277,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZFI4VVV2SDJ3NkpOemx4a205TGN2cEhIdDNzTGMzd2p5b0wzVFlaemQyTDU3NUNBeHFPd1QtNktHY2hESVVWRWF2dDk5bFZIWnctNVBUOEgzbXlxbUk2SWZHMWtYY1dNZ2VQSlJoNTFEcUhoNl9vNGU2cm9fd3dHc0l5SEVhdmdBTFY5N1ZuZTNfSVA2Z08yRk5LX09HcmhLZGNvOVFrcDRtcXdoYjlLSExYeUnSAboBQVVfeXFMTndtRzRqX3E2OXdfZFhZRFpmY2VHRmNmRG9JX0tJMDlJNkVZQU5YRWVZOGdvZ3BBeEhzRzk2V3VqS0ZRNEZIQmpDbnJ6ZFZHaEZWUmJDelhpMUJURXFZb2x2UzhlRldIR2JDYlh5TE91RU9rZHREMG9ySmtBUks4ZE1Ydkx5VHhDXzVBUWlFUkJsVmlvT1N4MEpDdU9tZ3F0ZElTWUg1MGxfVmZRQ3R5MENyNW9UZHBKRDdB?oc=5",
       "publication_date": "2026-10-14T14:37:33+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "248b7e3cbbca96c2",
@@ -3277,8 +3315,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMm5aOWc1LTJWdEhQNTlMSDRkWWFQcUxRdE1LTm9hSVVCMkJNX3lJaXR2RUpBYmtXY1pub25NWm1OR0Z5N1dHWkdDbG42amlsV2dhaXB1SGNmUlU2TUdHUGdFTkVCWmM1M29zdXphckV6dC02aUY3SThUbGF6YWxCYWtHc2t1cXZtQmhEdnZ0Vy1qTElVMXh5MmNTUUkxOVBlNWhZWmR4bUFqOHPSAbABQVVfeXFMUGM2TzhzYUw4TS1XUy0zczF4bmZFWG1TNFd6b09FVUJVeWJzTzhRU0NTT0hLdWpfUXgtT3MxbDBOUVpBdThZNjJJbkhLRkR1T05iNkY3OG1veENwNU1wUkJnYno4S3F5T3JqRUVQbmdDVEdXbFg3QlB3RzFLa3pIeU5mQVBXYVZ6SkxFYXdua3BhRzZNTTIwYzVPQ2x0enNNQkRvOU8teWFDNTJHdDlNSU8?oc=5",
       "publication_date": "2026-10-13T14:13:17+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "5fa45e0c57ef3360",
@@ -3315,8 +3353,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPc2FxOC14SG5QNWpOZmhZM29hVnhjc1V5ZzFoYlc2aXZxak1hTFhjT3JROGMzYkt2b0ZFVjROOHM4NmtzZlJ6ZHc4LVZoQUU1Z05fdnA1MURQdnAyQWxROFh5eTJwd1ZSd2xuR1JwS2FxTHpwZzdyMG5Sd2x0TjdfM3psazhvd3dJXzNBSUliV0stYkQ4SlN4RHJtZWNOSmgyY3F4akFwNWVtTkJuZXdSU0M5SDg4emkwUmJXcNIBwgFBVV95cUxNaTJjZjY0dFRhMFRmTUYzUGJ1LWZCVmtnUVFCdEJ5WUpJTkFSWTh2OVJPeVA4akY1Vkdyb2ZfbE91Yzhoa1BveU8tak8wdUtja2R1Q01Pb2JTREJnWXdaay12NFZRMXlKYzAzbEI4UndncElxR0Y5UDdzREZYaFJaS1FmRG1pa183N1R4TDJ3MkQwU3JYanltd0tibEtFNHhYaUVudkRTelNibVFtZEpIeW00S0FTU1dnemx3dy0xcUVCdw?oc=5",
       "publication_date": "2026-10-13T13:12:06+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c7457f0a954352dd",
@@ -3353,8 +3391,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVU1TRXJmcGZFZVBmbXYtazQxSmJOU2ppcjM5X2hqS1kxYlpSUUhHVmx6YjBJZUVRTDZ1T1NIblhaWWZnQlhaN3l4d3gyRkU4NG1ZOHhjVkRXTmVDcS1HZDUyR3RFbncyYmc1ZG9WdjhsRmwwbTdaNkZUTDNvOGV1WWVjMS1LMXM4N1JwUlZ4bzJXM0pGWmhlRHg5MDFEaHJPUG01cTcxZ9IBrAFBVV95cUxNOUpTWjZPTmxJS3lwYnNaT0dhdVlMYXktaTcyX216aXBIZ3ZkZmt4dW1vQy1GNzJFckRYaXByT0JTd1NQR0VBZ2dnTUlTaUZMRDdPRkZBX2xqR0t3MDIyaGo2eWJYaHlBZzd2ZGJzUnpEci1vdEVYSGQ4RGFZc0FhaXFVdEJqb2pMb2xzWFl1UEprSU1odW5tLXd6QWxhZ0lzRU10Q1dlTUhSVmlS?oc=5",
       "publication_date": "2026-10-13T12:57:01+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "e8c88459a1f1875d",
@@ -3391,8 +3429,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9OLTdPZGJmbHFsVXNoZWlJLWY0UkNBTXBOMGxkNGhDOW5xX21zU3BtNkxNbnhSeGc1UVBFT0JmNEZNYVh1Zmc1SFNwaHY4R2xzNGEw?oc=5",
       "publication_date": "2026-10-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "51b87f276318aefb",
@@ -3429,8 +3467,8 @@
       "source_publication": "The Asia Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbVBzWHZMVE52MkhMWFpOOTR0eU50Vkk4Y3BCZ1JSQzh6Q3BBcnhPbzVKZ1RpZDlDYV9raWdRWE9ubDZRcldCelQzeFJCeHRWaGlGdzJySTVPVTRzRDVMbi1uN1BJT3NYcTFFVUFWRzZEQ05oR2N4RFdVOHppN1NtNnc1MTNTN05hNGFQRGczZw?oc=5",
       "publication_date": "2026-10-12T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6e14eba0ba25e28e",
@@ -3467,8 +3505,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE94VEdkWUtHZ0dyc09MYjVZSjJ4U3dTZWZZMnBFQWROeWlkdlpYWHAtZ3AxLVpIZEVUMk1zLURIZEV3SEJSWHpqWHg1YU93WHZSNDk0?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "aa6a133723c2aab9",
@@ -3505,8 +3543,8 @@
       "source_publication": "UN Women",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNkNqRUk1Y0h2bnFpanV5SEhQelRFdTdrSURHNFlzVjBoLTA5N0RWZ3lpbGlhVXdxTHh4ZFF2WWFpZE1EejdCMXh2RmI3UXR0Q1ltWW1ZMXdqUnY0UXJST1JneEM4QlFNcWl3UXpweU0xSzFlUkRBSWlyeGEySnFqNGlhSm4zdUZRLUtjUGZIcGhuelVLODV0ZllLcm9lOGowbzlzOWk2T3hMT2VVU2lXNjJTVQ?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "64f4f3124c01043e",
@@ -3543,8 +3581,8 @@
       "source_publication": "Global South Opportunities",
       "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1VdGNiZC1PTTQ3bXZXTUZjN3B1VzlyaXZ4MEVjdzlKLVBEZUg1Qk1YcExGQ0hKS1p4SXlqcF9McU1QaWFnMkNWRk1LbTB6dExldUM3cGdFLWtIYnNpMjNkam5PbGd5MXVkTTBORnlOZw?oc=5",
       "publication_date": "2026-10-09T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d2bf9edab9f9ad1b",
@@ -3581,8 +3619,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVmZiUXRWQUVMU3V6MzJmRGhvMTVTVjZMd2FlRjU0WFYtTk1uUUhWMDMzSXZJN3RGTlgxM0d4cUtGWlNsMkp3VnFPbWxpd0I5d0VxUmNNbFdNUm02WkFwMVNCdUNfVUNBc0ZnUDhsNHBqQTFxOHpiUU9VWEVodnZoMGlXVUxFN1FtUk9oQVA5ZXlYY3NiYU92VHVDS0xBX0FQc1AwQmYtN1hsU2Q3d3NIaVdVTWRoaFF3eVVlV3dLTGVxYjV2b1M1MGJTSdIB0AFBVV95cUxPdkFTQnJBeEtsczVQOGR3ai1BSVVOa2lJVmVYcUJmY2NEMHJCUS1xcGFSQ0huN2M4YjlIZTFPV1dhcldfdGx6bEpabWs5WkVDV19abHJGZW8zdFBGMEtpZzFsRkVXNEozR29XZTUwSmxDMkxGR2swc0s4T1JvX3BEcEtncTc5V0RNN2Z3RkNRcFdIOFVaM0xLZ2tqQ2w2Uld2eWh6MVFnQW5peDJlLU9kdHVYX1R3NFdlN0hxWW5kZUdwaEpGMWI4eUMwbUdXNEJH?oc=5",
       "publication_date": "2026-10-08T14:46:28+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ffa3a45b34fe19d4",
@@ -3619,8 +3657,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPckhXSTZ1dm9pVzdWUkNrakttcUNCc2RPLUhQN3FqeTVzTW1OZ0dIWl9YQUVOcnNLUnhtTkxyS3V4OEN4LWlhYWJsc3FKM1lWUEJOeXE3dFpZRWdtMTdDU0xQZURrTEQ5em5TbjAwc0lQLWtHNFJ6Vm1feW1JUGxfOTBBMUkxYWxrN2xuU3FaUGhIMTJOczJYMmxzSlJsRDQ1SEZVbkdKNHlzWGpSSE9QcnpTbS1lLXdfTVFwelJHSFNiM01LQVctRQ?oc=5",
       "publication_date": "2026-10-08T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "9b0d587f489a45ec",
@@ -3657,8 +3695,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQa1JBTUttd0hmYUZ3Q085Nm82eHNoZ3Zoa1Q3VVBqS1BSUWtGWWJwM0xsaHVHS1dJWWVvZHBuVEs2aldiLTBxT2ZVZmZhU0xrUldWMTJqR2N5RkZKWHpzUmJSempmMlBSbFZmV2IxdzVaX3E5VndSWkoyUllMX1ZwUFo2UFFoc3ltdVlNc21SbEhLRDNfZmhGeS1UeXhHSFJpcXR4ZG94QUllbEVOU1Z6QWtDNEpJd3o3VF9jSmR3Y1Z2YmQyVkVHOGI2a2RUUHBtWjFOaEZ1MnE3d0pOOV81TUkzZFh0Z9IB6wFBVV95cUxQUFYtTGlWNTVXNFdBYkZvckRzelNJTWxqYnI1YU1lbWczbFhZVmNfcmRiX1YyYTJ5WTFnREZkQWhvMkdNRHdoSzRnaWRPUWNhdG5LOWlaUEhWbVlQYlhLc3E2Q1Z2endUMkpYbS15SDdiX3U1cW5iT3FoMDVYdVpNZnFlUjUyeHFIZFRMTGhleWx5eG1yOFZTa1VXbmZad3g1dVRHaG1pczlqTWstTy1Bc095dkxWeTdTeTYtMjllSmtOZTF3RHpzeXNTeE1MS0V0WV9LMGJ5S2hyQ245QnpSXzRKeXhUaXNOMFhF?oc=5",
       "publication_date": "2026-10-06T23:00:47+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "19fb3552342a1986",
@@ -3695,8 +3733,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZ3dFYWJDMk41UGQ0WTNTYTlocF9FS1hQZmVDRnduVWZVTV81Wm1Hb3NLcWxqTnA5bmdOM0RzVU5TRXhoNTBfUHcwVXp6TS1pQzZkMHZCRDZ6QzR0VU5scTNzSFRiYjNkTEdHTDZ6Q2tpeXJrX29ZcTZ4S2Z0S0w0ZUZYblRlNmg2ZzZhb0hEbmFsRkpDWjhfNnNrQ0JtSU0zS2luR1U2X093REJhcEZ4S1RqWG9TNjVnTWdyemVlSnZZQkpSclNPOXc0em53ZUw0eVh4VF9qem3SAd4BQVVfeXFMUGRrZDZCOUxPOGRicmtpclZTTWI5VEh4TndTb3pTRW1aaUJiWUo2YWZyWmNORFpTWnlUTWdTVFRiV2JheC15OVE5TnV1V2d3dDNpLWR3VmppSkQwcmFxalZNWXF3M3ZNSmNiaHVWYWNXYkwwVWFvQkNsN2pEVDdfSUdDTkVMaGl3eFQwUFZmU05GWWFsVFVLREplMVV6SGR6TFQ3dVdxSWZlYzBIT1JRRm9UUmZucTlSZUlzZjJwcm93NHN1QnJ2NjBHbGs0MGYwbFZtRUliWC11ZW83cVlR?oc=5",
       "publication_date": "2026-10-06T16:36:09+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "fdcaeb0c9b533ecb",
@@ -3733,8 +3771,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBMOFFaVnFGcy1oRjhKRWJzVVhTY0dIeVA3dV91bXhYSlNQMEJ0ZElEY3pMNHk1ODNrR1A3OV9yTllmZHZ3SUNoY0xUTXUzaS1xem44?oc=5",
       "publication_date": "2026-10-06T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "38c7e6c69eca3a0d",
@@ -3771,8 +3809,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTkpHOHBEdWNYVTA3TVAtV2FXN19TZFgtN1dnalVoR1dpY2ppbEg2TUIyYk1XSGZSOTZwOGhPMi15c29JSkJUX0hPVzExRVVDaGIzUFI5bEUwaXhDaTVuM1g1WGM5RjJRTGhBVWVKRGRNZG41LVJoS3dqVjJOVjZKbEdVdXlQY3RUNFpVTkFzbGJqMlliUExzNDVUUWRHYkY4RWtyX1lTaDBoY09hbDRHQy1SMNIBuAFBVV95cUxPcWRPWUVXYlhnMDh0SkVTWlVfa1RSaGtlaGlqSGpPa2h6QS1UMEpRdTc1TDNNT3hoZjFRYklHX21mVFlYc1ZLdlBIN2NiTllaYVFDZ1RBUGl5UlhWS0szRkJoNWU5YXpfR2t2MGNQa1YxTTZWMUlMcmIwWUo3cFJJenVhVzB4WThHdFAwNFVvdkl5VU5ITzhFNHE4VkcySGdtZnBJS0xjd2RiekhOamFZRDVTTXgtQnJJ?oc=5",
       "publication_date": "2026-10-05T20:39:35+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b30204b46db9f8e2",
@@ -3809,8 +3847,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBtV1l5UlFkUVRRX3hUZTNzelJoX1hGbDhqSFBycVVERERycHdRdWIxWUttdlIwWWFPU3hhRDFIZXRvTGplX3ZLSU9TOXE4T29kQ3p3?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "0208dc676c5c396a",
@@ -3847,8 +3885,8 @@
       "source_publication": "Utica Observer Dispatch",
       "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQjg0OEdxdkxWczdlcFhid2c4bzFUU08wLV9aeTRZVzVPekxhM2RTZVlQdnNKeHN0c29GMVFUejdWcF8wTW5sWEQ2ZkdSaXExRmRXMmpuZnlqdHFyMnhLZjY1M0hDVFVyX0FfR2wtMUF2X1VNVkd5VG9BUHVXekt1akptd2FCdWJpc24xbTZkZnJueW9MOS11cHFKUHRmUUc2VUlEU3BSM25iWXAxUVMySGdIZjhmd1ZkYW42M0RTNzQ?oc=5",
       "publication_date": "2026-10-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "32b1faa1f55c94aa",
@@ -3885,8 +3923,46 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBha3luQUZ0WExGSkc2cWQ5VVNoNUNLZGJKNUVWcC01ZE9kbzhIaGIwYXRuWVhUTDV6ajRhcFhlUmFPaUxkTFUwNGpRWW1GeVpsYTJv?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
+    },
+    {
+      "id": "07c0670d5a6e6443",
+      "category": "global_grant",
+      "verification_level": "RESEARCH LEADS",
+      "title": "Creative Europe Programme (CREA) Call for proposals - European Commission",
+      "funder": "European Commission",
+      "summary": "Creative Europe Programme (CREA) Call for proposals European Commission",
+      "geography": "Not disclosed",
+      "country": "Not disclosed",
+      "theme": "Not classified from headline",
+      "sectors": "Not classified from headline",
+      "amount": "Not disclosed",
+      "deadline": "Not disclosed",
+      "deadline_note": "No clearly labelled deadline was extracted",
+      "stage": "Open RFP",
+      "status_key": "research_lead",
+      "status_label": "Research lead · funding opportunity not confirmed",
+      "india_relevance": "Global lead · Indian NGO eligibility must be confirmed in the official call",
+      "applicant_route": "Indian NGO lead-applicant or partner eligibility not yet confirmed",
+      "eligibility_note": "Research lead only. Verify the funder, original source, current call status and eligibility before outreach or application.",
+      "verification_status": "Research lead only; funder, call status and eligibility require investigation",
+      "primary_source_verified": false,
+      "primary_source_name": "European Commission",
+      "primary_source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVUc0WEJpdEJYLV90OVVpX2FqUGF5QnVadk90QkN3SjNuNTJ0bjBLdFFfdmRIc0Y2TC1aWXhkTFktRkc2UlluZlpZcGNJRkNabElxTWxjWDBtUHAxOGQ1V25ZWUF6S1lWdVhGbWV4VVY2X0I3SExLSXlYRUs0VU0wVlozU3p3ZXp6SUVnSDhxaTVMUEh1MHRKZFVUSVZwQU80dDVjbmJITWZVRTRWc3hzdGk4c3VLSVhsbUVSSkREOTg5QzZLY2FpVU1PVQ?oc=5",
+      "source_grade": "unverified_discovery",
+      "source_excerpt": "Creative Europe Programme (CREA) Call for proposals European Commission",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVUc0WEJpdEJYLV90OVVpX2FqUGF5QnVadk90QkN3SjNuNTJ0bjBLdFFfdmRIc0Y2TC1aWXhkTFktRkc2UlluZlpZcGNJRkNabElxTWxjWDBtUHAxOGQ1V25ZWUF6S1lWdVhGbWV4VVY2X0I3SExLSXlYRUs0VU0wVlozU3p3ZXp6SUVnSDhxaTVMUEh1MHRKZFVUSVZwQU80dDVjbmJITWZVRTRWc3hzdGk4c3VLSVhsbUVSSkREOTg5QzZLY2FpVU1PVQ?oc=5",
+      "source_publication_url": "https://ec.europa.eu",
+      "verified_open": false,
+      "verified_eligible_in_india": false,
+      "record_type": "Unverified lead",
+      "source_kind": "Search / research lead",
+      "source_publication": "European Commission",
+      "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVUc0WEJpdEJYLV90OVVpX2FqUGF5QnVadk90QkN3SjNuNTJ0bjBLdFFfdmRIc0Y2TC1aWXhkTFktRkc2UlluZlpZcGNJRkNabElxTWxjWDBtUHAxOGQ1V25ZWUF6S1lWdVhGbWV4VVY2X0I3SExLSXlYRUs0VU0wVlozU3p3ZXp6SUVnSDhxaTVMUEh1MHRKZFVUSVZwQU80dDVjbmJITWZVRTRWc3hzdGk4c3VLSVhsbUVSSkREOTg5QzZLY2FpVU1PVQ?oc=5",
+      "publication_date": "2026-09-30T12:30:00+05:30",
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "2a9cbea1526fb2ce",
@@ -3923,8 +3999,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOeEhaVTN6d1hYNW1xVHpiUnVFRWs3WTYwTHVhaW5xMnN0d0FsMzVaYlBOZWhrc3g4djJpWlRTYTh4X3QwMy1LUlY5eUUxZ1ZHN2UwRzVVZHhPUHU2R3dac1JzWHRDbk1fNHlpZ3MwR1cybWtoUjNldVJXTW9lU21iSldYOXM3WURBSzg4MU530gGTAUFVX3lxTE5JR3N6S3NmdkhTUmxObk1LU3VfWFJqX21UaTZQVzBldG1RU253bHhEdE4yYUxtQ0JnNFp6bi1KVmdFUC05cG5zaUNSSTljaS10ZjVGazhyVlpNOUhnWldrQkI2cFU2ODJTZUdJTHJjSXk4MnVDTnFBZloyMTBEQWh5dzJBeTByYXl3ZFgteUhUVngwWQ?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c3e5020a3f53042d",
@@ -3961,8 +4037,8 @@
       "source_publication": "Atlassian",
       "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdzduZTU4RkVPcTlvNWZWMjQxUXZLWThDaVJGbkpHSXctV2NIVnVHSnVWYWptSU5oRmtKSmhPY3BfaXFlM2dpWlJOc3B1ZDREMFc2bkNxaGRQSGxvZG9nWjFoREZyWWF1Q2lNRmlnUUVvNVZRRWszejd3UnNvSWh1MTR2ZUVxRjNzeGFPZHBBUFI4UE9MUkMxVg?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "5b7a6748aff1ee58",
@@ -3999,8 +4075,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQV3R3cXV1dk9fa0U2OHFzYUcwQ2g4YTlOM09DRGVxMXF4R1ZyWVBKZXVhQUxUckVkTlZDTExpaWVqeWRlS25XdFp3djljNUZVZUdHa01nSjduWDZSWXdMNUpDcmJKMHlWemFsb3M0SUV3Z2kxZzFETHNPellwaGNMc1hLSzMzbGltcEJ0dUJKWEtVTEZ5ZEc0ZEMxOG5lNlE1azV1cdIBqgFBVV95cUxQOE9SOU9YUnlCWTY3MFZvUzNXd056SXk3bzBWRW92clF2OUI2Q1pMRGh5MlVETVc1cjR3cDJBbUdXMDZCNmJLMUt6eVZkZkI2RXRJbEVMeU1DTF9lTllCbzlFSW5BQ1gwenJvX0s1b0MtbnNhNXhyM2JyTmlHajFqVFdFM0oyMmt3QTV0SDQ5STB4ZE1sRlpqT3MzbzNpMVIzREt6Rkg3alFydw?oc=5",
       "publication_date": "2026-09-30T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "99c524c97fe31022",
@@ -4037,8 +4113,8 @@
       "source_publication": "CSRBOX",
       "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQc2o0STFBUU5WM1YwNDMzY1h4ZVVkbE5sRE5GZjJkUHQwZDUtSkdrdEp0Ml9qNExELUFsMGxNbDFrU1RoQmdyOFp5eHJtN2I3V3N0VWt5VlJhOHJLSHJrVGNWbGJFdFZfQVQwRE1ZSVR5SUpzX3pzMEY0Y250YV8yRC1pbEI?oc=5",
       "publication_date": "2026-09-29T10:41:47+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "18b26cc519968016",
@@ -4075,8 +4151,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTWJjNWM2ejcwV05IVW9ZYWZtcmVPV0xWQ1RFS3dYVW4wb1FXTzd2RXl0NDV5bmtHcFhiOEtQUkxUMFg4TEFFZ2Vxb2JISmNSWTZFOGpKTDBvLXUwdUd0TjVCbDhUV2QyZmIzSnlCYTU3WGNjblo0VnZhdjRtV2p5b1dKNE9LLXhQZXZ5MkhZV25DcnRRSTVEdUQ1eWZUZlJabkl2QkZNZDRoR2Eya0NGaDJPOHpPMTFJYXdV0gHAAUFVX3lxTE9hMTVQdmFEWWJNQ2U0TzRXSzJqaWJtZkR4LWRRT1Y0dkdYV3Q0YXpQUE52aFRGZ2hMTlFHZEFTV2xmcEZMeXJfeVNmQjhfM0VIODJTdVZ1NWFPUEtIZTNwSUYxZjREdGlzZVFFa1VXRjZ1Ym9kMi1XMS0zTVdmQVEydmR6ZHlpTkVYR2tuSzlSeF9VQlpONFVLanBWNlU4NlhSTGRQX3NiTHdTaGhUS2pqUi11bG0zLTBMcHdTMXJNbg?oc=5",
       "publication_date": "2026-09-28T15:52:12+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "3ae8696e59e31c06",
@@ -4113,8 +4189,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONnBCeVZhVEFYaFNYdkxPdEg2aWRybXhSZ2ttWlRZeGpnR1pJQ2prNUtQcXYwa0ZkQVZHV2JRelBzTTAzM2V5WVdJN2JtbU5LNW44RUlhX1lyclJOTlB5bE9lb2Y0UVRwdnk0WG5lNUV5MFFJZ2hMY0RjSUxTV2lGV0J5UUIxNl81SU9ocHotb1dmWnY4RGVmY19uN0llanfSAaQBQVVfeXFMUDVBWTJNbWE0QUJvSGF5ZTFiVHJMREJkYnlpYVpJeG1yMDRnQTVNdmh5bmI4VnhnaXlDNlZXeHhSeXl2bTJ0VF9xUEtCVGRFUTVFSnl2X1MwZzYyUWcyUkNCelVFUjNnUHhpVEp4Q2EwV0tSUk93X0VJV1BRLVlfT2ZhNWtUc2hlMTdzaUJ0V3N1MW1La1hnbW9WcUp1SXl3VExPWTU?oc=5",
       "publication_date": "2026-09-28T14:20:17+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "1a6908db1306d3cd",
@@ -4151,8 +4227,8 @@
       "source_publication": "MSME Africa",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaUwyREJBVDdtUkw3cWZKUWlZci05dDB0YS1MTnZhMHpsaTZQQmlaOW50V1NYRklkemwyTVRjd2t1Y2FwNDdnVDBqQ2VfZVF6Q1ZlUkFCS0ttLVIzZ0I0TERYUXYzbTNneWVmVjk0R2xVUlZlZ2tvZzZoZHRKQ1RCZlp1SjFlM2ZqWmdyaUdiUmVkNkVOdWltcmxHS1JfZw?oc=5",
       "publication_date": "2026-09-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "7a3fc2ce8a60c6bb",
@@ -4189,8 +4265,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHRaSlFJeDJFdURFSGFfX3FjWFRjalBFdjZBWHEtX21XYURtM1JYUUJISTR1QjQwSWpYeHpfc2xhSGVDY1IxX1hDcUhIc2htWkk5c203QTJWaGxzSmZUOFRHWWsxZlk1Q21xYkxZRDRsY2JyQzFvTU5sNzIxQ3Qzak5tQkxWekc4LWJLVjdZelpqNm5FWlNkdk1pN2JwVnl6UWRBdktWSFJIQmtuZ0JRNm0xc1VXTEnSAbwBQVVfeXFMTkRMOXZENjNOWk1mMmFWQ3RabUtFR0RRbTBLakFRWWdnNnltbi11QldLOFpNQW9tTkladjRmTjBzM3ljUTYtUXl6aUdZLW1ZNklzcHRQelFlSVA0NHp3OWtLeG1zNnBnNFVwMjZSRVlSUVVHS29Oc3VlTmNQUUdnV21weFpHTkRJNXVrTUFoWmh5OXJLMldzTk5Ld1VycEl0ZVdTMzMyaTlQR0JrdWJaQllmZHNNN1dveVVZa0k?oc=5",
       "publication_date": "2026-09-28T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "99e80c2d828c586b",
@@ -4227,8 +4303,46 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdGZvT3FDSzVibmw5MVJMLUtVSDgtR0Qzb3lBSlhsT01CZzVZN2pZaGVSWkFUOTZiSlBOTWdKSmtoUDNzdDIxT3Z6YXR6VnpEVlJRQW1KWnFXT3VxYmJza09UVmU5TGh5WVBJYUlrWjVrc1NkdVNUblNjMjRxMmNZVzJZaFdxcGljNDNENEFyVnIxRUtqZE5kNFhGa9IBoAFBVV95cUxOME0xb29YcVg2RUdrWlNnZUc3WnV6TUx2SGlvN0pZOU1KeDBLZ0ZET3dsMGRxZTZPMGRtZEpndm1neTh1VHZJTFVndERWVFBPS2JUY0hOWU5TbHVXOVMxd05KaDdRNDAxaWZVT0N1enJJc3M4S0xlWkl3LVVVLWpia2ZDd2E0a2dGcmtiYUgwRXZ3V29ZalJ6bm51S28tbFFY?oc=5",
       "publication_date": "2026-09-25T12:50:58+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
+    },
+    {
+      "id": "6a09a1375812cd12",
+      "category": "global_grant",
+      "verification_level": "RESEARCH LEADS",
+      "title": "Call for Proposals: Multisectoral Emergency and Early Recovery Intervention in Syria - fundsforNGOs",
+      "funder": "Not disclosed",
+      "summary": "Call for Proposals: Multisectoral Emergency and Early Recovery Intervention in Syria fundsforNGOs",
+      "geography": "Not disclosed",
+      "country": "Not disclosed",
+      "theme": "Not classified from headline",
+      "sectors": "Not classified from headline",
+      "amount": "Not disclosed",
+      "deadline": "Not disclosed",
+      "deadline_note": "No clearly labelled deadline was extracted",
+      "stage": "Open RFP",
+      "status_key": "research_lead",
+      "status_label": "Research lead · funding opportunity not confirmed",
+      "india_relevance": "Global lead · Indian NGO eligibility must be confirmed in the official call",
+      "applicant_route": "Indian NGO lead-applicant or partner eligibility not yet confirmed",
+      "eligibility_note": "Research lead only. Verify the funder, original source, current call status and eligibility before outreach or application.",
+      "verification_status": "Research lead only; funder, call status and eligibility require investigation",
+      "primary_source_verified": false,
+      "primary_source_name": "Not disclosed",
+      "primary_source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPWFVIR2dTdWlYMzJOelpVTExYMjBfbUMtYkVRcDl1VzhtYjhERHp3TXRENno4elJyU3lOZ3h0clVVTEpsNXNZMldZaHVlTzhpRU1JaGEwYVNpU2J0bzNyUVdkdW5zd1ZhdW1VMkFCdFlMUEFlcXFwT25GcjhHLWlILXd3bnZyQ1I1RHg0WEd1U1pSX0xvYlhnQ0dkdi1LcVZvWllMSUxqZWFoaXZCUjZ2VkF3SXA4X0hCMjEyZUYtR2UwUzF1MFp2ZTVJeXRuZTNFWGNsMdIB2gFBVV95cUxNeWJ5ZHJsa2pJT3oxLVZqS0x3ZFBGcWRQbkhBOW9UTjJ3bU51d0JHQkVseVlqNWJ1TUlUNkxzeEV5aFVmYkRVRm1ERXpPWnFUSHgtYjJUWGhrbF9mLVB0SDZwNTY3QVczQkpTSEcxSklibjJlZThwUGRsaXhiNW1PRnZXaE1meElNNTZ3U19lbjJpcnZDWXJSUEVzRTV0NVpMclZBYmtGdzlfZDY0bkl2Rm90RFVNUkNGa1ZxNzctRGJoOHVVcUhySHFES2Y1YWxwQ3RBc0NMemZ3dw?oc=5",
+      "source_grade": "unverified_discovery",
+      "source_excerpt": "Call for Proposals: Multisectoral Emergency and Early Recovery Intervention in Syria fundsforNGOs",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPWFVIR2dTdWlYMzJOelpVTExYMjBfbUMtYkVRcDl1VzhtYjhERHp3TXRENno4elJyU3lOZ3h0clVVTEpsNXNZMldZaHVlTzhpRU1JaGEwYVNpU2J0bzNyUVdkdW5zd1ZhdW1VMkFCdFlMUEFlcXFwT25GcjhHLWlILXd3bnZyQ1I1RHg0WEd1U1pSX0xvYlhnQ0dkdi1LcVZvWllMSUxqZWFoaXZCUjZ2VkF3SXA4X0hCMjEyZUYtR2UwUzF1MFp2ZTVJeXRuZTNFWGNsMdIB2gFBVV95cUxNeWJ5ZHJsa2pJT3oxLVZqS0x3ZFBGcWRQbkhBOW9UTjJ3bU51d0JHQkVseVlqNWJ1TUlUNkxzeEV5aFVmYkRVRm1ERXpPWnFUSHgtYjJUWGhrbF9mLVB0SDZwNTY3QVczQkpTSEcxSklibjJlZThwUGRsaXhiNW1PRnZXaE1meElNNTZ3U19lbjJpcnZDWXJSUEVzRTV0NVpMclZBYmtGdzlfZDY0bkl2Rm90RFVNUkNGa1ZxNzctRGJoOHVVcUhySHFES2Y1YWxwQ3RBc0NMemZ3dw?oc=5",
+      "source_publication_url": "https://www2.fundsforngos.org",
+      "verified_open": false,
+      "verified_eligible_in_india": false,
+      "record_type": "Unverified lead",
+      "source_kind": "Search / research lead",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPWFVIR2dTdWlYMzJOelpVTExYMjBfbUMtYkVRcDl1VzhtYjhERHp3TXRENno4elJyU3lOZ3h0clVVTEpsNXNZMldZaHVlTzhpRU1JaGEwYVNpU2J0bzNyUVdkdW5zd1ZhdW1VMkFCdFlMUEFlcXFwT25GcjhHLWlILXd3bnZyQ1I1RHg0WEd1U1pSX0xvYlhnQ0dkdi1LcVZvWllMSUxqZWFoaXZCUjZ2VkF3SXA4X0hCMjEyZUYtR2UwUzF1MFp2ZTVJeXRuZTNFWGNsMdIB2gFBVV95cUxNeWJ5ZHJsa2pJT3oxLVZqS0x3ZFBGcWRQbkhBOW9UTjJ3bU51d0JHQkVseVlqNWJ1TUlUNkxzeEV5aFVmYkRVRm1ERXpPWnFUSHgtYjJUWGhrbF9mLVB0SDZwNTY3QVczQkpTSEcxSklibjJlZThwUGRsaXhiNW1PRnZXaE1meElNNTZ3U19lbjJpcnZDWXJSUEVzRTV0NVpMclZBYmtGdzlfZDY0bkl2Rm90RFVNUkNGa1ZxNzctRGJoOHVVcUhySHFES2Y1YWxwQ3RBc0NMemZ3dw?oc=5",
+      "publication_date": "2026-09-24T12:50:36+05:30",
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "7da91b5273c7cd3e",
@@ -4265,8 +4379,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcXhDSEVsMFowSG1kdGppYnlZYkFVMl9PVGk0TzJrS21taWpkWlBfbnR2N2RvVVNiNFBZR3VSSFh3TDQwV0FrNVZtY2p3T2lCZmZqdnVybDRmUmlWakxQZ3ZGdUVrb2wzTFplY0xDNXoxWDlYUklscS1sa3VfZDl2anRuZHN4MUdkWXIwMU91NlJZUmNPb2lvejZua1UzQTZCRVp5dFJWT3VsMXlJRXBHb3Bta9IBuAFBVV95cUxNUThPZTVFVHZIS25YYWx1WllXYmcwV1dPaUFraTJQVEhDcHo4MUN2VEpoa2R4Y2ZhSm1MUXZYalJZTEZsTEo3X1c3aUNEUmVtaUZLOU1ubGl3QlNkZmlDRlhlYzJBNHlhN2hsX29GY3Z6d2Z2Ync0MXk5ZFRxbUxIWUNnQzB3cElIcW1qbk10VjBlUk1WbGRhb1NnTnVSNXZsTnQ0b19IV19zaVZHTW5LWjJENFZnajVu?oc=5",
       "publication_date": "2026-09-23T15:39:22+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c65b80f2aabfb32a",
@@ -4303,8 +4417,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9GSkZpZlo3bTFVSmI0T2RuYWZuVFk0QUlTV1NrUFpYM3MwY0dXSHB1dDZUMjhhMlVNWVVJNHJNV3JRUXU1SW5xWE5CZjZaclNNX244?oc=5",
       "publication_date": "2026-09-23T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b66eb13e95af44d2",
@@ -4341,8 +4455,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQaUhtYVZZQ3k3TVhmTzNqTTNqSUE1akhCVkhsVThzVG5kSWl5aUp1T2diYXlKWGZsUHFOdldyU1dMTVdGei1UU0N2ZmdSRWN2TlZwU19ocUhMTlRXcW1BbVVtdF9kbnhEb1M2eFJDeVpsVmhyRExUdW1fakkzbnFRaUI5aEpIZnl6Tms4QWVrZ3dzN19KYjRLMlk3b2wtVks1MFFjbTNuc2ZlUVVnUldnd1ZSeUsycmRYNnFxaEJVa2tzOHhWNldIMmhB0gHPAUFVX3lxTE9Gc3hVUDZxdWNWazZaWTRPUVFqdWI2T1o5Y1h1VWZMcElJdS1aUFNmUjVfdzczVmFVdjhtN2NncU9xR09UbGJTbm1uTkJoblJmLURSV01oREJGMm95UFhqT2NsNmV6cGhPczItQlFROWJFMzM1Y3FMU0JRRTdtQzl5MFc1QkR4U2xISVZ0RGRrX1ZydTZld0U5dWhqU25PX2UxTVdicEdkeGlyUUVaVTNFa0JabWI1UzJZSWtLUUY0MlFLN0l2Vmw0c3B3QmRyTQ?oc=5",
       "publication_date": "2026-09-22T13:02:33+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "d8abda3f27e9e698",
@@ -4379,8 +4493,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTlBxdnBkQXktbDRINFBlYkdKdWNtd2lfTTZuYlhjeXBXV2htcDF1Smc1ZWh0c1dsUnFDZGZCUXFHbFVwUzA4Q3FpZHA4UHMyRnlIbGduWHhiQ2U5aHR2Z0N2aEk1ZV9uaVl1VFZNRnlYRlM0blBkNzlCZDBxanJhd0Q2RXcyNFFrTkU3bEhVQzhVLWl6V25MN01sUVJrUXZNb2hr0gGoAUFVX3lxTFAtelBfZ0paSW1OcXkxRENBTElBNFU1YUxvQ2lFU1l1SGVndW1BcDluSGlLdFZPODFEblE0NlZzSHlSTE9IMTFqMjdhM1p3R2dveDR6emIxNlZfUDBkbHhFb3h4dllEbFZ0eDUweFFFeWc4UHdkdWtNUnRLZDNSQkNxa1l2c243Nk5UaXRCYUI5UDFYM2hQbDNNYS1XQ2tRT1k5NnZRWG90Nw?oc=5",
       "publication_date": "2026-09-22T12:47:38+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "23437ad4beef5a2c",
@@ -4417,8 +4531,8 @@
       "source_publication": "Global South Opportunities",
       "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBROFd2WW1JMGxEbXU4cldYbDQ0T05PeVg5c1d3dmI2R29aOWVRTVRkY3U3c3VhMTc1aldOZ282ZjVQRnZIRUdFVFdFRmowUHltTzcza1BDNTNobmJTakIzMGFKRmJfS1ZCNW9LNXVB?oc=5",
       "publication_date": "2026-09-22T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c5c06ad8c9ab5ef0",
@@ -4455,8 +4569,8 @@
       "source_publication": "IFAD",
       "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOd2Z1MU12VkhHQm1fMlF6Z2hVOHBpbGxmMTgxaEZaYjlxYk5fS0JoZTBIbzBDYjdDM3hlOXBIY3Vnam1DZlVVQURDQXY1V1hOd3Z2STVVRk8xZXZYZFZXeXlSMHZpYXV5OVQ1Q3VUYldUWGt3SDNxTzNwMFMzcFpZOE1JeU1SM1Q0WmY4c3lOaHo4UTBoaVJSbHZraU11X1NBMFZRNTYxWm4wWTlNbmNuVmpDRHlMWUQ3c0x4aF91SEtFRUhHT041QVJub1FVY042S1ZHejNJbTNWQjF5eG5HcXVwTVJXamxsQmhkd0hkWE5IYUR5cnZBSFBUT2ZVTW1KMXFMc1g1QndkcFE1T2FaTA?oc=5",
       "publication_date": "2026-09-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "590daae12aa98959",
@@ -4493,8 +4607,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUmdxbmFtcklxdzVpNjlObWY3blZzdm9GWFctNE9uZFJCRXpHQTNvWXdRWVI4cUFpYjdBazM2bjJXUWFEcDBhRnJwR29PSGE5N2hYTHh1ZFRfTGMxbzE5TTdIRHZnZlpuSUhUR1dXczlMOU1Vb3Y1emdSZ3E5Ym5nSWtTRWhfY0l2bjF6TjQ2Y080bDlBTTNFM21LaE1lS2p5VXhZTlJNQjBkWHd6blY2MGJLR0Z0RUlZQmhCUExkQnZ6REJxU3RfYm4tdWREM095WmfSAdcBQVVfeXFMT3MxWnFobTcxT00xOWUtZXZJVk5QaDZhYVkwamxSS3BMU29KT19NSkxTTDhpM1N6LTJ0RDJnNnJvUXpld3BxT0NVclFZMmE1T1VwV0J4cGZUX1BJaC1sb1FnUG9VLXRETENVMEM1LTV1aFhKN0NNQzlFekQxNWx3emVkV3VqOG1WaWppM2RwMlBDemUtSzVJVUhTUHczYWlmZFZSak9VdFdOV2xVZVRDVWVIaHJYektQbDBONG1seTFtT3I2aWNIMEgxYmstQUdaLVJQZV9WdDg?oc=5",
       "publication_date": "2026-09-21T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c2ff69dd1682c10a",
@@ -4531,8 +4645,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcEE5X1VzU0s4UkhheDF5X25rRms3M1diQVpxdS1BT3RKak1UM3ZycVdRWHlhMWEwZ19CUTFDZmNZU2kwTDZJbmdiWHgtTnFXQTZRTTl5Q19EM2hhTk40VkZJOFg3VjhGVjBsWlBkVXU4anhmZTRzSVJPb2dIMV9kSVhwWTVYQVhaNzBUbHc1cUNlUFMzNUktZUJUOXJzZ29N0gGmAUFVX3lxTE9nSEtUNjdPSWFvT2o3OUpJREVJYm9KeVMwSFI2R2wyNDBTSHpVcFdEZ1Y5REc2UVdndDE1XzI4MnpWM3FvMHd3ZDNDYzNjZjVkS1Fhc3VnaU1mOXlDeW1yanQ5bUUzbDZpUDZNdENmdmdOaUdpcUJKRUNvWk10emdoYU5JdjRBaUNBdlNZZ1hwRjdyRlNQRWd2NThGSzgtYUFUOHNMTVE?oc=5",
       "publication_date": "2026-09-20T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "da967d41aa73d6cb",
@@ -4569,8 +4683,8 @@
       "source_publication": "African Development Bank Group",
       "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNS0ZCTno4N3oyVlVPRGdrQm9keFBsTWpERmlPMkYyTzJUNDduT3ZZd2FKMzhRRDFTQVhmMHRmOVp4T0NDdHl4V2ZFbnN0QzBsSUliZ2x6c0FXY1kydTRBSkhmWl9NWFNNaTFHTGowSHBjWVNQaTFRYlJyMDFvQjBqcVg4amFxaTZGLXpUbFExUWR2aDJBcFhnUG8xUVB3TlhpbU9tdVFrcGd3TGxIT1pYR0hoLXFDeHJFdFRpdjF4blJ5SUh6bUhNaHBBUTRvM0FBNmdQTVFjdDFkdVlPYXRndkZLTi1va0pTR1RUa3hzM1c0WU56QmVnU0RtQjM3WmhfV1FYUEFOQ1dYeXdtNkJlNA?oc=5",
       "publication_date": "2026-09-18T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "c782be2bc36ce7d4",
@@ -4607,8 +4721,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOeEhaVTN6d1hYNW1xVHpiUnVFRWs3WTYwTHVhaW5xMnN0d0FsMzVaYlBOZWhrc3g4djJpWlRTYTh4X3QwMy1LUlY5eUUxZ1ZHN2UwRzVVZHhPUHU2R3dac1JzWHRDbk1fNHlpZ3MwR1cybWtoUjNldVJXTW9lU21iSldYOXM3WURBSzg4MU530gGTAUFVX3lxTE5JR3N6S3NmdkhTUmxObk1LU3VfWFJqX21UaTZQVzBldG1RU253bHhEdE4yYUxtQ0JnNFp6bi1KVmdFUC05cG5zaUNSSTljaS10ZjVGazhyVlpNOUhnWldrQkI2cFU2ODJTZUdJTHJjSXk4MnVDTnFBZloyMTBEQWh5dzJBeTByYXl3ZFgteUhUVngwWQ?oc=5",
       "publication_date": "2026-09-16T15:12:31+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "499c553fdb1ba304",
@@ -4645,8 +4759,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY2N3ZTlyYnVaYkpBck9kMTFzNkdrUE9CT0hkTDlwT01EdmJ4Z20tRGpSZTZ6QmxCOG5ob1E5MXNRVTBJeUl6SVZFN2xsaHFxeUdoWmZFRFY4b19VT2tfNHMzQnRVOThwZG5HcTRwYVRnWE1SV3JxaEpLakxtX0ZvRWVOd2Y1N19LVnVidW0xVGJjT0toWmQxZ3VlQVdjUdIBowFBVV95cUxOV29aYkFWYXBlUnFSTWprejFvU2R6UnF2OE9zWkROMFJNeWpEM0JWdi1KeHdlYzZqNzVlV0FvLXFqUUlONmt3S3pCVmt3WU5pZkRlemNoUk01SFppRk5QMVdUM19zUnEtRzV2NVBJQkhHUUlYUHVqRnRLZHlEUDVRN2t6bEV5SDBBejJ2OGlfNER3UC14OTFiOXNPRFowc1RWQkxj?oc=5",
       "publication_date": "2026-09-16T12:37:33+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "bbde23abbf4ec581",
@@ -4683,8 +4797,8 @@
       "source_publication": "Critical Ecosystem Partnership Fund (CEPF)",
       "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSVdLMTdFYXdUOElwMXRRajZwOUVqNkRSRTI0S0RheWgxV0FINE5TdHVOY0JrZmJYWE9ySFNObXY1ZXIwa2hUcjJTNDJVWWZKTlpoa0VkNFFLZlpzcUI1UE10c19WcU1IM282N1E3YlUwUTRJSGdLWEFKd0c4a2twVEo4UXljLXFSOVpkdUxvQ3U5OUllZXllbW5GQVVzUQ?oc=5",
       "publication_date": "2026-09-15T21:40:57+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6de7b7e3f98289c9",
@@ -4721,8 +4835,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdjJWdndmVE5MZ1BoMk9YaDVabnJWSHhpU1Jacm9qOVdjSjdoT2NjZDJqLUdFYThJZ29JUGlCam9qNkRHNE53QzZKbHhDWHJ3dUE4S3ZicEdlNHM4YjNkZFh1RjVxdkVHZEw2c1NiQVhUNXVZN3NDcTRKcF9TNlI4REdFZmtiTmQ3cmEtSXdoUnI3QzVKMHFQUXpNdFZUTzJ1bUNKYnlZNzF6aEx2RXdHM05rUGRITTFvRWfSAb8BQVVfeXFMT2RzNS16eDg1SEVBYlZoLUhrUG8zMm9KTVFhTlVNRW0ycVlpU0FuN0Y3b1l6YlZpMFRzaW9sR1UwbU9QSkE0ZWUtV29fUjZkS2JQbnlkcXB0TUcxNThRSmV1RWwtM1R1RS1MZDY0ZFdvSGx4d1Jvem9hTXFsLXhFNzNUWXlpS1poeG1JUS00cXN1WFNOMTdfTlY3Q192Njd1QnJ3Qk90Y2hVbmttOE4yc1UxVExFLWlwQjl1b2V0Q3c?oc=5",
       "publication_date": "2026-09-15T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "a4ed600299338382",
@@ -4759,8 +4873,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX0dGa1M0VWtGS042dEUxOFB5ZkZ4cGFNVUw1QWJWRHJQYnhkRWFuM0hmNC1LNnJwMHV3MW8zODJDT3lGSVkyVXd6UkRGWmRQdjk1WldHMklXVEpRNlBqNXFKZTluMzhKelB1Z2cwcGZITDJvRUZ3QnFfSlMxLUhYNnd5QkViN3hrcGlmRGhsYWM1dGt4M3hEOUNVQ2J3cWPSAaQBQVVfeXFMTy1FNFk4Y3Y5NUJEOHpGd2c5TmFHV2M3c1pqWkhrSTB3NzBkUHl1cWFad2dheFlQeWdtM25mU3JSNTRleWtCZHJRVWFTM0xteFJaUlJwSW1EUURLcDhuS2EtSFNSSzlLTkVpVmFfV1ZQeFExRHd5RnZ2SElTN251Vm5OTENOemdfdExDaG5VaTFLMkJQUXFHQ0dCSnk2OEd1UTBLNHE?oc=5",
       "publication_date": "2026-09-11T11:25:48+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "6041f8744f0efc52",
@@ -4797,8 +4911,8 @@
       "source_publication": "UNFPA Kenya",
       "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaWwwaUNHdlpaY2JpQjktZG85LW5wX1VGODNmQmpYQUkxLWZJUXhsSUxYZ2NneURCMi1sUl9Oa01mdlYzZHBkcVMtM2c3Wkhfa0t2dXdQQTQ5emkwUHJTN0NPMjlLMGlsX2RXbXE2NV9WeU5ESy0tUHlyLTB5M0g4ZFVXTnV6cmtjN29LbW45cjRTMlBWbXhpQ0FsdGpSZ082emVSWGFIbTNoS05XMXl2dUc2d3A1djE3TG53MzVmMWQ?oc=5",
       "publication_date": "2026-09-11T09:44:46+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "bf9611dac58b1b09",
@@ -4835,8 +4949,8 @@
       "source_publication": "MacArthur Foundation",
       "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTUV3dl9LNHA0UVNxVm9ubGJWbFRaTEhQZXhqVE96RGxmWG1GNHdJVFBMdDlYcVJqTGN5YnpHZWxRM1E4VTNIb1VRV3Z6WXBWWWlnQUx5clBNQzBxcUxjaFdFNU4wNW4tYk82RGNxeHhJeTFfZ0Y4OTROY0J1dHlsVjR3?oc=5",
       "publication_date": "2026-09-10T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "a20d320ccd2163a1",
@@ -4873,8 +4987,8 @@
       "source_publication": "CSRBOX",
       "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1yM1E0Qy1TNW1CUFlnUEtjRVYzekFBNXhRTW9PYVUxVFJxSmpxejVvTnFWRHI2LW9QQ1Naa0JSSW1ldmdoRnJtUVNrVzBNME84U1ZCZQ?oc=5",
       "publication_date": "2026-09-10T01:43:57+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "fc3d69ceb5253ff8",
@@ -4911,8 +5025,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRy1GMlRsS0g4NU0yWFgxZUdvYktOUC1vdDZMbGpYTmFsWGdrVFVXUGwyUkJsVTFYeXJvRlBlRWM0NzVmZDRJVXg4eGNZc3JpUUNaVGY4MHZSZ0x4WFdBYTBKUGhRal9JTEU1Um1sZUZiMTQzcW41Ujl3N3J4ZHhQckx5cnNTUGZCV0NOSTBLV0tOeHZDMFl4SlFWUFBFR3Z3cWl5dE1IRlNlQm1qdlBHZERJMHlwQdIBuwFBVV95cUxNbE0tYmp2Nm9FdjloWng2bThXSlh5RGxPZ0NxY3pWRHU1bmJ2M0ljMjRmTWtQRE51TWc2SU1hU2NPYnh6cU9iRldHOVFIT3plaW5CSE9mMHMxU0NIbElKcTdmYkRLRXltcXdfYTRtNUNnNE5qMUxWanZyMXhaWTBXNkNqTnIta3g4RVBYS0p1OGpYMG56dU5McnlLdExsaUFDY2lFQ091LTNDaG52RU43ZkVQUThoa1Iwdi1j?oc=5",
       "publication_date": "2026-09-08T12:49:46+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "db5e8016776991f4",
@@ -4949,8 +5063,8 @@
       "source_publication": "UNGM",
       "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5MNjVYQm11TmdDM2R6QnhwSEtldzF4SnhwYVQwSGJaRUJTSWk5a2pLTXVPWlhPMEthNUdtLW1melNFZXdIUGpNd1MwSVpmNm9oUnBN?oc=5",
       "publication_date": "2026-09-08T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "e96d8bf7b71d9ed4",
@@ -4987,8 +5101,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOa2RrZU9TTi1Oa2V2WnRDN3FvaDlIajAzZHZqeHUxRzlqVzNQVUJ6SFdIXzVNeGp6Y2ZXaU4xYUdnVi1Yc3RkT3dmVFBHRGdnWVN2MUhNUmExWlhJWE1SX2ZEQVUxUXNmU3NMUFlPWi1FcU9zYktxMjVoeTlzSHBRSHJHaV9nbGVrUVlJT3lUQ29ObExqYWlGMWVPUzFvSWppRElRRVNka3BfaS1uN1prc0FxNjTSAboBQVVfeXFMTm1HWVZXZGp3Vi0yTEp0alF3c182aHJGY0hBUmswMzkySmNxTEVUYktzM2VURksyZnNZakQxeHFZbGF6c2hYQ2pzQWRrdnI3TXgtTml1VURuRnlZSV9yMFdYVkxPeDFmYllDSl92VTFWWHowWG5fQ0J1R213U0hsOVpfSHh3M3kxS25GNi1aeWs1QVc0Z0Q3UktyZm11MEVONHRiNjVyVWhzT3p3SUs2NGFpeGJub0VHem93?oc=5",
       "publication_date": "2026-09-07T11:07:20+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "b39935caf9715979",
@@ -5025,8 +5139,8 @@
       "source_publication": "Impakter",
       "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOG5xbS1OZWZlLWtxSlNoQXpwcFJNZ0x0ZG5KXy1WeXoybGI3TXM0SzFUZnc1OWU0cWU1YVpPN3BRdkNuZFplSTlfcTJUQXNnaF9hVHhmSE1fdnFBVGNFeXlIVEswdUN1VlVTMEkxbVJkdWpBcGRKMXJueV9WT1g0aDF5S2lzQ2pJeklF?oc=5",
       "publication_date": "2026-09-03T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "dc3f8325184b63aa",
@@ -5063,8 +5177,8 @@
       "source_publication": "European Commission",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRklIMzlzbmlHVW9vTEpleGZFRFZOWkRyY3Y1alF6dGRBWlFjbXYtUXdtMjRpY2g1SS1qMmxIamdSMkJWNU85TkVFaGxxNm5CZEF6MElzeE5rRjJHVHo2UTQyc3JVZ1RRZGFWUWNMeWh0TlMyb3U3OTVSSGp6QTBHX3pCMlJmd3A4WTZYN0Uwa0t1QnFHdzA1aFd2aVkxaGZobXJoQ294NVpkUGxoUHJQbUVqeXFYVVdiendBM3N5dU9TTVN4MGU0Rg?oc=5",
       "publication_date": "2026-09-01T12:30:00+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "8b85b0c32dca192c",
@@ -5101,8 +5215,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOano4aU0xbkhTcE1oVFBRUDlobDlMVlRuWHVxaWVqMkhyRjI5eUVocFJxRmdYY19ZMnU3ZEJETGYtZDNvQzJ2VEFvTWxXZ2tOdUdWQkhoR09LWTN1OHA3WnJCSml3Y19tQkotWmo0NVFtekNxYTgzVnhZa1FFdVhQUUtMUDYtT0s3MDRZRFluU3B4WkhqS3pjR3FDaXhoTk9iNWJLNEJoVG5xMnBlVC1KYlF4MU9oNm9IUTBpdzRBeEpqU0NCTVZR0gHMAUFVX3lxTE9tazd2ZEU0cVNqSnJYSEw3U25kQXdqVDhVMmpGREUybGRVTG5pYVVsRXR5ZGpTWUhYN0lOd0JUMERoTDdYSGp3SGszOTNqd2JENlNZamJVdmRwV0JuQm5zUF96WmF0aE5CdThYVlQ3YkNhdmxHV080UnUyNUQxNC1nOW1DSUp0UnZScThpOGxnM2pCUVduWVFjUURlWlhvWmhCT3ZYdGpwM2tTODZLenJ1aGJCQXFiaU1mMm8xWnZILWdOWkRmLWMtelNnbg?oc=5",
       "publication_date": "2026-08-31T15:22:39+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "713c188b0a72514f",
@@ -5139,8 +5253,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMnJ5Z2FLOWl6U2k2ejlya0ZmdExTRWFXaFlZVHZNZ0FkM2k1alh5NGhCVWdsc1A1SmlsTlNMWUJmaVpMRm9DSjAza21Eb3JFUUZOdTB5MGw5MW5VSGF6U1pYZVFpN3dhTmxnTHYtSHJ1dGdoREM2bk83dWhvcDNNY1BrOGV0VnJLenZMczJ3ZnZKcG1sQm9XWV9R0gGfAUFVX3lxTE9Dc0d3V1BZVGxORmkyVmpXRE9taURRMmJvYXkxdGFBWDNMb3MyNm5Td0l6OXFVdFZBMDNWMFg5YUFPeEZJMHo1M3VlNFdPMTh4bXVDNkRNOGZDVEw3UUZpRUVWaDZhN0F2bm53UG0zQXZySXpCSi1pX3JyNTlERjl6UThwUHMyeWJsRU5Tc3p0c2N6UHotQ004M0stN20tZw?oc=5",
       "publication_date": "2026-08-27T15:15:20+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "ce82adae511927c8",
@@ -5177,8 +5291,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQOXpFTVNXOXdaNkRSMjJlMURtRlVSRkcxRzVsTHd2Q1dlOWpRTWpNb0d4bXZOSGxscFl3X1JiT3QtTXhRZjFuOWxwVXRLVXFET1c2SUx5dWFveldfZzlwbUdfWW1vLUZIaW83bXo5TVlLeXIyVHV1Wjh2anl1WDZqQWhMZExVMkdPWW41REJWbjdwcjFIdjZUZUNsdlBrdWNtUDFKaDFJOWFiUdIBrwFBVV95cUxOZU1PVUNpSTRnU2N1c09xR2ozZ09LaWxQVlBFb3R6MTR0ckZCWC1uSDNjRks4akN0Tmw0Z3RwNWItQXd3elY0SnV6WC1YbVM3aC1pTG4zYXI4OW1JYU5RamtIaTc4bURwOHVYWkpqU0R0VGxSQmlEejhoSHgycE5mS21id3RMaWRIdGJBUmhObkVVbVZxNVlSa1BpOUJhVzJBcDkyeXVhZV9kbFZnd28w?oc=5",
       "publication_date": "2026-08-24T15:08:58+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     },
     {
       "id": "a2fe4476152bfd6c",
@@ -5215,8 +5329,8 @@
       "source_publication": "fundsforNGOs",
       "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOS2FLWHhlaUEwRHBHVk1FTHZvVjh1SW4zOWVHMjIxbTlUOThyd3pMQ3hENkpPRTkxSXlRWEJUT2JqUmN4cU9rYndWOXM2cWNsYU9SMFd6MHdrUUptQ2FMRndkeFpzb2Q5VG9CdmxFa1J4QWpXdmkyb0hpb0JoRzBNeTJKNkRuUUhzZk1waHg2NExpSTdvOXJYbmlJWlhQZl8xRElkaWZn0gGrAUFVX3lxTFBHVHQ2OVctb3h6SlFxM0hIX0lTZGZ1LVlDel84RjRyN0NOWDQ5SjFjc2wwM3dvTFVnQjlYNXNDcmJEeUEwSFpiYThHM0dJOUVqdDdBcng2Vldsa19wNlpzakJFZ2l1QklZRW9mWlR6TE5IZzFNQmp2ckU2eURpUDR0eTVGWGlHWmdrNkdnQlNiR19FUko2SjctVzQtZm42c1hESWJMVnZiVWszSQ?oc=5",
       "publication_date": "2026-08-24T14:19:40+05:30",
-      "last_checked_at_utc": "2026-12-20T04:11:53+00:00",
-      "last_checked_at_ist": "2026-12-20T09:41:53+05:30"
+      "last_checked_at_utc": "2026-12-20T05:30:15+00:00",
+      "last_checked_at_ist": "2026-12-20T11:00:15+05:30"
     }
   ],
   "funders": [
