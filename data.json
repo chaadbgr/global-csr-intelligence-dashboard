@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T08:45:40+05:30",
+  "updated_at": "2026-12-20T09:15:24+05:30",
   "data_note": "Three current public-source records are present in this snapshot: one VERIFIED primary-source RFP, one SOURCE-BACKED PROSPECT, and one RESEARCH LEAD with an unconfirmed current route. The last automated feed scan is kept separate from this manual curation. Unverified items are not confirmed grants or open calls; missing amounts, recipients and deadlines remain undisclosed.",
   "records": [
     {
@@ -130,14 +130,14 @@
       "feed_region": "India"
     }
   ],
-  "last_run_at": "2026-12-20T08:00:26+05:30",
+  "last_run_at": "2026-12-20T09:15:24+05:30",
   "automation": {
-    "method": "Private discovery + primary-source-only publication",
+    "method": "Hourly automated discovery with separate evidence tiers; manually curated public-source records are retained.",
     "minimum_feeds_required_for_publish": 97,
     "stale_unverified_leads_pruned": 0,
     "expired_grant_notices_pruned": 0,
-    "run_id": "50570651376",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50570651376",
+    "run_id": "50577197581",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50577197581",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 193,
     "total_records_retained": 3,
@@ -153,15 +153,15 @@
     ],
     "feeds_succeeded": 193,
     "primary_source_resolution": {
-      "candidates": 139,
+      "candidates": 137,
       "attempted": 8,
       "verified": 0,
-      "unresolved_or_deferred": 139,
+      "unresolved_or_deferred": 137,
       "batch_size": 8,
-      "cursor_start": 24,
-      "cursor_next": 32
+      "cursor_start": 32,
+      "cursor_next": 40
     },
-    "resolver_cursor": 32,
+    "resolver_cursor": 40,
     "feed_errors_count": 0,
     "feed_counts": [
       {
@@ -184,8 +184,8 @@
       },
       {
         "region": "India",
-        "items_seen": 2,
-        "new_items": 2,
+        "items_seen": 1,
+        "new_items": 1,
         "error": false
       },
       {
@@ -286,8 +286,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 32,
-        "new_items": 32,
+        "items_seen": 33,
+        "new_items": 33,
         "error": false
       },
       {
@@ -544,8 +544,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 6,
-        "new_items": 6,
+        "items_seen": 5,
+        "new_items": 5,
         "error": false
       },
       {
@@ -640,8 +640,8 @@
       },
       {
         "region": "Global - Africa",
-        "items_seen": 9,
-        "new_items": 5,
+        "items_seen": 8,
+        "new_items": 4,
         "error": false
       },
       {
@@ -1333,7 +1333,7 @@
     "verification_policy": "VERIFIED requires an authoritative primary source. SOURCE-BACKED PROSPECTS require a direct item from a recognized credible publisher. RESEARCH LEADS require investigation. A prospect or lead is not a confirmed grant or open funding call.",
     "curated_snapshot_added": 3,
     "curated_snapshot_at_utc": "2026-12-20T03:15:40+00:00",
-    "curated_snapshot_method": "Manual public-source curation after the last automated feed scan."
+    "curated_snapshot_method": "Manual public-source curation; retained alongside the latest automated feed scan."
   },
   "data_repair_note": "Merged unique records across initial hourly refresh runs; generic grant-directory and donor-advice headlines were removed. All RSS-derived entries remain unverified pending primary-source review."
 }

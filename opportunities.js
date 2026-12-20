@@ -69,7 +69,7 @@ function renderAll() {
  }else $("updatedAt").textContent=scanStale?"⚠ STALE · Last refresh "+fmtDateTime(stamp):"Last refresh "+fmtDateTime(stamp)+" · automatic refresh active";
  const scanLabel=manualSnapshot?"Manual public-source snapshot · latest automated scan "+fmtDateTime(automation.last_automated_scan_at_ist)+" ("+(automation.last_automated_scan_feeds_succeeded??0)+"/"+(automation.last_automated_scan_feeds_configured??0)+" feeds successful).":""+(automation.feeds_succeeded??0)+"/"+(automation.feeds_configured??0)+" searches succeeded.";
  $("feedSummary").textContent=totals.VERIFIED+" verified · "+totals["SOURCE-BACKED PROSPECTS"]+" source-backed prospects · "+totals["RESEARCH LEADS"]+" research leads · "+snapshotRecords+" records in this snapshot · "+scanLabel;
- $("policyText").textContent=snapshot.automation?.snapshot_method==="manual_public_source_curation"?"Public-source records curated for this preview; automated scan remains on main":snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Public-source discovery · verification classes kept separate";
+ $("policyText").textContent=snapshot.automation?.snapshot_method==="manual_public_source_curation"?"Public-source records are manually curated alongside the latest automated scan":snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Public-source discovery · verification classes kept separate";
 }
 let lastRefreshAttemptAt=0,loadInFlight=false;
 async function load(quiet=false) {
