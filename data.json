@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-20T08:00:26+05:30",
+  "updated_at": "2026-12-20T09:15:24+05:30",
   "data_note": "The hourly backend discovers funding notices and verifies candidate announcement pages against the original issuer's domain and content using Cloudflare Workers AI. Only confirmed original publisher pages are published. Search and aggregator references remain transient backend inputs. U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector.",
   "records": [],
-  "last_run_at": "2026-12-20T08:00:26+05:30",
+  "last_run_at": "2026-12-20T09:15:24+05:30",
   "automation": {
     "method": "Private discovery + primary-source-only publication",
     "minimum_feeds_required_for_publish": 97,
     "stale_unverified_leads_pruned": 0,
     "expired_grant_notices_pruned": 0,
-    "run_id": "50570651376",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50570651376",
+    "run_id": "50577197581",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50577197581",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 193,
     "total_records_retained": 0,
@@ -25,15 +25,15 @@
     ],
     "feeds_succeeded": 193,
     "primary_source_resolution": {
-      "candidates": 139,
+      "candidates": 137,
       "attempted": 8,
       "verified": 0,
-      "unresolved_or_deferred": 139,
+      "unresolved_or_deferred": 137,
       "batch_size": 8,
-      "cursor_start": 24,
-      "cursor_next": 32
+      "cursor_start": 32,
+      "cursor_next": 40
     },
-    "resolver_cursor": 32,
+    "resolver_cursor": 40,
     "feed_errors_count": 0,
     "feed_counts": [
       {
@@ -56,8 +56,8 @@
       },
       {
         "region": "India",
-        "items_seen": 2,
-        "new_items": 2,
+        "items_seen": 1,
+        "new_items": 1,
         "error": false
       },
       {
@@ -158,8 +158,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 32,
-        "new_items": 32,
+        "items_seen": 33,
+        "new_items": 33,
         "error": false
       },
       {
@@ -416,8 +416,8 @@
       },
       {
         "region": "Global",
-        "items_seen": 6,
-        "new_items": 6,
+        "items_seen": 5,
+        "new_items": 5,
         "error": false
       },
       {
@@ -512,8 +512,8 @@
       },
       {
         "region": "Global - Africa",
-        "items_seen": 9,
-        "new_items": 5,
+        "items_seen": 8,
+        "new_items": 4,
         "error": false
       },
       {
