@@ -664,10 +664,7 @@ function isPrimarySourceVerified(r){
  return false
 }
 function verificationLevel(r){
- if(isPrimarySourceVerified(r))return "VERIFIED";
- const declared=norm(field(r,"verification_level","evidence_level")).toUpperCase();
- if(declared==="SOURCE-BACKED PROSPECTS"&&String(r.source_grade||"").toLowerCase()==="secondary")return "SOURCE-BACKED PROSPECTS";
- return "RESEARCH LEADS";
+  return AshrujitIntelligence.verificationLevel(r);
 }
 function isFundingRecord(r){
  if(!r||typeof r!=="object")return false;
