@@ -66,7 +66,7 @@ const data = JSON.parse(read("data.json"));
 assert.ok(data.records.length > 0, "existing Funding Intelligence records remain present");
 assert.match(index, /Open intelligence record/);
 assert.match(index, /Platform-curated Funding Intelligence/);
-assert.match(index, /return AshrujitIntelligence\\.verificationLevel\\(r\\)/, "main feed uses the shared evidence-tier rule");
+assert.match(index, /return AshrujitIntelligence\.verificationLevel\(r\)/, "main feed uses the shared evidence-tier rule");
 assert.match(index, /Search and filter Ashrujit CSR Intelligence records/);
 assert.doesNotMatch(index, /href=\"'\+esc\(src\)/, "main lead rows do not open discovery links directly");
 assert.match(radar, /Evidence & Verification/);
