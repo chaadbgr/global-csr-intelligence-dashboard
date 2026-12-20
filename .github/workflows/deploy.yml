@@ -1,8 +1,6 @@
-name: Deploy static dashboard to Cloudflare Pages
+name: Deploy static dashboard to GitHub Pages
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
   push:
     branches: [main]
     paths:
@@ -104,57 +102,24 @@ jobs:
                   raise SystemExit(f"Contact page missing required item: {required}")
           PY
 
-      - name: Package public website files
-        run: |
-          mkdir -p dist
-          cp ./*.html ./*.js ./*.css ./*.json ./*.svg ./*.webmanifest ./_headers ./sw.js dist/
-          cp -R assets icons dist/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - name: Upload Cloudflare Pages artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          name: cloudflare-pages-site
-          path: dist
-          if-no-files-found: error
-
-  preview:
-    needs: build
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Download the validated public-site artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: cloudflare-pages-site
-          path: dist
-
-      - name: Deploy the pull request preview to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: dist
-          command: pages deploy . --project-name=global-csr-intelligence-dashboard --branch=${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
+          path: .
 
   deploy:
     needs: build
-    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      pages: write
+      id-token: write
     steps:
-      - name: Download Cloudflare Pages artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: cloudflare-pages-site
-          path: dist
-
-      - name: Deploy to the existing Cloudflare Pages project
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: dist
-          command: pages deploy . --project-name=global-csr-intelligence-dashboard --branch=main
+      - name: Publish dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
