@@ -218,8 +218,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 
 <section id="findCompaniesForNgo" class="tab-panel" hidden>
  <div class="sectionhead"><h2>Find Companies for My NGO</h2><span class="tiny">India-first company discovery · AI-assisted public-source research</span></div>
- <div class="fd-intro"><strong>More local prospects, with transparent evidence classes.</strong><br>Search for local businesses, public CSR / donation activity in the target state, official CSR eXchange profiles and national companies separately. A company with a project in the state is not labelled a local business unless its local business base is evidenced. A donation article is not automatically a CSR-2 filing or an open grant.</div>
-  <div class="fd-intro" style="margin-top:10px"><strong>MCA CSR filings monitor:</strong> the official MCA Corporate Data Management portal publishes company-wise and project-wise CSR data by financial year, state, district and development sector. The dashboard checks the portal snapshot hourly. <span id="fdMcaSnapshot">Connect the secure backend to view the latest observed MCA CSR data snapshot.</span> <a href="https://mcacdm.nic.in/csr-data" target="_blank" rel="noopener noreferrer">Open MCA CSR Data Portal</a>. Individual CSR-2 filing events are not exposed as a real-time API feed.</div>
+ <div class="fd-intro"><strong>More local prospects, with transparent evidence classes.</strong><br>Search local businesses and public CSR / donation activity first. The National CSR eXchange directory is an optional enrichment source; public company websites, reports and credible publications continue to be searched when it is unavailable. A company with a project in the state is not labelled a local business unless its local business base is evidenced. A donation article is not automatically an open grant.</div>
   <section class="fd-connect-panel"><div class="fd-connect-copy"><h3>Member access</h3><p>Register with Google after entering your full name, mobile number, city, state, and country. Existing members can sign in with Google. Email and SMS OTP access is unavailable until both providers are configured.</p></div><div class="fd-connect-controls"><button id="fdConnectBtn" class="pm-primary" type="button">Register / Login</button><button id="fdClearTokenBtn" class="pm-secondary" type="button" style="display:none">Logout</button></div><div id="fdConnectStatus" class="fd-connect-status" role="status" aria-live="polite">Preview mode · registration required to use dashboard tools.</div></section>
 <div class="fd-layout">
   <form id="fdForm" class="fd-form">
@@ -278,11 +277,16 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <div class="panel"><div class="statlabel">Tracked funding items</div><div class="statval cyan" id="total">0</div><div class="tiny">Funding records &amp; grant notices · source classes kept separate</div></div>
 <div class="panel"><div class="statlabel">India opportunities</div><div class="statval green" id="india">0</div><div class="tiny" id="indiaNote">Primary-source verified opportunities</div></div>
 <div class="panel"><div class="statlabel">Verified open opportunities</div><div class="statval blue" id="open">0</div><div class="tiny" id="openNote">Dated, currently open calls / grants · eligibility varies</div></div>
-<div class="panel"><div class="statlabel">Last-hour new leads</div><div class="statval amber" id="hour">—</div><div class="tiny" id="hourNote">Unique leads first detected in the last 60 minutes</div></div>
+<div class="panel"><div class="statlabel">New leads in latest scan</div><div class="statval amber" id="hour">—</div><div class="tiny" id="hourNote">New records reported by the latest automated scan</div></div>
+</div>
+<div class="grid cols" style="margin-top:14px">
+ <div class="panel"><div class="statlabel">VERIFIED</div><div class="statval green" id="verifiedCount">0</div><div class="tiny">Authoritative primary-source evidence</div></div>
+ <div class="panel"><div class="statlabel">SOURCE-BACKED PROSPECTS</div><div class="statval blue" id="sourceBackedCount">0</div><div class="tiny">Credible published secondary evidence · original call not confirmed</div></div>
+ <div class="panel"><div class="statlabel">RESEARCH LEADS</div><div class="statval amber" id="researchLeadCount">0</div><div class="tiny">Potential funders / calls that need investigation</div></div>
 </div>
 <div class="sectionhead"><h2>02 / Funding intelligence feed</h2><div class="tiny">Filter · inspect · open primary source</div></div>
 <div class="panel">
-<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="noticeClass"><option value="">All notice classes</option><option value="Public Notice">Public Notices</option><option value="Grant Notice">Official federal Grant Notices</option><option value="UN partnership opportunity">UN partnership opportunities</option><option value="Multilateral funding opportunity">Multilateral funding opportunities</option><option value="Regional civil-society grant call">Regional civil-society calls</option><option value="Country-specific UN civil-society grant call">Country-specific UN grant calls</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public Notice search index</option><option value="Grants.gov">Grants.gov official API</option><option value="Manual">Curated / manually verified</option></select></div>
+<div class="filters" style="margin-bottom:14px"><input id="search" placeholder="Search funder, NGO, theme, geography…"><select id="verificationLevel"><option value="">All verification levels</option><option value="VERIFIED">VERIFIED · primary source</option><option value="SOURCE-BACKED PROSPECTS">SOURCE-BACKED PROSPECTS</option><option value="RESEARCH LEADS">RESEARCH LEADS</option></select><select id="region"><option value="">All geographies</option><option>India</option><option>Rest of world</option><option>Geography not disclosed</option></select><select id="stage"><option value="">All funding stages</option><option>Open RFP</option><option>Open grant notice</option><option>Potential RFP · deadline unverified</option><option>Potential grant · deadline unverified</option><option>Expired · deadline passed</option><option>Forecasted / not yet open</option><option>Forecasted grant · not yet open</option><option>Open-ended · verify official deadline</option><option>Open-ended grant · verify deadline</option><option>Supplier procurement · not NGO grant</option><option>Committed</option><option>Approved / sanctioned</option><option>Disbursed</option><option>Agreement signed</option><option>Unclear</option></select><select id="kind"><option value="">All record types</option><option value="Unverified leads">Unverified / search leads</option><option value="Starter snapshot">Curated snapshots</option><option value="Demo">Demo</option></select><select id="noticeClass"><option value="">All notice classes</option><option value="Public Notice">Public Notices</option><option value="Grant Notice">Official federal Grant Notices</option><option value="UN partnership opportunity">UN partnership opportunities</option><option value="Multilateral funding opportunity">Multilateral funding opportunities</option><option value="Regional civil-society grant call">Regional civil-society calls</option><option value="Country-specific UN civil-society grant call">Country-specific UN grant calls</option></select><select id="sourceType"><option value="">All source channels</option><option value="Google News">Public Notice search index</option><option value="Grants.gov">Grants.gov official API</option><option value="Manual">Curated / manually verified</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Funder / recipient</th><th>Programme / geography</th><th>Amount</th><th>Stage</th><th>Published</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No records loaded. Import a CSR intelligence JSON or CSV file.</td></tr></tbody></table></div>
 </div>
 <div class="grid cols" style="margin-top:14px">
@@ -529,7 +533,7 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
    <p class="pm-legal-note">This first CRM version stores structured application metadata and notes only, not uploaded documents. Enable individual user access, privacy and retention controls before sharing with staff or NGOs.</p>
   </section>
   <section class="pm-section cii-panel" id="indiaCompanyIntelligence">
-   <div class="pfi-heading"><div><div class="ai-module-kicker">04 / INDIA COMPANY & DECISION INTELLIGENCE</div><h3>India Local Company Intelligence</h3><p class="cii-lead">Search once across India. The system automatically reads the National CSR eXchange company and project directories, public corporate CSR / donation coverage and available disclosures, then AI-ranks likely company fits to your NGO profile. It searches all states regardless of your NGO location; the state/district fields only improve fit ranking. No company names or source URLs are required.</p></div><span id="ciiStatus" class="ai-state">Connect backend to load company database</span></div>
+   <div class="pfi-heading"><div><div class="ai-module-kicker">04 / INDIA COMPANY & DECISION INTELLIGENCE</div><h3>India Local Company Intelligence</h3><p class="cii-lead">Search public corporate CSR / donation coverage and company disclosures across India, then use the National CSR eXchange directory as optional enrichment. Directory outages do not stop public-source company discovery. Results are ranked to your NGO profile; state and district details improve local relevance. No company names or source URLs are required.</p></div><span id="ciiStatus" class="ai-state">Connect backend to load company database</span></div>
    <div class="pfi-card">
     <h4>Company discovery and private watchlist</h4>
     <p class="pm-help">India-first records. Size is classified as Micro / Small / Medium only when current investment and turnover evidence supports the applicable MSME criteria. Missing financial evidence remains Unknown.</p>
@@ -658,6 +662,17 @@ function isPrimarySourceVerified(r){
  }
  return false
 }
+function verificationLevel(r){
+ if(isPrimarySourceVerified(r))return "VERIFIED";
+ const declared=norm(field(r,"verification_level","evidence_level")).toUpperCase();
+ if(declared==="SOURCE-BACKED PROSPECTS"&&String(r.source_grade||"").toLowerCase()==="secondary")return "SOURCE-BACKED PROSPECTS";
+ return "RESEARCH LEADS";
+}
+function isFundingRecord(r){
+ if(!r||typeof r!=="object")return false;
+ if(verificationLevel(r)==="VERIFIED")return true;
+ try{return new URL(String(field(r,"primary_source_url","source_url")||"")).protocol==="https:";}catch{return false;}
+}
 function sourceMethod(r){return norm(field(r,"discovery_method","source_type"))}
 function noticeClass(r){return norm(field(r,"notice_class","source_class"))||"Public Notice"}
 function deadlineIso(r){
@@ -688,6 +703,7 @@ function isSupplierProcurement(r){
  return /supplier procurement|procurement notice/i.test(norm(field(r,"stage","record_type")));
 }
 function isCurrentOpen(r){
+ if(verificationLevel(r)!=="VERIFIED")return false;
  if(isSupplierProcurement(r))return false;
  const rawStage=stage(r).toLowerCase();
  if(/expired|forecasted|potential|open-ended|deadline unverified/i.test(rawStage))return false;
@@ -700,6 +716,7 @@ function isCurrentOpen(r){
  return /open|rfp|call for/i.test(rawStage)&&!!d&&d>=today&&d<=maxDate&&(!opened||opened<=today);
 }
 function stageForDisplay(r){
+ if(verificationLevel(r)!=="VERIFIED")return "Unverified · "+(stage(r)==="Unclear"?"status unclear":stage(r));
  const d=deadlineIso(r);
  const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"});
  const max=new Date(today+"T00:00:00Z");max.setUTCFullYear(max.getUTCFullYear()+2);
@@ -721,7 +738,9 @@ function stageForDisplay(r){
 
 function recordTag(r){
  if(isDemo(r))return '<span class="tag demo">DEMO</span>';
- if(isPrimarySourceVerified(r))return '<span class="tag verified">OFFICIAL SOURCE VERIFIED</span>';
+ if(verificationLevel(r)==="VERIFIED")return '<span class="tag verified">VERIFIED · PRIMARY SOURCE</span>';
+ if(verificationLevel(r)==="SOURCE-BACKED PROSPECTS")return '<span class="tag pending">SOURCE-BACKED PROSPECT · ORIGINAL CALL UNVERIFIED</span>';
+ return '<span class="tag pending">RESEARCH LEAD · NOT A CONFIRMED GRANT</span>';
  if(stage(r).toLowerCase().includes("supplier procurement"))return '<span class="tag pending">PROCUREMENT / VENDOR NOTICE · NOT A GRANT</span>';
  if(noticeClass(r)==="Grant Notice")return '<span class="tag verified">OFFICIAL GRANT NOTICE · CHECK NOFO ELIGIBILITY</span>';
  if(marketRank(r)===1)return '<span class="tag pending">INDIA-FOCUSED SEARCH · GEOGRAPHY TO VERIFY</span>';
@@ -736,49 +755,46 @@ function stage(r){return norm(field(r,"stage","funding_stage","status"))||"Uncle
 function country(r){return norm(field(r,"country","geography","project_geography"))}
 function date(r){return norm(field(r,"publication_date","published","date","announcement_date"))}
 function render(){
- const q=$("search").value.toLowerCase(),reg=$("region").value,st=$("stage").value,k=$("kind").value,src=$("sourceType").value,nc=$("noticeClass").value;
+ const q=$("search").value.toLowerCase(),verification=$("verificationLevel").value,reg=$("region").value,st=$("stage").value,k=$("kind").value,src=$("sourceType").value,nc=$("noticeClass").value;
  const filtered=records.filter(r=>{
   const hay=Object.values(r).join(" ").toLowerCase();
   const market=marketRank(r),india=market<=1,rest=market===2,unknown=market===3;
-  return (!q||hay.includes(q))&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!nc||noticeClass(r)===nc)&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
+  return (!q||hay.includes(q))&&(!verification||verificationLevel(r)===verification)&&(!reg||(reg==="India"?india:reg==="Rest of world"?rest:unknown))&&(!st||stageForDisplay(r).toLowerCase().includes(st.toLowerCase()))&&(!k||(k==="Demo"?isDemo(r):k==="Unverified leads"?isUnverified(r):k==="Starter snapshot"?(!isUnverified(r)&&!isDemo(r)):true))&&(!nc||noticeClass(r)===nc)&&(!src||(src==="Manual"?!sourceMethod(r):sourceMethod(r).toLowerCase().includes(src.toLowerCase())));
  });
  $("total").textContent=records.length;
- const indiaConfirmed=records.filter(r=>marketRank(r)===0&&!isSupplierProcurement(r)).length;
- const indiaFocused=records.filter(r=>marketRank(r)===1&&!isSupplierProcurement(r)).length;
- $("india").textContent=indiaConfirmed+indiaFocused;
+ $("verifiedCount").textContent=records.filter(r=>verificationLevel(r)==="VERIFIED").length;
+ $("sourceBackedCount").textContent=records.filter(r=>verificationLevel(r)==="SOURCE-BACKED PROSPECTS").length;
+ $("researchLeadCount").textContent=records.filter(r=>verificationLevel(r)==="RESEARCH LEADS").length;
+ const indiaConfirmed=records.filter(r=>verificationLevel(r)==="VERIFIED"&&marketRank(r)<=1&&!isSupplierProcurement(r)).length;
+ const indiaProspects=records.filter(r=>verificationLevel(r)!=="VERIFIED"&&marketRank(r)<=1&&!isSupplierProcurement(r)).length;
+ $("india").textContent=indiaConfirmed+indiaProspects;
  const indiaMetricNote=$("indiaNote");
- if(indiaMetricNote)indiaMetricNote.textContent=indiaConfirmed+" confirmed · "+indiaFocused+" India-focused leads to verify";
+ if(indiaMetricNote)indiaMetricNote.textContent=indiaConfirmed+" verified · "+indiaProspects+" prospects / leads to verify";
  const currentOpen=records.filter(isCurrentOpen);
  $("open").textContent=currentOpen.length;
  const indiaOpen=currentOpen.filter(r=>marketRank(r)<=1).length;
  const restOpen=currentOpen.filter(r=>marketRank(r)===2).length;
  const note=$("openNote");
  if(note)note.textContent="India: "+indiaOpen+" · Rest of world: "+restOpen;
- const now=Date.now(),hr=records.filter(r=>{const d=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc"));return d&&now-d>=0&&now-d<3600000}).length;
  const latestAutomation=window.fundingFeedFreshness&&window.fundingFeedFreshness.automation;
  const latestCounts=latestAutomation&&Array.isArray(latestAutomation.feed_counts)?latestAutomation.feed_counts:null;
  const latestMatches=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.items_seen)||0),0):null;
  const latestNew=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.new_items)||0),0):null;
- const peakBuckets={};
- records.forEach(r=>{
-  const stamp=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc","first_seen_at_ist"));
-  if(stamp){const key=new Date(stamp).toISOString().slice(0,13);peakBuckets[key]=(peakBuckets[key]||0)+1;}
- });
- const retainedPeak=Object.values(peakBuckets).reduce((max,value)=>Math.max(max,value),0);
- const peak=Math.max(0,Number(latestAutomation&&latestAutomation.peak_hourly_new_leads)||0,retainedPeak);
- $("hour").textContent=hr||peak;
+ const scanNewRaw=latestAutomation?(latestAutomation.last_scan_new_leads_added??latestAutomation.new_leads_added??latestNew):null;
+ const scanNew=scanNewRaw===null||scanNewRaw===undefined?null:Number(scanNewRaw);
+ $("hour").textContent=scanNew!==null&&Number.isFinite(scanNew)?Math.max(0,scanNew):"—";
  const hourNote=$("hourNote");
  if(hourNote){
-  if(hr)hourNote.textContent="New unique leads detected in the current 60-minute window";
-  else if(peak)hourNote.textContent="No new leads in the current 60-minute window · previous highest hourly count: "+peak;
-  else if(latestAutomation){
+  if(latestAutomation){
    const success=Number(latestAutomation.feeds_succeeded)||0,configured=Number(latestAutomation.feeds_configured)||0;
-   hourNote.textContent="No new leads this hour · latest scan: "+success+"/"+configured+" queries successful"+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"")+(latestNew!==null?" · "+latestNew+" new leads":"");
-  }else hourNote.textContent="No new leads detected yet; the previous peak will appear when available.";
+   const newCount=scanNew!==null&&Number.isFinite(scanNew)?Math.max(0,scanNew)+" new leads":"new lead count unavailable";
+   hourNote.textContent="Latest automated scan: "+success+"/"+configured+" queries successful · "+newCount+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"");
+  }else hourNote.textContent="Automated scan count unavailable.";
  }
- const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
+ const dataLabel=window.dataUpdatedAt?new Date(window.dataUpdatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not recorded";
+ const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not recorded";
  const feedLabel=window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok":"";
- $("updated").textContent=records.length?"Last automated scan: "+scanLabel+feedLabel:"No funding records loaded";
+ $("updated").textContent="Last data update: "+dataLabel+" · latest automated scan: "+scanLabel+feedLabel+" · "+records.length+" records";
  const ordered=filtered.slice().sort((a,b)=>{
   const marketDiff=marketRank(a)-marketRank(b);
   if(marketDiff)return marketDiff;
@@ -792,7 +808,8 @@ function render(){
   const src=field(r,"source_url","url","link"),name=field(r,"funder","company","foundation")||"Not disclosed",recipient=field(r,"recipient","implementer","ngo")||"Not disclosed";
   const eligibility=field(r,"eligibility_note");
   const eligibilityHtml=eligibility?'<div class="tiny" title="'+esc(eligibility)+'">'+esc(eligibility.length>190?eligibility.slice(0,187)+"…":eligibility)+'</div>':'';
-  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+recordTag(r)+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(marketLabel(r))+'</div>'+eligibilityHtml+'</td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(/open|rfp/i.test(stageForDisplay(r))?"open":/disburs/i.test(stageForDisplay(r))?"verified":"pending")+'">'+esc(stageForDisplay(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">Open source ↗</a>':'<span class="tiny">No link</span>')+'</td></tr>'
+  const sourceLabel=verificationLevel(r)==="VERIFIED"?"Open primary source ↗":verificationLevel(r)==="SOURCE-BACKED PROSPECTS"?"Open published source ↗":"Open research lead ↗";
+  return '<tr><td><b>'+esc(name)+'</b><div class="tiny">'+esc(recipient)+'</div>'+recordTag(r)+'</td><td>'+esc(field(r,"programme","program","project_name","purpose")||"Not disclosed")+'<div class="tiny">'+esc(marketLabel(r))+'</div>'+eligibilityHtml+'</td><td>'+esc(field(r,"amount","value")||"Not disclosed")+'</td><td><span class="tag '+(verificationLevel(r)!=="VERIFIED"?"pending":/open|rfp/i.test(stageForDisplay(r))?"open":/disburs/i.test(stageForDisplay(r))?"verified":"pending")+'">'+esc(stageForDisplay(r))+'</span><div class="tiny">'+esc(field(r,"confidence","verification_confidence")||"Not rated")+'</div></td><td>'+esc(date(r)||"Not disclosed")+'</td><td>'+(src?'<a target="_blank" rel="noopener" href="'+esc(src)+'" style="color:var(--cyan)">'+sourceLabel+'</a>':'<span class="tiny">No link</span>')+'</td></tr>'
  }).join(""):'<tr><td colspan="6" class="empty">No matching records</td></tr>';
  const stages={};records.forEach(r=>{let s=stage(r);stages[s]=(stages[s]||0)+1});
  const max=Math.max(1,...Object.values(stages));
@@ -802,19 +819,19 @@ function render(){
  const geo={};records.forEach(r=>{let c=country(r)||"Not disclosed";geo[c]=(geo[c]||0)+1});
  $("geo").textContent=Object.entries(geo).map(([c,n])=>c+" · "+n).join("   /   ")||"No geographic data";
 }
-["search","region","stage","kind","noticeClass","sourceType"].forEach(id=>$(id).addEventListener("input",render));
+["search","verificationLevel","region","stage","kind","noticeClass","sourceType"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
 $("file").addEventListener("change",async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const txt=await f.text();let data;
  if(f.name.toLowerCase().endsWith(".json")){data=JSON.parse(txt);if(!Array.isArray(data))data=data.records||data.items||[]}
  else{const lines=txt.trim().split(/\r?\n/);const parseLine=line=>{let out=[],v="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++}else q=!q}else if(c===","&&!q){out.push(v);v=""}else v+=c}out.push(v);return out};const h=parseLine(lines.shift());data=lines.filter(Boolean).map(line=>Object.fromEntries(parseLine(line).map((v,i)=>[h[i],v])))}
- records=data.filter(isPrimarySourceVerified).map(r=>({...r}));render();alert("Imported "+records.length+" verified original-source records into this browser session.");
+ records=data.filter(isFundingRecord).map(r=>({...r}));render();alert("Imported "+records.length+" funding signals with their verification levels.");
  }catch(err){alert("Could not import file: "+err.message)}e.target.value="";
 });
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}tick();setInterval(tick,1000);render();
 $("updated").textContent="Loading latest funding data · showing saved RFP snapshot";
 const dataUrl=new URL("data.json",window.location.href);
-fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records))throw new Error("The latest data file is invalid");records=payload.records.filter(isPrimarySourceVerified);window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved RFP snapshot · latest feed unavailable ("+err.message+")";});
+fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records))throw new Error("The latest data file is invalid");records=payload.records.filter(isFundingRecord);window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.dataUpdatedAt=payload.updated_at||payload.last_run_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved funding snapshot · latest feed unavailable ("+err.message+")";});
 
 
 
@@ -1141,6 +1158,7 @@ async function refreshDashboardSnapshots(){
   if(!Array.isArray(funding.records)||!Array.isArray(channels.channels))throw new Error("A dashboard snapshot has an unexpected structure.");
   records=funding.records;
   window.lastRunAt=funding.last_run_at||funding.updated_at||"";
+  window.dataUpdatedAt=funding.updated_at||funding.last_run_at||"";
   window.feedCount=funding.automation?.feeds_succeeded;
   window.feedTotal=funding.automation?.feeds_configured;
   window.fundingFeedFreshness=funding;

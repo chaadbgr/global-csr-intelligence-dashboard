@@ -11,10 +11,13 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
-IST = ZoneInfo("Asia/Kolkata")
+try:
+    IST = ZoneInfo("Asia/Kolkata")
+except ZoneInfoNotFoundError:
+    IST = timezone(timedelta(hours=5, minutes=30), name="IST")
 MAX_SNAPSHOT_AGE = timedelta(hours=4)
 
 
@@ -84,10 +87,6 @@ def main() -> int:
     if not isinstance(records, list):
         errors.append("Funding Intelligence records must be an array.")
         records = []
-    elif not records:
-        # A zero-result search is not an infrastructure failure when the discovery
-        # feeds and source monitor are healthy. Keep the snapshot fresh but degraded.
-        warnings.append("Funding Intelligence currently has no primary-source-verified records; no unverified leads were published.")
     if not isinstance(channels_list, list) or not channels_list:
         errors.append("Proposal Channels has no channel records.")
         channels_list = []
@@ -100,6 +99,43 @@ def main() -> int:
     if not isinstance(opportunity_list, list):
         errors.append("Opportunity Radar has no opportunities array.")
         opportunity_list = []
+
+    levels = ("VERIFIED", "SOURCE-BACKED PROSPECTS", "RESEARCH LEADS")
+    verification_counts = {level: 0 for level in levels}
+    for record in records:
+        if not isinstance(record, dict):
+            errors.append("Funding Intelligence contains a non-object record.")
+            continue
+        level = record.get("verification_level") or ("VERIFIED" if record.get("primary_source_verified") is True else "RESEARCH LEADS")
+        if level not in verification_counts:
+            errors.append("Funding Intelligence contains an unknown verification level.")
+            continue
+        verification_counts[level] += 1
+        if (level == "VERIFIED") != (record.get("primary_source_verified") is True):
+            errors.append("Funding Intelligence verification label conflicts with primary-source evidence.")
+        source_url = str(record.get("primary_source_url") or record.get("source_url") or "")
+        if not source_url.startswith("https://"):
+            errors.append("Funding Intelligence record has no HTTPS source URL.")
+        if level == "SOURCE-BACKED PROSPECTS":
+            if record.get("source_grade") != "secondary" or "news.google" in source_url.lower():
+                errors.append("Source-backed prospect does not retain a direct secondary publisher source.")
+    if not records:
+        warnings.append("Funding Intelligence has no public records in this snapshot.")
+
+    opportunity_counts = {level: 0 for level in levels}
+    for item in opportunity_list:
+        if not isinstance(item, dict):
+            errors.append("Opportunity Radar contains a non-object record.")
+            continue
+        level = item.get("verification_level")
+        if level not in opportunity_counts:
+            errors.append("Opportunity Radar contains an unknown verification level.")
+            continue
+        opportunity_counts[level] += 1
+        if (level == "VERIFIED") != (item.get("primary_source_verified") is True):
+            errors.append("Opportunity Radar verification label conflicts with primary-source evidence.")
+        if level != "VERIFIED" and item.get("status_key") == "potentially_open":
+            errors.append("Unverified prospect is presented as potentially open.")
 
     configured = int(automation.get("feeds_configured", 0) or 0)
     succeeded = int(automation.get("feeds_succeeded", 0) or 0)
@@ -153,8 +189,10 @@ def main() -> int:
             "status": funding_state,
             "updated_at": funding_time,
             "records": len(records),
+            "verification_counts": verification_counts,
+            "last_scan_new_leads_added": int(automation.get("last_scan_new_leads_added", 0) or 0),
             "searches": {"succeeded": succeeded, "configured": configured},
-            "note": "Public search-index and official registry discovery; leads need primary-source verification."
+            "note": "VERIFIED primary sources, SOURCE-BACKED PROSPECTS and RESEARCH LEADS are counted and displayed separately. Prospects are not confirmed grants."
         },
         {
             "id": "global_disbursements",
@@ -199,7 +237,9 @@ def main() -> int:
             "status": opportunity_state,
             "updated_at": opportunities.get("generated_at_ist"),
             "records": len(opportunity_list),
-            "note": "Generated from the same hourly discovery records; eligibility is not assumed."
+            "verification_counts": opportunity_counts,
+            "newly_discovered": opportunities.get("newly_discovered", {}),
+            "note": "Generated from hourly public-source discovery; prospects are not confirmed open grants and eligibility is not assumed."
         }
     ]
 
@@ -225,7 +265,7 @@ def main() -> int:
         },
         "warnings": warnings,
         "errors": errors,
-        "automation_policy": "Hourly best-effort GitHub Actions refresh. Search-index leads older than 120 days are pruned; expired official grant notices older than 30 days past deadline are pruned. Curated historical financial time series remain with their reported periods. Statistical and proposal-channel source URLs are checked hourly, but new financial values and eligibility decisions are not inferred from page changes."
+        "automation_policy": "Hourly best-effort GitHub Actions refresh. Research leads older than 120 days are pruned; expired verified grant notices older than 30 days past deadline are pruned. VERIFIED, SOURCE-BACKED PROSPECTS and RESEARCH LEADS remain separate. Curated historical financial time series remain with their reported periods. Statistical and proposal-channel source URLs are checked hourly, but new financial values and eligibility decisions are not inferred from page changes."
     }
 
     output = ROOT / "dashboard_health.json"
@@ -233,7 +273,7 @@ def main() -> int:
     print(json.dumps({
         "overall_status": overall,
         "sections": [{"id": item["id"], "status": item["status"]} for item in sections],
-        "records": {"funding_intelligence": len(records), "opportunity_radar": len(opportunity_list), "proposal_channels": len(channels_list)},
+        "records": {"funding_intelligence": len(records), "verification_counts": verification_counts, "opportunity_radar": len(opportunity_list), "proposal_channels": len(channels_list)},
         "source_monitor": manifest["source_monitor"],
         "warnings": warnings,
         "errors": errors

@@ -175,7 +175,8 @@ async function loadGoogleSignIn(requestedMode,forceRefresh){
  try{await pending;}finally{if(googleLoadPromise===pending){googleLoadPromise=null;googleLoadingMode="";}}
 }
 function gate(){
- const allowed=target=>!!(target.closest("#csrAuthOverlay")||target.closest("#csrAuthTop")||target.closest("[data-tab-target]")||target.closest("a"));
+ const publicDiscoveryFilters="#search,#verificationLevel,#region,#stage,#kind,#noticeClass,#sourceType,#verification,#category,#status,#scope,#onlyIndiaEligible,#funderSearch,#funderType";
+ const allowed=target=>!!(target.closest("#csrAuthOverlay")||target.closest("#csrAuthTop")||target.closest("[data-tab-target]")||target.closest("a")||target.closest(publicDiscoveryFilters));
  document.addEventListener("pointerdown",e=>{
   if(user||allowed(e.target))return;const c=e.target.closest("input,select,textarea,button,[role=button]");
   if(!c)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open("register");

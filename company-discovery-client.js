@@ -21,17 +21,6 @@ async function getApi(path){
  const data=await response.json().catch(()=>({error:"The Worker returned an invalid response."}));
  if(!response.ok)throw new Error(data.error||("HTTP "+response.status));return data;
 }
-async function refreshMcaCsrStatus(){
- const host=$("fdMcaSnapshot");if(!host)return;
- if(!token()){host.textContent="Connect the secure backend to view the latest observed MCA CSR data snapshot.";return;}
- try{
-  await api("/api/funding/csr-filings/check",{});
-  const data=await getApi("/api/funding/csr-filings/status"),latest=data.latest_snapshot;
-  if(!latest){host.textContent="MCA portal monitoring is enabled; waiting for the first hourly snapshot check.";return;}
-  const checked=latest.last_checked?new Date(latest.last_checked).toLocaleString("en-IN"):"not yet recorded";
-  host.textContent="Latest published MCA CSR data snapshot: "+(latest.as_of_label||latest.snapshot_as_of)+" · "+latest.financial_year+". Portal checked: "+checked+". "+data.monitor_cadence+". Individual filing-level updates are not a real-time feed.";
- }catch(e){host.textContent="MCA CSR data monitor status unavailable: "+e.message;}
-}
 function selectedThemes(){return Array.from($("fdThemes").selectedOptions).map(x=>x.value).filter(Boolean);}
 function profile(){
  return {ngo_name:clean($("fdNgoName")?.value),state:clean($("fdState").value),districts:clean($("fdDistrict").value).split(/[,;|]/).map(x=>x.trim()).filter(Boolean),
@@ -175,7 +164,6 @@ async function runSearch(event){
   else national.forEach(x=>nationalHost.append(renderCandidate(x,"national")));
   if(leadHost){if(!leads.length)leadHost.append(node("div","fd-empty","No additional directory-based research leads matched this profile."));else leads.forEach(x=>leadHost.append(renderCandidate(x,"leads")));}
   $("fdSummary").textContent=local.length+" local donation / CSR companies · "+localBusinesses.length+" local business prospects (CSR history unverified) · "+stateActivity.length+" target-state activity leads (local base unverified) · "+priority.length+" same-state CSR directory profiles · "+secondary.length+" secondary nearby / national profiles · "+national.length+" national activity-evidenced companies · "+leads.length+" other research leads · "+(data.auto_saved_count||0)+" records saved";
-  refreshMcaCsrStatus();
   if(data.verified_past_ngo_partners&&data.verified_past_ngo_partners.length)results.append(node("div","fd-note",data.verified_past_ngo_partners.length+" profile(s) also have separately verified historical NGO-partnership evidence."));
   if(data.selection_policy&&data.selection_policy.neighbour_fallback_used)results.append(node("div","fd-note","Fewer than three past NGO partnerships were publicly verified in "+p.state+". Nearby-state profiles are shown in the separate secondary list and are not labelled local."));
   if(data.source_errors&&data.source_errors.length)results.append(node("div","fd-caution",data.source_errors.map(x=>x.source+": "+x.error).join(" · ")));
@@ -194,11 +182,10 @@ function init(){
   $("fdForm").addEventListener("submit",runSearch);
   $("fdConnectBtn").addEventListener("click",connectFromDiscovery);
   $("fdClearTokenBtn").addEventListener("click",()=>window.CSRAuth?.logout());
-  window.addEventListener("ai-backend-connected",()=>{connectionStatus("Member session verified · secure backend connected","connected");message("Account verified. Company Discovery is ready.",false);refreshMcaCsrStatus();});
+  window.addEventListener("ai-backend-connected",()=>{connectionStatus("Member session verified · secure backend connected","connected");message("Account verified. Company Discovery is ready.",false);});
   window.addEventListener("csr-auth-state",e=>{
    const active=!!e.detail?.authenticated;
    connectionStatus(active?"Member session verified · secure backend connected":"Preview mode · verified member access required",active?"connected":"");
-   if(active)refreshMcaCsrStatus();
   });
   $("fdClearBtn").addEventListener("click",()=>{$("fdForm").reset();$("fdResults").replaceChildren();$("fdCoverage").replaceChildren();$("fdSummary").textContent="No search yet";message("NGO profile fields cleared.");});
   if(!token()){message("Preview mode. Register / log in to run local and national company discovery.",false);connectionStatus("Preview mode · verified member access required");}

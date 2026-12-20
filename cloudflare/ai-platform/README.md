@@ -16,7 +16,7 @@ Models: @cf/openai/gpt-oss-120b for reasoning and @cf/baai/bge-m3 for multilingu
 
 ## Privacy and architecture
 
-- The public website remains static on GitHub Pages. The Worker is a separate API using a workers.dev URL.
+- The public website is deployed to the existing Cloudflare Pages project. The API remains the separate `ashrujit-csr-intelligence-api` Worker using the existing workers.dev URL and D1 binding.
 - No Cloudflare account key or model API key is embedded in the public website.
 - APP_ADMIN_TOKEN is a Cloudflare Worker secret. The dashboard holds it in sessionStorage for the browser session and sends it only as a Bearer token. The internal primary-source endpoint also requires this token and must only be called by the collector.
 - D1 stores only application metadata and internal notes. The MVP does not store client documents. Do not enter PAN, Aadhaar, bank-account details, passwords or confidential identity data in notes.
