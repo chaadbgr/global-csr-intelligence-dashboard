@@ -73,6 +73,8 @@ jobs:
           Path("/tmp/dashboard.js").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/dashboard.js
+          node --check record-presentation.js
+          node --check intelligence-record.js
           node --check proposal-mapping.js
           node --check ai-intelligence.js
           node --check private-funding-intelligence.js

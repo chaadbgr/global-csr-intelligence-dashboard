@@ -10,6 +10,14 @@ import update_csr_feed as feed
 
 
 class FundingEvidenceLevelTests(unittest.TestCase):
+    def test_platform_reference_is_stable_for_a_retained_record(self):
+        record = {"id": "stable-record-1", "programme": "Community grant", "funder": "Example"}
+        reference = feed.platform_reference_id(record)
+        refreshed = {**record, "publication_date": "2026-12-20", "source_excerpt": "Updated evidence"}
+        self.assertEqual(feed.platform_reference_id(refreshed), reference)
+        self.assertEqual(feed.platform_reference_id({**refreshed, "platform_reference_id": reference}), reference)
+        self.assertRegex(reference, r"^ACSI-[0-9A-F]{16}$")
+
     def test_secondary_source_requires_direct_credible_publisher_url(self):
         self.assertTrue(feed._credible_secondary_url(
             "https://www.thehindu.com/news/example.html",
@@ -69,6 +77,16 @@ class FundingEvidenceLevelTests(unittest.TestCase):
         })
         self.assertEqual(result["newly_discovered"], result["verification_counts"])
         self.assertEqual(len(result["opportunities"]), 3)
+        self.assertTrue(all(row["platform_reference_id"].startswith("ACSI-") for row in result["opportunities"]))
+        with patch.object(Path, "read_text", return_value='{"funders": []}'):
+            refreshed = feed.build_opportunity_snapshot(
+                records, "2026-12-20T10:00:00+00:00", "2026-12-20T15:30:00+05:30",
+                193, [], "test-run", "", records,
+            )
+        self.assertEqual(
+            [row["platform_reference_id"] for row in refreshed["opportunities"]],
+            [row["platform_reference_id"] for row in result["opportunities"]],
+        )
         self.assertFalse(any(
             row["verification_level"] != "VERIFIED" and row["status_key"] == "potentially_open"
             for row in result["opportunities"]
