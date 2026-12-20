@@ -1,4 +1,4 @@
-name: Deploy static dashboard to GitHub Pages
+name: Deploy static dashboard to Cloudflare Pages
 
 on:
   push:
@@ -102,24 +102,36 @@ jobs:
                   raise SystemExit(f"Contact page missing required item: {required}")
           PY
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Package public website files
+        run: |
+          mkdir -p dist
+          cp ./*.html ./*.js ./*.css ./*.json ./*.svg ./*.webmanifest ./_headers ./sw.js dist/
+          cp -R assets icons dist/
 
-      - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload Cloudflare Pages artifact
+        uses: actions/upload-artifact@v4
         with:
-          path: .
+          name: cloudflare-pages-site
+          path: dist
+          if-no-files-found: error
 
   deploy:
     needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
+      contents: read
     steps:
-      - name: Publish dashboard
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Download Cloudflare Pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-pages-site
+          path: dist
+
+      - name: Deploy to the existing Cloudflare Pages project
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: dist
+          command: pages deploy . --project-name=global-csr-intelligence-dashboard --branch=main

@@ -2,28 +2,28 @@
 
 A public, English-language CSR funding intelligence dashboard for exploring funding leads, country-level indicators and thematic funding trends.
 
-## Publish with GitHub Pages
+## Publish with Cloudflare Pages
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Open **Actions** and confirm that **Deploy static dashboard to GitHub Pages** completes successfully.
-4. The public site will be available at: https://chaadbgr.github.io/global-csr-intelligence-dashboard/
+1. Set `main` as the production branch for the existing Cloudflare Pages project `global-csr-intelligence-dashboard`.
+2. Configure the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. Open **Actions** and confirm that **Deploy static dashboard to Cloudflare Pages** completes successfully.
+4. The configured custom domain remains managed by Cloudflare Pages.
 
-The workflow redeploys the static site on every push to `main`. GitHub's current Pages publishing instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+The workflow packages the public site files and deploys them to the existing Pages project from `main`. Preview branches do not deploy to production.
 
 ## Data and verification
 
 - The dashboard loads its initial funding snapshot from `data.json` and the India-first Opportunity Radar from `opportunities.json`.
 - The snapshot is a starting set of leads from the conversation's research report. Recheck each call's status, dates, eligibility and source before applying.
 - Funding commitments, approvals, agreements, disbursements and open calls are separate stages. Never treat a commitment as a disbursement.
-- A GitHub Actions workflow checks 193 targeted public Google News RSS search queries hourly and adds newly discovered articles to `data.json`. The query set now includes dedicated India, Africa, Asia-Pacific, Europe, Latin America and Caribbean, Middle East and North Africa, climate/environment, UN/multilateral and corporate-philanthropy coverage. The schedule runs at 37 minutes past each UTC hour (7 minutes past each India Standard Time hour), subject to GitHub scheduling delays.
-- RSS results are discovery leads only. They are labelled **Unverified lead** with low confidence until someone checks the funder/company/NGO/government primary source. The headline or RSS snippet does not establish that a grant was paid.
+- A GitHub Actions workflow checks 203 targeted public-source searches hourly and adds newly discovered funding signals to `data.json` and `opportunities.json`. India includes dedicated Northeast state, CSR disclosure, corporate foundation, government and institutional searches; international foundations, corporate funding, NGO announcements, credible news and RFP signals remain covered. The schedule runs at 37 minutes past each UTC hour, subject to GitHub scheduling delays.
+- Records use three evidence levels: **VERIFIED** for authoritative primary-source findings, **SOURCE-BACKED PROSPECTS** for direct articles from recognized credible publishers, and **RESEARCH LEADS** for signals requiring investigation. The two prospect levels are not confirmed grants or open calls.
 - Amount, recipient, project geography and funding stage are left undisclosed/unclear unless the public headline/snippet provides a sufficiently explicit signal. Verify details on the linked source before sharing a lead as confirmed.
 - **Official Grants.gov registry integration:** the refresh workflow calls the unauthenticated public `search2` and `fetchOpportunity` REST endpoints. It targets posted and forecasted records with the U.S. IRS nonprofit / unrestricted applicant facets and Grant or Cooperative Agreement instruments. Each imported record is labelled **Grant Notice** (not CSR expenditure and not a news/public notice). Forecasts are planning leads, not open calls. U.S. 501(c)(3) categories are not equivalent to Indian NGO legal registrations; foreign applicants must read the full Notice of Funding Opportunity (NOFO) to confirm permission and any U.S. registration requirements.
 - The Grants.gov registry returned 889 matches on the current nonprofit / unrestricted and Grant / Cooperative Agreement query; the collection retains up to 900 current matching records alongside existing global CSR and grant leads. Posted notices and forecasts are displayed separately. The registry is U.S. federal funding, not corporate CSR; foreign applicants must confirm eligibility in the full NOFO. U.S. IRS nonprofit statuses are not equivalent to Indian NGO registrations.
 - The dashboard is not directly connected to the separate ChatGPT hourly watch automation. It independently discovers public RSS results; it cannot see confidential or unpublished transfers.
 - The dashboard can import JSON or CSV in the browser. Imports are session-local; to make a new dataset permanent for all visitors, update `data.json` in this repository.
-- Automated records are deduplicated by source URL. Up to 1,800 records are retained, ordered by publication date.
+- Automated records are deduplicated by canonical source URL or normalized title, publisher and publication date. Up to 1,800 records are retained, ordered by publication date.
 
 ## JSON format
 

@@ -1,0 +1,29 @@
+name: Deploy CSR intelligence API Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/ai-platform/src/**"
+      - "cloudflare/ai-platform/wrangler.toml"
+      - ".github/workflows/deploy-ai-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the production revision
+        uses: actions/checkout@v6
+
+      - name: Deploy the existing API Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/ai-platform
+          command: deploy --config wrangler.toml
