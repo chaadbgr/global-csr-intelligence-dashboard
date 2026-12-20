@@ -119,7 +119,7 @@ jobs:
 
   preview:
     needs: build
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -136,7 +136,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: dist
-          command: pages deploy . --project-name=global-csr-intelligence-dashboard --branch=pr-${{ github.event.pull_request.number }}
+          command: pages deploy . --project-name=global-csr-intelligence-dashboard --branch=${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
 
   deploy:
     needs: build
