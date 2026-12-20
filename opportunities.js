@@ -51,20 +51,24 @@ function renderAll() {
  }
  const counts=snapshot.verification_counts||{};
  const totals={"VERIFIED":Number(counts["VERIFIED"])||0,"SOURCE-BACKED PROSPECTS":Number(counts["SOURCE-BACKED PROSPECTS"])||0,"RESEARCH LEADS":Number(counts["RESEARCH LEADS"])||0};
- const newly=snapshot.newly_discovered||{};
- const newTotal=Object.values(newly).reduce((sum,n)=>sum+(Number(n)||0),0);
+ const snapshotRecords=Array.isArray(snapshot.opportunities)?snapshot.opportunities.length:0;
  $("totalCount").textContent=totals.VERIFIED.toLocaleString("en-IN");
  $("indiaCount").textContent=totals["SOURCE-BACKED PROSPECTS"].toLocaleString("en-IN");
  $("bidCount").textContent=totals["RESEARCH LEADS"].toLocaleString("en-IN");
- $("philanthropyCount").textContent=newTotal.toLocaleString("en-IN");
+ $("philanthropyCount").textContent=snapshotRecords.toLocaleString("en-IN");
  $("verifiedCount").textContent=String(snapshot.verified_open_india_eligible||0);
  const fq=$("funderSearch").value.trim().toLowerCase(),ft=$("funderType").value;
  renderFunders((snapshot.funders||[]).filter(f=>(!ft||f.funder_type===ft)&&(!fq||JSON.stringify(f).toLowerCase().includes(fq))));
- const stamp=snapshot.automation?.last_refresh_at_ist||snapshot.generated_at_ist||snapshot.generated_at_utc||"";
+ const automation=snapshot.automation||{},manualSnapshot=automation.snapshot_method==="manual_public_source_curation";
+ const stamp=automation.last_refresh_at_ist||snapshot.generated_at_ist||snapshot.generated_at_utc||"";
  const scanMs=stamp?Date.parse(stamp):NaN,scanStale=!Number.isFinite(scanMs)||Date.now()-scanMs>90*60*1000;
- $("updatedAt").textContent=scanStale?"⚠ STALE · Last refresh "+fmtDateTime(stamp):"Last refresh "+fmtDateTime(stamp)+" · automatic refresh active";
- const automation=snapshot.automation||{},scanLabel=automation.snapshot_method==="manual_public_source_curation"?"Manual public-source snapshot · last automated scan "+fmtDateTime(automation.last_automated_scan_at_ist)+" ("+(automation.last_automated_scan_feeds_succeeded??0)+"/"+(automation.last_automated_scan_feeds_configured??0)+").":""+(automation.feeds_succeeded??0)+"/"+(automation.feeds_configured??0)+" searches succeeded.";
- $("feedSummary").textContent=totals.VERIFIED+" verified · "+totals["SOURCE-BACKED PROSPECTS"]+" source-backed prospects · "+totals["RESEARCH LEADS"]+" research leads · "+newTotal+" new leads in this snapshot · "+scanLabel;
+ if(manualSnapshot){
+  const lastScan=automation.last_automated_scan_at_ist||"date not recorded";
+  const scanFeeds=(automation.last_automated_scan_feeds_succeeded??0)+"/"+(automation.last_automated_scan_feeds_configured??0);
+  $("updatedAt").textContent=(scanStale?"⚠ STALE · ":"")+"Manual snapshot updated "+fmtDateTime(stamp)+" · latest automated scan "+fmtDateTime(lastScan)+" ("+scanFeeds+" feeds)";
+ }else $("updatedAt").textContent=scanStale?"⚠ STALE · Last refresh "+fmtDateTime(stamp):"Last refresh "+fmtDateTime(stamp)+" · automatic refresh active";
+ const scanLabel=manualSnapshot?"Manual public-source snapshot · latest automated scan "+fmtDateTime(automation.last_automated_scan_at_ist)+" ("+(automation.last_automated_scan_feeds_succeeded??0)+"/"+(automation.last_automated_scan_feeds_configured??0)+" feeds successful).":""+(automation.feeds_succeeded??0)+"/"+(automation.feeds_configured??0)+" searches succeeded.";
+ $("feedSummary").textContent=totals.VERIFIED+" verified · "+totals["SOURCE-BACKED PROSPECTS"]+" source-backed prospects · "+totals["RESEARCH LEADS"]+" research leads · "+snapshotRecords+" records in this snapshot · "+scanLabel;
  $("policyText").textContent=snapshot.automation?.snapshot_method==="manual_public_source_curation"?"Public-source records curated for this preview; automated scan remains on main":snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Public-source discovery · verification classes kept separate";
 }
 let lastRefreshAttemptAt=0,loadInFlight=false;
