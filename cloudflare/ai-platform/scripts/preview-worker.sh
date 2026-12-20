@@ -11,5 +11,6 @@ case "${WORKERS_CI_BRANCH:-}" in
     ;;
 esac
 
+echo "Uploading Worker preview for ${WORKERS_CI_BRANCH}; clearing the mismatched preview tag."
 unset WRANGLER_CI_MATCH_TAG
 exec npx wrangler versions upload
