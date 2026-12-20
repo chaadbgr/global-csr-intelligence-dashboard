@@ -47,6 +47,7 @@ CREDIBLE_SECONDARY_DOMAINS = {
     "philanthropynewsdigest.org", "philanthropy.com", "reuters.com",
     "apnews.com", "bbc.com", "theguardian.com", "aljazeera.com",
     "csrbox.org", "indiacsr.in", "ngobox.org", "thecsrjournal.in",
+    "indiapartnernetwork.org",
 }
 # Google News RSS is used only as a discovery index; every item remains unverified
 # until the original publisher's notice is checked.

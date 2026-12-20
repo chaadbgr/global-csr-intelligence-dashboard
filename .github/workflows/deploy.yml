@@ -1,6 +1,8 @@
 name: Deploy static dashboard to Cloudflare Pages
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
     paths:
@@ -114,6 +116,27 @@ jobs:
           name: cloudflare-pages-site
           path: dist
           if-no-files-found: error
+
+  preview:
+    needs: build
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download the validated public-site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-pages-site
+          path: dist
+
+      - name: Deploy the pull request preview to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: dist
+          command: pages deploy . --project-name=global-csr-intelligence-dashboard --branch=pr-${{ github.event.pull_request.number }}
 
   deploy:
     needs: build

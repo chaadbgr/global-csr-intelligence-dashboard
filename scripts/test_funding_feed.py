@@ -15,6 +15,10 @@ class FundingEvidenceLevelTests(unittest.TestCase):
             "https://www.thehindu.com/news/example.html",
             "https://www.thehindu.com/",
         ))
+        self.assertTrue(feed._credible_secondary_url(
+            "https://www.indiapartnernetwork.org/event-details/mizuho-grants-challenge-sustainability",
+            "https://www.indiapartnernetwork.org/",
+        ))
         self.assertFalse(feed._credible_secondary_url(
             "https://news.google.com/rss/articles/abc",
             "https://www.thehindu.com/",

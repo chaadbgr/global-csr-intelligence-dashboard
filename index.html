@@ -781,13 +781,6 @@ function render(){
  const latestCounts=latestAutomation&&Array.isArray(latestAutomation.feed_counts)?latestAutomation.feed_counts:null;
  const latestMatches=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.items_seen)||0),0):null;
  const latestNew=latestCounts?latestCounts.reduce((sum,item)=>sum+(Number(item.new_items)||0),0):null;
- const peakBuckets={};
- records.forEach(r=>{
-  const stamp=Date.parse(field(r,"first_seen_at_utc","discovered_at_utc","first_seen_at_ist"));
-  if(stamp){const key=new Date(stamp).toISOString().slice(0,13);peakBuckets[key]=(peakBuckets[key]||0)+1;}
- });
- const retainedPeak=Object.values(peakBuckets).reduce((max,value)=>Math.max(max,value),0);
- const peak=Math.max(0,Number(latestAutomation&&latestAutomation.peak_hourly_new_leads)||0,retainedPeak);
  $("hour").textContent=hr;
  const hourNote=$("hourNote");
  if(hourNote){
@@ -795,12 +788,13 @@ function render(){
   else if(latestAutomation){
    const success=Number(latestAutomation.feeds_succeeded)||0,configured=Number(latestAutomation.feeds_configured)||0;
    const scanNew=Number(latestAutomation.last_scan_new_leads_added??latestAutomation.new_leads_added??latestNew)||0;
-   hourNote.textContent="No first-seen records in the current 60-minute window · latest scan: "+success+"/"+configured+" queries successful · "+scanNew+" new leads"+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"")+(peak?" · previous peak "+peak:"");
+   hourNote.textContent="No first-seen records in the current 60-minute window · latest scan: "+success+"/"+configured+" queries successful · "+scanNew+" new leads"+(latestMatches!==null?" · "+latestMatches+" matches reviewed":"");
   }else hourNote.textContent="No first-seen records in the current 60-minute window.";
  }
- const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"saved RFP snapshot";
+ const dataLabel=window.dataUpdatedAt?new Date(window.dataUpdatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not recorded";
+ const scanLabel=window.lastRunAt?new Date(window.lastRunAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"not recorded";
  const feedLabel=window.feedCount!==undefined?" · "+window.feedCount+"/"+window.feedTotal+" feeds ok":"";
- $("updated").textContent="Last automated scan: "+scanLabel+feedLabel+" · "+records.length+" records";
+ $("updated").textContent="Last data update: "+dataLabel+" · latest automated scan: "+scanLabel+feedLabel+" · "+records.length+" records";
  const ordered=filtered.slice().sort((a,b)=>{
   const marketDiff=marketRank(a)-marketRank(b);
   if(marketDiff)return marketDiff;
@@ -837,7 +831,7 @@ $("file").addEventListener("change",async e=>{
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}tick();setInterval(tick,1000);render();
 $("updated").textContent="Loading latest funding data · showing saved RFP snapshot";
 const dataUrl=new URL("data.json",window.location.href);
-fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records))throw new Error("The latest data file is invalid");records=payload.records.filter(isFundingRecord);window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved funding snapshot · latest feed unavailable ("+err.message+")";});
+fetch(dataUrl.toString(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("data.json returned HTTP "+r.status);return r.json()}).then(payload=>{if(!payload||!Array.isArray(payload.records))throw new Error("The latest data file is invalid");records=payload.records.filter(isFundingRecord);window.lastRunAt=payload.last_run_at||payload.updated_at||"";window.dataUpdatedAt=payload.updated_at||payload.last_run_at||"";window.feedCount=payload.automation?.feeds_succeeded;window.feedTotal=payload.automation?.feeds_configured;window.fundingFeedFreshness=payload;render();renderFreshnessPanels();}).catch(err=>{$("updated").textContent="Showing saved funding snapshot · latest feed unavailable ("+err.message+")";});
 
 
 
@@ -1164,6 +1158,7 @@ async function refreshDashboardSnapshots(){
   if(!Array.isArray(funding.records)||!Array.isArray(channels.channels))throw new Error("A dashboard snapshot has an unexpected structure.");
   records=funding.records;
   window.lastRunAt=funding.last_run_at||funding.updated_at||"";
+  window.dataUpdatedAt=funding.updated_at||funding.last_run_at||"";
   window.feedCount=funding.automation?.feeds_succeeded;
   window.feedTotal=funding.automation?.feeds_configured;
   window.fundingFeedFreshness=funding;

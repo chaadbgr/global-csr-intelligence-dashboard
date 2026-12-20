@@ -63,8 +63,9 @@ function renderAll() {
  const stamp=snapshot.automation?.last_refresh_at_ist||snapshot.generated_at_ist||snapshot.generated_at_utc||"";
  const scanMs=stamp?Date.parse(stamp):NaN,scanStale=!Number.isFinite(scanMs)||Date.now()-scanMs>90*60*1000;
  $("updatedAt").textContent=scanStale?"⚠ STALE · Last refresh "+fmtDateTime(stamp):"Last refresh "+fmtDateTime(stamp)+" · automatic refresh active";
- $("feedSummary").textContent=totals.VERIFIED+" verified · "+totals["SOURCE-BACKED PROSPECTS"]+" source-backed prospects · "+totals["RESEARCH LEADS"]+" research leads · "+newTotal+" new leads this scan · "+(snapshot.automation?.feeds_succeeded??0)+"/"+(snapshot.automation?.feeds_configured??0)+" searches succeeded.";
- $("policyText").textContent=snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Public-source discovery · verification classes kept separate";
+ const automation=snapshot.automation||{},scanLabel=automation.snapshot_method==="manual_public_source_curation"?"Manual public-source snapshot · last automated scan "+fmtDateTime(automation.last_automated_scan_at_ist)+" ("+(automation.last_automated_scan_feeds_succeeded??0)+"/"+(automation.last_automated_scan_feeds_configured??0)+").":""+(automation.feeds_succeeded??0)+"/"+(automation.feeds_configured??0)+" searches succeeded.";
+ $("feedSummary").textContent=totals.VERIFIED+" verified · "+totals["SOURCE-BACKED PROSPECTS"]+" source-backed prospects · "+totals["RESEARCH LEADS"]+" research leads · "+newTotal+" new leads in this snapshot · "+scanLabel;
+ $("policyText").textContent=snapshot.automation?.snapshot_method==="manual_public_source_curation"?"Public-source records curated for this preview; automated scan remains on main":snapshot.automation?.run_url?"Automation run · "+snapshot.automation.run_url:"Public-source discovery · verification classes kept separate";
 }
 let lastRefreshAttemptAt=0,loadInFlight=false;
 async function load(quiet=false) {
