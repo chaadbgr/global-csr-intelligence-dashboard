@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T15:46:58+00:00",
-  "generated_at_ist": "2026-12-21T21:16:58+05:30",
+  "generated_at_utc": "2026-12-21T17:01:47+00:00",
+  "generated_at_ist": "2026-12-21T22:31:47+05:30",
   "overall_status": "degraded",
-  "run_id": "50837564838",
-  "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50837564838",
+  "run_id": "50852521535",
+  "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/50852521535",
   "sections": [
     {
       "id": "funding_intelligence",
       "name": "Funding Intelligence",
       "status": "fresh",
-      "updated_at": "2026-12-21T21:15:42+05:30",
-      "records": 181,
+      "updated_at": "2026-12-21T22:30:27+05:30",
+      "records": 183,
       "verification_counts": {
         "VERIFIED": 1,
         "SOURCE-BACKED PROSPECTS": 1,
-        "RESEARCH LEADS": 179
+        "RESEARCH LEADS": 181
       },
-      "last_scan_new_leads_added": 4,
+      "last_scan_new_leads_added": 2,
       "searches": {
         "succeeded": 203,
         "configured": 203
@@ -30,7 +30,7 @@
       "status": "source_checked",
       "data_as_of": "2026-11-30",
       "sources_checked": 17,
-      "last_source_check": "2026-12-21T21:15:42+05:30",
+      "last_source_check": "2026-12-21T22:30:28+05:30",
       "note": "Latest curated numeric snapshot; official source URLs are checked hourly. New values are not guessed from arbitrary pages."
     },
     {
@@ -40,7 +40,7 @@
       "india_period": "FY 2024–25",
       "global_period": "2020–2023 cumulative",
       "sources_checked": 2,
-      "last_source_check": "2026-12-21T21:15:42+05:30",
+      "last_source_check": "2026-12-21T22:30:28+05:30",
       "note": "Latest reported periods are preserved; publisher changes are flagged for verification."
     },
     {
@@ -50,7 +50,7 @@
       "last_reviewed": "2026-12-01",
       "channel_count": 44,
       "source_urls_checked": 85,
-      "last_source_check": "2026-12-21T21:15:42+05:30",
+      "last_source_check": "2026-12-21T22:30:28+05:30",
       "note": "Official routes are monitored hourly; intake, eligibility and call status remain subject to the funder's current instructions."
     },
     {
@@ -61,39 +61,39 @@
         "data.json",
         "proposal_channels.json"
       ],
-      "updated_at": "2026-12-21T21:15:42+05:30",
+      "updated_at": "2026-12-21T22:30:27+05:30",
       "note": "Matching is calculated in the browser from the latest funding records, channel directory and the NGO profile entered in that session."
     },
     {
       "id": "opportunity_radar",
       "name": "Opportunity Radar",
       "status": "fresh",
-      "updated_at": "2026-12-21T21:15:33+05:30",
-      "records": 176,
+      "updated_at": "2026-12-21T22:30:17+05:30",
+      "records": 178,
       "verification_counts": {
         "VERIFIED": 1,
         "SOURCE-BACKED PROSPECTS": 1,
-        "RESEARCH LEADS": 174
+        "RESEARCH LEADS": 176
       },
       "newly_discovered": {
         "VERIFIED": 0,
         "SOURCE-BACKED PROSPECTS": 0,
-        "RESEARCH LEADS": 4
+        "RESEARCH LEADS": 2
       },
       "note": "Generated from hourly public-source discovery; prospects are not confirmed open grants and eligibility is not assumed."
     }
   ],
   "source_monitor": {
-    "checked_at_ist": "2026-12-21T21:15:42+05:30",
+    "checked_at_ist": "2026-12-21T22:30:28+05:30",
     "total": 104,
-    "reachable": 83,
-    "changed_review_required": 19,
-    "access_restricted": 14,
-    "unavailable": 7
+    "reachable": 81,
+    "changed_review_required": 18,
+    "access_restricted": 15,
+    "unavailable": 8
   },
   "warnings": [
-    "19 publisher pages changed and require review; published figures are preserved until revalidated.",
-    "14 source URLs restricted and 7 unavailable; other sources were still checked."
+    "18 publisher pages changed and require review; published figures are preserved until revalidated.",
+    "15 source URLs restricted and 8 unavailable; other sources were still checked."
   ],
   "errors": [],
   "automation_policy": "Hourly best-effort GitHub Actions refresh. Research leads older than 120 days are pruned; expired verified grant notices older than 30 days past deadline are pruned. VERIFIED, SOURCE-BACKED PROSPECTS and RESEARCH LEADS remain separate. Curated historical financial time series remain with their reported periods. Statistical and proposal-channel source URLs are checked hourly, but new financial values and eligibility decisions are not inferred from page changes."
