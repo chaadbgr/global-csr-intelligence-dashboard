@@ -33,6 +33,8 @@ on:
       - "company-discovery-client.js"
       - "auth-ui.js"
       - "_headers"
+      - "robots.txt"
+      - "sitemap.xml"
       - "company-discovery.css"
       - "company-intelligence.css"
       - "cloudflare/ai-platform/migrations/**"
