@@ -220,8 +220,46 @@ button,.btn,input,select{background:#10243a;color:var(--text);border:1px solid #
 <link rel="stylesheet" href="company-intelligence.css">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261205-2"><link rel="shortcut icon" href="/favicon.svg?v=20261205-2"><meta name="theme-color" content="#050b14">
+
+/* NGO consultancy lead-generation popup */
+.ngo-lead-overlay{position:fixed;inset:0;z-index:9999;background:rgba(2,8,16,.78);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
+.ngo-lead-overlay.is-visible{display:flex}
+.ngo-lead-modal{width:min(100%,470px);position:relative;background:linear-gradient(145deg,#10263a,#071522);border:1px solid #2b6178;border-radius:18px;padding:27px;box-shadow:0 24px 80px #0009;color:#e7f1fa}
+.ngo-lead-close{position:absolute;right:13px;top:10px;border:0;background:transparent;font-size:25px;color:#9bb5c9;padding:3px 8px}
+.ngo-lead-kicker{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#5ce1e6;font-weight:750}
+.ngo-lead-modal h2{font-size:25px;line-height:1.2;margin:10px 28px 10px 0;color:#f0f8ff}
+.ngo-lead-modal p{color:#b6cad9;font-size:13px;line-height:1.6;margin:8px 0}
+.ngo-lead-points{padding-left:18px;color:#d5e5ef;font-size:12px;line-height:1.8;margin:12px 0}
+.ngo-lead-price{font-size:13px;color:#6ce0ad;font-weight:750;margin:13px 0}
+.ngo-lead-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.ngo-lead-actions a,.ngo-lead-actions button{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border-radius:9px;padding:11px 14px;font-weight:700;font-size:12px}
+.ngo-lead-primary{background:#5ce1e6;color:#04111b;border:1px solid #5ce1e6}
+.ngo-lead-secondary{background:#10243a;color:#dcecf7;border:1px solid #31536b}
+.ngo-lead-note{font-size:10px!important;color:#8ba4ba!important;margin-top:13px!important}
+@media(max-width:480px){.ngo-lead-modal{padding:23px 19px}.ngo-lead-modal h2{font-size:22px}.ngo-lead-actions a,.ngo-lead-actions button{flex:1}}
+
 </head>
 <body>
+
+<div class="ngo-lead-overlay" id="ngoLeadOverlay" role="dialog" aria-modal="true" aria-labelledby="ngoLeadTitle">
+ <section class="ngo-lead-modal">
+  <button class="ngo-lead-close" id="ngoLeadClose" type="button" aria-label="Close popup">×</button>
+  <div class="ngo-lead-kicker">Ashrujit Advisory · NGO Support Across India</div>
+  <h2 id="ngoLeadTitle">আপনার NGO-র CSR proposal তৈরি করতে সাহায্য দরকার?</h2>
+  <p>আপনার শিক্ষা, স্বাস্থ্য, livelihood বা environment project-কে corporate CSR funding-এর জন্য আরও প্রস্তুত করতে professional support নিন।</p>
+  <ul class="ngo-lead-points">
+   <li>CSR documentation & readiness review</li>
+   <li>Project proposal and budget structuring</li>
+   <li>DPR preparation and relevant funder mapping</li>
+  </ul>
+  <div class="ngo-lead-price">Introductory consultancy packages from ₹10,000</div>
+  <div class="ngo-lead-actions">
+   <a class="ngo-lead-primary" href="https://wa.me/917044612407?text=Hello%20Ashrujit%20Advisory%2C%20I%20want%20to%20discuss%20CSR%20proposal%20support%20for%20our%20NGO." target="_blank" rel="noopener">Discuss on WhatsApp</a>
+   <button class="ngo-lead-secondary" id="ngoLeadLater" type="button">Maybe later</button>
+  </div>
+  <p class="ngo-lead-note">Consultancy supports proposal preparation and funding-readiness. CSR funding is subject to the funder's eligibility and approval; no funding is guaranteed.</p>
+ </section>
+</div>
 <header><div class="brand"><div class="mark"><img src="assets/brand-mark.svg" alt="Ashrujit Advisory symbol"></div><div><div class="eyebrow">Global funding intelligence network</div><h1>CSR COMMAND CENTER</h1><div class="brandline">Created by <strong>Ashrujit Basu</strong> · Lawyer &amp; CSR Consultant</div></div></div><div class="headright"><span class="live">LIVE TRACKING</span><span class="tiny" id="clock">--:-- IST</span><button onclick="document.getElementById('file').click()">Import data</button><input id="file" type="file" accept=".json,.csv" hidden></div></header>
 <main>
 <nav class="dashboard-tabs" aria-label="Dashboard sections"><button class="tab-button" data-tab-target="findCompaniesForNgo" type="button">Find Companies for My NGO</button><button class="tab-button active" data-tab-target="fundingTab" type="button">Funding Intelligence</button><button class="tab-button" data-tab-target="disbursementTab" type="button">Global Disbursements</button><button class="tab-button" data-tab-target="thematicTab" type="button">Thematic Funding</button><button class="tab-button" data-tab-target="channelsTab" type="button">Proposal Channels</button><button class="tab-button" data-tab-target="proposalMappingTab" type="button">Proposal Mapping</button><a class="tab-button" href="#indiaCompanyIntelligence" style="text-decoration:none;display:inline-block">Company Intelligence</a><a class="tab-button" href="/opportunities" style="text-decoration:none;display:inline-block">Opportunity Radar</a><a class="tab-button" href="/about" style="text-decoration:none;display:inline-block">About the Firm</a><a class="tab-button" href="/contact" style="text-decoration:none;display:inline-block">Contact Us</a></nav>
@@ -1237,4 +1275,18 @@ document.addEventListener("visibilitychange",()=>{
 </script>
 
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+
+<script>
+(function(){
+ const overlay=document.getElementById("ngoLeadOverlay");
+ if(!overlay)return;
+ const close=()=>{overlay.classList.remove("is-visible");try{localStorage.setItem("ngoLeadPopupDismissedAt",String(Date.now()));}catch(e){}};
+ const show=()=>{let last=0;try{last=Number(localStorage.getItem("ngoLeadPopupDismissedAt")||0);}catch(e){}if(Date.now()-last>7*24*60*60*1000)overlay.classList.add("is-visible");};
+ document.getElementById("ngoLeadClose").addEventListener("click",close);
+ document.getElementById("ngoLeadLater").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("is-visible"))close();});
+ window.addEventListener("load",()=>setTimeout(show,7000),{once:true});
+})();
+</script>
 </body></html>
