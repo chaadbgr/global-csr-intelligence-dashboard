@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-22T12:01:56+00:00",
-  "generated_at_ist": "2026-12-22T17:31:56+05:30",
+  "generated_at_utc": "2026-12-22T13:16:51+00:00",
+  "generated_at_ist": "2026-12-22T18:46:51+05:30",
   "overall_status": "degraded",
-  "run_id": "51051904030",
-  "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/51051904030",
+  "run_id": "51066774114",
+  "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/51066774114",
   "sections": [
     {
       "id": "funding_intelligence",
       "name": "Funding Intelligence",
       "status": "fresh",
-      "updated_at": "2026-12-22T17:30:40+05:30",
-      "records": 197,
+      "updated_at": "2026-12-22T18:45:23+05:30",
+      "records": 198,
       "verification_counts": {
         "VERIFIED": 1,
         "SOURCE-BACKED PROSPECTS": 1,
-        "RESEARCH LEADS": 195
+        "RESEARCH LEADS": 196
       },
       "last_scan_new_leads_added": 1,
       "searches": {
@@ -30,7 +30,7 @@
       "status": "source_checked",
       "data_as_of": "2026-11-30",
       "sources_checked": 17,
-      "last_source_check": "2026-12-22T17:30:40+05:30",
+      "last_source_check": "2026-12-22T18:45:23+05:30",
       "note": "Latest curated numeric snapshot; official source URLs are checked hourly. New values are not guessed from arbitrary pages."
     },
     {
@@ -40,7 +40,7 @@
       "india_period": "FY 2024–25",
       "global_period": "2020–2023 cumulative",
       "sources_checked": 2,
-      "last_source_check": "2026-12-22T17:30:40+05:30",
+      "last_source_check": "2026-12-22T18:45:23+05:30",
       "note": "Latest reported periods are preserved; publisher changes are flagged for verification."
     },
     {
@@ -50,7 +50,7 @@
       "last_reviewed": "2026-12-01",
       "channel_count": 44,
       "source_urls_checked": 85,
-      "last_source_check": "2026-12-22T17:30:40+05:30",
+      "last_source_check": "2026-12-22T18:45:23+05:30",
       "note": "Official routes are monitored hourly; intake, eligibility and call status remain subject to the funder's current instructions."
     },
     {
@@ -61,19 +61,19 @@
         "data.json",
         "proposal_channels.json"
       ],
-      "updated_at": "2026-12-22T17:30:40+05:30",
+      "updated_at": "2026-12-22T18:45:23+05:30",
       "note": "Matching is calculated in the browser from the latest funding records, channel directory and the NGO profile entered in that session."
     },
     {
       "id": "opportunity_radar",
       "name": "Opportunity Radar",
       "status": "fresh",
-      "updated_at": "2026-12-22T17:30:31+05:30",
-      "records": 191,
+      "updated_at": "2026-12-22T18:45:14+05:30",
+      "records": 192,
       "verification_counts": {
         "VERIFIED": 1,
         "SOURCE-BACKED PROSPECTS": 1,
-        "RESEARCH LEADS": 189
+        "RESEARCH LEADS": 190
       },
       "newly_discovered": {
         "VERIFIED": 0,
@@ -84,16 +84,16 @@
     }
   ],
   "source_monitor": {
-    "checked_at_ist": "2026-12-22T17:30:40+05:30",
+    "checked_at_ist": "2026-12-22T18:45:23+05:30",
     "total": 104,
-    "reachable": 80,
+    "reachable": 77,
     "changed_review_required": 18,
-    "access_restricted": 16,
-    "unavailable": 8
+    "access_restricted": 17,
+    "unavailable": 10
   },
   "warnings": [
     "18 publisher pages changed and require review; published figures are preserved until revalidated.",
-    "16 source URLs restricted and 8 unavailable; other sources were still checked."
+    "17 source URLs restricted and 10 unavailable; other sources were still checked."
   ],
   "errors": [],
   "automation_policy": "Hourly best-effort GitHub Actions refresh. Research leads older than 120 days are pruned; expired verified grant notices older than 30 days past deadline are pruned. VERIFIED, SOURCE-BACKED PROSPECTS and RESEARCH LEADS remain separate. Curated historical financial time series remain with their reported periods. Statistical and proposal-channel source URLs are checked hourly, but new financial values and eligibility decisions are not inferred from page changes."
