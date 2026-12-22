@@ -1282,13 +1282,14 @@ document.addEventListener("visibilitychange",()=>{
 (function(){
  const overlay=document.getElementById("ngoLeadOverlay");
  if(!overlay)return;
- const close=()=>{overlay.classList.remove("is-visible");try{localStorage.setItem("ngoLeadPopupDismissedAt",String(Date.now()));}catch(e){}};
- const show=()=>{let last=0;try{last=Number(localStorage.getItem("ngoLeadPopupDismissedAt")||0);}catch(e){}if(Date.now()-last>7*24*60*60*1000)overlay.classList.add("is-visible");};
+ const showLogin=()=>{if(window.CSRAuth&&typeof window.CSRAuth.open==="function"){window.CSRAuth.open("register");}else{setTimeout(showLogin,300);}};
+ const close=()=>{overlay.classList.remove("is-visible");setTimeout(showLogin,350);};
+ const show=()=>{overlay.classList.add("is-visible");};
  document.getElementById("ngoLeadClose").addEventListener("click",close);
  document.getElementById("ngoLeadLater").addEventListener("click",close);
  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("is-visible"))close();});
- window.addEventListener("load",()=>setTimeout(show,7000),{once:true});
+ window.addEventListener("load",()=>setTimeout(show,2000),{once:true});
 })();
 </script>
 </body></html>
