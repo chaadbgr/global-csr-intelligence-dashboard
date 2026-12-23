@@ -46,11 +46,13 @@ jobs:
           node scripts/test_record_presentation.js
           node scripts/test_funding_destinations.mjs
           sh -n cloudflare/ai-platform/scripts/preview-worker.sh
+          sh -n cloudflare/ai-platform/scripts/deploy-worker.sh
           grep -Fq 'exec npx wrangler preview' cloudflare/ai-platform/scripts/preview-worker.sh
           if grep -Fq 'versions upload' cloudflare/ai-platform/scripts/preview-worker.sh; then
             echo "Worker preview must not use versions upload." >&2
             exit 1
           fi
+          sh scripts/test_worker_build_routing.sh
           cp cloudflare/ai-platform/src/index.js /tmp/csr-worker.mjs
           cp cloudflare/ai-platform/src/company-discovery.js /tmp/company-discovery.mjs
           node --check /tmp/csr-worker.mjs
