@@ -94,6 +94,21 @@
     return level === "VERIFIED" ? "Verified Funding Opportunity" :
       level === "SOURCE-BACKED PROSPECTS" ? "Corporate Funding Prospect" : "Research Lead";
   }
+  function publicTitle(value, publishers) {
+    let title = publicText(value);
+    const names = (Array.isArray(publishers) ? publishers : [publishers]).map(publicText).filter(name => name.length >= 3);
+    for (const name of names) {
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\  function classification(item) {
+    const level = verificationLevel(item);
+    return level === "VERIFIED" ? "Verified Funding Opportunity" :
+      level === "SOURCE-BACKED PROSPECTS" ? "Corporate Funding Prospect" : "Research Lead";
+  }
+");
+      const suffix = new RegExp("\\s*(?:[-–—|·•]\\s*)" + escaped + "\\s*$", "i");
+      title = title.replace(suffix, "").trim();
+    }
+    return publicText(title);
+  }
   function applicationDestination(item) {
     const row = item || {};
     const explicit = [row.official_application_url, row.application_url, row.primary_application_url, row.application_destination_url, row.funder_application_url]
@@ -137,5 +152,5 @@
         '<div><b>Original source reference</b>Not available in the public record. Administrators retain the discovery reference for review.</div>') +
       '</div></details>';
   }
-  return { safeHttps, isDiscoveryAggregator, publicText, escapeHtml, platformReferenceId, verificationLevel, classification, applicationDestination, evidenceReference, detailHref, evidenceDrawerHtml };
+  return { safeHttps, isDiscoveryAggregator, publicText, publicTitle, escapeHtml, platformReferenceId, verificationLevel, classification, applicationDestination, evidenceReference, detailHref, evidenceDrawerHtml };
 });
