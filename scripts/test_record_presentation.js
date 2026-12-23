@@ -96,4 +96,19 @@ assert.match(proposal, /function matchChannels/);
 assert.match(proposal, /function matchedRfps/);
 assert.match(proposal, /feedData=Array\.isArray\(pb\.records\)/);
 
+
+const detailHtml = read("intelligence-record.html");
+const deploymentWorkflow = read(".github/workflows/deploy.yml");
+const helperVersion = html => {
+  const match = html.match(/<script src="record-presentation\.js\?v=([^"]+)"/);
+  assert.ok(match, "record presentation helper has an explicit cache-busting version");
+  return match[1];
+};
+assert.equal(helperVersion(detailHtml), helperVersion(index), "detail page and dashboard load the same cache-busted presentation helper");
+assert.ok(detailHtml.indexOf('src="record-presentation.js') < detailHtml.indexOf('src="intelligence-record.js'), "presentation helper loads before the record renderer");
+assert.ok(read("_headers").includes("/intelligence-record*\n  Cache-Control: no-store, no-cache, must-revalidate"), "detail page responses are not cached");
+for (const file of ["intelligence-record.html", "intelligence-record.js", "record-presentation.js", "scripts/test_record_presentation.js"]) {
+  assert.ok(deploymentWorkflow.includes('- "' + file + '"'), "Pages deployment watches " + file);
+}
+
 console.log("PASS public presentation, official destinations, stable references, provenance, and matching checks");

@@ -37,6 +37,10 @@ on:
       - "sitemap.xml"
       - "company-discovery.css"
       - "company-intelligence.css"
+      - "intelligence-record.html"
+      - "intelligence-record.js"
+      - "record-presentation.js"
+      - "scripts/test_record_presentation.js"
       - "cloudflare/ai-platform/migrations/**"
       - "cloudflare/ai-platform/src/**"
       - "cloudflare/ai-platform/**"
@@ -77,6 +81,7 @@ jobs:
           node --check /tmp/dashboard.js
           node --check record-presentation.js
           node --check intelligence-record.js
+          node scripts/test_record_presentation.js
           node --check proposal-mapping.js
           node --check ai-intelligence.js
           node --check private-funding-intelligence.js
