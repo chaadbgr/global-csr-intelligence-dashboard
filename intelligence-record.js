@@ -38,12 +38,13 @@
     const eligibility = item.eligibility_note || item.eligibility_summary || item.india_relevance || "Not disclosed";
     const updated = item.last_checked_at_ist || item.last_checked_at_utc || item.updated_at || item.first_seen_at_ist || item.first_seen_at_utc || "Not recorded";
     const summary = item.summary || item.purpose || item.project_summary || "No additional summary recorded.";
+    const displaySummary = api.publicTitle ? api.publicTitle(summary, [item.source_publication, item.source_publisher, item.publisher, item.source_name]) : clean(summary);
     return '<div class="record-head"><div><div class="brandline">Discovered by Ashrujit CSR Intelligence</div>' +
       '<div class="funder">' + esc(itemText(item, ["funder", "company", "foundation"], "Funder not disclosed")) + '</div>' +
       '<h2>' + esc(displayTitle) + '</h2></div>' +
       '<span class="pill">' + esc(classification) + '</span></div>' +
       '<div class="ref">Platform reference ID · ' + esc(api.platformReferenceId(item)) + (dataset === "matched" ? ' · <b>NGO-Matched Opportunity</b>' : "") + '</div>' +
-      '<p class="intro">' + esc(summary) + '</p><div class="grid">' +
+      '<p class="intro">' + esc(displaySummary) + '</p><div class="grid">' +
       '<div class="field"><b>Geography</b>' + esc(item.geography || item.country || "Not disclosed") + '</div>' +
       '<div class="field"><b>Sector</b>' + esc(sectors) + '</div>' +
       '<div class="field"><b>Funding amount</b>' + esc(item.amount || item.amount_text || "Not disclosed") + '</div>' +
