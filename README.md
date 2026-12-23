@@ -2,14 +2,14 @@
 
 A public, English-language CSR funding intelligence dashboard for exploring funding leads, country-level indicators and thematic funding trends.
 
-## Publish with Cloudflare Pages
+## Publish with GitHub Pages and Cloudflare
 
-1. Set `main` as the production branch for the existing Cloudflare Pages project `global-csr-intelligence-dashboard`.
-2. Configure the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-3. Open **Actions** and confirm that **Deploy static dashboard to Cloudflare Pages** completes successfully.
-4. The configured custom domain remains managed by Cloudflare Pages.
+1. Keep `main` as the production branch in the repository's GitHub Pages settings.
+2. The `Deploy static dashboard to GitHub Pages` Actions workflow publishes the site after changes to public site files and after successful hourly data refreshes.
+3. Keep the custom domain and DNS records configured in GitHub Pages and Cloudflare.
+4. Open **Actions** and confirm that the latest deployment workflow completes successfully.
 
-The workflow packages the public site files and deploys them to the existing Pages project from `main`. Preview branches do not deploy to production.
+The workflow packages the public site files and deploys them from `main`. Cloudflare remains in front of the custom domain for DNS and traffic handling.
 
 ## Data and verification
 
