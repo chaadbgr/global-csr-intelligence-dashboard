@@ -96,10 +96,14 @@
   }
   function publicTitle(value, publishers) {
     let title = publicText(value);
-    const names = (Array.isArray(publishers) ? publishers : [publishers]).map(publicText).filter(name => name.length >= 3);
+    const rawNames = (Array.isArray(publishers) ? publishers : [publishers]).flatMap(value => {
+      const raw = text(value);
+      return [raw, ...raw.split(/\s+[-–—|·•]\s+/)];
+    });
+    const names = rawNames.map(publicText).filter(name => name.length >= 3);
     for (const name of names) {
       const escaped = name.split("").map(ch => "\\.^$*+?()[]{}|".includes(ch) ? "\\" + ch : ch).join("");
-      const suffix = new RegExp("\\s*(?:[-–—|·•]\\s*)" + escaped + "\\s*$", "i");
+      const suffix = new RegExp("(?:\\s*(?:[-–—|·•]\\s*)|\\s+)" + escaped + "\\s*$", "i");
       title = title.replace(suffix, "").trim();
     }
     return publicText(title);
@@ -132,7 +136,8 @@
     const ref = evidenceReference(row);
     const metadata = extractionMetadata(row);
     const checked = row.primary_source_verified_at || row.verified_at || row.last_checked_at_ist || row.last_checked_at_utc || row.last_checked_at || metadata.checked_at || "Not recorded";
-    const summary = publicText(row.source_excerpt || row.evidence || row.source_summary || row.summary || row.purpose || "No evidence summary recorded.");
+    const rawSummary = row.source_excerpt || row.evidence || row.source_summary || row.summary || row.purpose || "No evidence summary recorded.";
+    const summary = publicTitle(rawSummary, [row.source_publication, row.source_publisher, row.publisher, row.source_name]);
     const verifiedPrimary = primarySourceLocated(row);
     const originalLocated = verifiedPrimary ? "Yes" : "No";
     const independent = verifiedPrimary ? "Yes" : "No";
