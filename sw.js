@@ -1,4 +1,4 @@
-const CACHE_NAME = "ashrujit-csr-shell-v1";
+const CACHE_NAME = "ashrujit-csr-shell-v2";
 const APP_SHELL = ["/", "/index.html", "/favicon.svg", "/assets/brand-mark.svg", "/manifest.webmanifest", "/icons/app-icon.svg", "/icons/app-icon-maskable.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
