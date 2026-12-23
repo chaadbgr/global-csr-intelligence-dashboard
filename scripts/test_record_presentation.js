@@ -20,6 +20,8 @@ assert.equal(presentation.classification({ verification_level: "SOURCE-BACKED PR
   source_url: "https://www.thehindu.com/news/example.html" }), "Corporate Funding Prospect");
 assert.equal(presentation.isDiscoveryAggregator(sample.source_url), true);
 assert.equal(presentation.publicText(sample.source_excerpt), "reports a call.");
+assert.equal(presentation.publicTitle("Call for Applications · The CSR Universe", "The CSR Universe"), "Call for Applications", "publisher attribution stays in evidence, not the public record title");
+assert.equal(presentation.publicTitle("Call for Applications · FundsforNGOs", "FundsforNGOs"), "Call for Applications", "aggregator suffixes are removed from the public title");
 assert.doesNotMatch(presentation.publicText("FundsforNGOs · CSRBOX · NGOBOX · India Partner Network · Google News · MSME Africa"), /FundsforNGOs|CSRBOX|NGOBOX|India Partner Network|Google News|MSME Africa|discovery publisher/i, "public lead copy hides discovery platform branding");
 assert.equal(presentation.applicationDestination(sample), null, "a discovery URL cannot become an application destination");
 const refBefore = presentation.platformReferenceId(sample);
@@ -56,6 +58,7 @@ const root = path.resolve(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const index = read("index.html");
 const radar = read("opportunities.js");
+const recordPage = read("intelligence-record.js");
 const proposal = read("proposal-mapping.js");
 const ai = read("ai-intelligence.js");
 const company = read("company-intelligence-client.js");
@@ -72,6 +75,9 @@ assert.doesNotMatch(index, /href=\"'\+esc\(src\)/, "main lead rows do not open d
 assert.match(radar, /Evidence & Verification/);
 assert.match(radar, /window\.AshrujitIntelligence\.verificationLevel\(item\)/, "Radar grouping and labels use the same evidence rule");
 assert.doesNotMatch(radar, /source_publication\|\|item\.source_kind/, "publisher badges are hidden from opportunity cards");
+assert.match(radar, /publicTitle\(item\.title/, "opportunity card titles hide publisher suffixes");
+assert.match(index, /publicTitle\(field\(r,"programme"/, "funding dashboard titles hide publisher suffixes");
+assert.match(recordPage, /api\.publicTitle\(title/, "record detail titles hide publisher suffixes");
 assert.match(proposal, /NGO-Matched Opportunity/);
 assert.match(proposal, /detailHref\(r,\"funding\"\)/);
 assert.match(ai, /dataset=funding&source=/);
