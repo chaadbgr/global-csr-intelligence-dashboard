@@ -27,6 +27,8 @@
     const level = api.verificationLevel(item), classification = api.classification(item);
     const destination = api.applicationDestination(item);
     const sectors = sectorText(item);
+    const title = itemText(item, ["title", "programme", "program", "project_name"], "Funding intelligence record");
+    const displayTitle = api.publicTitle ? api.publicTitle(title, [item.source_publication, item.source_publisher, item.publisher, item.source_name]) : title;
     const deadline = item.deadline && !/not disclosed|unknown/i.test(String(item.deadline)) ?
       (level === "VERIFIED" ? clean(item.deadline) + " · primary source" : clean(item.deadline) + " · reported, not confirmed") : "Not confirmed";
     const app = destination ? '<a class="action" href="' + esc(destination.url) + '" target="_blank" rel="noopener">' +
@@ -38,7 +40,7 @@
     const summary = item.summary || item.purpose || item.project_summary || "No additional summary recorded.";
     return '<div class="record-head"><div><div class="brandline">Discovered by Ashrujit CSR Intelligence</div>' +
       '<div class="funder">' + esc(itemText(item, ["funder", "company", "foundation"], "Funder not disclosed")) + '</div>' +
-      '<h2>' + esc(itemText(item, ["title", "programme", "program", "project_name"], "Funding intelligence record")) + '</h2></div>' +
+      '<h2>' + esc(displayTitle) + '</h2></div>' +
       '<span class="pill">' + esc(classification) + '</span></div>' +
       '<div class="ref">Platform reference ID · ' + esc(api.platformReferenceId(item)) + (dataset === "matched" ? ' · <b>NGO-Matched Opportunity</b>' : "") + '</div>' +
       '<p class="intro">' + esc(summary) + '</p><div class="grid">' +
