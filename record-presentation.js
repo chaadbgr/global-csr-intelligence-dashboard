@@ -98,8 +98,8 @@
     let title = publicText(value);
     const names = (Array.isArray(publishers) ? publishers : [publishers]).map(publicText).filter(name => name.length >= 3);
     for (const name of names) {
-      const escaped = name.split("").map(ch => "\\\\.^$*+?()[]{}|".includes(ch) ? "\\\\" + ch : ch).join("");
-      const suffix = new RegExp("\\\\s*(?:[-–—|·•]\\\\s*)" + escaped + "\\\\s*$", "i");
+      const escaped = name.split("").map(ch => "\\.^$*+?()[]{}|".includes(ch) ? "\\" + ch : ch).join("");
+      const suffix = new RegExp("\\s*(?:[-–—|·•]\\s*)" + escaped + "\\s*$", "i");
       title = title.replace(suffix, "").trim();
     }
     return publicText(title);
