@@ -23,6 +23,7 @@ assert.equal(presentation.publicText(sample.source_excerpt), "reports a call.");
 assert.equal(presentation.publicTitle("Call for Applications · The CSR Universe", "The CSR Universe"), "Call for Applications", "publisher attribution stays in evidence, not the public record title");
 assert.equal(presentation.publicTitle("Call for Applications · FundsforNGOs", "FundsforNGOs"), "Call for Applications", "aggregator suffixes are removed from the public title");
 assert.equal(presentation.publicTitle("Call for Applications: Bezos Scholars Program (United States) - fundsforNGOs - Grants and Resources for Sustainability", "fundsforNGOs - Grants and Resources for Sustainability"), "Call for Applications: Bezos Scholars Program (United States)", "chained publisher suffixes are removed from public summaries and titles");
+assert.equal(presentation.publicTitle("Andersen Corporate Foundation commits $743,000 to 69 nonprofits Woodworking Network", "Woodworking Network"), "Andersen Corporate Foundation commits $743,000 to 69 nonprofits", "publisher names appended without punctuation are removed from public summaries");
 assert.doesNotMatch(presentation.publicText("FundsforNGOs · CSRBOX · NGOBOX · India Partner Network · Google News · MSME Africa"), /FundsforNGOs|CSRBOX|NGOBOX|India Partner Network|Google News|MSME Africa|discovery publisher/i, "public lead copy hides discovery platform branding");
 assert.equal(presentation.applicationDestination(sample), null, "a discovery URL cannot become an application destination");
 const refBefore = presentation.platformReferenceId(sample);
@@ -34,6 +35,9 @@ assert.match(publicDrawer, /Evidence &amp; Verification/);
 assert.match(publicDrawer, /Original funder announcement located/);
 assert.match(publicDrawer, /Not available in the public record/);
 assert.doesNotMatch(publicDrawer, /indiapartnernetwork\.org|India Partner Network/i);
+const publisherDrawer = presentation.evidenceDrawerHtml({ source_excerpt: "Andersen Corporate Foundation commits $743,000 to 69 nonprofits Woodworking Network", source_publication: "Woodworking Network", source_publication_url: "https://www.woodworkingnetwork.com/" });
+assert.doesNotMatch(publisherDrawer, /Woodworking Network/);
+assert.match(publisherDrawer, /https:\/\/www\.woodworkingnetwork\.com/);
 
 const verified = {
   id: "primary-1", primary_source_verified: true,
