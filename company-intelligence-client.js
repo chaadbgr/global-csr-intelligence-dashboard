@@ -68,14 +68,14 @@ function renderSignals(host,signals){
  if(!signals||!signals.length){host.append(el("div","pm-empty","No attributable public evidence signals stored yet. Run a company source scan."));return;}
  signals.forEach(s=>{
   const card=el("div","cii-signal"),head=el("div","cii-signal-head");
-  head.append(el("b","",String(s.signal_type||"public signal").replaceAll("_"," ")));
+  head.append(el("b","",window.AshrujitIntelligence.publicText(String(s.signal_type||"public signal").replaceAll("_"," "))));
   head.append(el("span","cii-tag",String(s.confidence||"low").toUpperCase()+" CONFIDENCE"));card.append(head);
-  if(s.signal_title)card.append(el("div","cii-signal-title",s.signal_title));
-  if(s.signal_text)card.append(el("p","cii-description",s.signal_text));
-  if(s.verbatim_quote)card.append(el("blockquote","cii-evidence","“"+s.verbatim_quote+"”"));
-  const meta=[s.public_person,s.public_designation,s.signal_date,s.geography,s.theme,s.partner_name].filter(Boolean).join(" · ");
+  if(s.signal_title)card.append(el("div","cii-signal-title",window.AshrujitIntelligence.publicText(s.signal_title)));
+  if(s.signal_text)card.append(el("p","cii-description",window.AshrujitIntelligence.publicText(s.signal_text)));
+  if(s.verbatim_quote)card.append(el("blockquote","cii-evidence","“"+window.AshrujitIntelligence.publicText(s.verbatim_quote)+"”"));
+  const meta=window.AshrujitIntelligence.publicText([s.public_person,s.public_designation,s.signal_date,s.geography,s.theme,s.partner_name].filter(Boolean).join(" · "));
   if(meta)card.append(el("div","cii-meta",meta));
-  const a=safeHref(s.source_url,"Open evidence source ↗");if(a)card.append(a);host.append(card);
+  const a=!window.AshrujitIntelligence.isDiscoveryAggregator(s.source_url||s.source_name)?safeHref(s.source_url,"View corporate evidence reference ↗"):null;if(a)card.append(a);host.append(card);
  });
 }
 async function showDetails(id){
@@ -98,10 +98,10 @@ async function showDetails(id){
   host.append(el("h5","cii-section-title","Attributable public evidence signals"));renderSignals(host,data.signals||[]);
   if(data.sources&&data.sources.length){
    host.append(el("h5","cii-section-title","Tracked company sources"));const wrap=el("div","cii-source-list");
-   data.sources.forEach(s=>{const row=el("div","cii-source-line"),a=safeHref(s.source_url,s.source_name);if(a)row.append(a);row.append(el("span","cii-meta",s.last_status||"not checked"));wrap.append(row);});host.append(wrap);
+   data.sources.forEach(s=>{const row=el("div","cii-source-line"),publisher=window.AshrujitIntelligence.publicText(s.source_name||"Corporate disclosure");const a=!window.AshrujitIntelligence.isDiscoveryAggregator(s.source_url||s.source_name)?safeHref(s.source_url,publisher):null;if(a)row.append(a);else row.append(el("span","cii-meta","External discovery reference retained for administrator review"));row.append(el("span","cii-meta",s.last_status||"not checked"));wrap.append(row);});host.append(wrap);
   }
   if(data.opportunities&&data.opportunities.length){
-   host.append(el("h5","cii-section-title","Linked funding opportunities"));data.opportunities.forEach(o=>{const row=el("div","cii-source-line");row.append(el("span","cii-meta",o.title+" · "+o.notice_status));const a=safeHref(o.source_url,"Source ↗");if(a)row.append(a);host.append(row);});
+   host.append(el("h5","cii-section-title","Linked funding opportunities"));data.opportunities.forEach(o=>{const row=el("div","cii-source-line");row.append(el("span","cii-meta",window.AshrujitIntelligence.publicText(o.title)+" · "+o.notice_status));const ref=window.AshrujitIntelligence.platformReferenceId(o),a=el("a","cii-source-line","Open CSR Opportunity Intelligence →");a.href="intelligence-record.html?dataset=private&id="+encodeURIComponent(ref);row.append(el("span","cii-meta","Discovered by Ashrujit CSR Intelligence · "+ref),a);host.append(row);});
   }
   message("Company evidence loaded. Historical projects and inferred priorities are not open RFPs or proof of future decisions.");
  }catch(e){host.replaceChildren();message(e.message,true);}

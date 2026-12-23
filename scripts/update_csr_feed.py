@@ -608,6 +608,19 @@ def stable_key(record: dict) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+def platform_reference_id(record: dict) -> str:
+    """Return a stable Ashrujit CSR Intelligence ID for a retained source record."""
+    existing = str(record.get("platform_reference_id", "")).strip().upper()
+    if re.fullmatch(r"ACSI-[0-9A-F]{16}", existing):
+        return existing
+    identity = str(record.get("id") or record.get("source_record_id") or stable_key(record))
+    value = 0xCBF29CE484222325
+    for byte in identity.encode("utf-8"):
+        value ^= byte
+        value = (value * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"ACSI-{value:016X}"
+
+
 def _host(url: str) -> str:
     return (urllib.parse.urlsplit(str(url or "")).hostname or "").lower().rstrip(".")
 
@@ -1165,6 +1178,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
         source_kind = "Official primary source" if verification_level == "VERIFIED" else ("Credible secondary publication" if verification_level == "SOURCE-BACKED PROSPECTS" else "Search / research lead")
         opportunities.append({
             "id": key[:16],
+            "platform_reference_id": platform_reference_id({"id": key[:16]}),
             "category": category,
             "verification_level": verification_level,
             "title": title,
@@ -1196,6 +1210,7 @@ def build_opportunity_snapshot(records: list[dict], scan_seen_at_utc: str, scan_
             "record_type": record_type,
             "source_kind": source_kind,
             "source_publication": str(record.get("primary_source_name") or record.get("source_publication") or record.get("funder") or "Publisher not disclosed"),
+            "application_url": str(record.get("application_url", "")),
             "source_url": source_url,
             "publication_date": str(record.get("publication_date", "Not disclosed")),
             "last_checked_at_utc": scan_seen_at_utc,
@@ -1565,6 +1580,9 @@ def main() -> int:
     all_records = list(deduped_records.values())
     all_records.sort(key=lambda r: r.get("primary_source_verified_at") or r.get("publication_date", ""), reverse=True)
     data["records"] = all_records[:MAX_RECORDS]
+    for record in data["records"]:
+        if isinstance(record, dict):
+            record["platform_reference_id"] = platform_reference_id(record)
     grants_gov_stats["records_currently_retained"] = sum(
         1 for r in data["records"] if isinstance(r, dict) and r.get("discovery_method") == "Official Grants.gov REST API"
     )

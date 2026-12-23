@@ -11,23 +11,22 @@ function fmtDate(value) { if(!value||value==="Not disclosed") return "Not disclo
 function fmtDateTime(value) { if(!value) return "Not recorded"; const d=new Date(value); if(Number.isNaN(d.getTime())) return value; return new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).format(d)+" IST"; }
 function badgeClass(key) { return key==="charity_event"||key==="event_lead"?"event":key==="potentially_open"?"open":key==="deadline_passed"?"closed":key==="VERIFIED"?"official":""; }
 function level(item) {
- if(item.primary_source_verified===true)return "VERIFIED";
- if(item.verification_level==="SOURCE-BACKED PROSPECTS"&&item.source_grade==="secondary")return "SOURCE-BACKED PROSPECTS";
- return "RESEARCH LEADS";
+ return window.AshrujitIntelligence.verificationLevel(item);
 }
 function renderOpportunity(item) {
- const evidenceLevel=level(item),src=safeUrl(item.primary_source_url||item.source_url),cat=labels[item.category]||"Funding signal";
- const themeTags=String(item.theme||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
- const evidence=String(item.source_excerpt||"").trim();
- const evidenceHtml=evidence?'<div class="op-field"><b>Published evidence</b>'+esc(evidence.slice(0,750))+'</div>':"";
- const sourceLabel=evidenceLevel==="VERIFIED"?"Open primary source ↗":evidenceLevel==="SOURCE-BACKED PROSPECTS"?"Open published source ↗":"Open research lead source ↗";
- const caveat=evidenceLevel==="VERIFIED"?"Primary-source record. Confirm that the call is still current and check every applicant rule.":evidenceLevel==="SOURCE-BACKED PROSPECTS"?"This credible secondary report supports further research. The original funder notice and open status are not verified.":"This is an unverified research lead, not a confirmed grant or funding opportunity.";
- return '<article class="op-card"><div class="op-top"><div><div class="op-funder">'+esc(item.funder||"Funder not identified")+'</div><div class="op-title">'+esc(item.title)+'</div></div><span class="tag '+badgeClass(evidenceLevel)+'">'+esc(evidenceLevel)+'</span></div>'+
- '<div class="op-meta"><span class="tag">'+esc(cat)+'</span><span class="tag">'+esc(item.geography||"Geography not disclosed")+'</span>'+themeTags+'<span class="tag">'+esc(item.source_publication||item.source_kind||"Publisher not stated")+'</span></div>'+ 
- '<div class="op-summary">'+esc(item.summary||"See the linked source and verify the original funder notice.")+'</div>'+evidenceHtml+
- '<div class="op-fields"><div class="op-field"><b>Amount</b>'+esc(item.amount||"Not disclosed")+'</div><div class="op-field"><b>Deadline</b>'+esc(item.deadline||"Not disclosed")+'<br>'+esc(item.deadline_note||"Not confirmed")+'</div><div class="op-field"><b>Published</b>'+esc(fmtDate(item.publication_date))+'</div><div class="op-field"><b>Geography / eligibility</b>'+esc(item.india_relevance||"Not assessed")+'</div><div class="op-field"><b>Participation route</b>'+esc(item.applicant_route||"Not confirmed")+'</div></div>'+
- '<div class="op-caveat">'+esc(caveat)+' '+esc(item.eligibility_note||"")+'</div>'+
- '<div class="op-links">'+(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener">'+sourceLabel+'</a>':"")+'<span class="tiny">Last checked '+esc(fmtDateTime(item.last_checked_at_ist||item.last_checked_at_utc))+'</span></div></article>';
+ const evidenceLevel=level(item),cat=labels[item.category]||"Funding signal";
+ const ref=window.AshrujitIntelligence.platformReferenceId(item),detail=window.AshrujitIntelligence.detailHref(item,"radar");
+ const classification=window.AshrujitIntelligence.classification(item);
+ const themeTags=String(item.theme||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>'<span class="tag">'+esc(window.AshrujitIntelligence.publicText(x))+'</span>').join("");
+ const caveat=evidenceLevel==="VERIFIED"?"Primary-source evidence is recorded. Confirm that the call is current and check every applicant rule.":evidenceLevel==="SOURCE-BACKED PROSPECTS"?"Published secondary evidence supports further research. The original funder notice and open status are not confirmed.":"Research lead only; this is not a confirmed grant or funding opportunity.";
+ const destination=window.AshrujitIntelligence.applicationDestination(item);
+ const route=destination?(item.applicant_route||"Application destination is present in the platform record."):"Not independently confirmed";
+ return '<article class="op-card"><div class="op-top"><div><div class="op-funder">'+esc(window.AshrujitIntelligence.publicText(item.funder||"Funder not identified"))+'</div><div class="op-title">'+esc(window.AshrujitIntelligence.publicTitle(item.title,[item.source_publication,item.source_publisher,item.publisher,item.source_name]))+'</div><div class="tiny">Discovered by Ashrujit CSR Intelligence · '+esc(classification)+'</div></div><span class="tag '+badgeClass(evidenceLevel)+'">'+esc(evidenceLevel)+'</span></div>'+
+ '<div class="tiny">Platform reference ID · '+esc(ref)+'</div><div class="op-meta"><span class="tag">'+esc(window.AshrujitIntelligence.publicText(cat))+'</span><span class="tag">'+esc(window.AshrujitIntelligence.publicText(item.geography||"Geography not disclosed"))+'</span>'+themeTags+'</div>'+ 
+ '<div class="op-summary">'+esc(window.AshrujitIntelligence.publicTitle(item.summary||"See Evidence & Verification for the recorded evidence.",[item.source_publication,item.source_publisher,item.publisher,item.source_name]))+'</div>'+
+ '<div class="op-fields"><div class="op-field"><b>Amount</b>'+esc(item.amount||"Not disclosed")+'</div><div class="op-field"><b>Deadline</b>'+esc(item.deadline||"Not disclosed")+'<br>'+esc(window.AshrujitIntelligence.publicText(item.deadline_note||"Not confirmed"))+'</div><div class="op-field"><b>Published</b>'+esc(fmtDate(item.publication_date))+'</div><div class="op-field"><b>Geography / eligibility</b>'+esc(window.AshrujitIntelligence.publicText(item.india_relevance||"Not assessed"))+'</div><div class="op-field"><b>Application route</b>'+esc(window.AshrujitIntelligence.publicText(route))+'</div></div>'+
+ '<div class="op-caveat">'+esc(caveat)+' '+esc(window.AshrujitIntelligence.publicText(item.eligibility_note||""))+'</div>'+window.AshrujitIntelligence.evidenceDrawerHtml(item)+
+ '<div class="op-links"><a href="'+esc(detail)+'">Open CSR Opportunity Intelligence →</a><span class="tiny">Last updated '+esc(fmtDateTime(item.last_checked_at_ist||item.last_checked_at_utc))+'</span></div></article>';
 }
 function renderFunders(rows) {
  $("directoryCount").textContent=rows.length+" monitored institutions · directory status is not an open call";
@@ -49,9 +48,9 @@ function renderAll() {
   $(levelCounts[itemLevel]).textContent=rows.length+" shown";
   host.innerHTML=rows.length?rows.map(renderOpportunity).join(""):'<div class="empty">'+(itemLevel==="VERIFIED"?"No primary-source findings match these filters yet.":itemLevel==="SOURCE-BACKED PROSPECTS"?"No source-backed prospects match these filters yet.":"No research leads match these filters yet.")+'</div>';
  }
- const counts=snapshot.verification_counts||{};
- const totals={"VERIFIED":Number(counts["VERIFIED"])||0,"SOURCE-BACKED PROSPECTS":Number(counts["SOURCE-BACKED PROSPECTS"])||0,"RESEARCH LEADS":Number(counts["RESEARCH LEADS"])||0};
- const snapshotRecords=Array.isArray(snapshot.opportunities)?snapshot.opportunities.length:0;
+ const allOpportunities=Array.isArray(snapshot.opportunities)?snapshot.opportunities:[];
+ const totals=allOpportunities.reduce((acc,item)=>{acc[level(item)]++;return acc;},{"VERIFIED":0,"SOURCE-BACKED PROSPECTS":0,"RESEARCH LEADS":0});
+ const snapshotRecords=allOpportunities.length;
  $("totalCount").textContent=totals.VERIFIED.toLocaleString("en-IN");
  $("indiaCount").textContent=totals["SOURCE-BACKED PROSPECTS"].toLocaleString("en-IN");
  $("bidCount").textContent=totals["RESEARCH LEADS"].toLocaleString("en-IN");

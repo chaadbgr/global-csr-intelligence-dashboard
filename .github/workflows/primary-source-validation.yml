@@ -8,6 +8,13 @@ on:
       - "index.html"
       - "opportunities.html"
       - "opportunities.js"
+      - "record-presentation.js"
+      - "intelligence-record.html"
+      - "intelligence-record.js"
+      - "proposal-mapping.js"
+      - "ai-intelligence.js"
+      - "company-intelligence-client.js"
+      - "private-funding-intelligence.js"
       - "company-discovery-client.js"
       - "data.json"
       - "opportunities.json"
@@ -30,6 +37,22 @@ jobs:
         run: |
           node --check opportunities.js
           node --check company-discovery-client.js
+          node --check record-presentation.js
+          node --check intelligence-record.js
+          node --check proposal-mapping.js
+          node --check ai-intelligence.js
+          node --check company-intelligence-client.js
+          node --check private-funding-intelligence.js
+          node scripts/test_record_presentation.js
+          node scripts/test_funding_destinations.mjs
+          sh -n cloudflare/ai-platform/scripts/preview-worker.sh
+          sh -n cloudflare/ai-platform/scripts/deploy-worker.sh
+          grep -Fq 'exec npx wrangler preview' cloudflare/ai-platform/scripts/preview-worker.sh
+          if grep -Fq 'versions upload' cloudflare/ai-platform/scripts/preview-worker.sh; then
+            echo "Worker preview must not use versions upload." >&2
+            exit 1
+          fi
+          sh scripts/test_worker_build_routing.sh
           cp cloudflare/ai-platform/src/index.js /tmp/csr-worker.mjs
           cp cloudflare/ai-platform/src/company-discovery.js /tmp/company-discovery.mjs
           node --check /tmp/csr-worker.mjs

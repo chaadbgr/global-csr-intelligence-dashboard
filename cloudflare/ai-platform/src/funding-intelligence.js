@@ -169,7 +169,19 @@ function asStringList(v) {
   if (typeof v === "string") return v.split(/[;,|\n]/).map(x => clean(x, 180)).filter(Boolean).slice(0, 30);
   return [];
 }
-function normaliseOpportunity(raw, source, fallbackExcerpt) {
+const DISCOVERY_AGGREGATOR_HOSTS = ["news.google.com","google.com","fundsforngos.org","csrbox.org","csrbox.com","ngobox.org","ngobox.com","indiapartnernetwork.org","msmeafrica.org"];
+function isDiscoveryAggregatorUrl(value) {
+  const url=safeUrl(value);if(!url)return false;
+  const host=new URL(url).hostname.toLowerCase().replace(/^www\./,"");
+  return DISCOVERY_AGGREGATOR_HOSTS.some(domain=>host===domain||host.endsWith("."+domain));
+}
+export function verifiedApplicationDestination(item, source, links = []) {
+  const candidate=safeUrl(item&&item.application_url),sourceUrl=safeUrl(source&&source.source_url);
+  if(!candidate||isDiscoveryAggregatorUrl(candidate))return "";
+  const linked=(Array.isArray(links)?links:[]).some(link=>safeUrl(link&&link.url)===candidate);
+  return linked?candidate:"";
+}
+export function normaliseOpportunity(raw, source, fallbackExcerpt, links) {
   const item = raw || {};
   const title = clean(item.title, 260);
   if (title.length < 5) return null;
@@ -195,7 +207,7 @@ function normaliseOpportunity(raw, source, fallbackExcerpt) {
     model:DEFAULT_TEXT_MODEL,
     decision_method:"GPT-OSS 120B high reasoning; source-evidence constrained"
   });
-  const applicationUrl = safeUrl(item.application_url) || source.source_url;
+  const applicationUrl = verifiedApplicationDestination(item,source,links);
   return {
     title,
     funder:clean(item.funder,200)||source.source_name,
@@ -215,9 +227,10 @@ function normaliseOpportunity(raw, source, fallbackExcerpt) {
     eligibility_summary:clean(item.eligibility_summary,1800),
     fcra_notes:clean(item.fcra_notes,800),
     project_summary:clean(item.project_summary,1600),
-    application_route:clean(item.application_route,800),
+    application_route:applicationUrl?clean(item.application_route,800)||"Application destination found in published source":"Not independently confirmed",
     application_url:applicationUrl,
-    source_url:source.source_url,
+    legacy_application_url:safeUrl(item.application_url)||safeUrl(source.source_url),
+    source_url:safeUrl(source.source_url),
     source_name:source.source_name,
     company_id:clean(source.company_id,100),
     owner_user_id:source.owner_user_id||null,
@@ -227,8 +240,12 @@ function normaliseOpportunity(raw, source, fallbackExcerpt) {
   };
 }
 async function saveOpportunity(env, item) {
-  const fingerprint = await sha256((item.owner_user_id ? item.owner_user_id+"|" : "")+[item.funder.toLowerCase(),item.title.toLowerCase(),item.application_url.toLowerCase()].join("|"));
-  const old = await env.DB.prepare("SELECT id,first_seen,verification_state,internal_notes FROM funding_opportunities WHERE fingerprint=?").bind(fingerprint).first();
+  const prefix=item.owner_user_id ? item.owner_user_id+"|" : "";
+  const identity=[item.funder.toLowerCase(),item.title.toLowerCase()];
+  const fingerprint = await sha256(prefix+[...identity,item.source_url.toLowerCase()].join("|"));
+  const legacyFingerprint = await sha256(prefix+[...identity,(item.legacy_application_url||item.application_url||item.source_url).toLowerCase()].join("|"));
+  const old = await env.DB.prepare("SELECT id,fingerprint,first_seen,verification_state,internal_notes FROM funding_opportunities WHERE fingerprint IN (?,?) ORDER BY first_seen ASC LIMIT 1").bind(fingerprint,legacyFingerprint).first();
+  const storedFingerprint=old ? old.fingerprint : fingerprint;
   const id = old ? old.id : crypto.randomUUID();
   const timestamp = now();
   await env.DB.prepare(`INSERT INTO funding_opportunities (
@@ -246,13 +263,13 @@ async function saveOpportunity(env, item) {
     fcra_notes=excluded.fcra_notes,project_summary=excluded.project_summary,application_route=excluded.application_route,
     application_url=excluded.application_url,source_url=excluded.source_url,source_name=excluded.source_name,source_excerpt=excluded.source_excerpt,company_id=COALESCE(excluded.company_id,funding_opportunities.company_id),owner_user_id=COALESCE(excluded.owner_user_id,funding_opportunities.owner_user_id),verification_state=excluded.verification_state,last_seen=excluded.last_seen,
     updated_at=excluded.updated_at,ai_extraction_json=excluded.ai_extraction_json`)
-    .bind(id,fingerprint,item.title,item.funder,item.funding_type,item.notice_status,item.geography,item.countries_json,
+    .bind(id,storedFingerprint,item.title,item.funder,item.funding_type,item.notice_status,item.geography,item.countries_json,
       item.states_json,item.themes_json,item.amount_text,item.amount_min,item.amount_max,item.currency,item.published_date,
       item.deadline,item.applicant_types_json,item.eligibility_summary,item.fcra_notes,item.project_summary,
       item.application_route,item.application_url,item.source_url,item.source_name,item.source_excerpt,
       item.company_id||null,item.owner_user_id||null,item.verification_state,old ? old.first_seen : timestamp,timestamp,timestamp,
       old ? old.internal_notes : "",item.ai_extraction_json).run();
-  const saved = await env.DB.prepare("SELECT id FROM funding_opportunities WHERE fingerprint=?").bind(fingerprint).first();
+  const saved = await env.DB.prepare("SELECT id FROM funding_opportunities WHERE fingerprint=?").bind(storedFingerprint).first();
   const opportunityId = saved.id;
   const contentHash = await sha256(item.source_excerpt + "|" + item.ai_extraction_json);
   await env.DB.prepare("INSERT OR IGNORE INTO funding_opportunity_versions(id,opportunity_id,content_hash,source_excerpt,ai_extraction_json,captured_at) VALUES(?,?,?,?,?,?)")
@@ -310,7 +327,7 @@ export async function extractAndSave(env, source, sourceText, links, manual = fa
     c.notice_status = decision === "open" ? "open" : decision === "closed" ? "closed" : decision === "rolling" ? "rolling" : "unknown";
     c.evidence_quotes = quoteProof;
     if (expiredDate) c.decision_reason = clean(c.decision_reason,1200) + " Deadline " + c.deadline_iso + " has passed in India time; automatically classified closed." ;
-    const item = normaliseOpportunity(c, source, sourceText);
+    const item = normaliseOpportunity(c, source, sourceText, links);
     if (!item) continue;
     if (item.application_url !== source.source_url && !(links || []).some(l => l.url === item.application_url)) item.application_url = source.source_url;
     saved.push(await saveOpportunity(env, item));

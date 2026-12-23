@@ -54,9 +54,10 @@ function renderOpportunities(){
  rows.forEach(item=>{
   let ai={};try{ai=JSON.parse(item.ai_extraction_json||"{}");}catch{}
   const state=item.verification_state||"ai_unverifiable";
+  const reference=window.AshrujitIntelligence.platformReferenceId(item);
   const labels={ai_verified_open:"AI DECISION · OPEN",ai_verified_closed:"AI DECISION · CLOSED",ai_verified_rolling:"AI DECISION · ROLLING",ai_unverifiable:"AI DECISION · UNVERIFIABLE"};
   const card=el("article","pfi-opportunity-card"),head=el("div","pfi-card-head"),left=el("div","");
-  left.append(el("h4","",item.title),el("div","pfi-muted",(item.funder||"Funder not stated")+" · "+item.funding_type+" · "+(item.geography||"Geography not stated")));
+  left.append(el("div","pfi-muted","Discovered by Ashrujit CSR Intelligence · "+reference),el("h4","",item.title),el("div","pfi-muted",(item.funder||"Funder not stated")+" · "+item.funding_type+" · "+(item.geography||"Geography not stated")));
   head.append(left,el("span","pfi-source-state",labels[state]||labels.ai_unverifiable));card.append(head);
   const meta=el("div","pfi-meta");
   meta.append(el("span","","Window: "+(item.notice_status||"unknown")),el("span","","AI confidence: "+(ai.decision_confidence||"low")),el("span","","Deadline: "+(item.deadline||"Not stated")),el("span","","Amount: "+(item.amount_text||"Not disclosed")));
@@ -67,6 +68,7 @@ function renderOpportunities(){
   card.append(el("div","pfi-muted","Source quality: "+(ai.source_authenticity||"unknown")+" · AI check: "+(ai.checked_at||"not recorded")));
   const actions=el("div","pfi-actions"),src=link(item.source_url,"Open source page ↗"),app=link(item.application_url,"Open application / RFP ↗");
   if(src)actions.append(src);if(app&&item.application_url!==item.source_url)actions.append(app);
+  const record=el("a","ai-source","Open CSR Opportunity Intelligence →");record.href="intelligence-record.html?dataset=private&id="+encodeURIComponent(reference);actions.append(record);
   card.append(actions);host.append(card);
  });
 }
