@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T10:00:19+05:30",
+  "updated_at": "2027-01-01T11:15:22+05:30",
   "data_note": "The hourly collector presents three distinct evidence levels: VERIFIED primary sources, SOURCE-BACKED PROSPECTS from credible secondary publishers, and RESEARCH LEADS that need investigation. A prospect or lead is not a confirmed grant or open call. U.S. federal registry notices are excluded from this India-first NGO feed unless foreign applicant eligibility is separately verified. Amounts, recipients, locations, deadlines and funding stages are not inferred when absent or ambiguous. Private, login-restricted or unindexed social posts and unpublished transfers are not visible to this collector.",
   "records": [
     {
@@ -190,8 +190,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T09:45:15+00:00",
       "first_seen_at_ist": "2026-12-31T15:15:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C5A37A34F5C4FA24"
     },
     {
@@ -226,8 +226,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T19:15:08+00:00",
       "first_seen_at_ist": "2027-01-01T00:45:08+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-911309A45F5709ED"
     },
     {
@@ -262,8 +262,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T11:00:16+00:00",
       "first_seen_at_ist": "2026-12-31T16:30:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-69C5E6EC3B9FF407"
     },
     {
@@ -370,8 +370,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T02:08:21+00:00",
       "first_seen_at_ist": "2026-12-30T07:38:21+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-0718EFEE3314D0D9"
     },
     {
@@ -442,8 +442,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T12:15:15+00:00",
       "first_seen_at_ist": "2026-12-29T17:45:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B2C85B14AFC31986"
     },
     {
@@ -550,8 +550,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T09:40:38+00:00",
       "first_seen_at_ist": "2026-12-29T15:10:38+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-DC2DEA98D775001B"
     },
     {
@@ -658,8 +658,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T08:15:15+00:00",
       "first_seen_at_ist": "2026-12-29T13:45:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-6A773E0075332674"
     },
     {
@@ -1630,8 +1630,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-7D9F138DA6BEFC9E"
     },
     {
@@ -1666,8 +1666,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T21:45:19+00:00",
       "first_seen_at_ist": "2027-01-01T03:15:19+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-ABE82434077BE4DC"
     },
     {
@@ -1702,8 +1702,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-26T06:30:15+00:00",
       "first_seen_at_ist": "2026-12-26T12:00:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-30D335EDD520A535"
     },
     {
@@ -1810,8 +1810,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T03:30:14+00:00",
       "first_seen_at_ist": "2026-12-30T09:00:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-92180945330E26C2"
     },
     {
@@ -1918,8 +1918,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-12ECC3144414271B"
     },
     {
@@ -1954,8 +1954,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B46B24F005BB3CFC"
     },
     {
@@ -1990,8 +1990,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-D2445DAB6F8CE03C"
     },
     {
@@ -2026,8 +2026,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-21A5F4CD140B0745"
     },
     {
@@ -2098,8 +2098,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T21:00:16+00:00",
       "first_seen_at_ist": "2026-12-30T02:30:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-576D444D50CF55D4"
     },
     {
@@ -2278,8 +2278,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-25T22:00:24+00:00",
       "first_seen_at_ist": "2026-12-26T03:30:24+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-D791747BF0DE2590"
     },
     {
@@ -2530,8 +2530,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-22T22:22:40+00:00",
       "first_seen_at_ist": "2026-12-23T03:52:40+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E983A02125C53968"
     },
     {
@@ -2566,8 +2566,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-1A1E5B0B01BA18A1"
     },
     {
@@ -2602,8 +2602,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-22T05:30:15+00:00",
       "first_seen_at_ist": "2026-12-22T11:00:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-0DBFE660CA706128"
     },
     {
@@ -2746,8 +2746,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T00:30:11+00:00",
-      "last_seen_at_ist": "2027-01-01T06:00:11+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FF6EE734881C8237"
     },
     {
@@ -2818,8 +2818,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T08:15:11+00:00",
       "first_seen_at_ist": "2026-12-20T13:45:11+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-0A159EA9914629D7"
     },
     {
@@ -2854,8 +2854,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-21T19:24:19+00:00",
       "first_seen_at_ist": "2026-12-22T00:54:19+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-56D88C329871E9C7"
     },
     {
@@ -2890,8 +2890,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T08:15:15+00:00",
       "first_seen_at_ist": "2026-12-29T13:45:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-BACF6271AC5A18C3"
     },
     {
@@ -2926,8 +2926,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T02:45:15+00:00",
       "first_seen_at_ist": "2026-12-29T08:15:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B55480D904E53057"
     },
     {
@@ -3142,8 +3142,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T12:15:16+00:00",
       "first_seen_at_ist": "2026-12-30T17:45:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-F1999E59158909EC"
     },
     {
@@ -3214,8 +3214,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-27T10:15:24+00:00",
       "first_seen_at_ist": "2026-12-27T15:45:24+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E6830B727C3851BD"
     },
     {
@@ -3332,8 +3332,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T12:15:16+00:00",
       "first_seen_at_ist": "2026-12-30T17:45:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C96CEC95D18511C2"
     },
     {
@@ -3404,8 +3404,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T08:30:29+00:00",
       "first_seen_at_ist": "2026-12-31T14:00:29+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C2E398733BE51422"
     },
     {
@@ -3476,8 +3476,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-21T03:45:13+00:00",
       "first_seen_at_ist": "2026-12-21T09:15:13+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-246FADC08C36AA55"
     },
     {
@@ -3692,8 +3692,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-24T05:00:15+00:00",
       "first_seen_at_ist": "2026-12-24T10:30:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-2DD654F452D2539D"
     },
     {
@@ -3836,8 +3836,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-9FBFDF467793F4FF"
     },
     {
@@ -3908,8 +3908,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-22T14:30:14+00:00",
       "first_seen_at_ist": "2026-12-22T20:00:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-79D09A37C2091A58"
     },
     {
@@ -3944,8 +3944,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-26T04:00:17+00:00",
       "first_seen_at_ist": "2026-12-26T09:30:17+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-66C14E1769F905B2"
     },
     {
@@ -3980,8 +3980,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-7FD28421B883026C"
     },
     {
@@ -4268,8 +4268,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-22T12:00:31+00:00",
       "first_seen_at_ist": "2026-12-22T17:30:31+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-1793A73FED81CD74"
     },
     {
@@ -4412,8 +4412,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-93FE5A3DF7B7BE83"
     },
     {
@@ -4664,8 +4664,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E233A3DD3C3C2333"
     },
     {
@@ -4808,8 +4808,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-CAB1AC7D4EBD6B80"
     },
     {
@@ -4880,8 +4880,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T20:30:13+00:00",
       "first_seen_at_ist": "2027-01-01T02:00:13+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-D7A576C5C2F44F26"
     },
     {
@@ -4916,8 +4916,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-7852A80B870CEFD3"
     },
     {
@@ -5276,8 +5276,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E5FD5D150FFB2A93"
     },
     {
@@ -5312,8 +5312,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T07:10:43+00:00",
       "first_seen_at_ist": "2026-12-31T12:40:43+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-5712ACF64138E2EF"
     },
     {
@@ -5348,8 +5348,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B7706396955DB285"
     },
     {
@@ -5384,8 +5384,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FB87DC96F703248C"
     },
     {
@@ -5456,8 +5456,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-9D74333C97893B59"
     },
     {
@@ -5636,8 +5636,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C07A5B783BE45F9C"
     },
     {
@@ -5672,8 +5672,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B422F92E4FDC8513"
     },
     {
@@ -5744,8 +5744,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-26T22:45:14+00:00",
       "first_seen_at_ist": "2026-12-27T04:15:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C2383B54042FAE7B"
     },
     {
@@ -5780,8 +5780,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-EDD54E2EBC5D724B"
     },
     {
@@ -5924,8 +5924,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-2685BC5CE8C31031"
     },
     {
@@ -6104,8 +6104,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-46FFF80D7DEA8F5C"
     },
     {
@@ -6140,8 +6140,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-67BFECB6C8782D79"
     },
     {
@@ -6176,8 +6176,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-92522D4C54E6FBF5"
     },
     {
@@ -6212,8 +6212,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-1D00BACC675E7BAF"
     },
     {
@@ -6284,8 +6284,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-34A424226F856E6E"
     },
     {
@@ -6356,8 +6356,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T02:08:21+00:00",
       "first_seen_at_ist": "2026-12-30T07:38:21+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-2A561DC03F744D76"
     },
     {
@@ -6392,8 +6392,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B95131B0E1044F26"
     },
     {
@@ -6428,8 +6428,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B1C8CF3455CB97FB"
     },
     {
@@ -6464,8 +6464,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-1EA022FE86864046"
     },
     {
@@ -6500,8 +6500,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T08:15:15+00:00",
       "first_seen_at_ist": "2026-12-29T13:45:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-63200AF053C20163"
     },
     {
@@ -6680,8 +6680,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-453C217FD323BC5C"
     },
     {
@@ -6716,8 +6716,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-25T17:30:14+00:00",
       "first_seen_at_ist": "2026-12-25T23:00:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-445D0B38C399913C"
     },
     {
@@ -6791,6 +6791,42 @@
       "last_seen_at_utc": "2026-12-27T20:15:13+00:00",
       "last_seen_at_ist": "2026-12-28T01:45:13+05:30",
       "platform_reference_id": "ACSI-A9962B58AC132B2C"
+    },
+    {
+      "publication_date": "2026-10-29T13:13:41+05:30",
+      "published_at_utc": "2026-10-29T07:43:41+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Applications open for Strategic Projects Funding Window 2026/27 (South Africa) - fundsforNGOs",
+      "purpose": "Applications open for Strategic Projects Funding Window 2026/27 (South Africa) fundsforNGOs",
+      "country": "South Africa",
+      "geography": "South Africa",
+      "market_priority": "Rest of world",
+      "search_region": "India - Global grants for Indian NGOs",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "deadline": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYWRSaGFVWU01dTdiVDFUX3Z4bFVKVXptREJQZTl3SDU4YmNWSWRwQzVMc3k4eW50UDR6NExpNEY0NGZ4TWhKdEZadG56bmExeGJsZk1qV1RKYmlXbHhYR3RVemVFSFpmWXFQV2FGMXNtaFlXeFhBX1U1VDNMWDJGZXpwT2F6RWpjd0dQVng5VzcyMF9yZUQ4dWltU1lsN1lqRFpxMXdRS2I4dmd3M1phc3NCbHFIMjJvVHZRTTBiMVRzcUsxUkE00gHMAUFVX3lxTFBuQk5JTkZLOV9qQnd6MnZGU0czQzFiazJkeElFeEFXU2R1aUpGeHFKMzBxcXo4NFlRVEhtSzR6OGhXRzZYczN2UF85cndncTZBdmJqUVFwYUZvamh1ano2dVIzblpaSWt5Q1dWb1lMMGROMmtVRlh2TU9hRXFVc294U01qak1Ka1B4blMzaEdSQndPQnNPTDIzbl9iZi1lMW1kc194eWZVTUVfdjVUOGRqQ1kxSjJFMDBJRHdhRERxd2tnUDFfNU12QUV0Ug?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYWRSaGFVWU01dTdiVDFUX3Z4bFVKVXptREJQZTl3SDU4YmNWSWRwQzVMc3k4eW50UDR6NExpNEY0NGZ4TWhKdEZadG56bmExeGJsZk1qV1RKYmlXbHhYR3RVemVFSFpmWXFQV2FGMXNtaFlXeFhBX1U1VDNMWDJGZXpwT2F6RWpjd0dQVng5VzcyMF9yZUQ4dWltU1lsN1lqRFpxMXdRS2I4dmd3M1phc3NCbHFIMjJvVHZRTTBiMVRzcUsxUkE00gHMAUFVX3lxTFBuQk5JTkZLOV9qQnd6MnZGU0czQzFiazJkeElFeEFXU2R1aUpGeHFKMzBxcXo4NFlRVEhtSzR6OGhXRzZYczN2UF85cndncTZBdmJqUVFwYUZvamh1ano2dVIzblpaSWt5Q1dWb1lMMGROMmtVRlh2TU9hRXFVc294U01qak1Ka1B4blMzaEdSQndPQnNPTDIzbl9iZi1lMW1kc194eWZVTUVfdjVUOGRqQ1kxSjJFMDBJRHdhRERxd2tnUDFfNU12QUV0Ug?oc=5",
+      "source_publication_url": "https://www2.fundsforngos.org",
+      "source_excerpt": "Applications open for Strategic Projects Funding Window 2026/27 (South Africa) fundsforNGOs",
+      "evidence": "Applications open for Strategic Projects Funding Window 2026/27 (South Africa) fundsforNGOs",
+      "source_grade": "unverified_discovery",
+      "verification_level": "RESEARCH LEADS",
+      "confidence": "Low — search-index lead; publisher article not confirmed",
+      "record_type": "Unverified lead",
+      "feed_region": "India - Global grants for Indian NGOs",
+      "feed_query": "Indian nonprofit organisation eligible international foundation grant open call",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "first_seen_at_ist": "2027-01-01T11:15:12+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
+      "platform_reference_id": "ACSI-E0B05BB29880AD9D"
     },
     {
       "publication_date": "2026-10-29T12:30:00+05:30",
@@ -6896,8 +6932,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-305F68ADCC9DACC9"
     },
     {
@@ -6932,8 +6968,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-47999FBC1593B50F"
     },
     {
@@ -7004,8 +7040,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-EDE0D09E1A500BA8"
     },
     {
@@ -7220,8 +7256,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-9701E56D4C6EBEB4"
     },
     {
@@ -7256,8 +7292,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-25AC10408DD0A727"
     },
     {
@@ -7292,8 +7328,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-A4D8546927B2AD2E"
     },
     {
@@ -7400,8 +7436,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T06:45:14+00:00",
       "first_seen_at_ist": "2026-12-20T12:15:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-97F2ADBE5C314002"
     },
     {
@@ -7436,8 +7472,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-AE5BEAC5FF73149A"
     },
     {
@@ -7472,8 +7508,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C2F84BDC9597BCF7"
     },
     {
@@ -7508,8 +7544,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T20:30:16+00:00",
       "first_seen_at_ist": "2026-12-31T02:00:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-60CEB847C1A5969C"
     },
     {
@@ -7544,8 +7580,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-69BC8E19D654506C"
     },
     {
@@ -7616,8 +7652,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-ECDBEA528268C5EE"
     },
     {
@@ -7652,8 +7688,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T08:15:15+00:00",
       "first_seen_at_ist": "2026-12-29T13:45:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-ADF2C8A7557B261F"
     },
     {
@@ -7724,8 +7760,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-5CFE5DDC24A772A4"
     },
     {
@@ -7796,8 +7832,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T08:30:29+00:00",
       "first_seen_at_ist": "2026-12-31T14:00:29+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-78596565C0D4964D"
     },
     {
@@ -7940,8 +7976,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-23T00:45:15+00:00",
       "first_seen_at_ist": "2026-12-23T06:15:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-C1C7F12849826568"
     },
     {
@@ -8192,8 +8228,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B53DA82A7AFB8944"
     },
     {
@@ -8264,8 +8300,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-75FB8F1868DB52A2"
     },
     {
@@ -8300,8 +8336,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T04:30:15+00:00",
       "first_seen_at_ist": "2026-12-28T10:00:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-18F2C865F1AC9AA3"
     },
     {
@@ -8336,8 +8372,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-8477CD1B893760F0"
     },
     {
@@ -8372,8 +8408,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FB9F5F35D3CE0122"
     },
     {
@@ -8408,8 +8444,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-21T22:00:17+00:00",
       "first_seen_at_ist": "2026-12-22T03:30:17+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-9BEB797B29D046A9"
     },
     {
@@ -8516,8 +8552,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T16:00:17+00:00",
       "first_seen_at_ist": "2026-12-30T21:30:17+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-672D422713CF19E1"
     },
     {
@@ -8588,8 +8624,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-66AD108B1FB09A96"
     },
     {
@@ -8624,8 +8660,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-4EC421B46557A746"
     },
     {
@@ -8696,8 +8732,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B6CC98CBAC8B2ECB"
     },
     {
@@ -8732,8 +8768,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-22T06:45:16+00:00",
       "first_seen_at_ist": "2026-12-22T12:15:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-7C699A1070B39E8F"
     },
     {
@@ -8876,8 +8912,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-7C68CDE8E1E55F1F"
     },
     {
@@ -8912,8 +8948,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-2F6A3EC897728314"
     },
     {
@@ -9056,8 +9092,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T07:10:43+00:00",
       "first_seen_at_ist": "2026-12-31T12:40:43+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E42C30AEDC1BC09E"
     },
     {
@@ -9092,8 +9128,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-520C4728B8C847C9"
     },
     {
@@ -9128,8 +9164,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T12:00:18+00:00",
       "first_seen_at_ist": "2026-12-28T17:30:18+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-BB81A666DAD8F678"
     },
     {
@@ -9164,8 +9200,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T19:45:13+00:00",
       "first_seen_at_ist": "2026-12-30T01:15:13+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-EF5E26C30A0B1B36"
     },
     {
@@ -9272,8 +9308,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T13:30:16+00:00",
       "first_seen_at_ist": "2026-12-30T19:00:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-EF166825D7794D52"
     },
     {
@@ -9308,8 +9344,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-4448897ECA884F51"
     },
     {
@@ -9344,8 +9380,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-A9E00D07A723CCE9"
     },
     {
@@ -9380,8 +9416,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-26T04:00:17+00:00",
       "first_seen_at_ist": "2026-12-26T09:30:17+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-17FBA6B22C7AE9A9"
     },
     {
@@ -9416,8 +9452,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T05:30:16+00:00",
       "first_seen_at_ist": "2026-12-31T11:00:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B549E5313BB329D7"
     },
     {
@@ -9452,8 +9488,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-24T07:30:16+00:00",
       "first_seen_at_ist": "2026-12-24T13:00:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-8084062A2253E3B0"
     },
     {
@@ -9524,8 +9560,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-842348F99794FBCD"
     },
     {
@@ -9560,8 +9596,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-CD5FBCD431F75F1D"
     },
     {
@@ -9596,8 +9632,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B92CBC05C2BF977A"
     },
     {
@@ -9632,8 +9668,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-46F2EFA2ACE1968B"
     },
     {
@@ -9704,8 +9740,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-23T07:15:14+00:00",
       "first_seen_at_ist": "2026-12-23T12:45:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-D942D26233982D96"
     },
     {
@@ -9740,8 +9776,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T01:45:15+00:00",
       "first_seen_at_ist": "2026-12-28T07:15:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-0A877BEBBC45C51B"
     },
     {
@@ -9848,8 +9884,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-31T18:00:12+00:00",
       "first_seen_at_ist": "2026-12-31T23:30:12+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-40813EC4184F4864"
     },
     {
@@ -10028,8 +10064,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T02:08:21+00:00",
       "first_seen_at_ist": "2026-12-30T07:38:21+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-8E927DD995B24AE6"
     },
     {
@@ -10064,8 +10100,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-74C31A8B13A04694"
     },
     {
@@ -10244,8 +10280,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-6211E5EF5DA3AEBA"
     },
     {
@@ -10316,8 +10352,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E826A5E9278BEAA1"
     },
     {
@@ -10352,8 +10388,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T18:30:19+00:00",
       "first_seen_at_ist": "2026-12-30T00:00:19+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-6B5902EF30316AB7"
     },
     {
@@ -10388,8 +10424,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-ED0F090F0D5E4866"
     },
     {
@@ -10460,8 +10496,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-27T05:00:34+00:00",
       "first_seen_at_ist": "2026-12-27T10:30:34+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-46147D7C550E35E0"
     },
     {
@@ -10568,8 +10604,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T19:45:13+00:00",
       "first_seen_at_ist": "2026-12-30T01:15:13+05:30",
-      "last_seen_at_utc": "2027-01-01T02:47:27+00:00",
-      "last_seen_at_ist": "2027-01-01T08:17:27+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-40FE2923DF4C3F6F"
     },
     {
@@ -10676,8 +10712,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-1DE96554D7D8817D"
     },
     {
@@ -10820,8 +10856,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T17:15:16+00:00",
       "first_seen_at_ist": "2026-12-29T22:45:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-6BE0C6CC944F983B"
     },
     {
@@ -10856,8 +10892,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T07:00:16+00:00",
       "first_seen_at_ist": "2026-12-28T12:30:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-50C8B80CAB600E47"
     },
     {
@@ -10892,8 +10928,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-61768259C71ACE5C"
     },
     {
@@ -10928,8 +10964,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-F909F2303E75FCB3"
     },
     {
@@ -10964,8 +11000,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-77AC821FD5A16586"
     },
     {
@@ -11072,8 +11108,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-8FAF31396CA86559"
     },
     {
@@ -11108,8 +11144,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-732F31B5AA6E8AA1"
     },
     {
@@ -11180,8 +11216,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-E38401CE9BB811E7"
     },
     {
@@ -11252,8 +11288,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-6CA2F3A8705619C6"
     },
     {
@@ -11324,8 +11360,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T21:45:14+00:00",
       "first_seen_at_ist": "2026-12-31T03:15:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FFF5B48793507C17"
     },
     {
@@ -11468,8 +11504,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T09:30:13+00:00",
       "first_seen_at_ist": "2026-12-28T15:00:13+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-211AE2C983EC8F4C"
     },
     {
@@ -11504,8 +11540,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FB09B0A239E6A356"
     },
     {
@@ -11540,8 +11576,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FC524AD07569E688"
     },
     {
@@ -11576,8 +11612,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-27T22:45:12+00:00",
       "first_seen_at_ist": "2026-12-28T04:15:12+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-35CB38F917B273B1"
     },
     {
@@ -11612,8 +11648,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T13:30:16+00:00",
       "first_seen_at_ist": "2026-12-30T19:00:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-AEAAF8089C724087"
     },
     {
@@ -11756,8 +11792,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T04:45:14+00:00",
       "first_seen_at_ist": "2026-12-30T10:15:14+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-2D3ABF259E77BE0E"
     },
     {
@@ -11792,8 +11828,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T09:47:23+00:00",
       "first_seen_at_ist": "2026-12-30T15:17:23+05:30",
-      "last_seen_at_utc": "2026-12-30T23:56:44+00:00",
-      "last_seen_at_ist": "2026-12-31T05:26:44+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-0AA56039FC6E1097"
     },
     {
@@ -11828,8 +11864,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-F66410DB02ABEC3F"
     },
     {
@@ -11864,8 +11900,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T00:30:15+00:00",
       "first_seen_at_ist": "2026-12-28T06:00:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-8208B203FE240919"
     },
     {
@@ -11900,8 +11936,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T22:15:16+00:00",
       "first_seen_at_ist": "2026-12-29T03:45:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-F0D5C984A73432F6"
     },
     {
@@ -11972,8 +12008,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-5E8278BE9F802422"
     },
     {
@@ -12044,8 +12080,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-D0CCA185FDE83D12"
     },
     {
@@ -12080,8 +12116,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T16:00:29+00:00",
       "first_seen_at_ist": "2026-12-28T21:30:29+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-B19061A915C3CAA6"
     },
     {
@@ -12116,9 +12152,45 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-29T12:15:15+00:00",
       "first_seen_at_ist": "2026-12-29T17:45:15+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-76284220950EA0CC"
+    },
+    {
+      "publication_date": "2026-09-10T12:30:00+05:30",
+      "published_at_utc": "2026-09-10T07:00:00+00:00",
+      "funder": "Not disclosed",
+      "recipient": "Not disclosed",
+      "programme": "Call for Proposals: Institutionalising Diversion, Rehabilitation and Child-Friendly Justice Systems (India) - fundsforNGOs",
+      "purpose": "Call for Proposals: Institutionalising Diversion, Rehabilitation and Child-Friendly Justice Systems (India) fundsforNGOs",
+      "country": "India",
+      "geography": "India",
+      "market_priority": "India-confirmed",
+      "search_region": "India",
+      "theme": "Not classified from headline",
+      "amount": "Not disclosed",
+      "deadline": "Not disclosed",
+      "stage": "Open RFP",
+      "source_publication": "fundsforNGOs",
+      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb1VNcUQ1aFVJX2lVNTk2b2ZzVFR5SWk2QWZkdHIzNzgtTC1OekFWNTJXbkxmS2tJc1V2bWpBdXRLRHpZamVzdzdJWWswYm5GNl96bm1UVERwc19CWkhkZGhaMTg5WWVjUy04SUZlMDE2LWcxVEoxQWc3TC1iRVlybGxybWlTMjdnR0VmMmM0QXVxZzFMQWtPMVVFcGJOamdsVkEwUWpmdTl5TGtudzNqc1ZPdnF0dzdXY2NmLXNpNmFHTEZqeU8tUEtCdWJtLWRiS0N4WlI3ajI5eVnSAeABQVVfeXFMTnlybWJ1WkltbXFoYi1QV3JXM0dTQmhIVjJ6MTdqeGUwMF9LVGUyaFZBUExWQUZIbHMxYmhRWXc1WmNKVmJtc3dfbkx4eEhPODhHVUNJOVJWNFZfLUNCTzB2b2tJaGhhYXFqYXVaUlZzbGdtM1c5TVNxakpVSGZUNHpnX3RzMEJaVDUwMDJGbGI5RE9ESkdfOGFIY3BuWl9NaDhPcGZZWGpJNThLUE9FazI2YjIwRk5YQ2lOR3lWSG9oWExVWWg5emJJOGFuU3FDNzQ0ZmNWcWRQMkw1XzM2U1M?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb1VNcUQ1aFVJX2lVNTk2b2ZzVFR5SWk2QWZkdHIzNzgtTC1OekFWNTJXbkxmS2tJc1V2bWpBdXRLRHpZamVzdzdJWWswYm5GNl96bm1UVERwc19CWkhkZGhaMTg5WWVjUy04SUZlMDE2LWcxVEoxQWc3TC1iRVlybGxybWlTMjdnR0VmMmM0QXVxZzFMQWtPMVVFcGJOamdsVkEwUWpmdTl5TGtudzNqc1ZPdnF0dzdXY2NmLXNpNmFHTEZqeU8tUEtCdWJtLWRiS0N4WlI3ajI5eVnSAeABQVVfeXFMTnlybWJ1WkltbXFoYi1QV3JXM0dTQmhIVjJ6MTdqeGUwMF9LVGUyaFZBUExWQUZIbHMxYmhRWXc1WmNKVmJtc3dfbkx4eEhPODhHVUNJOVJWNFZfLUNCTzB2b2tJaGhhYXFqYXVaUlZzbGdtM1c5TVNxakpVSGZUNHpnX3RzMEJaVDUwMDJGbGI5RE9ESkdfOGFIY3BuWl9NaDhPcGZZWGpJNThLUE9FazI2YjIwRk5YQ2lOR3lWSG9oWExVWWg5emJJOGFuU3FDNzQ0ZmNWcWRQMkw1XzM2U1M?oc=5",
+      "source_publication_url": "https://www2.fundsforngos.org",
+      "source_excerpt": "Call for Proposals: Institutionalising Diversion, Rehabilitation and Child-Friendly Justice Systems (India) fundsforNGOs",
+      "evidence": "Call for Proposals: Institutionalising Diversion, Rehabilitation and Child-Friendly Justice Systems (India) fundsforNGOs",
+      "source_grade": "unverified_discovery",
+      "verification_level": "RESEARCH LEADS",
+      "confidence": "Low — search-index lead; publisher article not confirmed",
+      "record_type": "Unverified lead",
+      "feed_region": "India",
+      "feed_query": "\"call for proposals\" corporate foundation India NGO",
+      "notice_class": "Public Notice",
+      "source_class": "Public Notice",
+      "discovery_method": "Google News public RSS",
+      "first_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "first_seen_at_ist": "2027-01-01T11:15:12+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
+      "platform_reference_id": "ACSI-9A5326A0B898D678"
     },
     {
       "publication_date": "2026-09-10T01:43:57+05:30",
@@ -12152,8 +12224,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-1337538FC524607C"
     },
     {
@@ -12260,8 +12332,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-20T04:11:53+00:00",
       "first_seen_at_ist": "2026-12-20T09:41:53+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-7FA72BDD1160A4F7"
     },
     {
@@ -12296,8 +12368,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-23T09:45:13+00:00",
       "first_seen_at_ist": "2026-12-23T15:15:13+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-8FED566A535244A5"
     },
     {
@@ -12476,8 +12548,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-30T20:30:16+00:00",
       "first_seen_at_ist": "2026-12-31T02:00:16+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-84FE161D9065656E"
     },
     {
@@ -12548,8 +12620,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-22T23:30:32+00:00",
       "first_seen_at_ist": "2026-12-23T05:00:32+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-2CF4297288D0A3BF"
     },
     {
@@ -12620,8 +12692,8 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-27T10:15:24+00:00",
       "first_seen_at_ist": "2026-12-27T15:45:24+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-ACE9A087C20B57AD"
     },
     {
@@ -12800,58 +12872,22 @@
       "discovery_method": "Google News public RSS",
       "first_seen_at_utc": "2026-12-28T08:15:26+00:00",
       "first_seen_at_ist": "2026-12-28T13:45:26+05:30",
-      "last_seen_at_utc": "2027-01-01T04:30:09+00:00",
-      "last_seen_at_ist": "2027-01-01T10:00:09+05:30",
+      "last_seen_at_utc": "2027-01-01T05:45:12+00:00",
+      "last_seen_at_ist": "2027-01-01T11:15:12+05:30",
       "platform_reference_id": "ACSI-FD735EBF269EDA03"
-    },
-    {
-      "publication_date": "2026-09-03T10:51:32+05:30",
-      "published_at_utc": "2026-09-03T05:21:32+00:00",
-      "funder": "Not disclosed",
-      "recipient": "Not disclosed",
-      "programme": "Call for Proposals: Lao Ecology Small Grant Program Phase 3 - fundsforNGOs",
-      "purpose": "Call for Proposals: Lao Ecology Small Grant Program Phase 3 fundsforNGOs",
-      "country": "Not disclosed",
-      "geography": "Not disclosed",
-      "market_priority": "Rest of world",
-      "search_region": "Global",
-      "theme": "Not classified from headline",
-      "amount": "Not disclosed",
-      "deadline": "Not disclosed",
-      "stage": "Open RFP",
-      "source_publication": "fundsforNGOs",
-      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORml1akc3RkhFYmJvZUNHR3JFMlVOY0pwSXNoNlZiajhySVltckVYS1NaTXBYemxBdGNObWVQTGRnRnY1SjZIZjNXQzNDc1RGWHlzN1ZRek56RjRpenFiZW9GVTZIa2xlUnVTSGFTa2V1aHZYbmJOejR4YWJoWG1uS1RRLVg5SWdRbEJrSW9iVlBmc0l5SGozV3VzRFo0Y2JOZUNr0gGoAUFVX3lxTFA0Wm9FLV9vdnItc0JxRDRwbnZvMWRLOGE2ZUYyZFRsNXkzMVBxTnlEV1ZyMG9XMHYyNUhLUFVnY3QtYk1UT0RZenVjd3kwaHlMVUtEQlhFUmwzcHhlMmhWLTZIeGJHbVdfeXYzaUppamYteHZfR1RCZ0VuRExrMW5mWnJlS3ZyVG44WjR4T01LcGN3VG8tNkRxNDJFbTRlOGIxcXoySWpVeQ?oc=5",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORml1akc3RkhFYmJvZUNHR3JFMlVOY0pwSXNoNlZiajhySVltckVYS1NaTXBYemxBdGNObWVQTGRnRnY1SjZIZjNXQzNDc1RGWHlzN1ZRek56RjRpenFiZW9GVTZIa2xlUnVTSGFTa2V1aHZYbmJOejR4YWJoWG1uS1RRLVg5SWdRbEJrSW9iVlBmc0l5SGozV3VzRFo0Y2JOZUNr0gGoAUFVX3lxTFA0Wm9FLV9vdnItc0JxRDRwbnZvMWRLOGE2ZUYyZFRsNXkzMVBxTnlEV1ZyMG9XMHYyNUhLUFVnY3QtYk1UT0RZenVjd3kwaHlMVUtEQlhFUmwzcHhlMmhWLTZIeGJHbVdfeXYzaUppamYteHZfR1RCZ0VuRExrMW5mWnJlS3ZyVG44WjR4T01LcGN3VG8tNkRxNDJFbTRlOGIxcXoySWpVeQ?oc=5",
-      "source_publication_url": "https://www2.fundsforngos.org",
-      "source_excerpt": "Call for Proposals: Lao Ecology Small Grant Program Phase 3 fundsforNGOs",
-      "evidence": "Call for Proposals: Lao Ecology Small Grant Program Phase 3 fundsforNGOs",
-      "source_grade": "unverified_discovery",
-      "verification_level": "RESEARCH LEADS",
-      "confidence": "Low — search-index lead; publisher article not confirmed",
-      "record_type": "Unverified lead",
-      "feed_region": "Global",
-      "feed_query": "\"call for proposals\" corporate foundation NGO",
-      "notice_class": "Public Notice",
-      "source_class": "Public Notice",
-      "discovery_method": "Google News public RSS",
-      "first_seen_at_utc": "2026-12-23T08:30:31+00:00",
-      "first_seen_at_ist": "2026-12-23T14:00:31+05:30",
-      "last_seen_at_utc": "2026-12-24T06:15:13+00:00",
-      "last_seen_at_ist": "2026-12-24T11:45:13+05:30",
-      "platform_reference_id": "ACSI-DF232EF8724B46AC"
     }
   ],
-  "last_run_at": "2027-01-01T10:00:19+05:30",
+  "last_run_at": "2027-01-01T11:15:22+05:30",
   "automation": {
     "method": "Public discovery with separate primary verification, source-backed prospects and research leads",
     "minimum_feeds_required_for_publish": 102,
-    "stale_unverified_leads_pruned": 0,
+    "stale_unverified_leads_pruned": 1,
     "expired_grant_notices_pruned": 0,
-    "run_id": "53088661723",
-    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/53088661723",
+    "run_id": "53096250728",
+    "run_url": "https://github.com/chaadbgr/global-csr-intelligence-dashboard/actions/runs/53096250728",
     "frequency": "Hourly GitHub Actions schedule (subject to GitHub scheduling delays)",
     "feeds_configured": 203,
-    "total_records_retained": 356,
+    "total_records_retained": 357,
     "news_search_feeds_configured": 203,
     "coverage_regions": [
       "India",
@@ -12864,15 +12900,15 @@
     ],
     "feeds_succeeded": 203,
     "primary_source_resolution": {
-      "candidates": 355,
+      "candidates": 357,
       "attempted": 8,
       "verified": 0,
-      "unresolved_or_deferred": 355,
+      "unresolved_or_deferred": 357,
       "batch_size": 8,
-      "cursor_start": 137,
-      "cursor_next": 145
+      "cursor_start": 145,
+      "cursor_next": 153
     },
-    "resolver_cursor": 145,
+    "resolver_cursor": 153,
     "feed_errors_count": 0,
     "feed_counts": [
       {
@@ -12889,7 +12925,7 @@
       },
       {
         "region": "India",
-        "items_seen": 2,
+        "items_seen": 3,
         "new_items": 0,
         "error": false
       },
@@ -12907,8 +12943,8 @@
       },
       {
         "region": "India",
-        "items_seen": 6,
-        "new_items": 0,
+        "items_seen": 7,
+        "new_items": 1,
         "error": false
       },
       {
@@ -13033,7 +13069,7 @@
       },
       {
         "region": "Global",
-        "items_seen": 6,
+        "items_seen": 5,
         "new_items": 0,
         "error": false
       },
@@ -13405,13 +13441,13 @@
       },
       {
         "region": "India",
-        "items_seen": 4,
+        "items_seen": 2,
         "new_items": 0,
         "error": false
       },
       {
         "region": "Global - Africa",
-        "items_seen": 12,
+        "items_seen": 10,
         "new_items": 0,
         "error": false
       },
@@ -13483,7 +13519,7 @@
       },
       {
         "region": "Global - Africa",
-        "items_seen": 4,
+        "items_seen": 1,
         "new_items": 0,
         "error": false
       },
@@ -13495,7 +13531,7 @@
       },
       {
         "region": "Global - Asia Pacific",
-        "items_seen": 7,
+        "items_seen": 8,
         "new_items": 0,
         "error": false
       },
@@ -13639,7 +13675,7 @@
       },
       {
         "region": "Global - Europe",
-        "items_seen": 1,
+        "items_seen": 2,
         "new_items": 0,
         "error": false
       },
@@ -13982,7 +14018,7 @@
       {
         "region": "India - Global grants for Indian NGOs",
         "items_seen": 12,
-        "new_items": 0,
+        "new_items": 1,
         "error": false
       },
       {
@@ -13994,7 +14030,7 @@
       {
         "region": "India - Global grants for Indian NGOs",
         "items_seen": 5,
-        "new_items": 1,
+        "new_items": 0,
         "error": false
       },
       {
@@ -14083,7 +14119,7 @@
       },
       {
         "region": "Global - Charity events",
-        "items_seen": 2,
+        "items_seen": 0,
         "new_items": 0,
         "error": false
       },
@@ -14094,12 +14130,12 @@
         "error": false
       }
     ],
-    "new_leads_added": 1,
-    "last_scan_new_leads_added": 1,
+    "new_leads_added": 3,
+    "last_scan_new_leads_added": 3,
     "new_leads_by_verification_level": {
       "VERIFIED": 0,
       "SOURCE-BACKED PROSPECTS": 0,
-      "RESEARCH LEADS": 1
+      "RESEARCH LEADS": 3
     },
     "peak_hourly_new_leads": 1002,
     "first_seen_tracking_enabled": true,
